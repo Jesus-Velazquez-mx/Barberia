@@ -5,8 +5,9 @@ import {
   formatAppointmentTime,
   formatPrice,
   getAppointmentDuration,
-  getAppointmentTotal
+  getAppointmentSubtotal
 } from '../../utils/appointmentUtils';
+import { OriginalPrice, ServicePrice } from './RewardPriceComponents';
 import { AppointmentTimeline } from './AppointmentTimelineComponent';
 import { AppointmentStatusBadge } from './AppointmentStatusBadgeComponent';
 import { Modal } from '../common/ModalComponent';
@@ -115,8 +116,16 @@ export function AppointmentDetailModal({
                 )}
               </span>
             </InfoTile>
-            <InfoTile label="Total" className="col-span-2 lg:col-span-1">
-              <span className="text-[var(--accent)]">{formatPrice(getAppointmentTotal(appointment))}</span>
+            <InfoTile
+              label={appointment.rewardDiscount ? 'Total a pagar' : 'Total'}
+              className="col-span-2 lg:col-span-1"
+            >
+              {appointment.rewardDiscount && (
+                <span className="mr-2">
+                  <OriginalPrice amount={getAppointmentSubtotal(appointment)} />
+                </span>
+              )}
+              <span className="text-[var(--accent)]">{formatPrice(appointment.amountDue)}</span>
               <span className="ml-2 text-xs font-normal text-[var(--text)]">
                 {getAppointmentDuration(appointment)} min
               </span>
@@ -137,7 +146,10 @@ export function AppointmentDetailModal({
                       {service.name}
                       <span className="ml-2 text-xs text-[var(--text)]">{service.durationMinutesAtBooking} min</span>
                     </span>
-                    <span className="font-semibold text-[var(--text-h)]">{formatPrice(service.priceAtBooking)}</span>
+                    <ServicePrice
+                      price={service.priceAtBooking}
+                      isFree={appointment.rewardDiscount?.serviceId === service.serviceId}
+                    />
                   </li>
                 ))}
               </ul>
