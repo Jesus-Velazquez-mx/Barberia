@@ -22,7 +22,7 @@ export interface ClientAppointmentResponse {
     checkedInAt: Date | null;
     completedAt: Date | null;
     cancelledAt: Date | null;
-    cancelationReason: string | null;
+    cancellationReason: string | null;
     notes: string | null;
     isRewardRedemption: boolean;
     rewardDiscount: RewardDiscountResponse | null;
