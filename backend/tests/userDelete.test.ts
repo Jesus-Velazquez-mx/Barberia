@@ -10,6 +10,7 @@ const deleteUserPhoto = jest.fn<(userId: string) => Promise<void>>().mockResolve
 
 jest.unstable_mockModule('../src/services/bucketService.js', () => ({
     deleteUserPhoto,
+    moveHaircutPhoto: jest.fn(),
     generatePresignedURL: jest.fn(),
     generateHaircutImageURL: jest.fn(),
 }));

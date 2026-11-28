@@ -11,6 +11,7 @@ const moveHaircutPhoto = jest.fn<(oldName: string, newName: string) => Promise<v
 
 jest.unstable_mockModule('../src/services/bucketService.js', () => ({
     moveHaircutPhoto,
+    deleteUserPhoto: jest.fn(),
     generatePresignedURL: jest.fn(),
     generateHaircutImageURL: jest.fn(),
 }));
