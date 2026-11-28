@@ -1,8 +1,9 @@
 import { ApiError, ApiErrorCode } from '../errors/ApiError.js';
 import { getServicesByIds } from '../repositories/offeredServiceRepository.js';
 import { getShopById } from '../repositories/shopRepository.js';
-import { getActiveBarbersByShop } from '../repositories/barberRepository.js';
+import { getActiveBarbersByShop, getBarberById } from '../repositories/barberRepository.js';
 import {
+    getAppointmentById,
     getBlockingAppointmentsByBarberIdsAndRange,
     getServicesByAppointmentIds,
 } from '../repositories/appointmentRepository.js';
@@ -130,6 +131,23 @@ export const getAvailableSlots = async ({
     }
 
     const barbers = await getActiveBarbersByShop(shopId);
+
+    // Al editar una cita, si el barbero asignado dejó de aceptar reservas pero sigue activo en la sucursal,
+    // se incluye para que pueda conservarse (notas, servicios o reprogramación de su propio horario).
+    if (excludeAppointmentId) {
+        const excludedAppointment = await getAppointmentById(excludeAppointmentId);
+        if (
+            excludedAppointment &&
+            excludedAppointment.shop_id === shopId &&
+            !barbers.some((b) => b.id === excludedAppointment.barber_id)
+        ) {
+            const currentBarber = await getBarberById(excludedAppointment.barber_id);
+            if (currentBarber && currentBarber.shop_id === shopId && currentBarber.deleted_at === null) {
+                barbers.push(currentBarber);
+            }
+        }
+    }
+
     if (barbers.length === 0) return [];
 
     const barberIds: string[] = barbers.map((b: { id: string }) => b.id);
