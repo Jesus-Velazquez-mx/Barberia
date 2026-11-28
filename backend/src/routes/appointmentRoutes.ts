@@ -70,6 +70,14 @@ const router = Router();
  *                     id: { type: string, format: uuid }
  *                     shopId: { type: string, format: uuid }
  *                     barberId: { type: string, format: uuid }
+ *                     barber:
+ *                       type: object
+ *                       nullable: true
+ *                       description: Barbero de la cita. Se incluye aunque ya no acepte reservas o esté dado de baja.
+ *                       properties:
+ *                         id: { type: string, format: uuid }
+ *                         firstName: { type: string, example: Juan }
+ *                         lastName: { type: string, example: Pérez }
  *                     isWalkIn: { type: boolean }
  *                     clientId: { type: string, format: uuid, nullable: true }
  *                     isRegisteredClient: { type: boolean }
@@ -187,6 +195,14 @@ router.post('/appointments', create);
  *                       id: { type: string, format: uuid }
  *                       shopId: { type: string, format: uuid }
  *                       barberId: { type: string, format: uuid }
+ *                       barber:
+ *                         type: object
+ *                         nullable: true
+ *                         description: Barbero de la cita. Se incluye aunque ya no acepte reservas o esté dado de baja.
+ *                         properties:
+ *                           id: { type: string, format: uuid }
+ *                           firstName: { type: string, example: Juan }
+ *                           lastName: { type: string, example: Pérez }
  *                       isWalkIn: { type: boolean }
  *                       clientId: { type: string, format: uuid, nullable: true }
  *                       isRegisteredClient: { type: boolean }

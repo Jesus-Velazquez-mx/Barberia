@@ -10,10 +10,17 @@ export interface RewardDiscountResponse {
     amount: number;
 }
 
+export interface AppointmentBarber {
+    id: string;
+    firstName: string;
+    lastName: string;
+}
+
 export interface ClientAppointmentResponse {
     id: string;
     shopId: string;
     barberId: string;
+    barber: AppointmentBarber | null;
     isWalkIn: boolean;
     status: AppointmentStatus;
     originalScheduledStart: Date;

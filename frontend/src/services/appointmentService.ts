@@ -1,6 +1,5 @@
 import { apiClient } from './apiClient';
 import { ApiError } from '../types/api';
-import type { PublicBarber } from '../types/barber';
 import type {
     AppointmentRecord,
     AppointmentStatus,
@@ -8,7 +7,7 @@ import type {
     RewardDiscount,
     UpdateAppointmentPayload
 } from '../types/appointmentType';
-import { getShops, getActiveBarbersByShop, getOfferedServices } from './shopService';
+import { getShops, getOfferedServices } from './shopService';
 
 export type { CancelAppointmentPayload, UpdateAppointmentPayload };
 
@@ -23,12 +22,20 @@ interface AppointmentClientApi {
     completedServicesCount: number;
 }
 
+interface AppointmentBarberApi {
+    id: string;
+    firstName: string;
+    lastName: string;
+}
+
 /* Coincide con ClientAppointmentResponse / AppointmentResponse del backend (types/dto/appointmentResponse.interface.ts).
    Los campos de cliente solo los recibe el personal; el cliente recibe únicamente sus propias citas, sin ellos. */
 interface AppointmentApi {
     id: string;
     shopId: string;
     barberId: string;
+    /* Viene aunque el barbero ya no acepte reservas o esté dado de baja. */
+    barber?: AppointmentBarberApi | null;
     isWalkIn: boolean;
     status: string;
     client?: AppointmentClientApi | null;
@@ -111,19 +118,12 @@ const authHeaders = (token: string): RequestInit => ({ headers: { Authorization:
 
 interface Catalogs {
     shops: Map<string, string>;
-    barbers: Map<string, string>;
     services: Map<string, string>;
 }
 
-const barberFullName = (b: PublicBarber) => `${b.firstName} ${b.lastName}`.trim();
-
 /* Si un catálogo falla (o la entidad ya no está activa), la cita se muestra igual con un nombre genérico. */
-async function loadCatalogs(token: string, shopIds: string[]): Promise<Catalogs> {
-    const [shopsResult, servicesResult, ...barbersResults] = await Promise.allSettled([
-        getShops(),
-        getOfferedServices(token, true),
-        ...shopIds.map((id) => getActiveBarbersByShop(id))
-    ]);
+async function loadCatalogs(token: string): Promise<Catalogs> {
+    const [shopsResult, servicesResult] = await Promise.allSettled([getShops(), getOfferedServices(token, true)]);
 
     const shops = new Map<string, string>();
     if (shopsResult.status === 'fulfilled') {
@@ -135,14 +135,7 @@ async function loadCatalogs(token: string, shopIds: string[]): Promise<Catalogs>
         (servicesResult.value as { id: string; name: string }[]).forEach((s) => services.set(s.id, s.name));
     }
 
-    const barbers = new Map<string, string>();
-    barbersResults.forEach((result) => {
-        if (result.status === 'fulfilled') {
-            (result.value as PublicBarber[]).forEach((b) => barbers.set(b.id, barberFullName(b)));
-        }
-    });
-
-    return { shops, barbers, services };
+    return { shops, services };
 }
 
 /* ---------- Mapper ---------- */
@@ -177,7 +170,7 @@ function toRecord(a: AppointmentApi, catalogs: Catalogs, client?: AppointmentCli
         shopId: a.shopId,
         shopName: catalogs.shops.get(a.shopId) ?? 'Sucursal',
         barberId: a.barberId,
-        barberName: catalogs.barbers.get(a.barberId) ?? 'Barbero',
+        barberName: a.barber ? `${a.barber.firstName} ${a.barber.lastName}`.trim() : 'Barbero',
         isWalkIn: Boolean(a.isWalkIn),
         ...resolveClient(a, client),
         status: STATUS_MAP[a.status] ?? 'scheduled',
@@ -223,8 +216,7 @@ async function fetchRecords(
     const queryString = params.toString() ? `?${params}` : '';
     const { data } = await apiClient.get<AppointmentApi[]>(`/appointments${queryString}`, authHeaders(token));
 
-    const shopIds = [...new Set(data.map((a) => a.shopId))];
-    const catalogs = await loadCatalogs(token, shopIds);
+    const catalogs = await loadCatalogs(token);
     return data.map((a) => toRecord(a, catalogs, client));
 }
 
@@ -253,7 +245,7 @@ export const getAppointmentById = async (
 ): Promise<AppointmentRecord | null> => {
     try {
         const { data } = await apiClient.get<AppointmentApi>(`/appointments/${appointmentId}`, authHeaders(token));
-        const catalogs = await loadCatalogs(token, [data.shopId]);
+        const catalogs = await loadCatalogs(token);
         return toRecord(data, catalogs, client);
     } catch (error) {
         if (error instanceof ApiError && error.status === 404) return null;
@@ -282,7 +274,7 @@ export const updateAppointment = async (
     client?: AppointmentClientInfo
 ): Promise<AppointmentRecord> => {
     const { data } = await apiClient.put<AppointmentApi>(`/appointments/${appointmentId}`, payload, authHeaders(token));
-    const catalogs = await loadCatalogs(token, [data.shopId]);
+    const catalogs = await loadCatalogs(token);
     return toRecord(data, catalogs, client);
 };
 
@@ -305,7 +297,7 @@ export const cancelAppointment = async (
         payload ?? {},
         authHeaders(token)
     );
-    const catalogs = await loadCatalogs(token, [data.shopId]);
+    const catalogs = await loadCatalogs(token);
     return toRecord(data, catalogs, client);
 };
 
@@ -323,6 +315,6 @@ export const checkInAppointment = async (token: string, appointmentId: string): 
         {},
         authHeaders(token)
     );
-    const catalogs = await loadCatalogs(token, [data.shopId]);
+    const catalogs = await loadCatalogs(token);
     return toRecord(data, catalogs);
 };
