@@ -4,6 +4,8 @@ import { jest } from '@jest/globals';
 const getServicesByIds = jest.fn<(...args: any[]) => Promise<any>>();
 const getShopById = jest.fn<(...args: any[]) => Promise<any>>();
 const getActiveBarbersByShop = jest.fn<(...args: any[]) => Promise<any>>();
+const getBarberById = jest.fn<(...args: any[]) => Promise<any>>();
+const getAppointmentById = jest.fn<(...args: any[]) => Promise<any>>();
 const getBlockingAppointmentsByBarberIdsAndRange = jest.fn<(...args: any[]) => Promise<any>>();
 const getServicesByAppointmentIds = jest.fn<(...args: any[]) => Promise<any>>();
 const getAllShifts = jest.fn<(...args: any[]) => Promise<any>>();
@@ -14,8 +16,12 @@ const mockConfig: { BUSINESS_TIMEZONE?: string } = {};
 jest.unstable_mockModule('../src/config/globalConfig.js', () => ({ default: mockConfig }));
 jest.unstable_mockModule('../src/repositories/offeredServiceRepository.js', () => ({ getServicesByIds }));
 jest.unstable_mockModule('../src/repositories/shopRepository.js', () => ({ getShopById }));
-jest.unstable_mockModule('../src/repositories/barberRepository.js', () => ({ getActiveBarbersByShop }));
+jest.unstable_mockModule('../src/repositories/barberRepository.js', () => ({
+    getActiveBarbersByShop,
+    getBarberById,
+}));
 jest.unstable_mockModule('../src/repositories/appointmentRepository.js', () => ({
+    getAppointmentById,
     getBlockingAppointmentsByBarberIdsAndRange,
     getServicesByAppointmentIds,
 }));
@@ -335,6 +341,29 @@ describe('getAvailableSlots', () => {
         await expect(
             getAvailableSlots({ shopId: SHOP, date: '2026-02-30', serviceIds: [SERVICE] })
         ).rejects.toMatchObject({ code: ApiErrorCode.INVALID_INPUT });
+    });
+
+    test('excludeAppointmentId: incluye al barbero actual de la cita aunque haya dejado de aceptar reservas', async () => {
+        getActiveBarbersByShop.mockResolvedValue([{ id: BARBER, shift_id: SHIFT, first_name: 'Ana', last_name: 'Díaz' }]);
+        getAppointmentById.mockResolvedValue({ id: 'appt-1', shop_id: SHOP, barber_id: 'barber-paused' });
+        getBarberById.mockResolvedValue({
+            id: 'barber-paused',
+            shop_id: SHOP,
+            shift_id: SHIFT,
+            first_name: 'Carlos',
+            last_name: 'Ruiz',
+            is_accepting_bookings: false,
+            deleted_at: null,
+        });
+
+        const result = await getAvailableSlots({
+            shopId: SHOP,
+            date: TOMORROW,
+            serviceIds: [SERVICE],
+            excludeAppointmentId: 'appt-1',
+        });
+
+        expect(result.map((b) => b.barberId)).toEqual([BARBER, 'barber-paused']);
     });
 });
 
