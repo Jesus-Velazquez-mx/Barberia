@@ -181,3 +181,13 @@ export const generateHaircutImageURL = async (haircutId: string): Promise<Haircu
 
     throw new ApiError(ApiErrorCode.NOT_FOUND, 'Haircut image not found');
 };
+
+/** Borra la foto del cliente. Si no existe, S3 responde 204 igual. */
+export const deleteUserPhoto = async (userId: string): Promise<void> => {
+    await client.send(
+        new DeleteObjectCommand({
+            Bucket: globalConfig.AWS_BUCKET,
+            Key: getUserPhotoKey(userId),
+        })
+    );
+};
