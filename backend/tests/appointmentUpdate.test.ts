@@ -449,4 +449,44 @@ describe('PUT /api/appointments/:id', () => {
         });
         expect(addForeignInactiveRes.status).toBe(404);
     });
+
+    test('ISS-04: permite editar notas, servicios y horario conservando un barbero que dejó de aceptar reservas, pero impide reasignar a otro que no acepta', async () => {
+        const pausedBarber = (await insertBarber(shopId, { firstName: 'Pausado', lastName: 'Original' })).id;
+        const otherPausedBarber = (await insertBarber(shopId)).id;
+
+        const apptId = await bookOwn(pausedBarber, at(dayA, '15:00'));
+
+        // Ambos barberos dejan de aceptar nuevas reservas después de agendarse la cita.
+        await getPool().query(`UPDATE barbers SET is_accepting_bookings = false WHERE id = ANY($1::uuid[])`, [
+            [pausedBarber, otherPausedBarber],
+        ]);
+
+        // 1. Editar solo notas conservando al barbero original funciona (200).
+        const editNotes = await edit(receptionistToken, apptId, { notes: 'Nota con barbero pausado' });
+        expect(editNotes.status).toBe(200);
+        expect(editNotes.body.data.barberId).toBe(pausedBarber);
+        expect(editNotes.body.data.notes).toBe('Nota con barbero pausado');
+        expect(editNotes.body.data.barber).toEqual({ id: pausedBarber, firstName: 'Pausado', lastName: 'Original' });
+
+        // 2. Reprogramar horario y agregar servicio conservando al barbero original funciona (200).
+        const editScheduleAndServices = await edit(receptionistToken, apptId, {
+            barberId: pausedBarber,
+            scheduledStart: at(dayB, '15:00'),
+            serviceIds: [serviceId, shortServiceId],
+        });
+        expect(editScheduleAndServices.status).toBe(200);
+        expect(editScheduleAndServices.body.data.status).toBe('rescheduled');
+        expect(new Date(editScheduleAndServices.body.data.scheduledStart).toISOString()).toBe(at(dayB, '15:00'));
+        expect(new Date(editScheduleAndServices.body.data.scheduledEnd).toISOString()).toBe(at(dayB, '15:45'));
+
+        // 3. Reasignar a otro barbero que tampoco acepta reservas se rechaza con 422.
+        const reassignToOtherPaused = await edit(receptionistToken, apptId, { barberId: otherPausedBarber });
+        expect(reassignToOtherPaused.status).toBe(422);
+
+        // 4. Reasignar a un barbero que sí acepta reservas funciona (200).
+        const reassignToActive = await edit(receptionistToken, apptId, { barberId: barber2 });
+        expect(reassignToActive.status).toBe(200);
+        expect(reassignToActive.body.data.barberId).toBe(barber2);
+        expect(reassignToActive.body.data.barber.id).toBe(barber2);
+    });
 });

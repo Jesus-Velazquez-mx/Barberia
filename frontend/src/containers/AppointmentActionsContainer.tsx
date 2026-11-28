@@ -54,7 +54,10 @@ export function EditAppointmentContainer({ appointment, role, client, onDone, on
         }));
         // El barbero actual puede haber dejado de aceptar reservas; se conserva como opción para no perderlo.
         if (!barbers.some((b) => b.id === appointment.barberId)) {
-          barbers.unshift({ id: appointment.barberId, name: appointment.barberName });
+          barbers.unshift({
+            id: appointment.barberId,
+            name: `${appointment.barberName} (no acepta nuevas citas)`
+          });
         }
         setOptions({
           barbers,

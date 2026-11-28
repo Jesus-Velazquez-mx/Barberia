@@ -1,6 +1,7 @@
 import type { Appointment } from '../types/entities/appointment.interface.js';
 import type { AppointmentService } from '../types/entities/appointmentService.interface.js';
 import type {
+    AppointmentBarber,
     AppointmentClient,
     AppointmentResponse,
     ClientAppointmentResponse,
@@ -27,7 +28,8 @@ const toCents = (amount: number): number => Math.round(amount * 100);
 
 export const toClientAppointmentResponse = (
     appointment: Appointment,
-    services: AppointmentService[]
+    services: AppointmentService[],
+    barber: AppointmentBarber | null
 ): ClientAppointmentResponse => {
     const rewardDiscount = appointment.is_reward_redemption ? getRewardDiscount(services) : null;
     const totalCents = services.reduce((sum, s) => sum + toCents(s.price_at_booking), 0);
@@ -36,6 +38,7 @@ export const toClientAppointmentResponse = (
         id: appointment.id,
         shopId: appointment.shop_id,
         barberId: appointment.barber_id,
+        barber,
         isWalkIn: appointment.is_walk_in,
         status: appointment.status,
         originalScheduledStart: appointment.original_scheduled_start,
@@ -62,10 +65,11 @@ export const toClientAppointmentResponse = (
 export const toAppointmentResponse = (
     appointment: Appointment,
     services: AppointmentService[],
+    barber: AppointmentBarber | null,
     client: AppointmentClient | null
 ): AppointmentResponse => {
     return {
-        ...toClientAppointmentResponse(appointment, services),
+        ...toClientAppointmentResponse(appointment, services, barber),
         client,
         isRegisteredClient: appointment.is_registered_client,
         guestClientName: appointment.guest_client_name,
