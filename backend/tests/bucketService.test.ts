@@ -1,7 +1,7 @@
 import { jest } from '@jest/globals';
 
 /*
- * Pruebas unitarias de generatePresignedURL y generateHaircutImageURL (src/services/bucketService.ts).
+ * Pruebas unitarias de generatePresignedURL, generateHaircutImageURL y deleteUserPhoto (src/services/bucketService.ts).
  * S3, la base de datos y la sesión se reemplazan por mocks.
  */
 
@@ -47,7 +47,7 @@ jest.unstable_mockModule('../src/repositories/clientRepository.js', () => ({ cle
 jest.unstable_mockModule('../src/repositories/haircutRepository.js', () => ({ getHaircutStyleById }));
 jest.unstable_mockModule('../src/utils/userSession.js', () => ({ isUserSessionValid }));
 
-const { generatePresignedURL, generateHaircutImageURL, moveHaircutPhoto } =
+const { generatePresignedURL, generateHaircutImageURL, moveHaircutPhoto, deleteUserPhoto } =
     await import('../src/services/bucketService.js');
 const { ApiError, ApiErrorCode } = await import('../src/errors/ApiError.js');
 
@@ -151,6 +151,25 @@ describe('generateHaircutImageURL', () => {
 
         expect(send).toHaveBeenCalledTimes(1);
         expect(getSignedUrl).not.toHaveBeenCalled();
+    });
+});
+
+describe('deleteUserPhoto', () => {
+    test('borra la key del usuario', async () => {
+        send.mockResolvedValueOnce({});
+
+        await deleteUserPhoto('client-1');
+
+        expect(send).toHaveBeenCalledTimes(1);
+        const [command] = send.mock.calls[0]!;
+        expect(command).toBeInstanceOf(DeleteObjectCommand);
+        expect((command as DeleteObjectCommand).input).toEqual({ Bucket: 'bucket', Key: `${KEY_PREFIX}client-1` });
+    });
+
+    test('propaga el error si S3 falla', async () => {
+        send.mockRejectedValueOnce(new Error('aws down'));
+
+        await expect(deleteUserPhoto('client-1')).rejects.toThrow('aws down');
     });
 });
 
