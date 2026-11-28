@@ -451,7 +451,7 @@ describe('PUT /api/appointments/:id', () => {
     });
 
     test('ISS-04: permite editar notas, servicios y horario conservando un barbero que dejó de aceptar reservas, pero impide reasignar a otro que no acepta', async () => {
-        const pausedBarber = (await insertBarber(shopId)).id;
+        const pausedBarber = (await insertBarber(shopId, { firstName: 'Pausado', lastName: 'Original' })).id;
         const otherPausedBarber = (await insertBarber(shopId)).id;
 
         const apptId = await bookOwn(pausedBarber, at(dayA, '15:00'));
@@ -466,6 +466,7 @@ describe('PUT /api/appointments/:id', () => {
         expect(editNotes.status).toBe(200);
         expect(editNotes.body.data.barberId).toBe(pausedBarber);
         expect(editNotes.body.data.notes).toBe('Nota con barbero pausado');
+        expect(editNotes.body.data.barber).toEqual({ id: pausedBarber, firstName: 'Pausado', lastName: 'Original' });
 
         // 2. Reprogramar horario y agregar servicio conservando al barbero original funciona (200).
         const editScheduleAndServices = await edit(receptionistToken, apptId, {
@@ -486,5 +487,6 @@ describe('PUT /api/appointments/:id', () => {
         const reassignToActive = await edit(receptionistToken, apptId, { barberId: barber2 });
         expect(reassignToActive.status).toBe(200);
         expect(reassignToActive.body.data.barberId).toBe(barber2);
+        expect(reassignToActive.body.data.barber.id).toBe(barber2);
     });
 });
