@@ -1,5 +1,6 @@
 import db from '../connection/connection.js';
 import type { Barber } from '../types/entities/barber.interface.js';
+import type { AppointmentBarber } from '../types/dto/appointmentResponse.interface.js';
 import { ApiError, ApiErrorCode } from '../errors/ApiError.js';
 
 export interface UpdateBarberInput {
@@ -36,6 +37,23 @@ export const getBarberById = async (id: string): Promise<Barber | null> => {
     const pool = db.getPool();
     const result = await pool.query(`SELECT ${BARBER_COLUMNS} FROM barbers WHERE id = $1`, [id]);
     return result.rows.length ? result.rows[0] : null;
+};
+
+/**
+ * Nombres de los barberos de varias citas en una sola consulta (evita N+1). No filtra por is_accepting_bookings
+ * ni deleted_at: una cita debe seguir mostrando a su barbero aunque esté pausado o dado de baja.
+ */
+export const getAppointmentBarbersById = async (barberIds: string[]): Promise<AppointmentBarber[]> => {
+    if (barberIds.length === 0) return [];
+
+    const result = await db.getPool().query<AppointmentBarber>(
+        `SELECT id, first_name AS "firstName", last_name AS "lastName"
+         FROM barbers
+         WHERE id = ANY($1::uuid[])`,
+        [barberIds]
+    );
+
+    return result.rows;
 };
 
 /**

@@ -13,7 +13,7 @@ import {
     completeCheckedInAppointments
 } from '../repositories/appointmentRepository.js';
 import { getShopById, getShopIdsByManagerId } from '../repositories/shopRepository.js';
-import { getBarberById } from '../repositories/barberRepository.js';
+import { getAppointmentBarbersById, getBarberById } from '../repositories/barberRepository.js';
 import { getAppointmentClientsById, getClientByUserId } from '../repositories/clientRepository.js';
 import { getReceptionistByUserId } from '../repositories/receptionistRepository.js';
 import { getAllShifts } from '../repositories/shiftRepository.js';
@@ -45,7 +45,11 @@ import type {
     ListAppointmentsQuery,
     UpdateAppointmentRequest,
 } from '../types/dto/appointmentRequest.interface.js';
-import type { AppointmentResponse, ClientAppointmentResponse } from '../types/dto/appointmentResponse.interface.js';
+import type {
+    AppointmentBarber,
+    AppointmentResponse,
+    ClientAppointmentResponse,
+} from '../types/dto/appointmentResponse.interface.js';
 
 const MS_PER_MINUTE = 60_000;
 const MS_PER_DAY = 24 * 60 * MS_PER_MINUTE;
@@ -53,6 +57,12 @@ export const NO_SHOW_GRACE_MINUTES = 10;
 // Días que cubre la ventana por defecto, hoy incluido: hasta el último día que availabilityService deja agendar.
 const DEFAULT_WINDOW_DAYS = MAX_BOOKING_DAYS_AHEAD + 1;
 const MAX_WINDOW_DAYS = 366;
+
+/** Barbero que acompaña a la respuesta de una cita, aunque esté pausado o dado de baja. */
+const getResponseBarber = async (barberId: string): Promise<AppointmentBarber | null> => {
+    const [barber] = await getAppointmentBarbersById([barberId]);
+    return barber ?? null;
+};
 
 /**
  * Agenda una nueva cita para un cliente registrado o un invitado.
@@ -160,12 +170,14 @@ export const registerAppointment = async (
         })),
     });
 
+    const responseBarber = await getResponseBarber(appointment.barber_id);
+
     if (performer.role === 'client') {
-        return toClientAppointmentResponse(appointment, bookedServices);
+        return toClientAppointmentResponse(appointment, bookedServices, responseBarber);
     }
 
     const [client] = await getAppointmentClientsById(clientId !== null ? [clientId] : []);
-    return toAppointmentResponse(appointment, bookedServices, client ?? null);
+    return toAppointmentResponse(appointment, bookedServices, responseBarber, client ?? null);
 };
 
 /** Días después de la fecha en que se agendó dentro de los cuales se puede reprogramar una cita. */
@@ -410,12 +422,14 @@ export const updateAppointment = async (
         services: finalServices,
     });
 
+    const responseBarber = await getResponseBarber(updated.barber_id);
+
     if (performer.role === 'client') {
-        return toClientAppointmentResponse(updated, services);
+        return toClientAppointmentResponse(updated, services, responseBarber);
     }
 
     const [client] = await getAppointmentClientsById(updated.client_id !== null ? [updated.client_id] : []);
-    return toAppointmentResponse(updated, services, client ?? null);
+    return toAppointmentResponse(updated, services, responseBarber, client ?? null);
 };
 
 /**
@@ -433,12 +447,14 @@ export const cancelAppointment = async (
 
     const { appointment: cancelled, services } = await cancelAppointmentById(appointment.id, data.reason ?? null);
 
+    const responseBarber = await getResponseBarber(cancelled.barber_id);
+
     if (performer.role === 'client') {
-        return toClientAppointmentResponse(cancelled, services);
+        return toClientAppointmentResponse(cancelled, services, responseBarber);
     }
 
     const [client] = await getAppointmentClientsById(cancelled.client_id !== null ? [cancelled.client_id] : []);
-    return toAppointmentResponse(cancelled, services, client ?? null);
+    return toAppointmentResponse(cancelled, services, responseBarber, client ?? null);
 };
 
 /**
@@ -500,7 +516,7 @@ export const checkInAppointment = async (appointmentId: string, token: string): 
     });
 
     const [client] = await getAppointmentClientsById(checkedIn.client_id !== null ? [checkedIn.client_id] : []);
-    return toAppointmentResponse(checkedIn, services, client ?? null);
+    return toAppointmentResponse(checkedIn, services, await getResponseBarber(checkedIn.barber_id), client ?? null);
 };
 
 /**
@@ -561,12 +577,14 @@ export const getAppointment = async (
 
     const services = await getServicesByAppointmentIds([appointment.id]);
 
+    const responseBarber = await getResponseBarber(appointment.barber_id);
+
     if (performer.role === 'client') {
-        return toClientAppointmentResponse(appointment, services);
+        return toClientAppointmentResponse(appointment, services, responseBarber);
     }
 
     const [client] = await getAppointmentClientsById(appointment.client_id !== null ? [appointment.client_id] : []);
-    return toAppointmentResponse(appointment, services, client ?? null);
+    return toAppointmentResponse(appointment, services, responseBarber, client ?? null);
 };
 
 /**
@@ -627,8 +645,13 @@ export const listAppointments = async (
         servicesByAppointment.set(service.appointment_id, list);
     }
 
+    const barbers = await getAppointmentBarbersById([...new Set(appointments.map((a) => a.barber_id))]);
+    const barbersById = new Map(barbers.map((b) => [b.id, b]));
+
     if (performer.role === 'client') {
-        return appointments.map((a) => toClientAppointmentResponse(a, servicesByAppointment.get(a.id) ?? []));
+        return appointments.map((a) =>
+            toClientAppointmentResponse(a, servicesByAppointment.get(a.id) ?? [], barbersById.get(a.barber_id) ?? null)
+        );
     }
 
     const clientIds = [...new Set(appointments.flatMap((a) => (a.client_id !== null ? [a.client_id] : [])))];
@@ -639,6 +662,7 @@ export const listAppointments = async (
         toAppointmentResponse(
             a,
             servicesByAppointment.get(a.id) ?? [],
+            barbersById.get(a.barber_id) ?? null,
             a.client_id !== null ? (clientsById.get(a.client_id) ?? null) : null
         )
     );
@@ -697,5 +721,5 @@ export const markAppointmentNoShow = async (appointmentId: string, token: string
 
     const services = await getServicesByAppointmentIds([marked.id]);
     const [client] = await getAppointmentClientsById(marked.client_id !== null ? [marked.client_id] : []);
-    return toAppointmentResponse(marked, services, client ?? null);
+    return toAppointmentResponse(marked, services, await getResponseBarber(marked.barber_id), client ?? null);
 };

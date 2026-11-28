@@ -384,6 +384,8 @@ router.get('/shops/:id/receptionists', listReceptionistsByShop);
  *     description: |
  *       Calcula los horarios de inicio agendables por cada barbero elegible de la sucursal para uno o más servicios en una fecha determinada;
  *       la duración considerada es la suma de las duraciones de los servicios.
+ *       Son elegibles los barberos que no están dados de baja y aceptan reservas (`is_accepting_bookings = true`), con la excepción que se
+ *       describe abajo para `excludeAppointmentId`.
  *       **Sin `excludeAppointmentId`**: endpoint público, no requiere token JWT.
  *       **Con `excludeAppointmentId`**: la cita indicada se excluye del cálculo de ocupación, mostrando los horarios que estarían libres si esa
  *       cita se moviera. Esto permite reagendar una cita sin que su propio horario actual la bloquee. En este modo:
@@ -395,6 +397,9 @@ router.get('/shops/:id/receptionists', listReceptionistsByShop);
  *         a qué sucursal pertenece una cita ajena.
  *       - Los servicios que ya forman parte de la cita se aceptan aunque se hayan desactivado después de agendarla, y cuentan con su
  *         duración original (`duration_minutes_at_booking`); los servicios nuevos deben existir y estar activos (si no → 404).
+ *       - La respuesta incluye al barbero asignado a la cita aunque ya no acepte reservas (`is_accepting_bookings = false`), siempre que no
+ *         esté dado de baja y siga en la sucursal `{id}`, para que la cita pueda conservarlo al editarse o reprogramarse. Como cualquier otro
+ *         barbero, puede venir con `startTimes` vacío. Los demás barberos que no aceptan reservas siguen sin aparecer.
  *
  *       Con `excludeAppointmentId` este endpoint solo garantiza la **ocupación**: los horarios devueltos no chocan con ninguna otra cita
  *       del barbero, con las mismas reglas que usa `PUT /api/appointments/{id}` para la misma cita, barbero y servicios. **No** valida las

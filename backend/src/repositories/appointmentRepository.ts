@@ -273,19 +273,26 @@ export const updateAppointmentWithServices = async (
     try {
         await client.query('BEGIN');
 
-        const current = await client.query(`SELECT shop_id, status FROM appointments WHERE id = $1 FOR UPDATE`, [
-            data.appointmentId,
-        ]);
+        const current = await client.query(
+            `SELECT shop_id, barber_id, status FROM appointments WHERE id = $1 FOR UPDATE`,
+            [data.appointmentId]
+        );
+
         if (current.rows.length === 0) {
             throw new ApiError(ApiErrorCode.NOT_FOUND, 'Appointment not found');
         }
+        
         if (!['scheduled', 'rescheduled'].includes(current.rows[0].status)) {
             throw new ApiError(ApiErrorCode.CONFLICT, 'Only scheduled or rescheduled appointments can be edited');
         }
 
+        const barberChanged = data.barberId !== current.rows[0].barber_id;
         const barber = await client.query(
             `SELECT id FROM barbers
-             WHERE id = $1 AND shop_id = $2 AND deleted_at IS NULL AND is_accepting_bookings = true
+             WHERE id = $1
+               AND shop_id = $2
+               AND deleted_at IS NULL
+               ${barberChanged ? 'AND is_accepting_bookings = true' : ''}
              FOR UPDATE`,
             [data.barberId, current.rows[0].shop_id]
         );
