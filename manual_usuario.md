@@ -33,7 +33,8 @@
    - 4.4 [Historial del cliente](#44-historial-del-cliente)
    - 4.5 [Recomendación personalizada de cortes](#45-recomendación-personalizada-de-cortes)
    - 4.6 [Programa de fidelidad](#46-programa-de-fidelidad)
-   - 4.7 [Funcionalidades en desarrollo](#47-funcionalidades-en-desarrollo)
+   - 4.7 [Generación de reportes administrativos](#47-generación-de-reportes-administrativos)
+   - 4.8 [Funcionalidades en desarrollo](#48-funcionalidades-en-desarrollo)
 5. [Instrucciones de uso](#5-instrucciones-de-uso)
    - 5.1 [Navegación general](#51-navegación-general)
    - 5.2 [Citas](#52-citas)
@@ -50,6 +51,7 @@
    - 5.5 [Mi perfil](#55-mi-perfil)
    - 5.6 [Historial del cliente](#56-historial-del-cliente)
    - 5.7 [Programa de fidelidad](#57-programa-de-fidelidad)
+   - 5.8 [Generación de reportes administrativos](#58-generación-de-reportes-administrativos)
 6. [Administración de catálogos](#6-administración-de-catálogos)
    - 6.1 [Conceptos generales](#61-conceptos-generales)
    - 6.2 [Sucursales](#62-sucursales)
@@ -97,6 +99,7 @@ La plataforma web atiende a todos los perfiles de usuario; cada uno ve únicamen
 | | Personal | Alta y administración de barberos y recepcionistas. |
 | | Clientes | Consulta y administración de clientes por parte del personal. |
 | **Inventario** | Insumos por sucursal | Control de existencias de los insumos internos (tijeras, shampoo, etc.), con indicador automático de reabastecimiento cuando el stock llega al umbral definido. |
+| **Reportes** | Desempeño de barberos | El gerente consulta, por sucursal y periodo, las citas y los servicios agendados y finalizados de cada barbero. |
 | **Cuenta** | Perfil | Consulta y edición de datos personales, y eliminación de la cuenta. |
 
 **Reglas de operación que conviene conocer desde el inicio**
@@ -109,7 +112,7 @@ La plataforma web atiende a todos los perfiles de usuario; cada uno ve únicamen
 - Solo las citas futuras con estado *programada* o *reprogramada* pueden editarse o cancelarse.
 - Si una cita cancelada incluía un corte gratis del programa de lealtad, el cliente **conserva** el beneficio; este solo se pierde si la cita se marca como *no se presentó*.
 
-**Fuera del alcance actual** (funciones aún no disponibles o en desarrollo): reportes y analíticas para gerentes, entrada y salida de insumos.
+**Fuera del alcance actual** (funciones aún no disponibles o en desarrollo): entrada y salida de insumos.
 
 ### 1.3 Perfiles de usuario
 
@@ -117,7 +120,7 @@ La plataforma web atiende a todos los perfiles de usuario; cada uno ve únicamen
 |---|---|
 | **Cliente** | Reservar, consultar, editar y cancelar sus propias citas; obtener recomendaciones de cortes; consultar su avance en el programa de lealtad; administrar su perfil. |
 | **Recepcionista** | Gestionar las citas **de su sucursal** (agendar, editar, cancelar, registrar la llegada del cliente); administrar clientes, insumos y categorías de insumos (crear, consultar, actualizar y eliminar); consultar servicios y categorías de servicios (sin modificarlos). Las sucursales y los turnos solo los ve de forma informativa en los registros de citas. |
-| **Gerente / Asistente** | Gestionar las citas de **todas las sucursales a su cargo**; administrar el catálogo de servicios, sucursales, turnos, personal (barberos y recepcionistas) e inventario de insumos. Cada sucursal tiene un único gerente, pero un gerente puede supervisar varias sucursales. |
+| **Gerente / Asistente** | Gestionar las citas de **todas las sucursales a su cargo**; administrar el catálogo de servicios, sucursales, turnos, personal (barberos y recepcionistas) e inventario de insumos; generar reportes de desempeño de los barberos de sus sucursales. Cada sucursal tiene un único gerente, pero un gerente puede supervisar varias sucursales. |
 
 > **Los barberos no son usuarios del sistema.** No tienen cuenta ni acceso: su agenda la administra el gerente de su sucursal y sus citas las gestionan recepcionistas y gerentes.
 
@@ -303,14 +306,14 @@ Esta sección explica **qué hace** cada funcionalidad del sistema, quién puede
 
 ### 4.1 Panorama y matriz de funcionalidades por perfil
 
-Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma, quién puede usarlas y en qué estado se encuentran**. Cada funcionalidad se explica con detalle en los apartados 4.2 a 4.7.
+Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma, quién puede usarlas y en qué estado se encuentran**. Cada funcionalidad disponible se explica con detalle en los apartados 4.2 a 4.7; las que aún no lo están se enumeran en el 4.8.
 
 **Estados de las funcionalidades**
 
 | Estado | Significado |
 |---|---|
 | **Disponible** | Funciona actualmente en la plataforma. |
-| **No disponible aún** | Está contemplada, pero todavía no puede utilizarse. Se describe en el apartado [4.7](#47-funcionalidades-en-desarrollo). |
+| **No disponible aún** | Está contemplada, pero todavía no puede utilizarse. Se enumera en el apartado [4.8](#48-funcionalidades-en-desarrollo). |
 
 **Funcionalidades por perfil**
 
@@ -325,9 +328,9 @@ Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma
 | Recomendación personalizada de cortes | ✔ | — | — | Disponible | [4.5](#45-recomendación-personalizada-de-cortes) |
 | Programa de fidelidad: conteo de citas completadas y consulta de avance | ✔ Consulta su avance | ✔ Consulta el avance de los clientes | ✔ Consulta el avance de los clientes | Disponible | [4.6](#46-programa-de-fidelidad) |
 | Programa de fidelidad: recompensa automática | ✔ | ✔ | ✔ | Disponible | [4.6](#46-programa-de-fidelidad) |
-| Gestión de niveles de stock mínimo | — | ✔ | ✔ | No disponible aún | [4.7](#47-funcionalidades-en-desarrollo) |
-| Control de movimientos de inventario | — | ✔ | ✔ | No disponible aún | [4.7](#47-funcionalidades-en-desarrollo) |
-| Generación de reportes administrativos | — | — | ✔ | No disponible aún | [4.7](#47-funcionalidades-en-desarrollo) |
+| Gestión de niveles de stock mínimo | — | ✔ | ✔ | No disponible aún | [4.8](#48-funcionalidades-en-desarrollo) |
+| Control de movimientos de inventario | — | ✔ | ✔ | No disponible aún | [4.8](#48-funcionalidades-en-desarrollo) |
+| Generación de reportes administrativos | — | — | ✔ | Disponible | [4.7](#47-generación-de-reportes-administrativos) |
 
 > **Nota:** el símbolo ✔ indica que el perfil puede usar la funcionalidad; el guion (—) indica que no forma parte de su perfil. Para las funcionalidades aún no disponibles, la columna muestra el perfil al que está destinada.
 >
@@ -679,7 +682,7 @@ La vinculación se hace una sola vez desde la opción **Recordatorios** del men�
 
 **Disponible para:** Cliente
 
-> **Perfil de personal (recepcionista y gerente/asistente):** la consulta del historial de un cliente mediante una **página dedicada** es una **funcionalidad en desarrollo** (ver [4.7](#47-funcionalidades-en-desarrollo)). Mientras tanto, el personal puede localizar las citas de un cliente buscándolo por nombre o correo y filtrando por fecha en el listado de **Citas** (ver [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) y la nota 1 de [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil)). Esta sección describe únicamente el historial que consulta el **cliente**.
+> **Perfil de personal (recepcionista y gerente/asistente):** la consulta del historial de un cliente mediante una **página dedicada** es una **funcionalidad en desarrollo** (ver [4.8](#48-funcionalidades-en-desarrollo)). Mientras tanto, el personal puede localizar las citas de un cliente buscándolo por nombre o correo y filtrando por fecha en el listado de **Citas** (ver [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) y la nota 1 de [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil)). Esta sección describe únicamente el historial que consulta el **cliente**.
 
 El historial del cliente es el registro de **todas las citas ligadas a su cuenta**: las que ya se atendieron, las que no se concretaron y las que canceló. Se consulta en la opción **Mis Citas** del menú, que reúne en una sola pantalla las citas próximas y el historial. Las citas agendadas a nombre del cliente por la recepción o la gerencia también aparecen aquí, siempre que se hayan registrado como **cliente registrado** (las citas de visitantes no pertenecen a ninguna cuenta).
 
@@ -970,13 +973,148 @@ Al confirmar, se abre la ventana **Cita agendada** (o **Servicio sin cita regist
 
 Para ver cómo agendar una cita, consulte [5.2.1](#521-agendar-una-cita-cliente) y [5.2.2](#522-agendar-una-cita-personal); para la consulta del avance, el apartado [5.7](#57-programa-de-fidelidad).
 
-### 4.7 Funcionalidades en desarrollo
+### 4.7 Generación de reportes administrativos
+
+**Disponible para:** Gerente/Asistente
+
+La plataforma genera un **reporte de desempeño de los barberos** de una sucursal en el periodo que se elija: cuántas citas y servicios tuvieron agendados, cuántos finalizaron y qué pasó con el resto. Se utiliza desde la opción **Reportes** del menú del gerente. Es el único reporte disponible actualmente y **no incluye importes, ingresos ni información de inventario**.
+
+**Cómo funciona**
+
+1. **El gerente indica qué evaluar.** Elige la sucursal y el periodo y, opcionalmente, escribe el nombre o los apellidos de un barbero.
+2. **Genera el reporte.** Al presionar **Generar reporte**, el sistema calcula las cifras con la información que las citas tienen en ese momento.
+3. **Lo consulta en pantalla.** El resultado incluye un resumen, una gráfica y una tabla con el detalle por barbero.
+
+> **Nota:** el reporte solo se consulta en pantalla: no tiene opción para descargarlo o exportarlo y no se guarda, por lo que al salir de la página es necesario generarlo de nuevo. Si se cambian los datos del formulario, los resultados no se actualizan hasta presionar otra vez **Generar reporte**.
+
+**Datos del reporte**
+
+| Dato | ¿Obligatorio? | Observaciones |
+|---|---|---|
+| **Sucursal a evaluar** | Sí | Solo se ofrecen las sucursales **a cargo del gerente**, incluidas las inactivas (señaladas con **(inactiva)**), que conservan su historial. Si tiene una sola, aparece ya seleccionada. |
+| **Fecha de inicio** | Sí | En formato dd/mm/aaaa; se puede escribir o elegir en el calendario. Al abrir la página se propone el **primer día del mes en curso**. |
+| **Fecha de fin** | Sí | Mismo formato. Al abrir la página se propone el **día de hoy**. Debe ser igual o posterior a la fecha de inicio. |
+| **Nombre(s) del barbero** | No | Hasta 100 caracteres. |
+| **Apellido(s) del barbero** | No | Hasta 100 caracteres. |
+
+- Las **dos fechas se incluyen** en el periodo. Se puede evaluar un solo día usando la misma fecha de inicio y de fin, y se admiten fechas pasadas o futuras.
+- Si el nombre y los apellidos se dejan **vacíos**, se evalúa a **todos los barberos** de la sucursal.
+
+**Búsqueda de barberos por nombre**
+
+- No distingue mayúsculas ni acentos: *jose* encuentra a *José*.
+- Coincide con el **inicio de cualquier palabra**: *juan* o *carlos* encuentran a *Juan Carlos*, pero *ana* no encuentra a *Mariana*.
+- Si se llenan los dos campos, el barbero debe coincidir **con ambos**.
+- Si varios barberos coinciden, el reporte los incluye a todos.
+
+**Qué barberos incluye el reporte**
+
+| Situación del barbero | ¿Aparece? |
+|---|---|
+| Activo y asignado a la sucursal evaluada | Sí, aunque no tenga citas en el periodo. |
+| Dado de baja y asignado a la sucursal evaluada | Solo si tuvo citas en el periodo; se identifica como **Inactivo**. |
+| Reasignado a otra sucursal **a cargo del mismo gerente** | Solo si tuvo citas en la sucursal evaluada durante el periodo. Se cuentan únicamente las de esa sucursal. |
+| Asignado actualmente a una sucursal que **no está a cargo del gerente** | No aparece y sus citas no se suman a los totales, aunque haya trabajado en la sucursal durante el periodo. |
+
+Si se busca por nombre, estas reglas se aplican a los barberos que coinciden con la búsqueda.
+
+**Cómo se cuentan las citas y los servicios**
+
+- Cada cita cuenta en la **fecha para la que está programada**, no en la fecha en que se creó. Una cita reagendada cuenta en su nueva fecha.
+- Se consideran **agendadas** todas las citas del periodo, **sin importar su estado**: incluye las canceladas, las ausencias y las que aún no se atienden.
+- Se consideran **finalizadas** únicamente las que tienen estado **Completada** (ver [4.2.3](#423-estado-y-progreso-de-la-cita)).
+- Las **citas y los servicios se cuentan por separado**: una cita con tres servicios suma 1 cita y 3 servicios.
+- Los servicios sin cita (*walk-in*), las citas de visitantes y las citas con recompensa del programa de fidelidad (incluido su servicio gratuito) se cuentan igual que las demás.
+- El **porcentaje de servicios finalizados** es la parte de los servicios agendados que se finalizó, con un decimal. Por ejemplo, 5 finalizados de 8 agendados equivalen a **62.5 %**. Las cancelaciones, las ausencias y las citas pendientes forman parte de los agendados, por lo que reducen el porcentaje.
+- El porcentaje general se calcula **sobre la suma de los servicios** de los barberos evaluados; no es el promedio de sus porcentajes individuales.
+
+> **Nota:** las cifras reflejan el estado de las citas al momento de generar el reporte. En un periodo que incluya citas aún pendientes, un reporte generado más tarde puede mostrar resultados distintos.
+
+**Qué muestra el reporte**
+
+En la parte superior se indica la **sucursal** y el **periodo** evaluados, seguidos del resumen de los barberos incluidos:
+
+| Indicador | Qué muestra |
+|---|---|
+| **Servicios finalizados** | Cantidad de servicios finalizados y de cuántos agendados. |
+| **Porcentaje de servicios finalizados** | El porcentaje general, acompañado de una barra de avance. |
+| **Citas finalizadas** | Cantidad de citas finalizadas y de cuántas agendadas. |
+| **Barberos evaluados** | Número de barberos incluidos en el reporte. |
+
+Después aparece el apartado **¿Qué pasó con los servicios agendados?**, que clasifica los servicios según su resultado:
+
+| Resultado | Estado de las citas que incluye |
+|---|---|
+| **Finalizados** | Completada |
+| **Pendientes** | Agendada, Reagendada o Iniciada |
+| **Cancelados** | Cancelada |
+| **Inasistencias** | Ausencia |
+
+Estos datos pueden verse de dos formas:
+
+- **Gráfica:** una gráfica circular con el total de servicios agendados al centro, acompañada de la cantidad y el porcentaje de cada resultado. Al señalar un segmento o un resultado de la lista, el centro muestra su detalle. Cuando hay más de un barbero con servicios agendados, se puede elegir entre **Todos los barberos** o uno en particular; esta selección solo afecta a la gráfica. Los barberos sin servicios agendados no figuran en la lista.
+- **Tabla:** una fila por cada barbero evaluado, con sus servicios por resultado y sus servicios **Agendados**, además de una fila de **Total**.
+
+Al final se muestra el **detalle por barbero**, ordenado por nombre y con **10 barberos por página**:
+
+| Columna | Contenido |
+|---|---|
+| **ID** | Número consecutivo del barbero dentro del reporte. |
+| **Nombre(s)** y **Apellido(s)** | Nombre del barbero, con la etiqueta **Inactivo** si fue dado de baja. |
+| **Correo electrónico** | Correo registrado del barbero. |
+| **Sucursal asignada** | Sucursal a la que pertenece **actualmente**; puede ser distinta de la evaluada si fue reasignado. |
+| **Citas finalizadas** | Citas finalizadas y de cuántas agendadas. |
+| **Servicios finalizados** | Servicios finalizados y de cuántos agendados. |
+| **% finalizados** | Porcentaje de servicios finalizados. Muestra **—** si el barbero no tuvo servicios agendados, lo que no equivale a 0 %. |
+
+**Quién puede usarla**
+
+| Perfil | Acceso |
+|---|---|
+| **Gerente / Asistente** | Genera reportes únicamente de las sucursales a su cargo. Cada reporte evalúa **una sucursal**. |
+| **Recepcionista** y **Cliente** | No cuentan con esta función; no aparece en su menú. |
+
+📷 **[Apoyo visual pendiente — Figura 4.7-1: página Reportes con el formulario para generar el reporte]**
+
+📷 **[Apoyo visual pendiente — Figura 4.7-2: resumen del reporte y gráfica «¿Qué pasó con los servicios agendados?»]**
+
+📷 **[Apoyo visual pendiente — Figura 4.7-3: vista de tabla de los servicios por resultado]**
+
+📷 **[Apoyo visual pendiente — Figura 4.7-4: tabla con el detalle por barbero]**
+
+**Errores frecuentes y cómo resolverlos**
+
+| Mensaje o situación | Causa probable | Qué hacer |
+|---|---|---|
+| **«Aún no has generado un reporte.»** | Todavía no se ha solicitado ninguno | No es un error: complete los datos y presione **Generar reporte** |
+| **«Selecciona la sucursal a evaluar.»** | No se eligió una sucursal | Elija una sucursal de la lista |
+| **«La fecha de inicio es obligatoria.»** o **«La fecha de fin es obligatoria.»** | Falta una de las fechas | Indique ambas fechas |
+| **«Fecha no válida (dd/mm/aaaa).»** | La fecha está incompleta, tiene otro formato o no existe | Escríbala como dd/mm/aaaa o elíjala en el calendario |
+| **«El rango de fechas proporcionado no es válido.»** | La fecha de fin es anterior a la de inicio | Corrija las fechas |
+| **«No hay datos suficientes para generar el reporte en el rango de fechas indicado.»** | Los barberos evaluados no tienen ningún servicio finalizado en el periodo, aunque puedan tener citas agendadas | Amplíe el periodo o revise la sucursal y el nombre indicados |
+| **«No se encontraron barberos con los datos proporcionados en esta sucursal.»** | Ningún barbero de la sucursal coincide con el nombre o los apellidos | Revise cómo están escritos o deje ambos campos vacíos |
+| **«No cuenta con permisos para generar reportes de esta sucursal.»** | La sucursal no está a cargo del gerente | Recargue la página para actualizar la lista de sucursales |
+| **«No tienes sucursales a tu cargo para generar reportes.»** | La cuenta no tiene sucursales asignadas | Verifique la asignación de sucursales con el administrador del sistema |
+| **«No se pudieron cargar las sucursales. Intenta de nuevo.»** | Falló la consulta de las sucursales | Presione **Reintentar** |
+| **«No se pudo conectar con el servidor. Intenta de nuevo.»** | No hay conexión con el servidor | Revise su conexión y presione **Generar reporte** otra vez |
+| **«No se pudo generar el reporte. Intenta de nuevo.»** | Falla temporal del sistema | Intente de nuevo en unos minutos |
+
+**Recomendaciones de uso**
+
+- Para **comparar barberos**, deje vacíos el nombre y los apellidos.
+- Para **evaluar el desempeño**, elija periodos ya concluidos. El periodo propuesto llega hasta hoy, por lo que puede incluir citas del día que aún estén pendientes y reduzcan el porcentaje.
+- **Interprete el porcentaje junto con la gráfica:** un valor bajo puede deberse a cancelaciones, ausencias o citas pendientes.
+- **Considere la cantidad de servicios** al comparar porcentajes: no representa lo mismo un resultado basado en pocos servicios que uno basado en muchos.
+- Si necesita conservar las cifras, regístrelas antes de salir de la página, junto con la fecha en que generó el reporte.
+
+Para ver el procedimiento paso a paso, consulte [5.8](#58-generación-de-reportes-administrativos).
+
+### 4.8 Funcionalidades en desarrollo
 
 Funcionalidades contempladas que aún no están disponibles en el sistema:
 
 - Gestión de niveles de stock mínimo de insumos.
 - Control de movimientos de inventario (entradas y salidas).
-- Generación de reportes administrativos.
 - Página dedicada al historial del cliente para el personal (recepcionista y gerente/asistente); ver [4.4](#44-historial-del-cliente).
 
 *(por desarrollar: descripción de cada una según sus casos de uso.)*
@@ -988,7 +1126,7 @@ Funcionalidades contempladas que aún no están disponibles en el sistema:
 Esta sección presenta los procedimientos paso a paso para cada funcionalidad descrita en la sección 4.
 
 <!--
-Cada procedimiento (5.2.x a 5.7) incluye, dentro de su propia subsección y sin encabezados dedicados:
+Cada procedimiento (5.2.x a 5.8) incluye, dentro de su propia subsección y sin encabezados dedicados:
   - Apoyo visual (capturas de pantalla, diagramas)
   - Errores frecuentes y cómo resolverlos
   - Recomendaciones de uso
@@ -2676,6 +2814,162 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Busque la cuenta del cliente antes de registrarlo como visitante**, para que no pierda el avance de esa cita.
 - Antes de **Marcar inasistencia** en una cita con recompensa, confirme que el cliente no se presentará: la acción no se puede deshacer.
 - Si cambia los servicios de una cita con recompensa, **informe al cliente el nuevo total a pagar**.
+
+---
+
+### 5.8 Generación de reportes administrativos
+
+**Perfil:** Gerente/Asistente. Para conocer qué barberos incluye el reporte y cómo se calculan sus cifras, consulte el apartado [4.7](#47-generación-de-reportes-administrativos).
+
+El reporte muestra el **desempeño de los barberos** de una sucursal en un periodo: sus citas y servicios agendados, cuántos se finalizaron y qué pasó con el resto.
+
+> **Importante:** el reporte **solo se consulta en pantalla**. No tiene opción para descargarlo o exportarlo y no se guarda: si sale de la página, deberá generarlo de nuevo.
+
+**Antes de comenzar:**
+
+- Inicie sesión con su cuenta de gerencia o asistencia (ver [3.3](#33-proceso-de-inicio-de-sesión)).
+- La sucursal que desea evaluar debe estar **a su cargo**. Puede estar activa o inactiva.
+- Defina el **periodo** que quiere evaluar. Para obtener el reporte, los barberos evaluados deben tener al menos **un servicio finalizado** en esas fechas.
+- Cada reporte evalúa **una sola sucursal**. Para revisar varias, genere un reporte por cada una.
+
+---
+
+**A. Generar el reporte de todos los barberos de una sucursal**
+
+1. En el menú de navegación, presione **Reportes**. En teléfonos y tabletas, abra primero el menú ☰. Si aún no ha generado ninguno, la página muestra **Aún no has generado un reporte.**
+2. En **Sucursal a evaluar**, elija la sucursal. Las inactivas se señalan con **(inactiva)**. Si tiene una sola a su cargo, ya aparece seleccionada.
+3. Revise la **Fecha de inicio** y la **Fecha de fin**. La página propone desde el primer día del mes en curso hasta hoy. Para cambiarlas, use una de estas opciones:
+   - escriba la fecha como **dd/mm/aaaa** (puede teclear solo los números; las diagonales se agregan solas), o
+   - presione el ícono de **calendario** del campo y elija el día.
+4. Deje vacíos **Nombre(s) del barbero** y **Apellido(s) del barbero**. Ambos muestran la palabra **Todos** mientras no tengan texto.
+5. Presione **Generar reporte**. Mientras se genera, el botón muestra **Generando...**
+6. Compruebe que arriba de los resultados aparezcan la **sucursal** y el **periodo** que quería evaluar.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.8-A]** Página *Reportes* con el formulario completo y el botón *Generar reporte*.
+
+---
+
+**B. Generar el reporte de un barbero específico**
+
+1. En la página **Reportes**, elija la sucursal y las fechas como se describe en el procedimiento A.
+2. Escriba el dato del barbero en **Nombre(s) del barbero**, en **Apellido(s) del barbero** o en ambos. No necesita escribir el nombre completo ni respetar mayúsculas o acentos, pero lo escrito debe coincidir con el **inicio de una palabra**: *carl* encuentra a *Juan Carlos*, pero *arlos* no.
+3. Presione **Generar reporte**.
+4. En el detalle por barbero, al final de la página, verifique que aparezca la persona que buscaba.
+5. Si el reporte incluye a otros barberos porque también coinciden, agregue más datos (por ejemplo, el apellido) y presione de nuevo **Generar reporte**.
+
+> **Nota:** en este caso, el resumen y los totales corresponden **solo a los barberos incluidos** en el reporte, no a toda la sucursal.
+
+---
+
+**C. Revisar el resumen**
+
+Debajo de la sucursal y el periodo se muestran cuatro indicadores:
+
+1. **Servicios finalizados:** cuántos servicios se completaron y, debajo, de cuántos agendados.
+2. **Porcentaje de servicios finalizados:** la proporción de los servicios agendados que se completaron, con una barra de avance.
+3. **Citas finalizadas:** cuántas citas se completaron y de cuántas agendadas. Una cita puede incluir varios servicios, por lo que esta cifra se cuenta por separado.
+4. **Barberos evaluados:** cuántos barberos incluye el reporte.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.8-B]** Encabezado del reporte con la sucursal, el periodo y los cuatro indicadores (con datos ficticios).
+
+---
+
+**D. Consultar qué pasó con los servicios agendados**
+
+1. Ubique el apartado **¿Qué pasó con los servicios agendados?**, debajo del resumen. Al generar un reporte se muestra la vista **Gráfica**.
+2. Revise la gráfica circular: al centro aparece el total de servicios **agendados** y, junto a ella, la cantidad y el porcentaje de cada resultado: **Finalizados**, **Pendientes**, **Cancelados** e **Inasistencias**.
+3. Para resaltar un resultado, señale con el cursor su segmento o su renglón en la lista. El centro de la gráfica muestra su cantidad y porcentaje. Los resultados en cero se ven atenuados en la lista y no se dibujan en la gráfica.
+4. Para ver a un solo barbero, elíjalo en la lista que dice **Todos los barberos**. Para volver al total, seleccione otra vez **Todos los barberos**. Esta lista aparece cuando más de un barbero tiene servicios agendados.
+5. Para comparar a todos los barberos en cifras, presione **Tabla**. Verá un renglón por barbero con sus servicios por resultado y sus servicios **Agendados**, además del renglón **Total**.
+6. Presione **Gráfica** para regresar a la vista anterior.
+
+> **Nota:** elegir un barbero en la gráfica **solo cambia la gráfica**; el resumen y el detalle por barbero siguen mostrando el reporte completo.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.8-C]** Vista *Gráfica* con la lista de barberos y los cuatro resultados.
+>
+> 📷 **[Apoyo visual pendiente — Figura 5.8-D]** Vista *Tabla* con los servicios por resultado y el renglón *Total* (con datos ficticios).
+
+---
+
+**E. Revisar el detalle por barbero**
+
+1. Desplácese a la última tabla de la página. Los barberos aparecen **ordenados por nombre**.
+2. Revise de cada uno su **nombre**, **correo electrónico**, **sucursal asignada**, **citas finalizadas**, **servicios finalizados** y **% finalizados**.
+3. Tome en cuenta estas indicaciones:
+
+   | Lo que muestra la tabla | Qué significa |
+   |---|---|
+   | La etiqueta **Inactivo** bajo el nombre | El barbero fue dado de baja y tuvo citas en el periodo. |
+   | Una **sucursal asignada** distinta de la evaluada | El barbero fue reasignado. Sus cifras corresponden únicamente a las citas de la sucursal evaluada. |
+   | **—** en **% finalizados** | El barbero no tuvo servicios agendados en el periodo; no equivale a 0 %. |
+
+4. Se muestran **10 barberos por página**. Para ver los demás, use los números o las flechas que están debajo de la tabla.
+
+La tabla es solo de consulta: no permite editar ni eliminar barberos.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.8-E]** Tabla con el detalle por barbero y la paginación (con datos ficticios).
+
+---
+
+**F. Generar otro reporte**
+
+1. Cambie en el formulario la sucursal, las fechas o los datos del barbero. Los resultados en pantalla **siguen siendo los del reporte anterior** hasta el siguiente paso.
+2. Presione **Generar reporte**.
+3. Verifique la sucursal y el periodo del nuevo resultado. El reporte anterior se reemplaza; también se retira si el nuevo no puede generarse.
+
+Si necesita conservar o comparar cifras, regístrelas antes de generar otro reporte o de salir de la página.
+
+---
+
+**Errores frecuentes y cómo resolverlos**
+
+*Al abrir la página.*
+
+| Situación o mensaje | Causa probable | Qué hacer |
+|---|---|---|
+| *No se pudieron cargar las sucursales. Intenta de nuevo.* | No se pudo completar la consulta, por la conexión o el servidor. | Revise su conexión y presione **Reintentar**. |
+| *No tienes sucursales a tu cargo para generar reportes.* | Su cuenta no tiene sucursales asignadas. | Verifique la asignación de sucursales con el administrador del sistema. |
+| La lista de sucursales y el botón **Generar reporte** no se pueden usar. | Las sucursales se están cargando, no pudieron cargarse o no tiene ninguna a su cargo. | Espere a que termine la carga y, si aparece uno de los mensajes anteriores, siga sus indicaciones. |
+
+*Al completar el formulario.*
+
+| Situación o mensaje | Causa probable | Qué hacer |
+|---|---|---|
+| *Selecciona la sucursal a evaluar.* | No eligió una sucursal. | Selecciónela y presione **Generar reporte**. |
+| *La fecha de inicio es obligatoria.* o *La fecha de fin es obligatoria.* | Dejó una fecha vacía. | Complete ambas fechas. |
+| *Fecha no válida (dd/mm/aaaa).* | La fecha está incompleta, tiene otro formato o no existe (por ejemplo, 31/02). | Corríjala o elíjala en el calendario. |
+| *El rango de fechas proporcionado no es válido.* | La fecha de fin es anterior a la de inicio. | Corrija el periodo. Para evaluar un solo día, use la misma fecha en ambos campos. |
+
+*Al generar el reporte.*
+
+| Situación o mensaje | Causa probable | Qué hacer |
+|---|---|---|
+| *No hay datos suficientes para generar el reporte en el rango de fechas indicado.* | Los barberos evaluados no tienen servicios finalizados en el periodo. Puede ocurrir aunque tengan citas agendadas. | Revise la sucursal y las fechas, o amplíe el periodo. Si buscó a un barbero, compruebe también que sea la persona correcta. |
+| *No se encontraron barberos con los datos proporcionados en esta sucursal.* | Ningún barbero coincide con el nombre o los apellidos escritos. | Revise la ortografía, use solo uno de los dos campos o déjelos vacíos. Compruebe que haya elegido la sucursal correcta. |
+| *No cuenta con permisos para generar reportes de esta sucursal.* | La sucursal no está a su cargo. | Recargue la página para actualizar la lista. Si considera que debería tenerla asignada, verifíquelo con el administrador del sistema. |
+| *No se pudo conectar con el servidor. Intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión y presione **Generar reporte** otra vez. |
+| *No se pudo generar el reporte. Intenta de nuevo.* | El sistema no pudo completar la solicitud. | Intente de nuevo en unos minutos. |
+
+*Al revisar los resultados.*
+
+| Situación | Causa probable | Qué hacer |
+|---|---|---|
+| Un barbero no aparece en el reporte. | Está dado de baja o fue reasignado y no tuvo citas de la sucursal en el periodo, ahora pertenece a una sucursal que no está a su cargo, o no coincide con el nombre buscado. | Revise las fechas, deje vacíos los campos de nombre y consulte las reglas en [4.7](#47-generación-de-reportes-administrativos). |
+| No aparece la lista para elegir un barbero en la gráfica. | Está en la vista **Tabla** o menos de dos barberos tienen servicios agendados. | Presione **Gráfica**. Para revisar a todos los evaluados, use la vista **Tabla**. |
+| Un barbero está en la tabla, pero no en la lista de la gráfica. | No tuvo servicios agendados en el periodo. | No es un error. |
+| Las cifras difieren de un reporte anterior del mismo periodo. | Las citas cambiaron entre una consulta y otra (por ejemplo, se completaron o cancelaron citas pendientes), o cambió la asignación de algún barbero. | Compare las fechas en que generó cada reporte y revise las citas del periodo (ver [5.2.3](#523-consultar-y-filtrar-citas)). |
+
+Si aparece **Tu sesión expiró** o el sistema lo envía a la pantalla de inicio de sesión, ingrese de nuevo (ver [3.4](#34-expiración-de-la-sesión)) y genere otra vez el reporte.
+
+Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico). Si va a reportarlo, indique la sucursal, el periodo, los datos de búsqueda y el mensaje que aparece.
+
+**Recomendaciones de uso**
+
+- **Evalúe periodos concluidos:** las citas pendientes cuentan como agendadas y reducen el porcentaje.
+- **Use periodos de igual duración** para comparar resultados entre meses o entre sucursales.
+- **Revise la gráfica antes de sacar conclusiones** sobre un porcentaje bajo: puede deberse a cancelaciones, inasistencias o citas pendientes.
+- **Considere la cantidad de servicios** además del porcentaje al comparar barberos.
+- Al **registrar cifras** fuera de la plataforma, anote la sucursal, el periodo y la fecha en que generó el reporte, y comparta esa información solo con quienes deban conocerla.
 
 ---
 
