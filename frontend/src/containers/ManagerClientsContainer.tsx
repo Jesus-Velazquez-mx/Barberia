@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Plus } from 'lucide-react';
 import { Button } from '../components/common/ButtonComponent';
@@ -10,8 +10,10 @@ import { SearchBar } from '../components/common/SearchBarComponent';
 import { Toast } from '../components/common/ToastComponent';
 import { useAuth } from '../context/AuthContext';
 import { createClient, deleteClient, getClients, updateClient } from '../services/clientService';
+import { getLoyaltyStatus } from '../services/loyaltyService';
 import { ApiError } from '../types/api';
 import type { ClientFormValues, ClientPayload, ClientRecord } from '../types/clientType';
+import type { LoyaltyStatus } from '../types/loyaltyType';
 import { getApiErrorMessage } from '../utils/apiErrorUtils';
 import { displayToIsoDate, getTodayIso, isoToDisplayDate, isValidDisplayDate } from '../utils/dateFormat';
 import { getGenderLabel } from '../utils/genderOptions';
@@ -71,6 +73,28 @@ export function ManagerClientsContainer() {
   const [toast, setToast] = useState<ToastState | null>(null);
   const dismissToast = useCallback(() => setToast(null), []);
 
+  const [loyaltyThreshold, setLoyaltyThreshold] = useState<number | null>(null);
+  const [loyaltyByClientId, setLoyaltyByClientId] = useState<Record<string, LoyaltyStatus>>({});
+  const [failedLoyaltyClientIds, setFailedLoyaltyClientIds] = useState<Set<string>>(() => new Set());
+  const isMountedRef = useRef(true);
+  const loyaltyFetchVersionRef = useRef(0);
+  const inFlightLoyaltyIdsRef = useRef<Set<string>>(new Set());
+  const thresholdProbeAttemptedRef = useRef(false);
+
+  const clearClientLoyaltyCache = useCallback((clientId: string) => {
+    setLoyaltyByClientId((current) => {
+      if (!(clientId in current)) return current;
+      const { [clientId]: _removed, ...rest } = current;
+      return rest;
+    });
+    setFailedLoyaltyClientIds((current) => {
+      if (!current.has(clientId)) return current;
+      const next = new Set(current);
+      next.delete(clientId);
+      return next;
+    });
+  }, []);
+
   const {
     register,
     handleSubmit,
@@ -78,8 +102,21 @@ export function ManagerClientsContainer() {
     formState: { errors, isSubmitting }
   } = useForm<ClientFormValues>({ defaultValues: EMPTY_VALUES });
 
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
   const loadClients = useCallback(async () => {
     if (!token) return;
+
+    loyaltyFetchVersionRef.current += 1;
+    inFlightLoyaltyIdsRef.current.clear();
+    thresholdProbeAttemptedRef.current = false;
+    setLoyaltyByClientId({});
+    setFailedLoyaltyClientIds(new Set());
 
     setIsLoading(true);
     setLoadError('');
@@ -99,19 +136,99 @@ export function ManagerClientsContainer() {
 
   /* ---------- Lista: búsqueda y paginación ---------- */
 
-  const filteredClients = clients.filter((client) =>
-    matchesQuery(
-      [
-        joinFullName(client),
-        client.email,
-        client.phone,
-        formatPhone(client.phone),
-        getGenderLabel(client.gender)
-      ],
-      search
-    )
+  const filteredClients = useMemo(
+    () =>
+      clients.filter((client) =>
+        matchesQuery(
+          [joinFullName(client), client.email, client.phone, formatPhone(client.phone), getGenderLabel(client.gender)],
+          search
+        )
+      ),
+    [clients, search]
   );
-  const pageResult = paginate(filteredClients, page);
+  const pageResult = useMemo(() => paginate(filteredClients, page), [filteredClients, page]);
+
+  useEffect(() => {
+    if (!token || isLoading || loadError || pageResult.pageItems.length === 0) return;
+
+    let clientIdsToFetch: string[] = [];
+
+    if (loyaltyThreshold === null) {
+      if (thresholdProbeAttemptedRef.current) return;
+
+      const probeClient = pageResult.pageItems.reduce((best, current) =>
+        current.completedServicesCount > best.completedServicesCount ? current : best
+      );
+
+      if (inFlightLoyaltyIdsRef.current.has(probeClient.id)) return;
+
+      thresholdProbeAttemptedRef.current = true;
+      clientIdsToFetch = [probeClient.id];
+    } else if (loyaltyThreshold > 0) {
+      clientIdsToFetch = pageResult.pageItems
+        .filter(
+          (client) =>
+            client.completedServicesCount >= loyaltyThreshold &&
+            !(client.id in loyaltyByClientId) &&
+            !failedLoyaltyClientIds.has(client.id) &&
+            !inFlightLoyaltyIdsRef.current.has(client.id)
+        )
+        .map((client) => client.id);
+    }
+
+    if (clientIdsToFetch.length === 0) return;
+
+    clientIdsToFetch.forEach((id) => inFlightLoyaltyIdsRef.current.add(id));
+    const requestVersion = loyaltyFetchVersionRef.current;
+
+    void (async () => {
+      try {
+        const results = await Promise.allSettled(
+          clientIdsToFetch.map(async (clientId) => ({
+            clientId,
+            status: await getLoyaltyStatus(token, clientId)
+          }))
+        );
+
+        if (!isMountedRef.current || requestVersion !== loyaltyFetchVersionRef.current) return;
+
+        const resolvedEntries: Record<string, LoyaltyStatus> = {};
+        const failedIds: string[] = [];
+        let discoveredThreshold: number | null = null;
+
+        results.forEach((result, index) => {
+          const clientId = clientIdsToFetch[index];
+          if (result.status === 'fulfilled') {
+            const { status } = result.value;
+            resolvedEntries[clientId] = status;
+            if (discoveredThreshold === null && status.threshold > 0) {
+              discoveredThreshold = status.threshold;
+            }
+          } else {
+            failedIds.push(clientId);
+          }
+        });
+
+        if (discoveredThreshold !== null) {
+          setLoyaltyThreshold((current) => current ?? discoveredThreshold);
+        }
+
+        if (Object.keys(resolvedEntries).length > 0) {
+          setLoyaltyByClientId((current) => ({ ...current, ...resolvedEntries }));
+        }
+
+        if (failedIds.length > 0) {
+          setFailedLoyaltyClientIds((current) => {
+            const next = new Set(current);
+            failedIds.forEach((id) => next.add(id));
+            return next;
+          });
+        }
+      } finally {
+        clientIdsToFetch.forEach((id) => inFlightLoyaltyIdsRef.current.delete(id));
+      }
+    })();
+  }, [token, isLoading, loadError, pageResult.pageItems, loyaltyThreshold, loyaltyByClientId, failedLoyaltyClientIds]);
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
@@ -177,6 +294,9 @@ export function ManagerClientsContainer() {
       setClients((current) =>
         isEdit ? current.map((client) => (client.id === saved.id ? saved : client)) : [saved, ...current]
       );
+      if (isEdit) {
+        clearClientLoyaltyCache(saved.id);
+      }
       closeForm();
       setToast({
         message: isEdit ? 'Cliente actualizado correctamente.' : 'Cliente registrado correctamente.',
@@ -220,6 +340,7 @@ export function ManagerClientsContainer() {
     try {
       await deleteClient(deleteTarget.id, token);
       setClients((current) => current.filter((client) => client.id !== deleteTarget.id));
+      clearClientLoyaltyCache(deleteTarget.id);
       setDeleteTarget(null);
       setToast({ message: 'Cliente eliminado correctamente.', type: 'success' });
     } catch (error) {
@@ -307,6 +428,9 @@ export function ManagerClientsContainer() {
           onRetry={() => void loadClients()}
           onEdit={openEdit}
           onDelete={openDelete}
+          loyaltyThreshold={loyaltyThreshold}
+          loyaltyByClientId={loyaltyByClientId}
+          failedLoyaltyClientIds={failedLoyaltyClientIds}
           pagination={{
             from: pageResult.from,
             to: pageResult.to,
