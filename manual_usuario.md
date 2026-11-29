@@ -310,7 +310,6 @@ Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma
 | Estado | Significado |
 |---|---|
 | **Disponible** | Funciona actualmente en la plataforma. |
-| **En implementación** | Está parcialmente disponible; sus alcances pueden ampliarse en próximas versiones. |
 | **No disponible aún** | Está contemplada, pero todavía no puede utilizarse. Se describe en el apartado [4.7](#47-funcionalidades-en-desarrollo). |
 
 **Funcionalidades por perfil**
@@ -324,8 +323,8 @@ Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma
 | Recordatorios automáticos | ✔ Los recibe | — | — | Disponible | [4.3](#43-recordatorios-automáticos) |
 | Historial del cliente | ✔ El propio | ✔ Parcial (ver nota 1) | ✔ Parcial (ver nota 1) | Disponible para el cliente; página dedicada para el personal no disponible aún | [4.4](#44-historial-del-cliente) |
 | Recomendación personalizada de cortes | ✔ | — | — | Disponible | [4.5](#45-recomendación-personalizada-de-cortes) |
-| Programa de fidelidad: conteo de citas completadas y consulta de avance | ✔ Consulta su avance | ✔ Consulta el conteo del cliente | ✔ Consulta el conteo del cliente | En implementación | [4.6](#46-programa-de-fidelidad) |
-| Programa de fidelidad: recompensa automática | ✔ | ✔ | ✔ | En implementación | [4.6](#46-programa-de-fidelidad) |
+| Programa de fidelidad: conteo de citas completadas y consulta de avance | ✔ Consulta su avance | ✔ Consulta el avance de los clientes | ✔ Consulta el avance de los clientes | Disponible | [4.6](#46-programa-de-fidelidad) |
+| Programa de fidelidad: recompensa automática | ✔ | ✔ | ✔ | Disponible | [4.6](#46-programa-de-fidelidad) |
 | Gestión de niveles de stock mínimo | — | ✔ | ✔ | No disponible aún | [4.7](#47-funcionalidades-en-desarrollo) |
 | Control de movimientos de inventario | — | ✔ | ✔ | No disponible aún | [4.7](#47-funcionalidades-en-desarrollo) |
 | Generación de reportes administrativos | — | — | ✔ | No disponible aún | [4.7](#47-funcionalidades-en-desarrollo) |
@@ -408,6 +407,7 @@ El personal debe indicar para quién es la cita. Hay dos opciones:
 **Resultado de la programación**
 
 - Al confirmar, la cita se crea con estado **Agendada** y el sistema muestra el aviso *«Cita agendada correctamente»*; después lleva al usuario a su listado de citas (*Mis Citas* para el cliente, *Citas* para el personal). Los estados de la cita se describen en el apartado [4.2.3](#423-estado-y-progreso-de-la-cita).
+- Si la cita lleva la **recompensa del programa de fidelidad** (o el resumen la anticipaba), en lugar de ese aviso se abre una **ventana de confirmación** con el resultado. Desde ella se puede ir al listado de citas o agendar otra (ver [4.6](#46-programa-de-fidelidad)).
 - Si otra persona reserva el mismo horario mientras se completa el formulario, el sistema avisa que **el horario ya no está disponible**, actualiza los horarios y permite elegir otro; los datos capturados no se pierden.
 - La cita **no admite capturar notas** al momento de agendarla. Las notas pueden agregarse después, al editar la cita (apartado [4.2.2](#422-consulta-edición-reprogramación-y-cancelación)).
 
@@ -416,7 +416,7 @@ El personal debe indicar para quién es la cita. Hay dos opciones:
 - El sistema **no procesa pagos**: el precio mostrado es informativo y el pago se realiza de forma presencial en la barbería.
 - Para cambiar la **sucursal** de una cita ya agendada es necesario cancelarla y programar una nueva; tampoco puede cambiarse el cliente de una cita.
 - Los clientes que llegan sin cita se registran como *servicio sin cita*, función exclusiva del personal que se describe en el apartado [4.2.3](#423-estado-y-progreso-de-la-cita).
-- Si el cliente tiene una recompensa disponible por el programa de fidelidad, esta se aplica automáticamente a la cita que agende; consulte el apartado [4.6](#46-programa-de-fidelidad).
+- Si al cliente le corresponde una recompensa del programa de fidelidad, esta se aplica automáticamente a la cita que se agende. El resumen muestra antes de confirmar el **servicio gratuito** y el **total a pagar**; consulte el apartado [4.6](#46-programa-de-fidelidad).
 
 Los pasos detallados se encuentran en los apartados [5.2.1 Agendar una cita (cliente)](#521-agendar-una-cita-cliente) y [5.2.2 Agendar una cita (personal)](#522-agendar-una-cita-personal).
 
@@ -442,7 +442,7 @@ Para ubicar una cita, el personal cuenta con una **búsqueda por nombre o correo
 
 **Detalle de la cita**
 
-Al seleccionar una cita se muestra su detalle: fecha, horario y duración, sucursal, barbero, cliente (en la vista del personal; las citas de visitantes se identifican con la etiqueta *Visitante*), servicios con su duración y precio, **total**, notas y el **seguimiento** de la cita. También se indican, cuando corresponde, si la cita es de un servicio sin cita (*walk-in*) y si incluye una recompensa del programa de fidelidad. El cliente ve el detalle en una página; el personal, en una ventana emergente.
+Al seleccionar una cita se muestra su detalle: fecha, horario y duración, sucursal, barbero, cliente (en la vista del personal; las citas de visitantes se identifican con la etiqueta *Visitante*), servicios con su duración y precio, **total**, notas y el **seguimiento** de la cita. También se indican, cuando corresponde, si la cita es de un servicio sin cita (*walk-in*) y si incluye una recompensa del programa de fidelidad; en ese caso se señala el **servicio gratuito** y se muestra el **total a pagar**. El cliente ve el detalle en una página; el personal, en una ventana emergente.
 
 El **precio y la duración** de cada servicio corresponden a los vigentes **al momento de agendar**: si el catálogo cambia después, las citas ya agendadas conservan sus valores originales.
 
@@ -582,9 +582,7 @@ El estado final de la cita determina cómo avanza el conteo de servicios del cli
 | **Ausencia** | Sin cambio. | El cliente **pierde la recompensa** y su conteo se reinicia a cero, incluido el excedente. |
 | **Cancelada** | Sin cambio. | Sin cambio: el cliente **conserva** la recompensa y se le aplicará automáticamente en la siguiente cita que agende. |
 
-Las citas de visitantes nunca modifican ningún conteo.
-
-> **Nota:** el programa de fidelidad se encuentra en implementación (ver apartado [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil)). La tabla describe las reglas definidas por el negocio; el detalle de cómo se otorga la recompensa se explica en el apartado [4.6](#46-programa-de-fidelidad).
+Las citas de visitantes nunca modifican ningún conteo. El detalle de cómo se otorga la recompensa y dónde se consulta el avance se explica en el apartado [4.6](#46-programa-de-fidelidad).
 
 **Reglas según el perfil**
 
@@ -705,7 +703,7 @@ El historial se organiza en tres pestañas. Cada una muestra, junto a su nombre,
 |---|---|
 | **#** | Número de la cita dentro del listado (no es un identificador permanente). |
 | **Fecha de servicio** | Fecha y horario de inicio y fin. |
-| **Servicios** | Servicios de la cita. Una estrella indica que la cita **incluyó una recompensa** del programa de fidelidad (ver [4.6](#46-programa-de-fidelidad)). |
+| **Servicios** | Servicios de la cita. Una estrella indica que la cita **incluye un servicio gratis** del programa de fidelidad (ver [4.6](#46-programa-de-fidelidad)). |
 | **Barbero** | Barbero que atendió o atenderá la cita y su sucursal. |
 | **Creada** | Fecha en que se agendó la cita. |
 | **Estado** | Estado de la cita (ver [4.2.3](#423-estado-y-progreso-de-la-cita)). Si la cita fue un servicio sin cita, se acompaña de la etiqueta *Walk-in*. |
@@ -834,17 +832,15 @@ En la misma pantalla, el apartado **Recomendaciones anteriores** lista las recom
 
 ### 4.6 Programa de fidelidad
 
-**Disponible para:** Cliente (consulta de avance) · Recepcionista y Gerente/Asistente (consulta del conteo y aplicación en la cita)
+**Disponible para:** Cliente (consulta de su avance y uso de la recompensa) · Recepcionista y Gerente/Asistente (consulta del avance de los clientes y agendado de citas con recompensa)
 
-El programa de fidelidad premia la constancia de los **clientes registrados**: al completar **6 citas**, la **siguiente cita que agenden incluye un servicio gratis**. El cliente no solicita, elige ni confirma nada: la recompensa se aplica **automáticamente**.
-
-> **Estado de la funcionalidad:** el programa de fidelidad se encuentra **en implementación** (ver [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil)). Este apartado describe las reglas definidas por el negocio. Hoy la plataforma ya distingue las citas con recompensa mediante la etiqueta **Recompensa otorgada** y muestra al personal el número de servicios completados de cada cliente. La consulta del avance por parte del cliente, la aplicación automática al agendar y la visualización de cuál servicio es gratuito y cuánto queda por pagar se están incorporando.
+El programa de fidelidad premia la constancia de los **clientes registrados**: al completar **6 citas**, la **siguiente cita que agenden incluye un servicio gratis**. El cliente no solicita, elige ni confirma nada: la recompensa se aplica **automáticamente**. En las pantallas de la plataforma aparece con el nombre **Programa de lealtad**.
 
 **Cómo funciona**
 
 1. **Se acumulan citas completadas.** Cada cita que llega al estado **Completada** suma **1** al conteo del cliente, sin importar cuántos servicios incluyó ni cuánto costaron.
 2. **Se alcanza la meta.** Cuando el conteo llega a **6**, el cliente tiene una recompensa disponible.
-3. **Se aplica al agendar.** La **siguiente cita que se agende** para ese cliente nace como cita con recompensa y el sistema la marca con la etiqueta **Recompensa otorgada**. Da igual quién la agende: el propio cliente, o la recepción o la gerencia a su nombre, incluido un servicio sin cita.
+3. **Se aplica al agendar.** La **siguiente cita que se agende** para ese cliente se crea como cita con recompensa y se identifica como **Incluye un servicio gratis**. Da igual quién la agende: el propio cliente, o la recepción o la gerencia a su nombre, incluido un servicio sin cita.
 4. **Se usa la recompensa.** Al completarse esa cita, se **restan 6** al conteo y se conserva cualquier avance adicional.
 
 **Qué cubre la recompensa**
@@ -875,40 +871,94 @@ El programa de fidelidad premia la constancia de los **clientes registrados**: a
 |---|---|
 | **Completada** | Se usa la recompensa y se **restan 6** al conteo. Si había avance adicional, se conserva. |
 | **Cancelada** (por el cliente o por el personal) | La recompensa **no se pierde**: el cliente la conserva y se aplica automáticamente en la siguiente cita que agende. El conteo no cambia. |
-| **Ausencia** (el cliente no se presentó) | El cliente **pierde la recompensa** y su conteo **vuelve a cero**, incluido el avance adicional. Es una regla intencional, para incentivar la asistencia. |
+| **Ausencia** (el cliente no se presentó), registrada de forma automática o manual | El cliente **pierde la recompensa** y su conteo **vuelve a cero**, incluido el avance adicional. Es una regla intencional, para incentivar la asistencia. |
 
 **Ejemplos**
 
 | Situación | Resultado |
 |---|---|
 | El cliente tiene 5 citas completadas y agenda otra | Cita normal. Al completarla, el conteo pasa a 6. |
-| El cliente tiene 6 y agenda | La cita lleva la etiqueta **Recompensa otorgada**. Al completarla, el conteo queda en **0**. |
+| El cliente tiene 6 y agenda | La cita **incluye un servicio gratis**. Al completarla, el conteo queda en **0**. |
 | El cliente tiene 8 y agenda | Cita con recompensa. Al completarla, el conteo queda en **2** (8 − 6). |
 | El cliente tiene 12 y completa su cita con recompensa | El conteo queda en **6**, por lo que su siguiente cita vuelve a incluir la recompensa. |
 | El cliente tiene 6, agenda y luego cancela | Conserva la recompensa; la siguiente cita que agende la incluirá. |
 | El cliente tiene 8, agenda con recompensa y no se presenta | Pierde la recompensa y el conteo queda en **0**. |
 | Una cita de un visitante se completa | No cambia ningún conteo. |
 
-**Qué ve cada perfil**
+**Consulta del avance (cliente)**
+
+El cliente consulta su avance en la tarjeta **Programa de lealtad** de la página **Mi Perfil** (ver [5.5](#55-mi-perfil)). La tarjeta muestra:
+
+- El texto **«N de 6 citas completadas»** y **6 estrellas**, que se rellenan conforme avanza el conteo.
+- Cuánto falta para la meta (**Faltan N citas** o **Falta 1 cita**). Al alcanzarla indica **Meta alcanzada** o, si hay avance adicional, cuántas citas extra lleva acumuladas (por ejemplo, **+2 citas extra acumuladas**).
+- El apartado desplegable **¿Cómo funciona el programa de lealtad?**, con el resumen de las reglas.
+
+Cuando hay una recompensa, la tarjeta muestra además uno de estos avisos:
+
+| Situación | Etiqueta | Aviso y acción |
+|---|---|---|
+| La próxima cita que agende incluirá el servicio gratis | **Recompensa disponible** | **Tu próxima cita incluye un servicio gratis**, con el botón **Agendar cita**. |
+| Ya tiene una cita con recompensa pendiente | **Cita de recompensa abierta** | **Ya tienes una cita de recompensa abierta**, con el botón **Ver mis citas**. |
+
+El avance se actualiza al abrir la página y al volver a la ventana del navegador.
+
+**Consulta del avance (personal)**
+
+La recepción y la gerencia consultan el avance en la columna **Servicios** de la lista de **Clientes**. Cada cliente muestra su conteo frente a la meta (por ejemplo, **4/6**) con una **barra de progreso**. Cuando corresponde, se agrega una de estas etiquetas:
+
+| Etiqueta | Qué significa |
+|---|---|
+| **Próxima cita con servicio gratis** | La siguiente cita que se agende para el cliente incluirá la recompensa. |
+| **Recompensa agendada** | El cliente ya tiene una cita con recompensa pendiente. |
+
+**La recompensa al agendar**
+
+Cuando corresponde la recompensa, el resumen **Información de la cita** lo anticipa **antes de confirmar**. El cliente lo ve al agendar para sí mismo; el personal, al seleccionar a un cliente registrado, tanto en una cita con fecha como en un servicio sin cita. El resumen muestra:
+
+- El aviso **«Esta cita incluye un servicio gratis»**, con el nombre del servicio gratuito y el importe que se descuenta. Si aún no se han elegido servicios, indica que se seleccione al menos uno para ver el descuento.
+- El servicio gratuito con su precio **tachado** y la palabra **Gratis**.
+- El **Total a pagar**, junto al total original tachado.
+
+Al confirmar, se abre la ventana **Cita agendada** (o **Servicio sin cita registrado**) con el servicio gratuito, el total a pagar y los datos de la cita. Desde ella se puede ir al listado de citas (**Ver mis citas** para el cliente, **Ver citas** para el personal) o registrar otra (**Agendar otra** o **Registrar otro**).
+
+> **Nota:** lo que se muestra antes de confirmar es una **vista previa**; la recompensa se decide al crear la cita. Si la situación del cliente cambió en ese intervalo (por ejemplo, porque se le agendó otra cita que ya usa la recompensa), la ventana de confirmación avisa que la cita **se registró sin servicio gratis**.
+
+**Cómo identificar una cita con recompensa**
+
+| Dónde | Qué se muestra |
+|---|---|
+| **Listado de citas** | Una **estrella** junto a los servicios, con la descripción **Incluye un servicio gratis**. |
+| **Detalle de la cita** | La etiqueta **Incluye un servicio gratis**, el servicio gratuito marcado como **Gratis** (con su precio tachado) y el **Total a pagar** junto al total original tachado. |
+| **Ventana de edición** | El servicio gratuito y el total a pagar. Al cambiar los servicios se actualizan antes de guardar y, si cambia el importe, se muestra también el anterior. |
+| **Ventana de cancelación** | El **Total a pagar** y el aviso de que la recompensa se conserva. |
+
+**Participación de cada perfil**
 
 | Perfil | Qué puede hacer |
 |---|---|
-| **Cliente** | Agendar con normalidad; la recompensa se aplica sola cuando corresponde. Reconoce una cita con recompensa por la etiqueta **Recompensa otorgada** en su detalle. Su consulta de avance (cuántas citas lleva y cuántas le faltan) se encuentra en implementación. |
-| **Recepcionista** | Ve el número de servicios completados de cada cliente en la columna **Servicios** de la lista de **Clientes**. Al agendar a nombre de un cliente registrado, la recompensa se aplica sola. Puede marcar *Ausencia* manualmente. |
-| **Gerente / Asistente** | Igual que la recepción respecto a la consulta del conteo y la aplicación de la recompensa, en las sucursales a su cargo. |
+| **Cliente** | Consultar su avance en **Mi Perfil**, ver antes de confirmar cuál servicio será gratis y cuánto pagará, e identificar sus citas con recompensa. |
+| **Recepcionista** | Consultar el avance de los clientes en la lista de **Clientes** y agendar con recompensa a nombre de un cliente registrado, en su sucursal. Puede marcar *Ausencia* manualmente. |
+| **Gerente / Asistente** | Consultar el avance de los clientes en la lista de **Clientes** y agendar con recompensa a nombre de un cliente registrado, en las sucursales a su cargo. |
 
-📷 **[Apoyo visual pendiente — Figura 4.6-1: etiqueta «Recompensa otorgada» en el detalle de una cita]**
+📷 **[Apoyo visual pendiente — Figura 4.6-1: tarjeta «Programa de lealtad» en Mi Perfil del cliente, con una recompensa disponible]**
 
-📷 **[Apoyo visual pendiente — Figura 4.6-2: columna «Servicios» en la lista de Clientes del personal]**
+📷 **[Apoyo visual pendiente — Figura 4.6-2: columna «Servicios» de la lista de Clientes, con la barra de progreso y sus etiquetas]**
+
+📷 **[Apoyo visual pendiente — Figura 4.6-3: resumen «Información de la cita» con el servicio gratuito antes de confirmar]**
+
+📷 **[Apoyo visual pendiente — Figura 4.6-4: detalle de una cita con la etiqueta «Incluye un servicio gratis» y el total a pagar]**
 
 **Mensajes del sistema relacionados**
 
 | Mensaje | Dónde aparece | Qué significa |
 |---|---|---|
-| **Recompensa otorgada** | Detalle y listado de citas | La cita incluye el servicio gratis del programa de fidelidad. |
-| «El cliente conserva su recompensa y podrá usarla en otra cita.» | Al cancelar una cita con recompensa (personal) | La cancelación no hace perder la recompensa. |
-| «Conservas tu recompensa y podrás usarla en otra cita.» | Al cancelar una cita con recompensa (cliente) | Igual que el anterior, visto por el cliente. |
-| «Al confirmar, el cliente perderá la recompensa y su contador de lealtad se reiniciará.» | Al marcar inasistencia en una cita con recompensa | Advierte que la ausencia hace perder la recompensa y todo el avance. |
+| «Esta cita incluye un servicio gratis: *servicio*» | Resumen al agendar y ventana de confirmación | La cita lleva la recompensa; se indica el servicio gratuito y su importe. |
+| «Tu estado de lealtad cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.» | Ventana de confirmación (cliente) | La recompensa ya no correspondía al crear la cita, que se agendó como cita normal. |
+| «El estado de lealtad del cliente cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.» | Ventana de confirmación (personal) | Igual que el anterior, visto por el personal. |
+| «Conservas tu servicio gratis: se aplicará a la próxima cita que agendes.» | Al cancelar una cita con recompensa (cliente) | La cancelación no hace perder la recompensa. |
+| «El cliente conserva su servicio gratis: se aplicará a la próxima cita que agende.» | Al cancelar una cita con recompensa (personal) | Igual que el anterior, visto por el personal. |
+| «Al confirmar, el cliente perderá el servicio gratis y todo el progreso acumulado: su contador de lealtad volverá a 0.» | Al marcar inasistencia en una cita con recompensa | La ausencia hace perder la recompensa y todo el avance. |
+| «No se pudo cargar tu progreso de lealtad. Intenta de nuevo.» | Tarjeta **Programa de lealtad** de **Mi Perfil** | Falló la consulta del avance; presione **Reintentar**. |
 
 **Recomendaciones de uso**
 
@@ -981,14 +1031,19 @@ Cada procedimiento (5.2.x a 5.7) incluye, dentro de su propia subsección y sin 
 8. Presione la hora que prefiera; quedará resaltada.
 9. Presione **Seleccionar horario**. La ventana se cierra y los datos se reflejan en el panel **Información de la cita**.
 10. Revise el panel **Información de la cita**: sucursal, fecha, horario con el nombre del barbero, servicios elegidos, **precio total** y **duración total**.
+    - Si le corresponde la **recompensa del programa de fidelidad**, el panel muestra el aviso **«Esta cita incluye un servicio gratis»**, el servicio gratuito marcado como **Gratis** y el **Total a pagar** (ver [4.6](#46-programa-de-fidelidad)). No necesita activar nada.
 11. Presione **Agendar Cita**. El botón se habilita solo cuando ya eligió sucursal, servicio y horario.
-12. Si todo es correcto, el sistema muestra el aviso **«Cita agendada correctamente»** y lo lleva a **Mis Citas**, donde podrá ver la nueva cita con estado *Agendada*.
+12. Si todo es correcto, la cita queda con estado *Agendada* y ocurre lo siguiente:
+    - **Cita sin recompensa:** el sistema muestra el aviso **«Cita agendada correctamente»** y lo lleva a **Mis Citas**.
+    - **Cita con recompensa:** se abre la ventana **Cita agendada**, con el servicio gratuito, el total a pagar y los datos de la cita. Presione **Ver mis citas** para ir al listado, o **Agendar otra** para volver al formulario vacío. Cerrar la ventana tiene el mismo efecto que **Agendar otra**; la cita ya quedó registrada.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.2.1-B]** Calendario de disponibilidad con la leyenda de colores y el día seleccionado.
 >
 > 📷 **[Apoyo visual pendiente — Figura 5.2.1-C]** Ventana *Horarios disponibles* con un barbero desplegado y un horario seleccionado.
 >
 > 📷 **[Apoyo visual pendiente — Figura 5.2.1-D]** Panel *Información de la cita* completo y botón *Agendar Cita*; aviso de confirmación en *Mis Citas*.
+>
+> 📷 **[Apoyo visual pendiente — Figura 5.2.1-E]** Ventana *Cita agendada* de una cita con recompensa, con el servicio gratuito y el total a pagar.
 
 **Cómo hacer cambios antes de confirmar**
 
@@ -1008,6 +1063,7 @@ Cada procedimiento (5.2.x a 5.7) incluye, dentro de su propia subsección y sin 
 | *El horario seleccionado ya no está disponible. Elige otro.* | Otra persona reservó ese horario antes de que usted confirmara. | La ventana de horarios se reabre ya actualizada; elija otro horario y confirme de nuevo. |
 | *La sucursal o el servicio seleccionado no existe.* | La sucursal o el servicio fue dado de baja mientras usted agendaba. | Recargue la página y vuelva a elegir. |
 | *No se pudo agendar la cita. Intenta de nuevo.* | Error inesperado o falla de conexión. | Revise su conexión e intente de nuevo. Antes de repetir, consulte **Mis Citas** para confirmar que la cita no se haya creado. |
+| *Tu estado de lealtad cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó agendada**, sin descuento. Consulte su avance en **Mi Perfil** y sus citas en **Mis Citas** (ver [4.6](#46-programa-de-fidelidad)). |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y repita el procedimiento. |
 
 Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
@@ -1053,14 +1109,19 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 5. Con la sucursal y los servicios elegidos, aparece el **calendario de disponibilidad**. Presione un día **disponible** (turquesa).
 6. En la ventana **Horarios disponibles**, despliegue al barbero que atenderá, presione la hora deseada y presione **Seleccionar horario**.
 7. Revise el panel **Información de la cita**: ahora incluye el **cliente** (si es visitante se muestra con la leyenda *(visitante)*), la sucursal, la fecha, el horario con el barbero, los servicios, el precio total y la duración total.
+   - Si al cliente registrado le corresponde la **recompensa del programa de fidelidad**, el panel muestra el aviso **«Esta cita incluye un servicio gratis»**, el servicio gratuito marcado como **Gratis** y el **Total a pagar** (ver [4.6](#46-programa-de-fidelidad)). No tiene que activar nada.
 8. Presione **Agendar Cita**. El botón se habilita únicamente cuando están completos el cliente, la sucursal, los servicios y el horario.
-9. El sistema muestra **«Cita agendada correctamente»** y lo lleva al listado **Citas**, donde la nueva cita aparece con estado *Agendada*.
+9. La cita queda con estado *Agendada* y ocurre lo siguiente:
+   - **Cita sin recompensa:** el sistema muestra **«Cita agendada correctamente»** y lo lleva al listado **Citas**.
+   - **Cita con recompensa:** se abre la ventana **Cita agendada**, con el cliente, el servicio gratuito y el total a pagar. Presione **Ver citas** para ir al listado, o **Agendar otra** para volver al formulario vacío. Cerrar la ventana tiene el mismo efecto que **Agendar otra**; la cita ya quedó registrada.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.2.2-B]** Búsqueda de un cliente registrado: campo *Buscar cliente*, lista de resultados y cliente seleccionado.
 >
 > 📷 **[Apoyo visual pendiente — Figura 5.2.2-C]** Opción *Visitante* con el campo *Nombre del visitante*.
 >
 > 📷 **[Apoyo visual pendiente — Figura 5.2.2-D]** Panel *Información de la cita* con el cliente indicado y aviso de confirmación en *Citas*.
+>
+> 📷 **[Apoyo visual pendiente — Figura 5.2.2-E]** Ventana *Cita agendada* del personal para una cita con recompensa.
 
 **Cómo hacer cambios antes de confirmar**
 
@@ -1080,6 +1141,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 | *No hay horarios disponibles para esta fecha. Prueba con otro día.* | El día se llenó. | Elija otro día o ajuste los servicios solicitados. |
 | *No se pudieron cargar los horarios disponibles. Intenta de nuevo.* | Falla de conexión o del servidor. | Verifique la conexión, cierre la ventana y vuelva a presionar el día. |
 | *No se pudo agendar la cita. Intenta de nuevo.* | Error inesperado o falla de conexión. | Revise la conexión e intente de nuevo. Antes de repetir, consulte **Citas** para confirmar que no se haya creado. |
+| *El estado de lealtad del cliente cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó agendada**, sin descuento. Infórmelo al cliente y revise sus citas pendientes (ver [4.6](#46-programa-de-fidelidad)). |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y repita el procedimiento. |
 
 **Recomendaciones de uso**
@@ -1112,10 +1174,10 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
    - **Citas canceladas:** citas con estado *Cancelada*.
 
    Junto al nombre de cada pestaña se muestra cuántas citas contiene.
-3. Revise la tabla. Cada fila muestra el número de la cita (**#**), la **fecha de servicio** con su horario, los **servicios**, el **barbero** con su sucursal, la fecha en que se **creó** la cita y su **estado**. Una **estrella** junto a los servicios indica que la cita incluyó una recompensa del programa de fidelidad.
+3. Revise la tabla. Cada fila muestra el número de la cita (**#**), la **fecha de servicio** con su horario, los **servicios**, el **barbero** con su sucursal, la fecha en que se **creó** la cita y su **estado**. Una **estrella** junto a los servicios indica que la cita incluye un servicio gratis del programa de fidelidad.
 4. Para cambiar el orden, presione el encabezado **Fecha de servicio**: alterna entre la más antigua primero y la más reciente primero.
 5. Si hay más de 8 citas en la pestaña, use los controles de **Página anterior**, los números de página y **Página siguiente**, al pie de la tabla. El texto *«Mostrando 1 - 8 de N citas.»* indica qué parte del listado está viendo.
-6. Para ver el detalle de una cita, **presione su fila**. Se abre la página **Detalle de la cita** con el estado, la fecha, el horario y la duración, la sucursal, el barbero, los servicios con su precio, el total, las notas y el **seguimiento** de la cita.
+6. Para ver el detalle de una cita, **presione su fila**. Se abre la página **Detalle de la cita** con el estado, la fecha, el horario y la duración, la sucursal, el barbero, los servicios con su precio, el total (en citas con recompensa, el servicio gratuito y el **total a pagar**), las notas y el **seguimiento** de la cita.
 7. Para regresar al listado, presione **Volver a mis citas**.
 
 **Cómo filtrar las citas**
@@ -1140,14 +1202,14 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 **Procedimiento**
 
 1. En el menú de navegación, presione **Citas**.
-2. Se muestra el listado de citas con su **fecha de servicio**, **cliente** (con su correo; los visitantes se identifican con la etiqueta *Visitante*), **servicios**, **barbero** con su sucursal, fecha de **creación** y **estado**. Las citas de servicios sin cita incluyen la etiqueta *Walk-in*. Si el cliente tiene una recompensa, aparece una estrella junto a los servicios.
+2. Se muestra el listado de citas con su **fecha de servicio**, **cliente** (con su correo; los visitantes se identifican con la etiqueta *Visitante*), **servicios**, **barbero** con su sucursal, fecha de **creación** y **estado**. Las citas de servicios sin cita incluyen la etiqueta *Walk-in*. Si la cita incluye un servicio gratis del programa de fidelidad, aparece una estrella junto a los servicios.
    - El **recepcionista** ve solo las citas de **su sucursal**.
    - El **gerente o asistente** ve las citas de **todas las sucursales a su cargo**.
 3. Mientras no indique fechas, el listado muestra las citas **de hoy a los próximos 30 días**. Para consultar otro periodo, use los filtros de **fecha de servicio** (ver más abajo).
 4. Para ubicar a un cliente, escriba su **nombre o correo electrónico** en la barra **Buscar por nombre o correo del cliente…**. La búsqueda se aplica de inmediato y no distingue mayúsculas ni acentos (escribir «jose» encuentra «José»).
 5. Para ordenar el listado, presione el encabezado **Fecha de servicio**. Por defecto aparece primero la cita más cercana.
 6. El listado se divide en páginas de **10 citas**. Use **Página anterior**, los números de página y **Página siguiente**. El texto *«Mostrando 1 - 10 de N citas.»* indica qué parte está viendo.
-7. Para ver el detalle de una cita, **presione su fila**. Se abre la ventana **Detalle de la cita** con la fecha, el horario y la duración, la sucursal, el barbero, el cliente, el total, los servicios con su precio y duración, el **seguimiento** y las notas. Desde ahí, según el estado y la hora de la cita, el personal puede usar las acciones **Check-in**, **Marcar inasistencia** (solo la recepción), **Editar cita** y **Cancelar cita** (ver [5.2.4](#524-editar-o-reprogramar-una-cita), [5.2.5](#525-cancelar-una-cita) y [5.2.6](#526-registrar-la-llegada-del-cliente-check-in)). Para cerrar la ventana, presione la **X**, haga clic fuera de ella o presione la tecla **Esc**.
+7. Para ver el detalle de una cita, **presione su fila**. Se abre la ventana **Detalle de la cita** con la fecha, el horario y la duración, la sucursal, el barbero, el cliente, el total (en citas con recompensa, el **total a pagar**, con el servicio gratuito marcado), los servicios con su precio y duración, el **seguimiento** y las notas. Desde ahí, según el estado y la hora de la cita, el personal puede usar las acciones **Check-in**, **Marcar inasistencia** (solo la recepción), **Editar cita** y **Cancelar cita** (ver [5.2.4](#524-editar-o-reprogramar-una-cita), [5.2.5](#525-cancelar-una-cita) y [5.2.6](#526-registrar-la-llegada-del-cliente-check-in)). Para cerrar la ventana, presione la **X**, haga clic fuera de ella o presione la tecla **Esc**.
 8. En la columna **Acciones** del listado aparece el botón **Check-in** de las citas que están dentro de su ventana de registro (de 15 minutos antes a 10 minutos después de la hora de inicio), sin necesidad de abrir el detalle. Los servicios sin cita muestran **Automático**, porque pasan solos al estado *Iniciada* al llegar su hora; las demás citas muestran un guion (—).
 
 **Cómo filtrar las citas**
@@ -1277,7 +1339,7 @@ Modifique **solo los datos que necesite**; los demás se conservan. Los procedim
 1. **Para agregar un servicio:** en la sección **Servicios**, presione **Añadir otro servicio** y elija uno de la lista. Cada opción muestra su duración y precio.
 2. **Para quitar un servicio:** presione la **X** que aparece a la derecha del servicio. La cita debe conservar al menos uno, por lo que la X no se muestra cuando solo queda un servicio.
 3. **Para reemplazar un servicio** cuando la cita tiene solo uno: agregue primero el nuevo y después quite el anterior.
-4. Revise el **Total** y la duración. Si el precio total cambió, debajo se muestra el anterior (*Antes …*).
+4. Revise el **Total** (en citas con recompensa, **Total a pagar**) y la duración. Si el importe cambió, debajo se muestra el anterior (*Antes …*).
 5. Verifique el horario en **Horarios disponibles**. Al cambiar los servicios, el sistema vuelve a consultar las horas libres según la nueva duración. Si la nueva selección dura **más** que la anterior, despliegue la lista y compruebe la disponibilidad.
 
 > **Importante:** al agregar servicios, la ventana puede seguir mostrando el **Horario actual** aunque la nueva duración ya no quepa en él. El sistema lo comprueba al guardar y, si no hay tiempo suficiente, rechaza el cambio. En ese caso, elija otro horario u otro barbero.
@@ -1321,23 +1383,22 @@ Para **salir sin guardar**, presione **Cancelar** o la **X** de la ventana. Tamb
 | *No hay cambios que guardar.* | Los datos son iguales a los de la cita. | Modifique algún dato o cierre la ventana. |
 | *Elige al menos un servicio.* | La cita no tiene servicios seleccionados. | Agregue al menos uno. |
 | *No hay horarios disponibles ese día.* | El barbero no tiene un hueco suficiente para la duración total, ya terminó su turno o el día es domingo. | Pruebe con otra fecha u otro barbero, o revise los servicios. |
-| *No se pudieron cargar los horarios. Intenta con otra fecha.* | Falla de conexión o del servidor; fecha escrita fuera del periodo permitido; o uno de los servicios de la cita ya no está activo en el catálogo. | Revise la conexión y la fecha. Si un servicio fue dado de baja, quítelo de la cita (agregando otro si era el único) o pida apoyo al gerente. |
+| *No se pudieron cargar los horarios. Intenta con otra fecha.* | Falla de conexión o del servidor; fecha escrita fuera del periodo permitido; o uno de los servicios que se están agregando fue dado de baja del catálogo. | Revise la conexión y la fecha. Si acaba de agregar un servicio, cierre y vuelva a abrir la ventana, y elija servicios vigentes. |
 | *No se pudieron cargar los datos de la cita.* (u otro mensaje al abrir la ventana) | No se pudieron obtener los barberos o los servicios. | Cierre la ventana, verifique su conexión y vuelva a presionar **Editar cita**. |
 | Una fecha no puede elegirse en el calendario. | Es anterior a hoy o posterior a la fecha límite indicada en *Hasta el …*. | Elija una fecha dentro del periodo. Si necesita una fecha posterior, cancele la cita y agende otra (recuerde el límite de 30 días a partir de hoy). |
 
-*Mensajes que pueden aparecer al guardar.* Actualmente el sistema muestra en **inglés** las respuestas del servidor:
+*Mensajes que pueden aparecer al guardar.* Se muestran dentro de la ventana **Editar cita**:
 
 | Mensaje | Significado | Qué hacer |
 |---|---|---|
-| *Selected time slot is no longer available* / *Selected time slot is not available* | El horario ya no está libre: otra cita lo ocupó o la nueva duración no cabe en él. | Cierre y vuelva a abrir **Editar cita** para actualizar los horarios; después elija otra hora, fecha o barbero. |
-| *Selected services do not fit in the barber shift* | Con los nuevos servicios, la cita terminaría después del turno del barbero. | Elija una hora más temprana, otro barbero u otros servicios. |
-| *Barber not found or is not accepting bookings* / *Barber is not accepting bookings* | La persona seleccionada ya no está recibiendo citas. Esto impide guardar incluso un cambio de notas. | Seleccione otro barbero y un horario disponible, y guarde de nuevo. |
-| *Service not found or is inactive* | Uno de los servicios fue dado de baja del catálogo. | Cierre y vuelva a abrir la ventana, y elija servicios vigentes. |
-| *Appointments can only be rescheduled up to 30 days after the booking date* | La nueva fecha excede el periodo de reprogramación. | Elija una fecha anterior al límite indicado en *Hasta el …*. |
-| *Clients cannot edit an appointment less than 8 hours before it starts* | El plazo de 8 horas venció mientras la ventana estaba abierta. | Comuníquese con la barbería. |
-| *Only future appointments can be edited* | La cita comenzó mientras se editaba. | Ya no puede modificarse. |
-| *Only scheduled or rescheduled appointments can be edited* | El estado cambió mientras se editaba (por ejemplo, se canceló o se registró la llegada). | Cierre la ventana y actualice la página. |
-| *Network error — could not reach the API* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir el cambio, actualice la página y compruebe si se guardó. |
+| *El horario seleccionado ya no está disponible. Elige otro.* / *El horario seleccionado no está disponible. Elige otro.* | El horario ya no está libre: otra cita lo ocupó o la nueva duración no cabe en él. | Cierre y vuelva a abrir **Editar cita** para actualizar los horarios; después elija otra hora, fecha o barbero. |
+| *Los servicios seleccionados no caben en el turno del barbero.* | Con los nuevos servicios, la cita terminaría después del turno del barbero. | Elija una hora más temprana, otro barbero u otros servicios. |
+| *El barbero no está aceptando citas.* / *El barbero no existe o no está aceptando citas.* (en ocasiones seguido de *en esta sucursal*) | La persona seleccionada dejó de estar disponible. Si es quien ya atendía la cita, que no acepte nuevas citas no impide conservarlo. | Cierre y vuelva a abrir la ventana, seleccione otro barbero y un horario disponible, y guarde de nuevo. |
+| *El servicio no existe o está inactivo.* | Uno de los servicios que se están agregando fue dado de baja del catálogo. Los que ya estaban en la cita se conservan aunque se hayan dado de baja. | Cierre y vuelva a abrir la ventana, y elija servicios vigentes. |
+| *Solo se pueden editar citas futuras.* | La cita comenzó mientras se editaba. | Ya no puede modificarse. |
+| *Solo se pueden editar citas agendadas o reprogramadas.* | El estado cambió mientras se editaba (por ejemplo, se canceló o se registró la llegada). | Cierre la ventana y actualice la página. |
+| *No se pudo guardar la cita.* | Mensaje general. Puede deberse a que la nueva fecha excede el periodo de reprogramación, a que el plazo de 8 horas del cliente venció mientras la ventana estaba abierta o a un error inesperado. | Verifique que la fecha no sea posterior a la indicada en *Hasta el …*. El cliente que ya esté dentro de las 8 horas previas debe comunicarse con la barbería. En otro caso, intente de nuevo. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir el cambio, actualice la página y compruebe si se guardó. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)), compruebe los datos de la cita y repita los cambios. |
 
 Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
@@ -1351,7 +1412,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Cliente:** si no encuentra un horario conveniente, cierre la ventana sin guardar: su cita original se mantiene.
 - **Personal:** confirme el cambio con el cliente antes de guardarlo y **avísele después**, ya que el sistema no envía notificaciones por ediciones.
 - **Recordatorios:** al reprogramar, los recordatorios de los clientes registrados se calculan con el nuevo horario (ver [4.3](#43-recordatorios-automáticos)).
-- **Recompensa de fidelidad:** si la cita tiene la etiqueta **Recompensa otorgada**, la edición no la quita. Al cambiar los servicios, la recompensa corresponde al más barato de la nueva selección (ver [4.6](#46-programa-de-fidelidad)).
+- **Recompensa de fidelidad:** si la cita incluye un servicio gratis, la edición no quita la recompensa (tampoco la agrega a una cita que no la tiene). Al cambiar los servicios, el gratuito pasa a ser el más barato de la nueva selección; la ventana lo muestra junto con el **Total a pagar** antes de guardar (ver [4.6](#46-programa-de-fidelidad)).
 - Utilice las **notas** para indicaciones sobre el servicio y evite incluir en ellas información personal delicada.
 
 #### 5.2.5 Cancelar una cita
@@ -1393,11 +1454,11 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 **C. Confirmar la cancelación**
 
-1. Revise el resumen de la ventana para comprobar que sea **la cita correcta**: identificador, fecha, horario, barbero, servicios y total. El personal ve además el nombre del **cliente**.
+1. Revise el resumen de la ventana para comprobar que sea **la cita correcta**: identificador, fecha, horario, barbero, servicios y total (en citas con recompensa, **Total a pagar**, junto al total original tachado). El personal ve además el nombre del **cliente**.
 2. Si lo desea, escriba la razón en **Motivo de la cancelación**. Es **opcional** y admite hasta **255 caracteres**; el contador muestra cuántos lleva.
 3. Si la cita incluye una recompensa del programa de fidelidad, la ventana lo informa:
-   - Cliente: *«Conservas tu recompensa y podrás usarla en otra cita.»*
-   - Personal: *«El cliente conserva su recompensa y podrá usarla en otra cita.»*
+   - Cliente: *«Conservas tu servicio gratis: se aplicará a la próxima cita que agendes.»*
+   - Personal: *«El cliente conserva su servicio gratis: se aplicará a la próxima cita que agende.»*
 4. Presione **Cancelar cita**. **Este botón ejecuta la cancelación de inmediato**, sin otra confirmación. Mientras se procesa, muestra **Cancelando...**; espere sin cerrar la página.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.2.5-C]** Ventana *Cancelar cita* con el resumen, el campo de motivo y los botones *Volver* y *Cancelar cita*.
@@ -1433,16 +1494,16 @@ El seguimiento de la cita muestra el evento **Cita cancelada** con su fecha y ho
 | *Solo se pueden cancelar citas agendadas o reagendadas.* | El estado de la cita no permite cancelarla. | Cierre la ventana y actualice la página para ver el estado actual. |
 | No se encuentra la cita que se desea cancelar. | Está en otro periodo o hay filtros activos. | Presione **Restablecer filtros** y ajuste el periodo en **Fecha de servicio** (personal), o revise la pestaña **Próximas citas** (cliente). |
 
-*Mensajes que pueden aparecer al confirmar.* Actualmente el sistema muestra en **inglés** las respuestas del servidor:
+*Mensajes que pueden aparecer al confirmar.* Se muestran dentro de la ventana **Cancelar cita**:
 
 | Mensaje | Significado | Qué hacer |
 |---|---|---|
-| *Clients cannot cancel an appointment less than 8 hours before it starts* | El plazo de 8 horas venció mientras la ventana estaba abierta. | Comuníquese con la barbería. |
-| *Only future appointments can be cancelled* | La cita comenzó antes de que se confirmara la cancelación. | Ya no puede cancelarse. |
-| *Only scheduled or rescheduled appointments can be cancelled* | El estado cambió antes de confirmar (por ejemplo, ya se canceló o se registró la llegada). | Cierre la ventana y actualice la página. |
-| *Not authorized to cancel this appointment* | La cita no corresponde a su cuenta o a sus sucursales. | Verifique que haya iniciado sesión con la cuenta correcta. Si el problema continúa, contacte al gerente o a soporte. |
-| *Appointment not found* | La cita ya no existe en el sistema. | Cierre la ventana y actualice el listado. |
-| *Network error — could not reach the API* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Cancelada*. |
+| *Solo se pueden cancelar citas futuras.* | La cita comenzó antes de que se confirmara la cancelación. | Ya no puede cancelarse. |
+| *Solo se pueden cancelar citas agendadas o reprogramadas.* | El estado cambió antes de confirmar (por ejemplo, ya se canceló o se registró la llegada). | Cierre la ventana y actualice la página. |
+| *No tienes permiso para cancelar esta cita.* | La cita no corresponde a su cuenta o a sus sucursales. | Verifique que haya iniciado sesión con la cuenta correcta. Si el problema continúa, contacte al gerente o a soporte. |
+| *La cita no existe.* | La cita ya no existe en el sistema. | Cierre la ventana y actualice el listado. |
+| *No se pudo cancelar la cita.* | Mensaje general. Puede deberse a que el plazo de 8 horas del cliente venció mientras la ventana estaba abierta o a un error inesperado. | El cliente que ya esté dentro de las 8 horas previas debe comunicarse con la barbería. En otro caso, actualice la página, revise el estado de la cita e intente de nuevo. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Cancelada*. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y compruebe el estado de la cita antes de repetir la cancelación. |
 
 Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
@@ -1645,7 +1706,7 @@ En este modo **no hay calendario**. Cuando la sucursal y al menos un servicio es
 
 **D. Revisar y registrar**
 
-1. En el panel **Información de la cita**, identificado con la etiqueta **Walk-in**, revise el cliente, la sucursal, la fecha (la de hoy), el horario con el barbero, los servicios, el precio total y la duración total.
+1. En el panel **Información de la cita**, identificado con la etiqueta **Walk-in**, revise el cliente, la sucursal, la fecha (la de hoy), el horario con el barbero, los servicios, el precio total y la duración total. Si al cliente registrado le corresponde la **recompensa del programa de fidelidad**, el panel muestra además el servicio gratuito y el **Total a pagar** (ver [4.6](#46-programa-de-fidelidad)).
 2. Compruebe que **la hora elegida no haya pasado** mientras capturaba los datos, ya que la lista de horarios no se actualiza sola.
 3. Presione **Registrar servicio**. El botón se habilita cuando están completos el cliente, la sucursal, los servicios y el horario. Presiónelo una sola vez y espere sin cerrar la página.
 
@@ -1662,7 +1723,14 @@ Debajo del botón, el sistema indica a qué hora la cita *pasará sola a "en cur
 
 **E. Verificar el registro y dar seguimiento**
 
-Si la operación es correcta, el sistema muestra **«Servicio sin cita registrado correctamente.»** y lo lleva al listado **Citas**. El servicio avanza así:
+Si la operación es correcta, ocurre lo siguiente:
+
+- **Servicio sin recompensa:** el sistema muestra **«Servicio sin cita registrado correctamente.»** y lo lleva al listado **Citas**.
+- **Servicio con recompensa:** se abre la ventana **Servicio sin cita registrado**, con el servicio gratuito y el total a pagar. Presione **Ver citas** para ir al listado, o **Registrar otro** para volver al formulario vacío. Cerrar la ventana tiene el mismo efecto que **Registrar otro**.
+
+Si el resumen anticipaba la recompensa pero ya no correspondía al registrar, la ventana avisa que el servicio **se registró sin servicio gratis** (ver [4.6](#46-programa-de-fidelidad)).
+
+El servicio avanza así:
 
 | Momento | Estado | Qué observará |
 |---|---|---|
@@ -1695,21 +1763,22 @@ Mientras no llegue la hora de inicio, el servicio puede cancelarse y editarse, p
 | *Selecciona una sucursal y al menos un servicio para ver la disponibilidad.* | Falta elegir la sucursal o el servicio. | Complete ambos datos. |
 | *No queda disponibilidad hoy para estos servicios. No es posible registrar el servicio sin cita. Ofrece al cliente agendar otro día.* | Ningún barbero tiene hoy un espacio suficiente: las agendas están llenas, los turnos terminan antes de que concluya el servicio o la sucursal no abre ese día (domingo). | Ofrezca agendar otro día (ver [5.2.2](#522-agendar-una-cita-personal)). Si el cliente acepta un servicio más corto o menos servicios, ajuste la selección y revise si hay horarios. |
 | No aparece un barbero en las opciones. | No le queda un horario suficiente hoy, está fuera de turno o no está aceptando citas. | Ofrezca otra de las opciones. Si cree que es un error, pida al gerente que revise la configuración del barbero. |
-| El panel muestra *No se pudo consultar el próximo horario disponible. Intenta de nuevo.* o un mensaje en inglés. | Falló la consulta de horarios. | Revise la conexión y actualice la página. Deberá capturar de nuevo los datos. |
+| El panel muestra *No se pudo consultar el próximo horario disponible. Intenta de nuevo.*, *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* u otro mensaje de error. | Falló la consulta de horarios. | Revise la conexión y actualice la página. Deberá capturar de nuevo los datos. |
 | El botón **Registrar servicio** aparece deshabilitado. | Falta el cliente, la sucursal, el servicio o el horario, o los horarios todavía se están consultando. | Complete los datos y presione una de las opciones de horario, aunque la lista ya esté visible. |
 | *No se encontraron clientes.* | Ningún cliente coincide con la búsqueda. | Revise la ortografía o busque por correo. Si la persona no tiene cuenta, use **Visitante**. |
 
-*Mensajes que pueden aparecer al registrar.* Aparecen durante unos segundos en la parte superior derecha. Actualmente, la mayoría de las respuestas del servidor se muestran en **inglés**:
+*Mensajes que pueden aparecer al registrar.* Aparecen durante unos segundos en la parte superior derecha:
 
 | Mensaje | Significado | Qué hacer |
 |---|---|---|
 | *El horario seleccionado se ocupó mientras tanto. Se recalculó el próximo horario disponible.* | El horario ya no está disponible porque su hora pasó o alguien más lo ocupó. | El sistema preselecciona la primera opción de la nueva lista, que **puede ser de otro barbero**. Revísela con el cliente, elija una opción y presione **Registrar servicio** de nuevo. |
-| *Barber not found or is not accepting bookings* (o *…at this shop*) | El barbero dejó de estar disponible. | Actualice la página y capture de nuevo el servicio con otro barbero. |
-| *Service not found or is inactive* | Un servicio dejó de estar disponible. | Actualice la página y seleccione otro servicio. |
-| *Shop not found or is inactive* | La sucursal no está disponible. | Contacte al gerente o a soporte. |
-| *Client not found* | El cliente seleccionado ya no existe en el sistema. | Busque de nuevo al cliente. |
-| *Not authorized to create this appointment* o *Not authorized to manage walk-ins of this shop* | La sucursal no corresponde a su cuenta. | Verifique la cuenta y la sucursal. Si el problema continúa, contacte al gerente o a soporte. |
-| *Network error — could not reach the API* | No hubo conexión con el servidor. | Revise su conexión. **Antes de repetir**, consulte **Citas** para comprobar que el servicio no se haya registrado y así evitar un duplicado. |
+| *El barbero no existe o no está aceptando citas.* (en ocasiones seguido de *en esta sucursal*) | El barbero dejó de estar disponible. | Actualice la página y capture de nuevo el servicio con otro barbero. |
+| *El servicio no existe o está inactivo.* | Un servicio dejó de estar disponible. | Actualice la página y seleccione otro servicio. |
+| *La sucursal no existe o está inactiva.* | La sucursal no está disponible. | Contacte al gerente o a soporte. |
+| *El cliente no existe.* | El cliente seleccionado ya no existe en el sistema. | Busque de nuevo al cliente. |
+| *No tienes permiso para agendar esta cita.* o *No tienes permiso para registrar servicios sin cita en esta sucursal.* | La sucursal no corresponde a su cuenta. | Verifique la cuenta y la sucursal. Si el problema continúa, contacte al gerente o a soporte. |
+| *No se pudo registrar el servicio sin cita. Intenta de nuevo.* | Mensaje general ante un error inesperado u otro rechazo del servidor. | **Antes de repetir**, consulte **Citas** para comprobar que el servicio no se haya registrado. Si no aparece, captúrelo de nuevo. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. **Antes de repetir**, consulte **Citas** para comprobar que el servicio no se haya registrado y así evitar un duplicado. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)), compruebe en **Citas** si el servicio se registró y, si no, repita el procedimiento. |
 
 Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
@@ -1750,7 +1819,7 @@ No existe una opción para elegir o cambiar libremente el estado de una cita: es
 | **Cancelada** | Rosa | Sí |
 | **Ausencia** | Terracota | Sí |
 
-Además de su estado, una cita puede mostrar el distintivo **Walk-in** (servicio sin cita) o el de recompensa del programa de fidelidad (una **estrella** en el listado y la etiqueta **Recompensa otorgada** en el detalle). Estos distintivos no son estados.
+Además de su estado, una cita puede mostrar el distintivo **Walk-in** (servicio sin cita) o el de recompensa del programa de fidelidad (una **estrella** en el listado y la etiqueta **Incluye un servicio gratis** en el detalle). Estos distintivos no son estados.
 
 ---
 
@@ -1871,7 +1940,7 @@ Use esta opción cuando ya sepa que el cliente **no se presentará** y quiera ce
 4. Presione **Marcar inasistencia**, en la parte inferior de la ventana. Si abrió el detalle antes de la hora de inicio, el botón se habilita al llegar esa hora.
    - Mientras la ventana de check-in siga abierta, este botón aparece **junto al botón Check-in**. Asegúrese de presionar el correcto.
 5. En la ventana **Confirmar inasistencia**, revise los datos del cliente, la fecha y el horario.
-   - Si la cita incluye una recompensa, aparece el aviso **«Al confirmar, el cliente perderá la recompensa y su contador de lealtad se reiniciará.»** (ver [4.6](#46-programa-de-fidelidad)).
+   - Si la cita incluye una recompensa, aparece el aviso **«Al confirmar, el cliente perderá el servicio gratis y todo el progreso acumulado: su contador de lealtad volverá a 0.»** (ver [4.6](#46-programa-de-fidelidad)).
 6. Presione **Confirmar inasistencia**. Para regresar al detalle sin hacer cambios, presione **Volver**; para cerrar sin hacer cambios, presione la **X**.
 7. Mientras se procesa, el botón muestra **Marcando...** y la ventana no puede cerrarse.
 
@@ -1914,17 +1983,18 @@ Si la operación es correcta:
 | *Solo se pueden marcar citas agendadas o reagendadas.* | La cita está *Iniciada*, *Completada* o *Cancelada*. | Revise el seguimiento para saber qué ocurrió. |
 | *Esta cita ya está marcada como inasistencia.* | La *Ausencia* ya fue registrada. | No se requiere ninguna acción. |
 
-*Mensajes que pueden aparecer al confirmar la inasistencia.* Se muestran dentro de la ventana **Confirmar inasistencia**. Actualmente, las respuestas del servidor aparecen en **inglés**. Si el sistema detecta que la cita ya cambió de estado, el botón puede mostrar **Cita ya cerrada**; en ese caso, cierre la ventana y actualice la página.
+*Mensajes que pueden aparecer al confirmar la inasistencia.* Se muestran dentro de la ventana **Confirmar inasistencia**. Si el sistema detecta que la cita ya cambió de estado, el botón puede mostrar **Cita ya cerrada**; en ese caso, cierre la ventana y actualice la página.
 
 | Mensaje | Significado | Qué hacer |
 |---|---|---|
-| *Only scheduled or rescheduled appointments can be marked as no-show* | La cita ya cambió de estado; por ejemplo, otra persona registró la llegada o la canceló, o el sistema ya la marcó como *Ausencia*. | Actualice la página y revise el estado actual. |
-| *Appointment can no longer be marked as no-show* | La cita cambió mientras se procesaba la solicitud. | Actualice la página y revise la cita. |
-| *Appointment cannot be marked as no-show before its scheduled start* | Todavía no llega la hora de inicio; la hora del dispositivo puede estar adelantada. | Revise la hora del dispositivo y espere a la hora de inicio. |
-| *Walk-in appointments cannot be marked as no-show* | Es un servicio sin cita. | No es posible marcarlo como inasistencia. |
-| *Not authorized to mark this appointment as no-show* | La cuenta no es de recepción o la cita pertenece a otra sucursal. | Verifique la cuenta con la que inició sesión. Si el problema continúa, contacte al gerente o a soporte. |
-| *Appointment not found* | La cita ya no existe en el sistema. | Actualice la página y vuelva a buscarla. |
-| *Network error — could not reach the API* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Ausencia*. |
+| *Solo se pueden marcar como inasistencia las citas agendadas o reprogramadas.* | La cita ya cambió de estado; por ejemplo, otra persona registró la llegada o la canceló, o el sistema ya la marcó como *Ausencia*. | Actualice la página y revise el estado actual. |
+| *La cita ya no se puede marcar como inasistencia.* | La cita cambió mientras se procesaba la solicitud. | Actualice la página y revise la cita. |
+| *La cita no se puede marcar como inasistencia antes de su hora de inicio.* | Todavía no llega la hora de inicio; la hora del dispositivo puede estar adelantada. | Revise la hora del dispositivo y espere a la hora de inicio. |
+| *Los servicios sin cita no se pueden marcar como inasistencia.* | Es un servicio sin cita. | No es posible marcarlo como inasistencia. |
+| *No tienes permiso para marcar esta cita como inasistencia.* | La cuenta no es de recepción o la cita pertenece a otra sucursal. | Verifique la cuenta con la que inició sesión. Si el problema continúa, contacte al gerente o a soporte. |
+| *La cita no existe.* | La cita ya no existe en el sistema. | Actualice la página y vuelva a buscarla. |
+| *No se pudo marcar la cita como inasistencia.* | Mensaje general ante un error inesperado. | Actualice la página, revise el estado de la cita e intente de nuevo si corresponde. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Ausencia*. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y compruebe el estado de la cita antes de repetir la acción. |
 
 Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
@@ -2081,23 +2151,14 @@ El historial no muestra la **foto** ni las **preferencias** que usó en cada sol
 | *No se pudo acceder a la cámara.* | Ocurrió otro problema al abrir la cámara. | Presione **Volver** e intente de nuevo, o suba una foto. |
 | No aparece la casilla **Usar la última foto subida**. | Aún no tiene recomendaciones en su historial, o este no pudo cargarse. | Suba o tome una foto. Si ya tenía recomendaciones, recargue la página. |
 
-*Al generar la recomendación.* Los errores del servidor pueden mostrarse en **inglés**.
+*Al generar la recomendación.*
 
 | Mensaje | Causa probable | Qué hacer |
 |---|---|---|
 | *No pudimos usar tu última foto. Sube o toma una nueva para continuar.* | Al usar la foto guardada, esta no se encontró, no es válida o no permitió completar el análisis. | Suba o tome una foto nueva, de frente y bien iluminada. |
-| *File is not a valid image (accepted formats: JPEG, PNG, WEBP)* | El formato no es aceptado o el archivo está dañado. Cambiar solo la extensión del nombre no convierte el formato. | Use una foto en formato JPG, PNG o WEBP, o tómela con **Usar cámara**. |
-| *Image dimensions are too large* | La resolución de la imagen es demasiado grande, aunque el archivo pese menos de 5 MB. | Reduzca la resolución o use otra foto. |
-| *Photo was not found* | El sistema no encontró la foto. | Suba la foto de nuevo. |
+| *No se pudo generar la recomendación. Intenta de nuevo.* | Mensaje general. Puede deberse a un problema con la foto (formato no aceptado, archivo dañado o resolución demasiado grande, aunque pese menos de 5 MB); a que no se pudo completar la subida, por ejemplo, porque venció el permiso de 2 minutos; a una falla de los servicios de análisis o recomendación; a que no hay cortes activos en el catálogo, o a un error inesperado. | Intente de nuevo con una conexión estable. Si persiste, use otra foto en formato JPG, PNG o WEBP, de menor resolución, o tómela con **Usar cámara**; cambiar solo la extensión del nombre no convierte el formato. Si ocurre con distintas fotos, espere unos minutos y, si continúa, informe a la barbería o a soporte. |
 | Otro texto que describe un problema con la foto o los datos; puede variar. | El servicio no obtuvo información suficiente para recomendar, por ejemplo, porque no se distinguen el rostro y el cabello. | Use otra foto, de frente, con buena luz y el rostro y cabello visibles. |
-| *Network error — could not upload the photo* | No fue posible enviar la foto, normalmente por un problema de conexión. | Revise su conexión e intente de nuevo. |
-| *Photo upload failed with status …* | El servicio de almacenamiento rechazó la foto, por ejemplo, porque la subida tardó tanto que venció el permiso de 2 minutos. | Intente de nuevo con una conexión estable o una foto de menor tamaño. |
-| *Network error — could not reach the API* | No hubo conexión con el servidor. | Revise su conexión. **Antes de repetir**, recargue la página y compruebe en el historial si la recomendación se generó. |
-| *Facial detection request failed with status code: …* o *Network error. Could not call AI facial detection microservice* | Falló el servicio que analiza la forma del rostro. | Espere unos minutos e intente de nuevo. Si persiste, contacte a soporte. |
-| *Haircut recommendation request failed with status code: …* o *Network error. Could not call AI microservice* | Falló el servicio de recomendación. | Espere unos minutos e intente de nuevo. Si persiste, contacte a soporte. |
-| *No haircut styles were found* | No hay cortes activos disponibles en el catálogo. | Informe a la barbería o a soporte. Cambiar la foto no resuelve este problema. |
-| *An unexpected error ocurred* | Ocurrió un error inesperado en el servidor. | Intente más tarde. Si persiste, contacte a soporte. |
-| *No se pudo generar la recomendación. Intenta de nuevo.* | Ocurrió un error sin más detalles. | Intente de nuevo; si persiste, contacte a soporte. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor o no fue posible enviar la foto. | Revise su conexión. **Antes de repetir**, recargue la página y compruebe en el historial si la recomendación se generó. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)), revise el historial y, si la recomendación no aparece, repita el procedimiento. |
 
 *Al consultar el historial.*
@@ -2105,7 +2166,7 @@ El historial no muestra la **foto** ni las **preferencias** que usó en cada sol
 | Situación o mensaje | Causa | Qué hacer |
 |---|---|---|
 | *Cargando historial...* permanece en pantalla. | La consulta está tardando. | Espere unos momentos; si no termina, recargue la página. |
-| *No se pudo cargar el historial. Intenta de nuevo.* o un mensaje en inglés dentro del historial. | Falla de conexión o del servidor. | Revise su conexión y recargue la página. |
+| *No se pudo cargar el historial. Intenta de nuevo.* o *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.*, dentro del historial. | Falla de conexión o del servidor. | Revise su conexión y recargue la página. |
 | *Aún no has generado ninguna recomendación. Sube una foto para obtener la primera.* | No tiene recomendaciones guardadas. | No es un error: genere la primera. |
 | Una recomendación recién generada no aparece. | No se pudo guardar o el historial no se actualizó. | Recargue la página. Si no aparece, informe a soporte. |
 | Un corte no muestra el ícono de ojo. | No tiene foto de referencia o la imagen no pudo cargarse. | Espere unos momentos o recargue la página. Puede consultar el corte con su barbero. |
@@ -2277,9 +2338,11 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 | **Fecha de nacimiento** | Fecha en formato día/mes/año. |
 | **Género** | **Femenino**, **Masculino** u **Otro**. |
 
-Debajo de sus datos se encuentran los botones **Cambiar Contraseña** y **Actualizar Datos**. Más abajo están las opciones **Cerrar Sesión** y **Eliminar Cuenta**.
+Debajo de sus datos se encuentran los botones **Cambiar Contraseña** y **Actualizar Datos**. Después aparece la tarjeta **Programa de lealtad** y, más abajo, las opciones **Cerrar Sesión** y **Eliminar Cuenta**.
 
-Esta pantalla no muestra el historial de citas ni el avance del programa de fidelidad.
+3. En la tarjeta **Programa de lealtad**, consulte cuántas citas completadas lleva, cuántas le faltan para obtener un servicio gratis y si tiene una recompensa disponible o ya agendada. El contenido de la tarjeta se explica en el apartado [4.6](#46-programa-de-fidelidad).
+
+Esta pantalla no muestra el historial de citas.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.5-A]** Pantalla *Mi perfil* completa, con datos ficticios.
 
@@ -2392,7 +2455,7 @@ Después puede registrarse de nuevo, incluso con el mismo correo (ver [3.2](#32-
 
 **Errores frecuentes y cómo resolverlos**
 
-Los errores del servidor pueden mostrarse en **inglés**.
+Al **actualizar los datos** y al **eliminar la cuenta**, algunos mensajes del servidor todavía se muestran en **inglés**; en las tablas se citan tal como aparecen en pantalla.
 
 *Al actualizar los datos.*
 
@@ -2407,7 +2470,7 @@ Los errores del servidor pueden mostrarse en **inglés**.
 | *Email is already registered* | El correo pertenece a otra cuenta. | Use otro correo. Si considera que le pertenece, contacte a soporte. |
 | *Phone is already registered* | El teléfono pertenece a otra cuenta. | Revise el número, use otro o contacte a soporte. |
 | Un texto técnico que contiene *"field"* y *"detail"*. | El servidor rechazó un dato. | El valor junto a *"field"* identifica el campo. Corríjalo; verifique, por ejemplo, que el nombre y apellido no sean solo espacios. |
-| *Network error — could not reach the API* | No hubo conexión con el servidor. | Revise su conexión. Recargue la página para comprobar sus datos antes de intentar de nuevo. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Recargue la página para comprobar sus datos antes de intentar de nuevo. |
 | *No se pudo actualizar el usuario* u otro mensaje del servidor. | No se pudo completar la actualización. | Intente más tarde. Si persiste, contacte a soporte. |
 
 *Al cambiar la contraseña.*
@@ -2425,7 +2488,7 @@ Los errores del servidor pueden mostrarse en **inglés**.
 |---|---|---|
 | El botón **Sí, eliminar cuenta** está deshabilitado. | El texto de confirmación no es exactamente **ELIMINAR**. | Escríbalo en mayúsculas y sin espacios. |
 | Un mensaje indica que no puede eliminar la cuenta porque tiene citas pendientes o en curso. | Tiene al menos una cita **Agendada**, **Reagendada** o **Iniciada**. | Revise **Mis Citas**. Cancele las citas pendientes a las que no asistirá o espere a que concluyan. Si no puede cancelar una porque faltan menos de 8 horas, comuníquese con la barbería. |
-| *Network error — could not reach the API* | No hubo respuesta del servidor. | Revise su conexión y recargue la página antes de intentar de nuevo; la solicitud pudo haberse procesado. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo respuesta del servidor. | Revise su conexión y recargue la página antes de intentar de nuevo; la solicitud pudo haberse procesado. |
 | *No se pudo eliminar la cuenta. Intenta de nuevo.* u otro mensaje del servidor. | No se pudo completar la eliminación. | Intente más tarde. Si persiste, contacte a soporte. |
 
 *En general.* Si aparece **Tu sesión expiró** o el sistema lo envía a la pantalla de inicio de sesión, ingrese de nuevo (ver [3.4](#34-expiración-de-la-sesión)) y revise en **Mi perfil** si el cambio se guardó.
@@ -2446,7 +2509,173 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 ### 5.7 Programa de fidelidad
 
-*(por desarrollar)*
+**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer cómo se acumula el avance, qué cubre la recompensa y en qué casos se conserva o se pierde, consulte el apartado [4.6](#46-programa-de-fidelidad).
+
+En las pantallas, esta función aparece con el nombre **Programa de lealtad**. Funciona de forma **automática**: cada cita completada de un cliente registrado cuenta para el avance y, al reunir **6**, la siguiente cita que se agende incluye **un servicio gratis**, el más barato de la cita.
+
+> **Importante:** no existe ninguna opción para **activar, canjear, asignar o quitar** la recompensa, ni para modificar el conteo de un cliente. Tampoco es posible guardarla para una cita posterior: se aplica a la primera cita que se agende cuando corresponde.
+
+**Antes de comenzar:**
+
+- El programa es solo para **clientes registrados**. Las citas de **visitantes** no cuentan ni reciben recompensa.
+- **Cliente:** inicie sesión con su cuenta (ver [3.3](#33-proceso-de-inicio-de-sesión)).
+- **Personal:** inicie sesión con su cuenta de recepción, gerencia o asistencia.
+
+---
+
+**A. Cliente: consultar su avance**
+
+1. En el menú de navegación, presione **Mi Perfil**. En teléfonos y tabletas, abra primero el menú ☰.
+2. Ubique la tarjeta **Programa de lealtad**, debajo de sus datos personales. Mientras se consulta su avance, la tarjeta muestra un indicador de carga.
+3. Revise el texto **«N de 6 citas completadas»** y las **estrellas**: cada estrella rellena corresponde a una cita completada, hasta un máximo de 6.
+4. Consulte la leyenda y los avisos para saber en qué situación se encuentra:
+
+   | Lo que muestra la tarjeta | Qué significa | Qué puede hacer |
+   |---|---|---|
+   | **Faltan N citas** o **Falta 1 cita** | Todavía no alcanza la meta. | Agendar y asistir a sus citas con normalidad. |
+   | **Meta alcanzada** o **+N citas extra acumuladas**, con la etiqueta **Recompensa disponible** | Su próxima cita incluirá un servicio gratis. | Presionar **Agendar cita** y seguir el procedimiento B. |
+   | La etiqueta **Cita de recompensa abierta** | Ya tiene una cita pendiente con el servicio gratis. Las demás citas que agende mientras tanto serán normales. | Presionar **Ver mis citas** y ubicarla en **Próximas citas**; se distingue por la estrella (ver procedimiento E). |
+
+5. Si desea consultar las reglas, presione **¿Cómo funciona el programa de lealtad?** Presiónelo de nuevo para ocultarlas.
+
+El avance se actualiza al entrar a la página y al volver a la ventana del navegador. Una cita cuenta hasta que aparece como **Completada**, lo que ocurre de forma automática al llegar su hora de término (ver [4.2.3](#423-estado-y-progreso-de-la-cita)); registrar la llegada, por sí solo, todavía no la suma.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.7-A]** Tarjeta *Programa de lealtad* con el avance incompleto y la leyenda *Faltan N citas*.
+>
+> 📷 **[Apoyo visual pendiente — Figura 5.7-B]** Tarjeta con la etiqueta *Recompensa disponible* y el botón *Agendar cita*.
+>
+> 📷 **[Apoyo visual pendiente — Figura 5.7-C]** Tarjeta con la etiqueta *Cita de recompensa abierta* y el botón *Ver mis citas*.
+
+---
+
+**B. Cliente: agendar su cita con recompensa**
+
+1. En la tarjeta **Programa de lealtad**, presione **Agendar cita**, o elija **Agendar Cita** en el menú de navegación.
+2. Elija la sucursal, los servicios, el día y el horario como en cualquier cita (ver [5.2.1](#521-agendar-una-cita-cliente)). Puede elegir cualquier sucursal y barbero.
+3. Antes de confirmar, revise el panel **Información de la cita**:
+   - el aviso **«Esta cita incluye un servicio gratis»**, con el nombre del servicio y el importe que se descuenta;
+   - el servicio gratuito con su precio tachado y la palabra **Gratis**, y
+   - el **Total a pagar**, junto al total original tachado.
+4. Presione **Agendar Cita**.
+5. En la ventana **Cita agendada**, compruebe que aparezcan la etiqueta **Incluye un servicio gratis**, el servicio gratuito y el total a pagar.
+6. Presione **Ver mis citas** para ir al listado, o **Agendar otra** para volver al formulario. La siguiente cita que agende en ese momento será normal.
+7. El día de la cita, asista y pague en la barbería el **total a pagar**. Si el servicio gratuito era el único de la cita, el total es de cero.
+
+> **Importante:** si no podrá asistir, **cancele la cita con 8 horas o más de anticipación** (ver [5.2.5](#525-cancelar-una-cita)): conservará la recompensa. Si no se presenta, **la perderá junto con todo su avance**.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.7-D]** Panel *Información de la cita* con el aviso del servicio gratuito y el total a pagar.
+
+---
+
+**C. Personal: consultar el avance de un cliente**
+
+El recepcionista y el gerente o asistente siguen el mismo procedimiento. El avance es del cliente y vale para **cualquier sucursal**.
+
+1. En el menú de navegación, presione **Clientes**. En teléfonos y tabletas, abra primero el menú ☰.
+2. En **Buscar cliente**, escriba el nombre, teléfono, correo o género. El listado muestra **10 clientes por página**.
+3. Verifique que sea la persona correcta; apóyese en el correo o el teléfono.
+4. Revise la columna **Servicios**:
+
+   | Lo que muestra la columna | Qué significa |
+   |---|---|
+   | Un conteo menor a la meta, por ejemplo **4/6**, con su barra de progreso | Al cliente le faltan citas completadas para obtener la recompensa. |
+   | La etiqueta **Próxima cita con servicio gratis** | La siguiente cita que se agende para el cliente incluirá la recompensa. |
+   | La etiqueta **Recompensa agendada** | El cliente ya tiene una cita pendiente con el servicio gratis. Las demás que se agenden mientras tanto serán normales. |
+
+   El conteo puede ser mayor que la meta (por ejemplo, **8/6**): las citas adicionales se conservan después de usar la recompensa. En clientes que ya alcanzaron la meta, las etiquetas pueden tardar un momento en aparecer.
+
+5. Para ver cambios recientes, **actualice la página**.
+
+Si necesita ubicar la cita con recompensa que el cliente tiene pendiente, presione **Citas** en el menú, busque por su nombre o correo y localice la que tiene una **estrella** (ver [5.2.3](#523-consultar-y-filtrar-citas)). El recepcionista solo ve las citas de su sucursal y el gerente o asistente, las de las sucursales a su cargo, por lo que la cita puede estar en una sucursal que no le corresponde.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.7-E]** Listado *Clientes* con la columna *Servicios* y ejemplos de avance incompleto, *Próxima cita con servicio gratis* y *Recompensa agendada* (con datos ficticios).
+
+---
+
+**D. Personal: agendar una cita con recompensa**
+
+Aplica tanto a una cita con fecha como a un servicio sin cita.
+
+1. Abra **Agendar Cita** y capture la cita como se describe en [5.2.2](#522-agendar-una-cita-personal) o, si el cliente está en la barbería sin haber agendado, en [5.2.7](#527-registrar-un-servicio-sin-cita).
+2. En la sección **Cliente**, elija **Cliente registrado** y seleccione a la persona correcta. Con la opción **Visitante** no se aplica ninguna recompensa.
+3. Antes de confirmar, compruebe en el panel **Información de la cita** el aviso **«Esta cita incluye un servicio gratis»** y el **Total a pagar**, e infórmeselos al cliente.
+4. Presione **Agendar Cita** o, en un servicio sin cita, **Registrar servicio**.
+5. En la ventana de confirmación (**Cita agendada** o **Servicio sin cita registrado**), verifique la etiqueta **Incluye un servicio gratis**, el servicio gratuito y el total a pagar.
+6. Al cobrar en la barbería, considere el **Total a pagar** que muestre el detalle de la cita en ese momento, ya que cambia si se modifican los servicios.
+
+> **Importante:** la recompensa se aplica a la **primera cita que se agende**, sin importar quién la capture ni para qué fecha sea. Antes de agendar, confirme los datos con el cliente. Si la cita quedó mal capturada, edítela (ver [5.2.4](#524-editar-o-reprogramar-una-cita)) o, si no es posible, cancélela y agende otra: al cancelar, el cliente conserva la recompensa.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.7-F]** Ventana de confirmación del personal con la etiqueta *Incluye un servicio gratis* y el total a pagar.
+
+---
+
+**E. Identificar y dar seguimiento a una cita con recompensa**
+
+*Aplica a todos los perfiles.*
+
+1. Abra el listado de citas: **Mis Citas** (cliente) o **Citas** (personal). La cita con recompensa tiene una **estrella** junto a sus servicios.
+2. Presione su fila para abrir el detalle. Verá la etiqueta **Incluye un servicio gratis**, el servicio gratuito marcado como **Gratis** y el **Total a pagar**.
+3. Según lo que necesite hacer:
+
+| Situación | Qué ocurre con la recompensa | Procedimiento |
+|---|---|---|
+| **Reprogramar** la cita o cambiar el barbero | Se mantiene en la misma cita. | [5.2.4](#524-editar-o-reprogramar-una-cita) |
+| **Cambiar los servicios** | Se mantiene; el servicio gratuito pasa a ser el más barato de la nueva selección. Revise el total a pagar antes de guardar. | [5.2.4](#524-editar-o-reprogramar-una-cita) |
+| **Cancelar** la cita | El cliente la conserva y se aplica a la siguiente cita que se agende. | [5.2.5](#525-cancelar-una-cita) |
+| **Asistir** a la cita | Se usa al quedar **Completada** y se restan 6 al conteo. | [5.2.6](#526-registrar-la-llegada-del-cliente-check-in) |
+| El cliente **no se presenta** | La cita pasa a **Ausencia**; se pierde la recompensa y el conteo vuelve a cero. | [5.2.8](#528-seguimiento-de-estados) |
+
+La recompensa **no se puede pasar a otra cita que ya esté agendada**. Si el cliente la cancela, las citas que ya tenía agendadas siguen siendo normales; la recompensa se aplicará a la siguiente que se agende.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.7-G]** Listado de citas con la estrella y detalle de la cita con la etiqueta *Incluye un servicio gratis*.
+
+---
+
+**Errores frecuentes y cómo resolverlos**
+
+*Al consultar el avance (cliente).*
+
+| Situación o mensaje | Causa probable | Qué hacer |
+|---|---|---|
+| *No se pudo cargar tu progreso de lealtad. Intenta de nuevo.* | No se pudo completar la consulta. | Presione **Reintentar**. Si persiste, intente más tarde. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión y presione **Reintentar**. |
+| El conteo no aumentó después de una cita. | La cita todavía no aparece como **Completada**, terminó como **Cancelada** o **Ausencia**, o se registró como cita de visitante o en otra cuenta. | Revise el estado de la cita en **Mis Citas** y vuelva a abrir **Mi Perfil**. Si la cita aparece como *Completada* en su cuenta y no tenía recompensa, repórtelo a soporte. |
+| El conteo disminuyó o volvió a cero. | Se completó una cita con recompensa (se restan 6) o no se presentó a una (el conteo vuelve a cero). | Revise sus **Citas pasadas** y consulte las reglas en [4.6](#46-programa-de-fidelidad). |
+| Tiene 6 o más citas y no aparece **Recompensa disponible**. | Ya tiene una cita con recompensa pendiente. | Presione **Ver mis citas** y revise **Próximas citas**. |
+
+*Al consultar el avance (personal).*
+
+| Situación o mensaje | Causa probable | Qué hacer |
+|---|---|---|
+| *No se pudieron cargar los clientes. Intenta de nuevo.* u otro mensaje al cargar el listado. | Falla de conexión o del servidor. | Revise su conexión y presione **Reintentar**. |
+| *No se encontraron clientes con esa búsqueda.* | Ningún cliente coincide con lo escrito. | Revise la ortografía o busque por correo. Si la persona no tiene cuenta, no participa en el programa. |
+| La columna **Servicios** muestra solo un número, sin la meta ni la barra. | El avance aún se está consultando o no se pudo obtener. | Espere un momento. Si no cambia, actualice la página. |
+
+*Al agendar.*
+
+| Situación o mensaje | Causa probable | Qué hacer |
+|---|---|---|
+| Esperaba la recompensa y el panel no muestra el servicio gratuito. | No se ha seleccionado un cliente registrado; el cliente no ha alcanzado la meta o ya tiene una cita con recompensa pendiente; o no se pudo consultar su avance. | **Antes de confirmar**, revise el avance (procedimiento A o C). Si indica una recompensa disponible, recargue la página y capture de nuevo la cita. |
+| *Tu estado de lealtad cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* (personal: *El estado de lealtad del cliente cambió…*) | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó registrada**, sin descuento. No la agende de nuevo; revise las citas pendientes para ubicar cuál tiene la recompensa. |
+
+Los demás mensajes al agendar se describen en [5.2.1](#521-agendar-una-cita-cliente), [5.2.2](#522-agendar-una-cita-personal) y [5.2.7](#527-registrar-un-servicio-sin-cita). Si aparece **Tu sesión expiró** o el sistema lo envía a la pantalla de inicio de sesión, ingrese de nuevo (ver [3.4](#34-expiración-de-la-sesión)).
+
+Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico). Si va a reportarlo, indique la fecha y hora de las citas afectadas y el avance que muestra la pantalla.
+
+**Recomendaciones de uso**
+
+*Para el cliente:*
+
+- **Agende siempre desde su cuenta** o pida al personal que la use al agendar: las citas de visitante no cuentan.
+- **Revise su avance antes de agendar** si tiene varias citas por programar: la recompensa se aplica a la primera que agende cuando corresponde, no a la de fecha más próxima.
+- Si quiere que la recompensa cubra un servicio de mayor precio, recuerde que se descuenta **el más barato de la cita**; si agenda un solo servicio, ese será el gratuito.
+- Si no va a asistir a una cita con recompensa, **cancélela a tiempo**.
+
+*Para el personal:*
+
+- **Busque la cuenta del cliente antes de registrarlo como visitante**, para que no pierda el avance de esa cita.
+- Antes de **Marcar inasistencia** en una cita con recompensa, confirme que el cliente no se presentará: la acción no se puede deshacer.
+- Si cambia los servicios de una cita con recompensa, **informe al cliente el nuevo total a pagar**.
 
 ---
 
