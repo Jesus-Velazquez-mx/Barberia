@@ -497,8 +497,13 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
     setSelectedSlot(null);
     setConfirmedSlot(null);
     setIsModalOpen(false);
-    chosenBarberIdRef.current = null;
     setSlotNotice(null);
+  };
+
+  /* Cambiar de sucursal o cancelar sí olvida el barbero elegido en el walk-in (cambiar servicios no). */
+  const resetSelectionAndBarber = () => {
+    resetSelection();
+    chosenBarberIdRef.current = null;
   };
 
   /* Walk-in: el personal elige un horario; se recuerda el barbero para conservarlo en los recálculos. */
@@ -522,7 +527,7 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
     reset({ clientSearch: '', guestClientName: '', shopId: '', services: [{ serviceId: '' }] });
     setClientMode(null);
     setSelectedClient(null);
-    resetSelection();
+    resetSelectionAndBarber();
     setView({ year: todayYear, month: todayMonth - 1 });
   };
 
@@ -665,7 +670,7 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
             id="booking-shop"
             label="Sucursal"
             options={SHOP_OPTIONS}
-            registerProps={register('shopId', { onChange: resetSelection })}
+            registerProps={register('shopId', { onChange: resetSelectionAndBarber })}
           />
 
           <div className="flex flex-col gap-3">
