@@ -14,8 +14,7 @@ interface MarkNoShowModalProps {
 export function MarkNoShowModal({ appointment, onConfirm, onBack, onClose }: MarkNoShowModalProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
-  const isAlreadyTerminal =
-    appointment.status !== 'scheduled' && appointment.status !== 'rescheduled';
+  const isAlreadyTerminal = appointment.status !== 'scheduled' && appointment.status !== 'rescheduled';
 
   const handleConfirm = async () => {
     if (isSaving) return;
@@ -42,8 +41,8 @@ export function MarkNoShowModal({ appointment, onConfirm, onBack, onClose }: Mar
         <div>
           <h2 className="m-0 text-xl font-semibold text-(--text-h)">Confirmar inasistencia</h2>
           <p className="mt-2 text-sm text-(--text)">
-            ¿Confirmas que el cliente no se presentó? La cita quedará cerrada y no se podrá registrar su check-in.
-            Esta acción no se puede deshacer.
+            ¿Confirmas que el cliente no se presentó? La cita quedará cerrada y no se podrá registrar su check-in. Esta
+            acción no se puede deshacer.
           </p>
         </div>
         <button
@@ -78,7 +77,8 @@ export function MarkNoShowModal({ appointment, onConfirm, onBack, onClose }: Mar
 
       {appointment.isRewardRedemption && appointment.isRegisteredClient && (
         <p className="mt-4 rounded-lg border border-(--accent)/40 bg-(--accent)/10 px-3 py-2 text-sm text-(--text-h)">
-          Al confirmar, el cliente perderá la recompensa y su contador de lealtad se reiniciará.
+          Al confirmar, el cliente perderá el servicio gratis y todo el progreso acumulado: su contador de lealtad
+          volverá a 0.
         </p>
       )}
 
