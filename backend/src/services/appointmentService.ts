@@ -318,6 +318,13 @@ export const updateAppointment = async (
     const startChanged = scheduledStart.getTime() !== appointment.scheduled_start.getTime();
     const notes = data.notes !== undefined ? data.notes : appointment.notes;
 
+    if (appointment.is_walk_in && (data.scheduledStart !== undefined || startChanged)) {
+        throw new ApiError(
+            ApiErrorCode.INVALID_INPUT,
+            'Date and time of walk-in appointments cannot be modified'
+        );
+    }
+    
     const barber = await getBarberById(barberId);
     if (!barber || barber.deleted_at !== null) {
         throw new ApiError(ApiErrorCode.NOT_FOUND, 'Barber not found');

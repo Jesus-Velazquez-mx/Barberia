@@ -246,6 +246,7 @@ export function EditAppointmentModal({
   onClose
 }: EditAppointmentModalProps) {
   const isStaff = role !== 'client';
+  const isWalkIn = appointment.isWalkIn;
 
   const originalStartIso = useMemo(() => new Date(appointment.scheduledStart).toISOString(), [appointment]);
   const originalDate = useMemo(() => dateKey(originalStartIso), [originalStartIso]);
@@ -324,6 +325,11 @@ export function EditAppointmentModal({
   const serviceKey = [...serviceIds].sort().join(',');
 
   useEffect(() => {
+    // En un servicio sin cita (walk-in) la fecha y la hora son fijas; no se cargan otros horarios.
+    if (isWalkIn) {
+      setSlots([]);
+      return;
+    }
     // Se usa serviceKey (y no serviceIds) para no volver a consultar solo porque cambió el orden.
     const ids = serviceKey ? serviceKey.split(',') : [];
     if (lockReason || ids.length === 0 || !date) {
@@ -349,16 +355,17 @@ export function EditAppointmentModal({
     return () => {
       cancelled = true;
     };
-  }, [date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots]);
+  }, [isWalkIn, date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots]);
 
   const slotOptions = useMemo(() => {
+    if (isWalkIn) return [originalStartIso];
     const fromApi = slots.find((s) => s.barberId === barberId)?.startTimes ?? [];
     // Mismo día y barbero: el inicio actual siempre se puede conservar, aunque ya no caiga en la rejilla
     // (el backend no lo exige cuando solo cambian los servicios).
     const keepsOriginal = date === originalDate && barberId === appointment.barberId;
     if (keepsOriginal && !fromApi.includes(originalStartIso)) return [...fromApi, originalStartIso].sort();
     return fromApi;
-  }, [slots, barberId, date, originalDate, originalStartIso, appointment.barberId]);
+  }, [isWalkIn, slots, barberId, date, originalDate, originalStartIso, appointment.barberId]);
 
   // Si el inicio elegido ya no está disponible (cambió fecha, barbero o servicios), no hay selección.
   const effectiveStart = slotOptions.includes(startIso) ? startIso : '';
@@ -366,7 +373,7 @@ export function EditAppointmentModal({
 
   /* ---------- Cambios detectados ---------- */
 
-  const startChanged = effectiveStart !== '' && effectiveStart !== originalStartIso;
+  const startChanged = !isWalkIn && effectiveStart !== '' && effectiveStart !== originalStartIso;
   const barberChanged = barberId !== appointment.barberId;
   const servicesChanged =
     serviceIds.length !== originalServiceIds.length || serviceIds.some((id) => !originalServiceIds.includes(id));
@@ -398,7 +405,7 @@ export function EditAppointmentModal({
 
     const payload: UpdatePayload = {};
     if (barberChanged) payload.barberId = barberId;
-    if (startChanged) payload.scheduledStart = effectiveStart;
+    if (!isWalkIn && startChanged) payload.scheduledStart = effectiveStart;
     if (servicesChanged) payload.serviceIds = serviceIds;
     if (notesChanged) payload.notes = notes.trim() || null;
 
@@ -458,32 +465,41 @@ export function EditAppointmentModal({
           )}
 
           <div className="grid grid-cols-2 gap-3">
-            {/* El <input type="date"> nativo muestra la fecha según el idioma del navegador (mm/dd/aaaa en en-US)
-                y no se puede forzar. Se muestra el texto en dd/mm/aaaa (igual que DateField) y el input nativo,
-                transparente, queda encima solo para abrir el calendario. */}
-            <Tile as="label" label="Fecha" editable className="relative col-span-2">
-              <span className="flex items-center justify-between gap-2">
+            {isWalkIn ? (
+              <Tile label="Fecha" locked className="col-span-2">
                 <span>{isoToDisplayDate(date)}</span>
-                <Calendar size={16} aria-hidden="true" className="shrink-0 text-(--accent)" />
-              </span>
-              <input
-                type="date"
-                value={date}
-                min={minDate}
-                max={maxDate}
-                aria-label="Fecha"
-                onChange={(e) => e.target.value && setDate(e.target.value)}
-                onClick={(e) => {
-                  try {
-                    e.currentTarget.showPicker();
-                  } catch {
-                    // Navegadores sin showPicker: el input sigue siendo editable con el teclado.
-                  }
-                }}
-                className="absolute inset-0 h-full w-full cursor-pointer opacity-0 [color-scheme:dark]"
-              />
-              <span className="mt-0.5 block text-xs font-normal text-(--text)">Hasta el {dayLabel(maxDate)}</span>
-            </Tile>
+                <span className="mt-0.5 block text-xs font-normal text-(--text)">
+                  Servicio sin cita (fecha y hora fijas)
+                </span>
+              </Tile>
+            ) : (
+              /* El <input type="date"> nativo muestra la fecha según el idioma del navegador (mm/dd/aaaa en en-US)
+                  y no se puede forzar. Se muestra el texto en dd/mm/aaaa (igual que DateField) y el input nativo,
+                  transparente, queda encima solo para abrir el calendario. */
+              <Tile as="label" label="Fecha" editable className="relative col-span-2">
+                <span className="flex items-center justify-between gap-2">
+                  <span>{isoToDisplayDate(date)}</span>
+                  <Calendar size={16} aria-hidden="true" className="shrink-0 text-(--accent)" />
+                </span>
+                <input
+                  type="date"
+                  value={date}
+                  min={minDate}
+                  max={maxDate}
+                  aria-label="Fecha"
+                  onChange={(e) => e.target.value && setDate(e.target.value)}
+                  onClick={(e) => {
+                    try {
+                      e.currentTarget.showPicker();
+                    } catch {
+                      // Navegadores sin showPicker: el input sigue siendo editable con el teclado.
+                    }
+                  }}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0 [color-scheme:dark]"
+                />
+                <span className="mt-0.5 block text-xs font-normal text-(--text)">Hasta el {dayLabel(maxDate)}</span>
+              </Tile>
+            )}
 
             <Tile label="Barbero" editable className="relative">
               <BarberSelect value={barberId} options={barbers} onChange={setBarberId} />
@@ -494,7 +510,10 @@ export function EditAppointmentModal({
             </Tile>
           </div>
 
-          <Tile label={`Horarios disponibles ${totalMinutes > 0 ? `· ${totalMinutes} min` : ''}`}>
+          <Tile
+            label={`Horarios disponibles ${totalMinutes > 0 ? `· ${totalMinutes} min` : ''}`}
+            locked={isWalkIn}
+          >
             <div className="flex w-full justify-between">
               {/* Resumen siempre visible, aunque la lista esté plegada. */}
               <span className="mt-1 block text-sm text-white">
@@ -506,22 +525,24 @@ export function EditAppointmentModal({
                       ? 'No hay horarios disponibles ese día.'
                       : 'Elige un horario'}
               </span>
-              <button
-                type="button"
-                onClick={() => setIsSlotsOpen((open) => !open)}
-                aria-expanded={isSlotsOpen}
-                aria-controls="available-slots"
-                className="flex w-fit cursor-pointer items-center justify-between border-0 bg-transparent p-0!"
-              >
-                <ChevronDown
-                  size={18}
-                  aria-hidden="true"
-                  className={`shrink-0 text-(--accent) transition-transform ${isSlotsOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
+              {!isWalkIn && (
+                <button
+                  type="button"
+                  onClick={() => setIsSlotsOpen((open) => !open)}
+                  aria-expanded={isSlotsOpen}
+                  aria-controls="available-slots"
+                  className="flex w-fit cursor-pointer items-center justify-between border-0 bg-transparent p-0!"
+                >
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className={`shrink-0 text-(--accent) transition-transform ${isSlotsOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+              )}
             </div>
 
-            {isSlotsOpen && (
+            {!isWalkIn && isSlotsOpen && (
               <div id="available-slots" className="mt-3">
                 {loadingSlots && <span className="text-sm text-(--text)">Cargando horarios…</span>}
                 {slotsError && (
