@@ -112,30 +112,33 @@ export function StaffAppointmentsContainer() {
     // nextQueryKey representa el contenido de nextQuery (el objeto cambia en cada render).
   }, [nextQueryKey]);
 
-  const loadAppointments = useCallback(async ({ silent = false }: { silent?: boolean } = {}) => {
-    if (!token) return;
+  const loadAppointments = useCallback(
+    async ({ silent = false }: { silent?: boolean } = {}) => {
+      if (!token) return;
 
-    const requestId = ++latestRequest.current;
-    if (!silent) {
-      setIsLoading(true);
-      setLoadError('');
-      setCheckInError('');
-    }
+      const requestId = ++latestRequest.current;
+      if (!silent) {
+        setIsLoading(true);
+        setLoadError('');
+        setCheckInError('');
+      }
 
-    try {
-      const data = await getAppointments(token, role, query);
-      if (requestId !== latestRequest.current) return;
+      try {
+        const data = await getAppointments(token, role, query);
+        if (requestId !== latestRequest.current) return;
 
-      setAppointments(data);
-      setShopCatalog((current) => mergeCatalog(current, collectShopLabels(data)));
-      setServiceCatalog((current) => mergeCatalog(current, collectServiceLabels(data)));
-    } catch (error) {
-      if (requestId !== latestRequest.current) return;
+        setAppointments(data);
+        setShopCatalog((current) => mergeCatalog(current, collectShopLabels(data)));
+        setServiceCatalog((current) => mergeCatalog(current, collectServiceLabels(data)));
+      } catch (error) {
+        if (requestId !== latestRequest.current) return;
         if (!silent) setLoadError(getApiErrorMessage(error, 'No se pudieron cargar las citas. Intenta de nuevo.'));
-    } finally {
-      if (requestId === latestRequest.current) setIsLoading(false);
-    }
-  }, [token, role, query]);
+      } finally {
+        if (requestId === latestRequest.current) setIsLoading(false);
+      }
+    },
+    [token, role, query]
+  );
 
   /* Los jobs del backend (ausencia, completada, check-in de walk-ins) y otras personas cambian estados
     sin avisar: la lista se vuelve a consultar cada minuto mientras la pestaña está visible. */
@@ -160,7 +163,7 @@ export function StaffAppointmentsContainer() {
       current ? (appointments.find((a) => a.id === current.id) ?? current) : current
     );
   }, [appointments]);
-    
+
   useEffect(() => {
     if (!selectedAppointment || role !== 'receptionist') return;
 
@@ -168,10 +171,7 @@ export function StaffAppointmentsContainer() {
     const remaining = noShowAt - currentTime;
     if (remaining <= 0) return;
 
-    const timer = window.setTimeout(
-      () => setCurrentTime(Date.now()),
-      Math.min(remaining, 2_147_000_000)
-    );
+    const timer = window.setTimeout(() => setCurrentTime(Date.now()), Math.min(remaining, 2_147_000_000));
     return () => window.clearTimeout(timer);
   }, [currentTime, role, selectedAppointment?.id, selectedAppointment?.scheduledStart]);
 
@@ -398,10 +398,10 @@ export function StaffAppointmentsContainer() {
         onMarkNoShow={
           selectedAppointment && role === 'receptionist'
             ? () => {
-              setModalCheckInError('');
-              setNoShowAppointment(selectedAppointment);
-              setSelectedAppointment(null);
-            }
+                setModalCheckInError('');
+                setNoShowAppointment(selectedAppointment);
+                setSelectedAppointment(null);
+              }
             : undefined
         }
         canMarkNoShow={
@@ -420,20 +420,20 @@ export function StaffAppointmentsContainer() {
         onEdit={
           selectedAppointment && canModify(selectedAppointment)
             ? () => {
-              // Se cierra el detalle antes de abrir la edición para no apilar dos modales.
-              setModalCheckInError('');
-              setEditingAppointment(selectedAppointment);
-              setSelectedAppointment(null);
-            }
+                // Se cierra el detalle antes de abrir la edición para no apilar dos modales.
+                setModalCheckInError('');
+                setEditingAppointment(selectedAppointment);
+                setSelectedAppointment(null);
+              }
             : undefined
         }
         onCancel={
           selectedAppointment && canModify(selectedAppointment)
             ? () => {
-              setModalCheckInError('');
-              setCancelingAppointment(selectedAppointment);
-              setSelectedAppointment(null);
-            }
+                setModalCheckInError('');
+                setCancelingAppointment(selectedAppointment);
+                setSelectedAppointment(null);
+              }
             : undefined
         }
       />
