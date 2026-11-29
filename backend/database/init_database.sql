@@ -183,7 +183,7 @@ CREATE TRIGGER trg_barbers_updated_at BEFORE UPDATE ON barbers
 CREATE TABLE clients (
     user_id                    uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     facial_structure_type      facial_structure_type,
-    completed_services_count   integer NOT NULL DEFAULT 0 CHECK (completed_services_count >= 0), -- paid services toward the next free reward; completing a reward subtracts 6 (surplus kept), a reward no-show resets to 0
+    completed_services_count   integer NOT NULL DEFAULT 0 CHECK (completed_services_count >= 0), -- completed appointments toward the next free reward; completing a reward subtracts 6 (surplus kept), a reward no-show resets to 0
     client_telegram_id          VARCHAR(64) NULL
 );
 
@@ -407,8 +407,8 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER trg_appointments_set_client_email BEFORE INSERT ON appointments
     FOR EACH ROW EXECUTE FUNCTION set_appointment_client_email();
 
--- Loyalty: every completed, non-reward appointment counts as one paid service
--- toward the client's next free service; completing a reward-redemption
+-- Loyalty: every completed, non-reward appointment counts as one completed
+-- appointment toward the client's next free service; completing a reward-redemption
 -- appointment subtracts the threshold (6) and keeps any surplus, e.g. 8 -> 2
 -- (see clients.completed_services_count); GREATEST is a safety net for the CHECK (>= 0).
 -- The 6 is the same literal as the backend's LOYALTY_REWARD_THRESHOLD (#285) and the one in

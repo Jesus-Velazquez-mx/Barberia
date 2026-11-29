@@ -19,7 +19,7 @@ The web app serves every role — clients, receptionists, and managers/assistant
 
 Self-service sign-up always creates a **client** account (decided) — receptionist and manager accounts are provisioned by staff, not through public registration. Barbers have no account at all (see above).
 
-Deleting a user is immediate and permanent (decided) — there is no deactivation or "soft delete" state. Deleting a client keeps their past appointments as history, but detaches them from the account; the appointments remain identifiable as having belonged to a registered client (see §3.1).
+What deleting a user does depends on the role. Deleting a **client** is immediate and permanent: their past appointments are kept as history, but detached from the account, and remain identifiable as having belonged to a registered client (see §3.1). **Staff** (barbers, receptionists and managers) are deactivated instead ("soft delete"): their records are kept, and receptionists and managers can no longer use the system with that account. Adding a barber or receptionist again with the email of a deactivated one reactivates that record.
 
 ## 3. Core Features
 
@@ -79,7 +79,7 @@ Clients submit a photo and/or facial-structure attributes, stated preferences, a
 
 Clients accumulate credit toward free services: every 6 completed appointments earns a free service on the next appointment they book (the 7th). Each client has a running count of completed appointments since their last free service. The count is flat (decided): each completed appointment adds exactly 1, regardless of which services it included or what they cost. Rewards never expire, and no other promotions exist or are planned, so there is nothing to combine a reward with.
 
-**Implementation status**: the rules below are applied by the system: the reward is added automatically when an appointment is booked, and the system works out which service is free and how much is left to pay. In the web app, clients see their progress on their profile page, and the booking summary announces the reward before the appointment is confirmed. Appointments with a reward are marked as including a free service. Their detail views (client and staff) show which service is free, keeping its real price visible, and wherever a total is shown it is the amount due, with the full total crossed out. Editing the services of one shows the new free service and amount due before saving. The Android app has no booking or loyalty screens.
+**Implementation status**: the rules below are applied by the system: the reward is added automatically when an appointment is booked, and the system works out which service is free and how much is left to pay. In the web app, clients see their progress on their profile page, and the booking summary announces the reward before the appointment is confirmed. Appointments with a reward are marked as including a free service. Their detail views (client and staff) show which service is free, keeping its real price visible, and wherever a total is shown it is the amount due, with the full total crossed out. Editing the services of one shows the new free service and amount due before saving. In the client list, managers and receptionists see each client's progress toward the next reward (for example, 4/6), and which clients will get a free service on their next booking or already have a reward appointment booked. The Android app has no booking or loyalty screens.
 
 **Receiving a reward** (all decided):
 - The reward is applied **automatically**. Nobody requests, chooses or confirms it, and it can't be declined. When a registered client whose count has reached 6 books an appointment, that appointment is created as a reward appointment, whether the client books it themselves or a receptionist or manager books it for them.
@@ -117,7 +117,7 @@ Managers need visibility into business performance — for example revenue, most
 
 Each shop maintains its own inventory of the supplies used to deliver services (scissors, shampoo, conditioner, etc.) — these are never sold to clients and aren't part of any customer-facing catalog. Managers/assistants track stock levels per shop. Unlike the services menu, which is shared and identical across all shops, supplies inventory is independent per location. Each supply can have a reorder threshold; once stock drops to or below that threshold it's automatically flagged for reorder, and the flag clears automatically once it's restocked above the threshold.
 
-Every stock entry (e.g. a purchase) and exit (e.g. usage, damaged items) is also recorded as a movement in a permanent history log, with the quantity, an optional unit cost and reason, and who performed it. Every movement is made by a staff user — the system never records movements on its own. The log keeps the person's name and role as they were at the time of the movement, so it's still clear who did what after that person's account has been deleted (with the limitation that former employees with the same name can't be told apart).
+Every stock entry (e.g. a purchase) and exit (e.g. usage, damaged items) is also meant to be recorded as a movement in a permanent history log, with the quantity, an optional unit cost and reason, and who performed it. Every movement is made by a staff user — the system never records movements on its own. Each movement points to the staff member's account, which is kept when they are deleted (see §2), so it stays clear who did what. Stock levels and movements are not implemented yet: only supplies and supply categories can be managed today.
 
 ## 4. Example User Journeys
 
@@ -131,13 +131,14 @@ Every stock entry (e.g. a purchase) and exit (e.g. usage, damaged items) is also
 These decisions materially affect the product and need to be settled up front.
 
 **Business scope**
-- Is this for a single barbershop location, or should the platform support multiple locations/franchises from day one (multi-tenancy)?
+- The platform supports multiple barbershop locations, starting with 2 (decided).
 
 **Shops & staffing**
 - Each shop has exactly one manager, assigned at shop creation, and a manager may oversee multiple shops (decided).
 - A manager can't be deleted while still managing any shop — their shops must first be reassigned to another manager (decided).
-- Users are deleted immediately rather than deactivated (decided). Deleting a client keeps their appointments as history.
-- A barber can't be deleted while they have pending appointments — a manager or receptionist must first cancel, re-assign, and/or reschedule all of them, and only then can the barber be deleted (decided, not yet implemented).
+- Clients are deleted permanently, and their appointments are kept as history. Staff are deactivated instead (see §2).
+- A barber can't be deleted while they have pending appointments — a manager or receptionist must first cancel, re-assign, and/or reschedule all of them, and only then can the barber be deleted (decided, implemented).
+- A manager can move a barber or receptionist to another shop or shift, as long as the manager manages both shops (implemented). A barber with pending appointments can't be moved.
 
 **Fidelity/loyalty program**
 - The rule is visit-based: every 6 completed appointments earns a free service on the next appointment booked, tracked as a running count from which 6 are subtracted when the reward appointment is completed (decided).
@@ -145,6 +146,7 @@ These decisions materially affect the product and need to be settled up front.
 - Rewards do not expire (decided). They are global — usable at any shop (decided), not tied to a specific barber.
 - No other promotions are considered for the business, so reward/promotion combination rules are not needed (decided).
 - No redemption ledger is part of the scope (decided). Redemptions are identified only by the `is_reward_redemption` flag on the appointment.
+- Still open: today a receptionist or manager can change a client's count by hand through the API (the web app doesn't offer it), which can grant a reward without completed appointments. Decide whether this manual adjustment should exist.
 - The reward is applied automatically when a qualifying registered client books an appointment; there is no option to choose and no way to decline it (decided).
 - The reward covers the cheapest service of the appointment, and the appointment keeps the real catalog prices as a record (decided). A single-service appointment is therefore fully free.
 - A client can have only one open reward appointment at a time (decided). Whether an appointment is a reward appointment is decided when it is created, never changed afterwards, and not applied retroactively to appointments booked earlier. Editing the services of a reward appointment recalculates which service is free (decided).
