@@ -45,6 +45,7 @@ import { paginate } from '../utils/listUtils';
 const INVALID_DATE_MESSAGE = 'Fecha no válida (dd/mm/aaaa).';
 const RANGE_MESSAGE = 'No puede ser anterior a la fecha inicial.';
 const RANGE_TOO_LONG_MESSAGE = 'El rango de fechas no puede exceder 1 año.';
+const APPOINTMENTS_REFRESH_MS = 60_000;
 
 /* Vista de citas para manager y recepcionista (misma pantalla para ambos roles). */
 export function StaffAppointmentsContainer() {
@@ -111,14 +112,15 @@ export function StaffAppointmentsContainer() {
     // nextQueryKey representa el contenido de nextQuery (el objeto cambia en cada render).
   }, [nextQueryKey]);
 
-  const loadAppointments = useCallback(async () => {
+  const loadAppointments = useCallback(async ({ silent = false }: { silent?: boolean } = {}) => {
     if (!token) return;
 
     const requestId = ++latestRequest.current;
-    setIsLoading(true);
-    setLoadError('');
-    // Un error de check-in previo deja de ser relevante cuando la lista se vuelve a consultar.
-    setCheckInError('');
+    if (!silent) {
+      setIsLoading(true);
+      setLoadError('');
+      setCheckInError('');
+    }
 
     try {
       const data = await getAppointments(token, role, query);
@@ -129,16 +131,36 @@ export function StaffAppointmentsContainer() {
       setServiceCatalog((current) => mergeCatalog(current, collectServiceLabels(data)));
     } catch (error) {
       if (requestId !== latestRequest.current) return;
-      setLoadError(getApiErrorMessage(error, 'No se pudieron cargar las citas. Intenta de nuevo.'));
+        if (!silent) setLoadError(getApiErrorMessage(error, 'No se pudieron cargar las citas. Intenta de nuevo.'));
     } finally {
       if (requestId === latestRequest.current) setIsLoading(false);
     }
   }, [token, role, query]);
 
+  /* Los jobs del backend (ausencia, completada, check-in de walk-ins) y otras personas cambian estados
+    sin avisar: la lista se vuelve a consultar cada minuto mientras la pestaña está visible. */
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === 'visible') void loadAppointments({ silent: true });
+    };
+    const interval = setInterval(refresh, APPOINTMENTS_REFRESH_MS);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [loadAppointments]);
+
   useEffect(() => {
     void loadAppointments();
   }, [loadAppointments]);
 
+  useEffect(() => {
+    setSelectedAppointment((current) =>
+      current ? (appointments.find((a) => a.id === current.id) ?? current) : current
+    );
+  }, [appointments]);
+    
   useEffect(() => {
     if (!selectedAppointment || role !== 'receptionist') return;
 
@@ -207,6 +229,8 @@ export function StaffAppointmentsContainer() {
       await loadAppointments();
     } catch (error) {
       const message = getCheckInErrorMessage(error);
+      // se vuelve a consultar para que la fila y el detalle muestren el estado real.
+      await loadAppointments({ silent: true });
       if (source === 'modal') {
         setModalCheckInError(message);
       } else {
