@@ -120,7 +120,7 @@ La plataforma web atiende a todos los perfiles de usuario; cada uno ve únicamen
 |---|---|
 | **Cliente** | Reservar, consultar, editar y cancelar sus propias citas; obtener recomendaciones de cortes; consultar su avance en el programa de lealtad; administrar su perfil. |
 | **Recepcionista** | Gestionar las citas **de su sucursal** (agendar, editar, cancelar, registrar la llegada del cliente); administrar clientes, insumos y categorías de insumos (crear, consultar, actualizar y eliminar); consultar servicios y categorías de servicios (sin modificarlos). Las sucursales y los turnos solo los ve de forma informativa en los registros de citas. |
-| **Gerente / Asistente** | Gestionar las citas de **todas las sucursales a su cargo**; administrar el catálogo de servicios, sucursales, turnos, personal (barberos y recepcionistas) e inventario de insumos; generar reportes de desempeño de los barberos de sus sucursales. Cada sucursal tiene un único gerente, pero un gerente puede supervisar varias sucursales. |
+| **Gerente / Asistente** | Gestionar las citas de **todas las sucursales a su cargo**; administrar el catálogo de servicios, sucursales, turnos, personal (barberos y recepcionistas), inventario de insumos y estilos de corte; generar reportes de desempeño de los barberos de sus sucursales. Cada sucursal tiene un único gerente, pero un gerente puede supervisar varias sucursales. |
 
 > **Los barberos no son usuarios del sistema.** No tienen cuenta ni acceso: su agenda la administra el gerente de su sucursal y sus citas las gestionan recepcionistas y gerentes.
 
@@ -350,9 +350,9 @@ Además de las funcionalidades anteriores, el personal administra la informació
 | Clientes | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [6.7](#67-clientes) |
 | Categorías de insumos | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [6.8](#68-categorías-de-insumos) |
 | Insumos | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [6.9](#69-insumos) |
-| Estilos y cortes | — | — | — | [6.10](#610-estilos-y-cortes) |
+| Estilos y cortes | — | — | ✔ Administra | [6.10](#610-estilos-y-cortes) |
 
-> **Nota:** el catálogo de *Estilos y cortes* no tiene una pantalla de administración para ningún perfil; su información alimenta las recomendaciones de corte (apartado 4.5).
+> **Nota:** el catálogo de *Estilos y cortes* lo administra únicamente el gerente o asistente, desde **Gestión › Estilos de corte**; su información alimenta las recomendaciones de corte (apartado 4.5).
 
 **Alcance de cada perfil en las citas**
 
@@ -2987,13 +2987,365 @@ Plantilla de cada catálogo (6.2 a 6.10):
 
 ### 6.1 Conceptos generales
 
-*(por desarrollar: patrón común de las pantallas de catálogo, permisos por perfil, orden recomendado de configuración inicial —sucursales, turnos, categorías y servicios, barberos, insumos— y reglas de eliminación.)*
+**Disponible para:** Gerente/Asistente · Recepcionista (según el catálogo). El cliente no tiene acceso a los catálogos.
+
+Un **catálogo** es una lista de información base que la barbería registra y mantiene para que el sistema funcione: las sucursales, el personal, los servicios que se ofrecen o los insumos, por ejemplo. En cada catálogo se pueden realizar las cuatro operaciones básicas, según los permisos de cada perfil: **crear** (dar de alta), **consultar**, **actualizar** (editar) y **eliminar** o dar de baja. A estas operaciones también se les conoce como **CRUD**.
+
+Este apartado explica las reglas e instrucciones **comunes a todos los catálogos**. Los apartados 6.2 a 6.10 describen los campos, procedimientos y casos particulares de cada uno.
+
+**Catálogos, ubicación y permisos**
+
+| Catálogo (apartado) | Gerente / Asistente: ruta en el menú | Recepcionista: ruta en el menú |
+|---|---|---|
+| Sucursales ([6.2](#62-sucursales)) | **Gestión › Sucursales**. Administra. | Sin pantalla; solo ve el dato en las citas. |
+| Turnos ([6.3](#63-turnos)) | **Gestión › Turnos**. Administra. | Sin pantalla; solo ve el dato en las citas. |
+| Categorías de servicios ([6.4](#64-categorías-de-servicios)) | **Gestión › Categorías de servicios**. Administra. | **Servicios › Categorías de servicios**. Solo consulta. |
+| Servicios ([6.5](#65-servicios)) | **Gestión › Servicios ofrecidos**. Administra. | **Servicios › Servicios ofrecidos**. Solo consulta. |
+| Barberos ([6.6](#66-barberos)) | **Personal**, pantalla que también administra a los recepcionistas. Administra. | Sin acceso. |
+| Clientes ([6.7](#67-clientes)) | **Clientes**. Administra. | **Clientes**. Administra. |
+| Categorías de insumos ([6.8](#68-categorías-de-insumos)) | **Inventario › Categorías de suministros**. Administra. | **Inventario › Categorías de suministros**. Administra. |
+| Insumos ([6.9](#69-insumos)) | **Inventario › Suministros**. Administra. | **Inventario › Suministros**. Administra. |
+| Estilos y cortes ([6.10](#610-estilos-y-cortes)) | **Gestión › Estilos de corte**. Administra. | Sin acceso. |
+
+En esta tabla, *Administra* significa que el perfil puede crear, consultar, editar y eliminar o dar de baja registros.
+
+> **Nota:** en las pantallas de la plataforma, los *insumos* aparecen con el nombre de **suministros**. Ambos términos se refieren a lo mismo.
+
+> 📷 **[Apoyo visual pendiente — Figura 6.1-A]** Menú *Gestión* del gerente con sus cinco accesos: *Sucursales*, *Turnos*, *Servicios ofrecidos*, *Categorías de servicios* y *Estilos de corte*.
+>
+> 📷 **[Apoyo visual pendiente — Figura 6.1-B]** Menús *Inventario* y *Servicios* del recepcionista.
+
+**A quién afectan los cambios**
+
+Antes de modificar un catálogo, tenga presente si la información es **compartida** por toda la barbería o pertenece a una **sucursal**.
+
+| Catálogo | Alcance |
+|---|---|
+| Categorías de servicios, servicios, turnos, categorías de insumos y estilos de corte | **Compartidos por todas las sucursales.** Un cambio afecta a toda la barbería, aunque lo realice una persona que solo atiende una sucursal. |
+| Clientes | **Compartido.** El personal consulta y administra a todos los clientes registrados, sin importar en qué sucursal se atiendan. |
+| Sucursales | El gerente o asistente ve y administra **las sucursales a su cargo**. Una sucursal nueva queda asignada a quien la registra. |
+| Personal (barberos y recepcionistas) | El gerente o asistente administra al personal de **las sucursales a su cargo**. |
+| Insumos | **Por sucursal.** El recepcionista administra los de su sucursal; el gerente o asistente, los de las sucursales a su cargo. |
+
+> **Importante:** en *Suministros*, las listas **Sucursal** del filtro y del formulario pueden mostrar sucursales que no le corresponden. Aunque aparezcan, el sistema no permite guardar insumos en ellas.
+
+**Orden recomendado de configuración inicial**
+
+Algunos registros dependen de otros: por ejemplo, no puede registrar un servicio si todavía no existe su categoría. Al poner en marcha el sistema o abrir una sucursal, siga este orden. Los catálogos compartidos que ya tengan registros no necesitan capturarse de nuevo.
+
+| Paso | Registre | Requisito previo | Para qué se necesita |
+|---|---|---|---|
+| 1 | Sucursales | — | Asignar personal e insumos y recibir citas. |
+| 2 | Turnos | — | Asignar el horario de trabajo del personal. |
+| 3 | Categorías de servicios | — | Clasificar los servicios. |
+| 4 | Servicios | Una categoría de servicios activa. | Ofrecerlos al agendar citas. |
+| 5 | Barberos y recepcionistas | Una sucursal activa y un turno. | Ofrecer horarios de atención (barberos) y operar la sucursal (recepcionistas). |
+| 6 | Categorías de insumos | — | Clasificar los insumos. |
+| 7 | Insumos | Una sucursal y una categoría de insumos. | Llevar el registro de los insumos de cada sucursal. |
+
+- Para que una sucursal **pueda recibir citas**, debe estar activa, tener al menos un barbero activo con turno asignado y debe existir al menos un servicio activo.
+- Los **estilos de corte** no dependen de otros catálogos; se necesitan para las recomendaciones de corte (ver [4.5](#45-recomendación-personalizada-de-cortes)).
+- Los **clientes** pueden registrarse en cualquier momento, ya sea por su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)) o por el personal.
+
+**Cómo está organizada una pantalla de catálogo**
+
+Las pantallas de catálogo comparten la misma estructura. Cuando aprende a usar una, puede usar las demás.
+
+| Elemento | Función |
+|---|---|
+| **Título y subtítulo** | Indican el catálogo en el que se encuentra. |
+| **Enlace «Volver a…»** | Regresa al menú de *Gestión*, *Inventario* o *Servicios*. No aparece en *Personal* ni en *Clientes*, que se abren directamente desde el menú principal. |
+| **Botón para crear** | Está arriba a la derecha, con el signo **+** y un nombre según el catálogo, por ejemplo **Nueva Sucursal**, **Nuevo Servicio** o **Nuevo Cliente**. |
+| **Botones de filtro** | Limitan la lista según un criterio. Solo existen en algunos catálogos. |
+| **Barra de búsqueda** | Localiza registros por texto. El mensaje dentro de la barra indica por qué datos puede buscar. |
+| **Tabla de registros** | Muestra un registro por fila, con sus datos principales. |
+| **Columna Acciones** | Contiene el icono de **lápiz** (editar) y el de **bote de basura** (eliminar o dar de baja). |
+| **Paginación** | Al pie de la tabla. Muestra cuántos registros se están viendo y permite cambiar de página. |
+
+> 📷 **[Apoyo visual pendiente — Figura 6.1-C]** Pantalla de catálogo (por ejemplo, *Servicios ofrecidos*) con cada elemento de la tabla anterior señalado.
+
+**Consultar, buscar y filtrar**
+
+1. Abra el catálogo desde el menú de navegación, siguiendo la ruta indicada en la tabla *Catálogos, ubicación y permisos*. En teléfonos y tabletas, abra primero el menú ☰.
+2. Espere a que cargue la tabla. Se muestran **10 registros por página**; use las flechas o los números de página para recorrerla.
+3. Para buscar, escriba en la **barra de búsqueda**. La lista se actualiza mientras escribe. Puede escribir solo una parte del dato, y no importan las mayúsculas ni los acentos: *jose* también encuentra *José*.
+4. Si el catálogo tiene filtros, presione el botón del filtro y elija una opción. El filtro se aplica de inmediato y el botón muestra un **punto** mientras esté activo. La búsqueda y los filtros se combinan.
+5. Para volver a ver todo, borre el texto de búsqueda y regrese cada filtro a su opción inicial (**Todos** o **Todas**).
+
+| Pantalla | Filtros disponibles |
+|---|---|
+| Sucursales, Categorías de servicios y Estilos de corte | **Estado** (*Todos*, *Activos*, *Inactivos*). |
+| Servicios ofrecidos | **Categoría** y **Estado**. |
+| Personal | **Rol** (*Todos*, *Barberos*, *Recepcionistas*) y **Estado** (*Activos* o *Inactivos*). Al entrar muestra solo al personal **activo**. |
+| Suministros | **Sucursal** y **Categoría**. |
+| Turnos, Clientes y Categorías de suministros | Solo búsqueda, sin filtros. |
+
+> **Nota:** la columna **ID** (#1, #2, #3…) indica la **posición del registro en la lista**, no un número fijo. Puede cambiar al buscar, filtrar, crear o eliminar. Para referirse a un registro, use su nombre u otro dato propio, como el correo.
+
+**Crear un registro**
+
+1. Abra el catálogo y presione el botón para crear.
+2. Complete el formulario que se abre en una ventana. Los campos marcados con asterisco (`*`) son **obligatorios**.
+3. Presione el botón para guardar, en la parte inferior de la ventana (su nombre cambia según la pantalla, por ejemplo **Guardar Sucursal**). Espere a que termine sin presionarlo de nuevo.
+4. Si los datos son correctos, la ventana se cierra y aparece durante unos segundos un **aviso de confirmación** en la esquina superior derecha. El registro nuevo se muestra al **principio de la lista**. Si no lo ve, puede que la búsqueda o un filtro lo estén ocultando.
+5. Si hay un error, la ventana permanece abierta con lo que capturó. El mensaje aparece **debajo del campo** que debe corregir o **arriba de los botones**, en rojo. Corrija el dato y vuelva a guardar.
+
+**Editar un registro**
+
+1. Localice el registro con la búsqueda o los filtros.
+2. En la columna **Acciones**, presione el icono de **lápiz**.
+3. El formulario se abre con los datos actuales. Modifique solo lo necesario.
+4. Presione el botón para guardar los cambios (por ejemplo, **Actualizar Sucursal**).
+5. Verifique el aviso de confirmación y los datos en la tabla. Si el registro dejó de cumplir con el filtro activo (por ejemplo, lo cambió a *Inactivo* mientras veía solo los activos), dejará de mostrarse.
+
+> ⚠️ **Los cambios sin guardar se pierden sin pedir confirmación** si presiona **Cancelar** o la **X**, si oprime la tecla **Esc** o si **hace clic fuera de la ventana**. Si eso ocurre, abra de nuevo el formulario y capture los datos.
+
+> 📷 **[Apoyo visual pendiente — Figura 6.1-D]** Formulario de alta con campos obligatorios, un mensaje de validación debajo de un campo y los botones de la parte inferior.
+
+**Reglas de captura comunes**
+
+- **No se permiten duplicados.** En general, no distinguen entre mayúsculas y minúsculas:
+
+  | Dato | No puede repetirse |
+  |---|---|
+  | Nombre de sucursal, turno, categoría de servicios, servicio o categoría de insumos | Dentro de su propio catálogo. |
+  | Nombre de estilo de corte | Dentro del catálogo; tampoco cuentan como diferencia los acentos ni los signos. |
+  | Nombre y SKU de un insumo | Dentro de la misma sucursal. Distintas sucursales sí pueden repetirlos. En el SKU, las mayúsculas y minúsculas sí se distinguen. |
+  | Horario de un turno | No puede haber dos turnos con la misma hora de inicio y de fin. |
+  | Correo electrónico y teléfono | No pueden pertenecer a otra persona registrada del mismo tipo. Además, clientes y recepcionistas son cuentas de usuario y no pueden compartirlos entre sí. |
+
+- **Los registros inactivos siguen ocupando su nombre o correo.** Si el sistema indica que un dato ya existe y no lo ve en la lista, búsquelo entre los **inactivos** y reactívelo en lugar de crearlo de nuevo.
+- Las listas desplegables de un formulario no siempre incluyen registros inactivos. Por ejemplo, al registrar un servicio solo se ofrecen **categorías activas**, y al registrar personal, solo **sucursales activas**.
+- Los límites de longitud y formato de cada campo se indican en el apartado de cada catálogo.
+
+**Eliminar, dar de baja y reactivar**
+
+El icono de **bote de basura** no funciona igual en todos los catálogos. Según el caso, el resultado es uno de estos:
+
+- **Desactivación o baja:** el registro **se conserva** como *Inactivo*, junto con su historial, y puede **reactivarse**. Mientras está inactivo, deja de estar disponible para operaciones nuevas.
+- **Eliminación definitiva:** el registro **se borra** y la acción **no se puede deshacer**.
+
+| Catálogo | Qué ocurre al usar el bote de basura | Condiciones y efectos | Cómo reactivar |
+|---|---|---|---|
+| Sucursales | Desactivación. | Deja de estar disponible para agendar. No cancela las citas ya agendadas ni da de baja a su personal; revise ambos antes de desactivarla. | **Editar** y cambiar *Estado* a **Activo**. |
+| Turnos | **Eliminación definitiva.** | No se permite si es el único turno o si tiene barberos o recepcionistas asignados, **incluso dados de baja**. | No es posible; registre el turno de nuevo. |
+| Categorías de servicios | Desactivación. | **También desactiva todos sus servicios.** Ocurre lo mismo si cambia su estado a *Inactivo* al editarla. | **Editar** la categoría y cambiar *Estado* a **Activo**. Después reactive **cada servicio** por separado. |
+| Servicios | Desactivación. | Deja de ofrecerse al agendar. Las citas ya agendadas lo conservan, con la duración y el precio que tenían. | **Editar** y cambiar *Estado* a **Activo**. |
+| Barberos | Baja. | No se permite si tiene citas **Agendadas, Reagendadas o Iniciadas**; antes cancélelas, reasígnelas a otro barbero o espere a que concluyan. | Desde **Nuevo Personal**, con el rol *Barbero* y su correo (ver [6.6](#66-barberos)). |
+| Recepcionistas | Baja. | Se administra en la misma pantalla *Personal*. | Desde **Nuevo Personal**, con el rol *Recepcionista* y su correo; se pide una contraseña nueva. |
+| Clientes | **Eliminación definitiva** de la cuenta. | No se permite si tiene citas pendientes o en curso en cualquier sucursal. Se eliminan sus datos de acceso y su avance de fidelidad. | No es posible. |
+| Categorías de insumos | **Eliminación definitiva.** | No se permite si tiene insumos asignados, de cualquier sucursal. | No es posible; registre la categoría de nuevo. |
+| Insumos | **Eliminación definitiva.** | También se eliminan sus existencias y movimientos registrados. | No es posible. |
+| Estilos de corte | Desactivación. | Deja de usarse en las recomendaciones. | **Editar** y cambiar *Estado* a **Activo**. |
+
+**Procedimiento**
+
+1. Localice el registro. Verifique su nombre y, si aplica, su sucursal o correo.
+2. En la columna **Acciones**, presione el icono de **bote de basura**.
+3. Lea la ventana de confirmación: identifica el registro y describe la consecuencia.
+4. Presione el botón rojo para confirmar (por ejemplo, **Sí, eliminar** o **Sí, dar de baja**), o **Cancelar** para no hacer cambios.
+5. Compruebe el aviso de confirmación. En una desactivación, el registro cambia a **Inactivo** (o deja de verse, según el filtro); en una eliminación definitiva, desaparece de la tabla.
+
+Los registros inactivos de *Sucursales*, *Categorías de servicios*, *Servicios ofrecidos* y *Estilos de corte* ya no muestran el bote de basura, pero sí el lápiz para reactivarlos. En *Personal*, quienes están dados de baja no muestran ninguna de las dos acciones.
+
+> 📷 **[Apoyo visual pendiente — Figura 6.1-E]** Ventana de confirmación de una desactivación y ventana de confirmación de una eliminación definitiva.
+
+**Modo consulta (recepcionista)**
+
+En **Categorías de servicios** y **Servicios ofrecidos**, el recepcionista puede ver, buscar y filtrar los registros, incluidos los inactivos. La pantalla muestra un aviso de **Modo consulta** y no incluye el botón para crear ni la columna *Acciones*. Si detecta un dato incorrecto, repórtelo al gerente o asistente.
+
+**Errores frecuentes y cómo resolverlos**
+
+La siguiente tabla reúne las situaciones comunes a todos los catálogos. Los mensajes propios de cada uno se explican en su apartado.
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| La tabla muestra un mensaje en rojo y el botón **Reintentar**. | No se pudo cargar la lista. | Verifique su conexión y presione **Reintentar**. |
+| *No se pudo conectar con el servidor…* | Falta de conexión o el servidor no responde. | Revise su conexión e intente de nuevo. Antes de repetir un alta, actualice la página y compruebe que el registro no se haya creado. |
+| El botón para crear aparece deshabilitado. | La pantalla todavía está cargando o la carga falló. | Espere un momento o presione **Reintentar**. |
+| *No se encontraron … con esos criterios.* (o *con esa búsqueda*) | Ningún registro coincide con la búsqueda y los filtros. | Borre la búsqueda y restablezca los filtros. |
+| *Aún no hay … registrados.* | El catálogo no tiene registros disponibles para usted. | Registre el primero, si su perfil lo permite. En catálogos por sucursal, confirme que tenga una sucursal asignada. |
+| Mensaje de que un nombre, correo, teléfono o SKU **ya existe** o está registrado. | El dato lo usa otro registro, que puede estar inactivo. | Búsquelo, también entre los inactivos. Reactívelo o capture un dato distinto. |
+| *No tienes permiso…* | La operación no corresponde a su perfil o a sus sucursales. | Verifique la sucursal seleccionada o solicite apoyo al gerente o asistente. |
+| *… ya no existe. Actualiza la lista.* o *No encontramos…* | Otra persona cambió o eliminó el registro, o un dato relacionado. | Recargue la página y vuelva a intentarlo. |
+| *No se pudo eliminar el turno.* | Es el único turno o tiene personal asignado, incluso dado de baja. | Revise las condiciones en la tabla de eliminación y en [6.3](#63-turnos). |
+| *No se pudo eliminar al cliente.* | La causa más común es que tenga citas pendientes o en curso. | Revise sus citas (ver [5.2.3](#523-consultar-y-filtrar-citas)); cancélelas o espere a que concluyan. |
+| No aparece el icono de lápiz o de bote de basura. | Está en modo consulta o el registro ya está inactivo. | Consulte las reglas de eliminación y de modo consulta de este apartado. |
+| Aparece **Tu sesión expiró**. | La sesión dejó de ser válida. | Inicie sesión de nuevo (ver [3.4](#34-expiración-de-la-sesión)) y repita la operación. |
+
+Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+
+**Recomendaciones de uso**
+
+- **Busque antes de crear** un registro, también entre los inactivos, para evitar duplicados.
+- **Piense en el alcance del cambio:** en los catálogos compartidos, renombrar o desactivar un registro afecta a todas las sucursales.
+- **Edite para corregir** un error de captura; no elimine el registro para volver a crearlo.
+- **Revise las citas pendientes** antes de desactivar una sucursal o un servicio, porque el sistema no las cancela. Avise a los clientes si es necesario hacer cambios.
+- **Confirme el registro** antes de una eliminación definitiva, ya que no hay forma de recuperarlo.
+- **Recargue la página** si varias personas están haciendo cambios al mismo tiempo, para consultar la información más reciente.
+- **Proteja los datos personales** de clientes y personal: consúltelos y compártalos solo cuando su trabajo lo requiera.
 
 ### 6.2 Sucursales
 
 **Disponible para:** Gerente/Asistente (página dedicada de administración). El recepcionista no cuenta con esta página; solo ve la sucursal de forma informativa en los registros de citas.
 
-*(por desarrollar)*
+Este apartado describe lo propio del catálogo de sucursales. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
+
+**Para qué sirve**
+
+El catálogo de **Sucursales** es el directorio de los locales de la barbería. Cada sucursal registrada es la base para:
+
+- **Agendar citas:** el cliente o el personal eligen primero la sucursal.
+- **Asignar personal:** cada barbero y cada recepcionista trabaja en una sucursal.
+- **Controlar insumos:** cada insumo pertenece a una sucursal.
+- **Generar reportes:** los reportes de desempeño se consultan por sucursal (ver [4.7](#47-generación-de-reportes-administrativos)).
+
+**Quién accede**
+
+Solo el **gerente o asistente**, desde **Gestión › Sucursales**. En esa pantalla ve y administra **las sucursales a su cargo**.
+
+- Cada sucursal tiene **un solo gerente**. Un gerente puede tener varias sucursales.
+- Al registrar una sucursal, queda asignada automáticamente a **quien la registra**.
+- La pantalla **no permite cambiar al gerente** de una sucursal. Si necesita hacerlo, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+
+**Campos y reglas**
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre de la Sucursal** | Sí | Hasta 50 caracteres. No puede coincidir con el de otra sucursal, aunque esté inactiva o la administre otro gerente; no se distinguen mayúsculas de minúsculas. | Mr. Barber Centro |
+| **Calle** | No | Hasta 50 caracteres. | Av. Revolución |
+| **Número** | No | Hasta 4 caracteres: letras sin acento, dígitos, guion (`-`) o diagonal (`/`). No admite espacios. | 1250, 12A, 5-B, S/N |
+| **Código Postal** | No | Exactamente 5 dígitos. | 82000 |
+| **Teléfono** | No | Exactamente 10 dígitos. Puede separarlos con espacios o guiones. | 669 123 4567 |
+| **Estado** | Sí | **Activo** o **Inactivo**. En una sucursal nueva aparece seleccionado **Activo**. | Activo |
+
+En este catálogo no se configuran **días ni horarios de atención**. La barbería agenda citas de lunes a sábado, y los horarios disponibles de cada sucursal dependen de los turnos de sus barberos (ver [6.3](#63-turnos) y [6.6](#66-barberos)).
+
+> **Nota:** la sección de sucursales de la **página principal** del sitio **no se actualiza** con este catálogo. Registrar, editar o desactivar una sucursal aquí no cambia la información que se muestra en esa página.
+
+**Consultar sucursales**
+
+1. En el menú de navegación, presione **Gestión** y después **Sucursales**.
+2. Revise la tabla. Las sucursales aparecen en **orden alfabético** por nombre.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
+   | **Sucursal** | Nombre de la sucursal. |
+   | **Dirección** | Calle, número y código postal capturados. |
+   | **Teléfono** | Teléfono de la sucursal. |
+   | **Gerente** | Nombre del gerente a cargo. |
+   | **Estado** | **Activo** o **Inactivo**. |
+   | **Acciones** | Editar y, solo en las sucursales activas, eliminar. |
+
+   Un guion largo (—) indica que no se capturó el dato.
+
+3. Para localizar una sucursal, escriba en la barra de búsqueda el **nombre**, la **calle**, el **código postal**, el **teléfono** o el nombre del **gerente**. Escriba **un solo dato a la vez**: una búsqueda como *calle y número* juntos no encuentra resultados, y el número exterior no se puede buscar.
+4. Para ver solo las sucursales activas o inactivas, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambas.
+
+> 📷 **[Apoyo visual pendiente — Figura 6.2-A]** Pantalla *Sucursales* con el botón de filtro *Estado*, el botón *Nueva Sucursal*, la barra de búsqueda y la tabla con una sucursal activa y otra inactiva.
+
+**Registrar una sucursal**
+
+1. En la pantalla *Sucursales*, presione **Nueva Sucursal**.
+2. En la ventana **Registrar nueva sucursal**, capture el **Nombre de la Sucursal**.
+3. Complete la **Calle**, el **Número**, el **Código Postal** y el **Teléfono**. Son opcionales, pero conviene capturarlos.
+4. En **Estado**, deje **Activo** para que la sucursal esté disponible. Si todavía no abre, elija **Inactivo** y actívela cuando corresponda.
+5. Presione **Guardar Sucursal**. Mientras se procesa, el botón muestra *Guardando...*
+6. Compruebe el aviso **«Sucursal registrada correctamente.»** La sucursal aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden alfabético.
+
+> 📷 **[Apoyo visual pendiente — Figura 6.2-B]** Ventana *Registrar nueva sucursal* con los campos completos.
+
+**Qué hacer después de registrarla**
+
+Una sucursal nueva todavía no puede ofrecer horarios. Para que reciba citas:
+
+1. Confirme que su estado sea **Activo**.
+2. Verifique que exista el **turno** que necesita (ver [6.3](#63-turnos)).
+3. Registre o reasigne al menos un **barbero** a la sucursal y asígnele un turno (ver [6.6](#66-barberos)).
+4. Verifique que el catálogo tenga al menos un **servicio activo** (ver [6.5](#65-servicios)). Los servicios son compartidos, por lo que no es necesario registrarlos otra vez para cada sucursal.
+5. Entre a **Agendar Cita**, elija la sucursal y un servicio, y compruebe que el calendario muestre días disponibles (sin completar la reserva).
+
+Si lo requiere, registre también a sus recepcionistas ([6.6](#66-barberos)) y sus insumos ([6.9](#69-insumos)).
+
+**Editar una sucursal**
+
+1. Localice la sucursal y presione el icono de **lápiz**.
+2. En la ventana **Editar sucursal**, modifique los datos necesarios. Para quitar un dato opcional, deje su campo vacío.
+3. Presione **Actualizar Sucursal**.
+4. Compruebe el aviso **«Sucursal actualizada correctamente.»**
+
+Al cambiar el **nombre**, la sucursal sigue siendo la misma: conserva sus citas, su personal y sus insumos.
+
+**Desactivar una sucursal**
+
+En este catálogo, **eliminar no borra la sucursal**: la deja **Inactiva** y conserva su información e historial. Úselo, por ejemplo, ante un cierre temporal o definitivo.
+
+*Antes de desactivarla:*
+
+1. En **Citas**, filtre por la sucursal y revise las citas pendientes (ver [5.2.3](#523-consultar-y-filtrar-citas)). Recuerde ajustar las fechas: sin ellas, el listado muestra de hoy a los próximos 30 días.
+2. Decida si esas citas se atenderán, se cancelarán o se agendarán en otra sucursal. Para cambiar de sucursal una cita, hay que **cancelarla y programar una nueva**. Avise a los clientes, ya que el sistema no les notifica la desactivación.
+3. En **Personal**, identifique a los barberos y recepcionistas de la sucursal y reasigne a quienes seguirán trabajando en otra (ver [6.6](#66-barberos)).
+4. En **Suministros**, identifique los insumos de la sucursal (ver [6.9](#69-insumos)).
+
+*Para desactivarla:*
+
+1. Localice la sucursal y presione el icono de **bote de basura**.
+2. En la ventana **¿Eliminar sucursal?**, verifique el nombre.
+3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Sucursal desactivada correctamente.»** La sucursal cambia a **Inactivo**.
+
+También puede desactivarla al editarla, cambiando **Estado** a **Inactivo**. El efecto es el mismo, pero no aparece la ventana de confirmación.
+
+> 📷 **[Apoyo visual pendiente — Figura 6.2-C]** Ventana de confirmación *¿Eliminar sucursal?* y la fila de la sucursal con estado *Inactivo*.
+
+**Qué cambia cuando una sucursal está inactiva**
+
+| Área | Efecto |
+|---|---|
+| **Citas nuevas** | La sucursal no se ofrece al agendar y no se pueden registrar citas ni servicios sin cita en ella. |
+| **Citas ya agendadas** | **No se cancelan** y siguen sus cambios automáticos de estado (ver [4.2.3](#423-estado-y-progreso-de-la-cita)). Se pueden cancelar, con las reglas habituales, pero **no se puede cambiar su fecha, hora ni barbero**. |
+| **Listado y detalle de citas** | En lugar del nombre de la sucursal puede mostrarse el texto genérico *Sucursal*. |
+| **Personal** | No se da de baja. En los formularios de *Personal*, la sucursal no se ofrece para nuevas asignaciones; al editar a alguien que ya pertenece a ella, aparece marcada como *(inactiva)*. |
+| **Recepcionista de la sucursal** | Conserva su cuenta, pero no puede agendar citas, porque su sucursal no está disponible. |
+| **Insumos** | No se eliminan. En *Suministros*, su sucursal se muestra con un guion (—) y la sucursal no aparece en las listas. |
+| **Reportes** | Se pueden seguir generando; la sucursal aparece marcada como *(inactiva)*. |
+
+**Reactivar una sucursal**
+
+1. En la pantalla *Sucursales*, presione **Estado** y elija **Inactivos**.
+2. Presione el icono de **lápiz** de la sucursal.
+3. Cambie **Estado** a **Activo** y presione **Actualizar Sucursal**.
+4. Revise a su personal y compruebe en **Agendar Cita** que haya horarios disponibles, como se indica en *Qué hacer después de registrarla*.
+
+No vuelva a registrar una sucursal que está inactiva: el sistema no permite repetir su nombre y, con un nombre distinto, el registro nuevo no tendría su historial.
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre de la sucursal. |
+| *Máximo 50 caracteres.* | El nombre o la calle exceden el límite. | Abrevie el dato. |
+| *Máximo 4 caracteres (ej. 123, 12A o S/N).* | El número es demasiado largo o tiene espacios u otros caracteres no admitidos. | Capture solo el número exterior. Si no hay, escriba `S/N` o deje el campo vacío. |
+| *Debe tener 5 dígitos.* | El código postal está incompleto o incluye otros caracteres. | Capture los 5 dígitos. |
+| *Debe tener 10 dígitos.* | El teléfono está incompleto, es demasiado largo o incluye signos como `+` o paréntesis. | Capture 10 dígitos, sin el código de país. |
+| *Ya existe una sucursal con ese nombre.* | Otra sucursal usa el nombre. Puede estar inactiva o a cargo de otro gerente. | Búsquela entre las inactivas y reactívela, o use otro nombre. Si no aparece en su lista, consulte a soporte. |
+| *No encontramos la sucursal.* | El registro ya no está disponible. | Recargue la página. |
+| *No tienes permiso para administrar sucursales.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
+| *No se pudieron cargar las sucursales. Intenta de nuevo.* | La lista no se pudo consultar. | Verifique su conexión y presione **Reintentar**. |
+| *No se pudo registrar la sucursal.* / *No se pudo actualizar la sucursal.* / *No se pudo eliminar la sucursal.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
+| La sucursal no aparece en **Agendar Cita**. | Está inactiva, o no está a su cargo. | Revise su estado en este catálogo. |
+| La sucursal aparece al agendar, pero no hay horarios. | No tiene barberos disponibles, o su agenda no tiene espacios para los servicios elegidos. | Revise los pasos de *Qué hacer después de registrarla* y pruebe con otro día. |
+
+**Recomendaciones de uso**
+
+- **Use nombres que distingan cada local**, como el nombre de la plaza o la zona, para que los clientes elijan la sucursal correcta.
+- **Capture la dirección y el teléfono completos** para identificar mejor cada sucursal.
+- **Registre como inactiva** una sucursal que todavía no abre y actívela cuando esté lista para recibir citas.
+- **Atienda primero las citas, el personal y los insumos** antes de desactivar una sucursal.
+- **No reutilice una sucursal para otro local** cambiando su nombre y dirección: su historial de citas y reportes quedaría asociado al local nuevo. Registre una sucursal distinta.
 
 ### 6.3 Turnos
 
@@ -3039,7 +3391,7 @@ Plantilla de cada catálogo (6.2 a 6.10):
 
 ### 6.10 Estilos y cortes
 
-**Disponible para:** *(por definir según los casos de uso)*
+**Disponible para:** Gerente/Asistente (página dedicada de administración). El recepcionista y el cliente no tienen acceso a esta página.
 
 *(por desarrollar: se describirá a partir de los casos de uso definidos para este catálogo.)*
 
