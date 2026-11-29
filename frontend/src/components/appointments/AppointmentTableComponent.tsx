@@ -189,8 +189,8 @@ export function AppointmentTable({
                     <span className="inline-flex items-center gap-1.5">
                       {appointment.services.map((service) => service.name).join(', ')}
                       {appointment.isRewardRedemption && (
-                        <span title="Recompensa otorgada" className="inline-flex shrink-0 text-[var(--accent)]">
-                          <Star size={14} fill="currentColor" role="img" aria-label="Recompensa otorgada" />
+                        <span title="Incluye un servicio gratis" className="inline-flex shrink-0 text-[var(--accent)]">
+                          <Star size={14} fill="currentColor" role="img" aria-label="Incluye un servicio gratis" />
                         </span>
                       )}
                     </span>

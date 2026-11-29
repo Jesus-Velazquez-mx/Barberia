@@ -159,7 +159,8 @@ export const toAppointmentQuery = (filters: AppointmentFilterValues, includeShop
 
 /* ---------- Totales de una cita ---------- */
 
-export const getAppointmentTotal = (appointment: AppointmentRecord): number =>
+/* Suma de los precios guardados, sin descuento. Lo que se paga es `amountDue`, que ya viene de la API. */
+export const getAppointmentSubtotal = (appointment: AppointmentRecord): number =>
     appointment.services.reduce((sum, service) => sum + service.priceAtBooking, 0);
 
 export const getAppointmentDuration = (appointment: AppointmentRecord): number =>
