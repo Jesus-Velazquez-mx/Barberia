@@ -22,6 +22,7 @@ Problemas encontrados al revisar el código durante la redacción del [manual de
 | [ISS-14](#iss-14-la-cuenta-puede-eliminarse-con-citas-pendientes-o-en-curso) | Mi perfil (eliminación de cuenta) | El cliente puede eliminar su cuenta aunque tenga citas pendientes o en curso. |
 | [ISS-15](#iss-15-la-sesión-se-pierde-al-recargar-después-de-actualizar-los-datos) | Mi perfil (actualización de datos) | Después de actualizar los datos, recargar la página cierra la sesión. |
 | [ISS-16](#iss-16-la-fotografía-del-cliente-no-se-elimina-al-borrar-su-cuenta) | Mi perfil (eliminación de cuenta) y recomendación de cortes | La fotografía del cliente no se elimina cuando este borra su cuenta. |
+| [ISS-17](#iss-17-las-citas-de-cuentas-eliminadas-aparecen-como-de-visitantes) | Consulta de citas (personal) | Las citas de una cuenta eliminada aparecen como de un visitante, sin el nombre ni el correo del cliente. |
 
 ---
 
@@ -264,3 +265,76 @@ La eliminación del cliente desde la pantalla **Clientes** del personal tampoco 
 > **Nota — comportamiento esperado:** al borrar su cuenta, también debería eliminarse la **fotografía del cliente**.
 
 **Código relacionado:** `backend/src/services/userService.ts` (`deleteUserById`), `backend/src/repositories/userRepository.ts` (`hardDeleteClient`), `backend/src/services/clientService.ts` (`deleteClient`), `backend/src/services/bucketService.ts`, `backend/src/utils/photoKey.ts` (`getUserPhotoKey`).
+
+## ISS-17. Las citas de cuentas eliminadas aparecen como de visitantes
+
+**Funcionalidad:** Consulta de citas (personal).
+
+**Descripción:** Cuando se elimina la cuenta de un cliente, sus citas se conservan, pero el personal las ve en la interfaz web como citas de un visitante y sin los datos del cliente. No puede saber quién las agendó ni distinguirlas de las de visitantes reales.
+
+**Causa:** Intervienen tres factores:
+
+1. **El nombre no se guarda en la cita.** Al eliminar la cuenta, `client_id` queda en `NULL` y ya no hay de dónde obtenerlo.
+2. **El correo se guarda, pero no se lee.** El trigger `trg_appointments_set_client_email` lo copia en `appointments.client_email` al crear la cita. Sin embargo, esa columna no está en `APPOINTMENT_COLUMNS` ni en la cláusula `RETURNING` de la inserción. El mapeador intenta usarla (`appointment.client_email`), pero la recibe sin valor, por lo que la respuesta de la API no incluye `clientEmail`.
+3. **La interfaz web descarta el tipo de cliente.** El servidor sí envía `isRegisteredClient`, pero cuando no recibe los datos de la cuenta (`client`), `resolveClient` asigna siempre `isRegisteredClient: false` y `clientEmail: null`.
+
+**Pasos para reproducir:**
+
+> La eliminación de una cuenta no se puede deshacer. Utilice un entorno y un cliente de prueba.
+
+1. Inicie sesión como gerente o recepcionista.
+2. Agende una cita para un **cliente registrado** de prueba y anote su fecha, hora y barbero.
+3. Cancele la cita, para que el cliente no tenga citas pendientes.
+4. En **Clientes**, elimine la cuenta de ese cliente.
+5. En **Citas**, presione **Filtros** y elija el **Estado** *Cancelada*. Si la fecha de la cita está fuera del periodo de hoy a los próximos 30 días, indíquela en los filtros de fecha de servicio.
+6. Localice la cita por su fecha, hora y barbero, y abra su detalle.
+7. Cierre el detalle y busque el nombre o el correo del cliente en la barra de búsqueda.
+
+**Comportamiento actual:**
+
+- En el listado y en el detalle, la cita muestra el nombre **Cliente**, la etiqueta **Visitante** y el texto **Sin correo**.
+- La búsqueda por el nombre o el correo del cliente no encuentra la cita.
+
+**Comportamiento esperado:**
+
+- La cita muestra el **nombre** y el **correo** guardados al agendarla.
+- La cita **no** muestra la etiqueta **Visitante**, ya que pertenecía a un cliente registrado.
+- La búsqueda por esos datos encuentra la cita.
+- Mientras la cuenta exista, se siguen mostrando sus datos actuales.
+- Las citas de visitantes reales se muestran igual que ahora.
+
+**Verificación:** El problema se identificó mediante análisis del código. Los pasos y el comportamiento actual se derivan de ese análisis; no se han reproducido en la aplicación en ejecución.
+
+**Posible solución (no aplicada):** Guardar el nombre del cliente junto con la cita, como ya se hace con el correo, y hacer que `resolveClient` utilice el nombre y el correo guardados como respaldo cuando la cuenta se haya eliminado.
+
+1. **Base de datos** (`init_database.sql`):
+   - Agregar a `appointments` una columna `client_name varchar(201)`, suficiente para el nombre y los apellidos (100 caracteres cada uno) separados por un espacio.
+   - Ampliar la función `set_appointment_client_email` para que, además del correo, copie el nombre completo desde `users`. En las citas de visitantes, `client_name` debe quedar en `NULL`; su nombre ya se guarda en `guest_client_name`. Si se cambia el nombre de la función para reflejar su nuevo alcance, también debe actualizarse `wipe_database.sql`.
+2. **Backend:**
+   - Incluir `client_name` y `client_email` en `APPOINTMENT_COLUMNS` y en la cláusula `RETURNING` de la inserción. **Sin este cambio, el fallback tampoco recibiría el correo.**
+   - Agregar `client_name` a la entidad `Appointment`, y `clientName` a `AppointmentResponse` y a `toAppointmentResponse`. Los campos del nombre y el correo guardados deben admitir `null`.
+   - Actualizar la documentación de la API en las anotaciones de las rutas. La respuesta que reciben los clientes (`ClientAppointmentResponse`) no necesita cambios.
+3. **Interfaz web:** Agregar `clientName` a `AppointmentApi` y modificar el último caso de `resolveClient` (cuando no hay datos de la cuenta):
+
+   ```ts
+   return {
+       clientId: null,
+       isRegisteredClient: a.isRegisteredClient ?? false,
+       clientName: a.guestClientName ?? a.clientName ?? 'Cliente',
+       clientEmail: a.clientEmail ?? null
+   };
+   ```
+
+   Además de usar el nombre y el correo como respaldo, es necesario conservar `isRegisteredClient`; de lo contrario, la etiqueta **Visitante** seguiría apareciendo.
+
+**Consideraciones para la corrección:**
+
+- **Bases de datos existentes:** el proyecto no cuenta con una herramienta de migraciones. La columna y la función actualizada deben aplicarse **antes** de desplegar el backend que las use.
+- **Citas existentes:** en las que todavía tienen `client_id`, el nombre puede rellenarse desde `users`. Esa actualización modificará `updated_at`, que el seguimiento usa como fecha del evento *Cita reagendada* (ver [ISS-12](#iss-12-el-evento-cita-reagendada-desaparece-del-seguimiento)).
+- **Cuentas ya eliminadas:** el nombre no puede recuperarse desde la cita, por lo que seguiría apareciendo como **Cliente**. El correo sí podrá mostrarse en las citas que lo tengan guardado.
+- **Datos al momento de agendar:** el nombre y el correo guardados no se actualizan si el cliente los cambia después. Tras eliminar la cuenta, citas distintas del mismo cliente podrían mostrar datos distintos.
+- **Advertencia de inasistencia:** `MarkNoShowModalComponent.tsx` usa `isRegisteredClient` para advertir sobre la pérdida de la recompensa. Una cuenta eliminada puede conservar citas pendientes (ver [ISS-14](#iss-14-la-cuenta-puede-eliminarse-con-citas-pendientes-o-en-curso)); para no mostrar la advertencia en ellas, la condición debe comprobar también que `clientId` tenga valor.
+- **Privacidad y manual:** el nombre se conservaría después de eliminar la cuenta. Conviene confirmar que esa retención sea aceptable, y actualizar las advertencias de eliminación y los apartados 5.5 y 6.7 del manual de usuario. El 6.7 describe actualmente el comportamiento con el error.
+- **Pruebas:** agregar una prueba del backend que elimine un cliente con una cita finalizada y compruebe que la respuesta para el personal conserva `isRegisteredClient`, `clientName` y `clientEmail`.
+
+**Código relacionado:** `frontend/src/services/appointmentService.ts` (`AppointmentApi`, `resolveClient`), `frontend/src/components/appointments/MarkNoShowModalComponent.tsx`, `frontend/src/utils/appointmentUtils.ts` (búsqueda por nombre y correo), `backend/src/repositories/appointmentRepository.ts` (`APPOINTMENT_COLUMNS`, `createAppointmentWithServices`), `backend/src/utils/appointmentMapper.ts` (`toAppointmentResponse`), `backend/src/types/entities/appointment.interface.ts`, `backend/src/types/dto/appointmentResponse.interface.ts`, `backend/database/init_database.sql` (tabla `appointments`, `set_appointment_client_email`), `backend/database/wipe_database.sql`.
