@@ -308,6 +308,7 @@ const loadModifiableAppointment = async (
  * Valida rol y alcance, estado (scheduled / rescheduled), que la cita no haya empezado, el límite de 8 horas
  * (solo clientes), la ventana de 30 días desde que se agendó y la disponibilidad del barbero excluyendo la
  * propia cita. Cambiar horario o barbero la deja en `rescheduled`; editar solo servicios o notas conserva el estado.
+ * En un walk-in la fecha y la hora no se pueden cambiar (sí se acepta reenviar la hora actual).
  */
 export const updateAppointment = async (
     appointmentId: string,
@@ -322,6 +323,13 @@ export const updateAppointment = async (
     const barberChanged = barberId !== appointment.barber_id;
     const startChanged = scheduledStart.getTime() !== appointment.scheduled_start.getTime();
     const notes = data.notes !== undefined ? data.notes : appointment.notes;
+
+    if (appointment.is_walk_in && startChanged) {
+        throw new ApiError(
+            ApiErrorCode.INVALID_INPUT,
+            'Date and time of walk-in appointments cannot be modified'
+        );
+    }
 
     const barber = await getBarberById(barberId);
     if (!barber || barber.deleted_at !== null) {

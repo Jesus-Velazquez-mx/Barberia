@@ -285,6 +285,12 @@ export const hasActiveFilters = (search: string, filters: AppointmentFilterValue
     );
 };
 
+/* ---------- Servicios sin cita ---------- */
+
+/* La hora de un walk-in es fija: ante un conflicto solo se puede cambiar el barbero o los servicios. */
+export const WALK_IN_UNAVAILABLE_MESSAGE =
+    'El barbero no está disponible a la hora de este servicio sin cita. Cambia el barbero o los servicios.';
+
 /* ---------- Check-in ---------- */
 
 export const CHECK_IN_EARLY_MINUTES = 15;
