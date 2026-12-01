@@ -1,5 +1,5 @@
 /**
- * Umbral de servicios pagados requeridos para obtener un servicio gratis en el programa de lealtad.
+ * Umbral de citas completadas requeridas para obtener un servicio gratis en el programa de lealtad.
  * Mismo literal (6) que las reglas de negocio y los triggers en `init_database.sql`.
  */
 export const LOYALTY_REWARD_THRESHOLD = 6;

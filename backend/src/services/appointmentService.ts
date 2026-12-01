@@ -147,6 +147,11 @@ export const registerAppointment = async (
         throw new ApiError(ApiErrorCode.NOT_FOUND, 'Barber not found or is not accepting bookings at this shop');
     }
     if (!barberSlots.startTimes.includes(startIso)) {
+        // En un walk-in se distingue el horario que ya pasó del que está ocupado, siempre con el reloj del servidor.
+        // Se evalúa después de calcular la disponibilidad para cubrir un horario que venza mientras se calcula.
+        if (isWalkIn && scheduledStart.getTime() < Date.now()) {
+            throw new ApiError(ApiErrorCode.CONFLICT, 'Selected time slot has already passed');
+        }
         throw new ApiError(ApiErrorCode.CONFLICT, 'Selected time slot is not available');
     }
 

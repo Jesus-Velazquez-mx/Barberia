@@ -2,9 +2,15 @@ import { useMemo, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { X } from 'lucide-react';
 import type { AppointmentRecord, CancelAppointmentPayload } from '../../types/appointmentType';
-import { formatAppointmentDate, formatAppointmentTime, formatPrice } from '../../utils/appointmentUtils';
+import {
+  formatAppointmentDate,
+  formatAppointmentTime,
+  formatPrice,
+  getAppointmentSubtotal
+} from '../../utils/appointmentUtils';
 import { Modal } from '../common/ModalComponent';
 import type { UserRole } from './EditAppointmentModalComponent';
+import { OriginalPrice } from './RewardPriceComponents';
 
 /* ------------------------------------------------------------------ */
 /* Constantes (deben coincidir con el backend)                        */
@@ -70,7 +76,6 @@ export function CancelAppointmentModal({ appointment, role, onSubmit, onClose }:
   }, [appointment, role]);
 
   const isClient = role === 'client';
-  const total = appointment.services.reduce((sum, s) => sum + s.priceAtBooking, 0);
 
   const handleClose = () => {
     if (!saving) onClose();
@@ -122,8 +127,13 @@ export function CancelAppointmentModal({ appointment, role, onSubmit, onClose }:
           </SummaryRow>
           <SummaryRow label="Barbero">{appointment.barberName}</SummaryRow>
           <SummaryRow label="Servicios">{appointment.services.map((s) => s.name).join(', ')}</SummaryRow>
-          <SummaryRow label="Total">
-            <span className="text-(--accent)">{formatPrice(total)}</span>
+          <SummaryRow label={appointment.rewardDiscount ? 'Total a pagar' : 'Total'}>
+            {appointment.rewardDiscount && (
+              <span className="mr-2">
+                <OriginalPrice amount={getAppointmentSubtotal(appointment)} />
+              </span>
+            )}
+            <span className="text-(--accent)">{formatPrice(appointment.amountDue)}</span>
           </SummaryRow>
         </div>
 
@@ -152,8 +162,8 @@ export function CancelAppointmentModal({ appointment, role, onSubmit, onClose }:
         {!lockReason && appointment.isRewardRedemption && (
           <div className="rounded-lg border border-(--accent)/40 bg-(--accent)/10 px-3 py-2 text-sm text-(--text-h)">
             {isClient
-              ? 'Conservas tu recompensa y podrás usarla en otra cita.'
-              : 'El cliente conserva su recompensa y podrá usarla en otra cita.'}
+              ? 'Conservas tu servicio gratis: se aplicará a la próxima cita que agendes.'
+              : 'El cliente conserva su servicio gratis: se aplicará a la próxima cita que agende.'}
           </div>
         )}
 
