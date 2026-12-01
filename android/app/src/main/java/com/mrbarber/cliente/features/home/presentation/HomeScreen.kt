@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -130,24 +131,21 @@ fun Home(
 
             Spacer(Modifier.height(12.dp))
 
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 HomeShortcut(
                     icon = R.drawable.ic_event_list,
                     label = "Mis citas",
-                    onClick = onMyAppointmentsClick,
-                    modifier = Modifier.weight(1f)
+                    onClick = onMyAppointmentsClick
                 )
                 HomeShortcut(
                     icon = R.drawable.ic_notifications,
-                    label = "Avisos",
-                    onClick = onRemindersClick,
-                    modifier = Modifier.weight(1f)
+                    label = "Recordatorios",
+                    onClick = onRemindersClick
                 )
                 HomeShortcut(
                     icon = R.drawable.ic_person,
                     label = "Mi perfil",
-                    onClick = onProfileClick,
-                    modifier = Modifier.weight(1f)
+                    onClick = onProfileClick
                 )
             }
         }
@@ -185,7 +183,7 @@ private fun HomeHeader(userName: String, onProfileClick: () -> Unit) {
     }
 }
 
-/** Acceso rápido: tarjeta con ícono dorado y etiqueta. */
+/** Acceso rápido: fila de ancho completo con ícono dorado y etiqueta. */
 @Composable
 private fun HomeShortcut(
     @DrawableRes icon: Int,
@@ -193,27 +191,26 @@ private fun HomeShortcut(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Row(
         modifier = modifier
+            .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(GrisOscuro)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(vertical = 18.dp, horizontal = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(horizontal = 20.dp, vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             painter = painterResource(icon),
             contentDescription = null,
             tint = Dorado,
-            modifier = Modifier.size(26.dp)
+            modifier = Modifier.size(24.dp)
         )
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.width(16.dp))
         Text(
             text = label,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold
         )
     }
 }
