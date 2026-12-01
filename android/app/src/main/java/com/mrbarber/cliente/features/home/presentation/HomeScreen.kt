@@ -54,6 +54,7 @@ fun HomeRoute(
     onBookAppointmentClick: () -> Unit,
     onMyAppointmentsClick: () -> Unit,
     onRemindersClick: () -> Unit,
+    onRecommendationClick: () -> Unit,
     onProfileClick: () -> Unit,
     onLoggedOut: () -> Unit,
     modifier: Modifier = Modifier,
@@ -70,6 +71,7 @@ fun HomeRoute(
         onBookAppointmentClick = onBookAppointmentClick,
         onMyAppointmentsClick = onMyAppointmentsClick,
         onRemindersClick = onRemindersClick,
+        onRecommendationClick = onRecommendationClick,
         onProfileClick = onProfileClick,
         onRetryLoyalty = viewModel::onRetryLoyalty,
         modifier = modifier
@@ -82,6 +84,7 @@ fun Home(
     onBookAppointmentClick: () -> Unit,
     onMyAppointmentsClick: () -> Unit,
     onRemindersClick: () -> Unit,
+    onRecommendationClick: () -> Unit,
     onProfileClick: () -> Unit,
     onRetryLoyalty: () -> Unit,
     modifier: Modifier = Modifier
@@ -136,6 +139,11 @@ fun Home(
                     icon = R.drawable.ic_event_list,
                     label = "Mis citas",
                     onClick = onMyAppointmentsClick
+                )
+                HomeShortcut(
+                    icon = R.drawable.ic_content_cut,
+                    label = "Recomienda mi corte",
+                    onClick = onRecommendationClick
                 )
                 HomeShortcut(
                     icon = R.drawable.ic_notifications,
@@ -237,6 +245,7 @@ fun HomePreview() {
             onBookAppointmentClick = {},
             onMyAppointmentsClick = {},
             onRemindersClick = {},
+            onRecommendationClick = {},
             onProfileClick = {},
             onRetryLoyalty = {}
         )
