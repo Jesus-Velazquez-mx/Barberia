@@ -115,7 +115,10 @@ const router = Router();
  *       404:
  *         description: Sucursal, barbero, servicio o cliente no encontrado / inactivo.
  *       409:
- *         description: El horario ya no está disponible.
+ *         description: |
+ *           El horario ya no está disponible. `message` indica el motivo:
+ *           - `Selected time slot has already passed`: solo walk-ins; la hora de inicio ya transcurrió según el reloj del servidor.
+ *           - `Selected time slot is not available` o `Selected time slot is no longer available`: el horario no se ofrece o lo tomó otra reserva.
  *       422:
  *         description: Fecha pasada o fuera del rango agendable, o falta clientId / guestClientName.
  *       500:

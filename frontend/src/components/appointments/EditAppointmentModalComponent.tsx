@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Calendar, Check, ChevronDown, Lock, Plus, X } from 'lucide-react';
 import type { AppointmentRecord } from '../../types/appointmentType';
-import { formatAppointmentTime, formatPrice, WALK_IN_UNAVAILABLE_MESSAGE } from '../../utils/appointmentUtils';
+import { formatAppointmentTime, formatPrice, getRewardPreview, WALK_IN_UNAVAILABLE_MESSAGE } from '../../utils/appointmentUtils';
 import { isoToDisplayDate } from '../../utils/dateFormat';
 import { getBusinessTimezone } from '../../services/timezoneService';
 import { Button } from '../common/ButtonComponent';
 import { Modal } from '../common/ModalComponent';
 import { AppointmentStatusBadge } from './AppointmentStatusBadgeComponent';
+import { OriginalPrice, ServicePrice } from './RewardPriceComponents';
 
 /* ------------------------------------------------------------------ */
 /* Constantes (deben coincidir con el backend)                        */
@@ -293,6 +294,20 @@ export function EditAppointmentModal({
   const totalPrice = selectedServices.reduce((sum, s) => sum + s.price, 0);
   const originalTotal = currentServices.reduce((sum, s) => sum + s.price, 0);
 
+  const servicesChanged =
+    serviceIds.length !== originalServiceIds.length || serviceIds.some((id) => !originalServiceIds.includes(id));
+
+  /* ---------- Recompensa (editar nunca la agrega ni la quita) ---------- */
+
+  /* Sin cambios de servicios manda lo que dijo el servidor; con cambios, la vista previa con la misma regla. */
+  const reward = !appointment.rewardDiscount
+    ? null
+    : servicesChanged
+      ? getRewardPreview(selectedServices)
+      : { rewardDiscount: appointment.rewardDiscount, amountDue: appointment.amountDue };
+  const amountDue = reward ? reward.amountDue : totalPrice;
+  const originalAmountDue = reward ? appointment.amountDue : originalTotal;
+
   /* Al cambiar barbero o servicios se borra el error anterior, que puede ya no aplicar. */
   const changeBarber = (id: string) => {
     setError(null);
@@ -380,8 +395,6 @@ export function EditAppointmentModal({
 
   const startChanged = !isWalkIn && effectiveStart !== '' && effectiveStart !== originalStartIso;
   const barberChanged = barberId !== appointment.barberId;
-  const servicesChanged =
-    serviceIds.length !== originalServiceIds.length || serviceIds.some((id) => !originalServiceIds.includes(id));
   const notesChanged = notes.trim() !== (appointment.notes ?? '').trim();
   const willReschedule = startChanged || barberChanged;
   const dirty = willReschedule || servicesChanged || notesChanged;
@@ -620,7 +633,7 @@ export function EditAppointmentModal({
                     <span className="ml-2 text-xs text-(--text)">{s.durationMinutes} min</span>
                   </span>
                   <span className="flex items-center gap-3">
-                    <span className="font-semibold text-(--text-h)">{formatPrice(s.price)}</span>
+                    <ServicePrice price={s.price} isFree={reward?.rewardDiscount?.serviceId === s.serviceId} />
                     {selectedServices.length > 1 && (
                       <button
                         type="button"
@@ -676,12 +689,19 @@ export function EditAppointmentModal({
             )}
 
             <div className="mt-4 flex items-start justify-between gap-4 border-t border-white/10 pt-4">
-              <span className="font-sans text-xs font-bold uppercase tracking-wide text-(--accent)">Total</span>
+              <span className="font-sans text-xs font-bold uppercase tracking-wide text-(--accent)">
+                {reward ? 'Total a pagar' : 'Total'}
+              </span>
               <div className="text-right">
-                <span className="block text-2xl font-semibold text-(--accent)">{formatPrice(totalPrice)}</span>
+                {reward && (
+                  <span className="block">
+                    <OriginalPrice amount={totalPrice} />
+                  </span>
+                )}
+                <span className="block text-2xl font-semibold text-(--accent)">{formatPrice(amountDue)}</span>
                 <span className="block text-base text-(--text)">{formatDuration(totalMinutes)}</span>
-                {totalPrice !== originalTotal && (
-                  <span className="block text-xs text-(--text)">Antes {formatPrice(originalTotal)}</span>
+                {amountDue !== originalAmountDue && (
+                  <span className="block text-xs text-(--text)">Antes {formatPrice(originalAmountDue)}</span>
                 )}
               </div>
             </div>

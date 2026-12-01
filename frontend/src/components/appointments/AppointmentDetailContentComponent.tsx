@@ -5,8 +5,9 @@ import {
   formatAppointmentTime,
   formatPrice,
   getAppointmentDuration,
-  getAppointmentTotal
+  getAppointmentSubtotal
 } from '../../utils/appointmentUtils';
+import { OriginalPrice, ServicePrice } from './RewardPriceComponents';
 import { AppointmentTimeline } from './AppointmentTimelineComponent';
 
 interface AppointmentDetailContentProps {
@@ -60,8 +61,16 @@ export function AppointmentDetailContent({ appointment, showClient = true }: App
           </InfoTile>
         )}
 
-        <InfoTile label="Total" className={showClient ? 'col-span-2 lg:col-span-1' : 'col-span-2 lg:col-span-4'}>
-          <span className="text-[var(--accent)]">{formatPrice(getAppointmentTotal(appointment))}</span>
+        <InfoTile
+          label={appointment.rewardDiscount ? 'Total a pagar' : 'Total'}
+          className={showClient ? 'col-span-2 lg:col-span-1' : 'col-span-2 lg:col-span-4'}
+        >
+          {appointment.rewardDiscount && (
+            <span className="mr-2">
+              <OriginalPrice amount={getAppointmentSubtotal(appointment)} />
+            </span>
+          )}
+          <span className="text-[var(--accent)]">{formatPrice(appointment.amountDue)}</span>
         </InfoTile>
       </div>
 
@@ -78,7 +87,10 @@ export function AppointmentDetailContent({ appointment, showClient = true }: App
                   {service.name}
                   <span className="ml-2 text-xs text-[var(--text)]">{service.durationMinutesAtBooking} min</span>
                 </span>
-                <span className="font-semibold text-[var(--text-h)]">{formatPrice(service.priceAtBooking)}</span>
+                <ServicePrice
+                  price={service.priceAtBooking}
+                  isFree={appointment.rewardDiscount?.serviceId === service.serviceId}
+                />
               </li>
             ))}
           </ul>
