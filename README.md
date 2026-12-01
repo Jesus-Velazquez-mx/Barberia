@@ -11,11 +11,12 @@ El producto se entrega como:
 
 - **Reservas y gestión de citas.** Clientes y personal reservan citas según el turno y la disponibilidad del barbero. Las citas se pueden editar (reprogramar, reasignar barbero o cambiar servicios) o cancelar, con reglas según el rol. También se admiten clientes sin cita (walk-ins) y reservas para clientes no registrados (invitados).
 - **Recomendaciones de corte con IA.** El cliente envía una foto, el sistema detecta la forma del rostro y sugiere cortes del catálogo de la barbería. La sugerencia es orientativa y no limita lo que el cliente puede reservar.
-- **Programa de lealtad.** Por cada 6 servicios pagados, el cliente gana un servicio gratis. Las recompensas son válidas en todas las sucursales.
+- **Programa de lealtad.** Por cada 6 citas completadas, el cliente gana un servicio gratis, que se aplica automáticamente en la siguiente cita que agende, sobre el servicio de menor precio. Las recompensas son válidas en todas las sucursales.
+- **Recordatorios por Telegram.** El cliente que vincula su cuenta recibe un recordatorio unas 24 horas antes de su cita y otro unas 4 horas antes.
 - **Reportes de desempeño.** El gerente consulta, por sucursal y rango de fechas, los servicios y citas finalizados de uno o varios barberos respecto a los agendados.
 - **Operación de la barbería.** Los gerentes configuran sucursales, turnos, barberos, recepcionistas y el catálogo de servicios compartido. Cada sucursal lleva su propio inventario de insumos, con alertas automáticas de reabastecimiento cuando el stock es bajo.
 
-Planeado pero aún no implementado: recordatorios de citas por WhatsApp y correo electrónico, y otros reportes para gerencia (ingresos, servicios más solicitados, retención de clientes).
+Aún no implementado: otros reportes para gerencia (ingresos, servicios más solicitados, retención de clientes). No se envían confirmaciones al reservar ni avisos al editar o cancelar una cita.
 
 ## Usuarios y roles
 
@@ -54,7 +55,7 @@ Puntos clave del diseño:
 - **La disponibilidad se calcula, no se guarda.** Los horarios libres se derivan del turno de cada barbero y de sus citas existentes. Al reservar se bloquea la fila del barbero para evitar dobles reservas.
 - **Parte de la lógica de negocio vive en la base de datos.** Los triggers garantizan la consistencia de roles, el contador de lealtad, la marca de reabastecimiento, las protecciones al eliminar y `updated_at`. El archivo de esquema es la única fuente de verdad, ya que el proyecto no usa una herramienta de migraciones.
 - **Las fotos nunca pasan por el backend.** El cliente sube su foto directamente a S3 con una URL prefirmada. Después, el backend envía solo la clave de S3 al servicio de IA, que descarga la imagen por sí mismo. La clave nunca se toma del cliente, así que un usuario no puede pedir la foto de otro.
-- **El servicio de IA no guarda estado.** No tiene base de datos y recibe en cada petición todos los datos que necesita. Solo lo llama el backend, autenticado con una clave de API interna. Las recomendaciones de corte se limitan al catálogo de la propia sucursal.
+- **El servicio de IA no guarda estado.** No tiene base de datos y recibe en cada petición todos los datos que necesita. Solo lo llama el backend, autenticado con una clave de API interna. Las recomendaciones de corte se limitan al catálogo de estilos de corte, compartido por todas las sucursales.
 
 ## Estructura del repositorio
 
@@ -89,7 +90,7 @@ Barberia/
 
 ## Estado del proyecto
 
-- **Backend**: la API principal está implementada, incluyendo autenticación, usuarios, clientes, personal, sucursales, turnos, catálogo de servicios, insumos, citas (crear, listar, editar, cancelar), disponibilidad, recomendaciones de IA y reporte de desempeño de barberos. Aún no están construidos: creación de citas sin cita previa (walk-ins), check-in, transiciones a completada y no-show, canje de recompensas por la API, movimientos de stock de insumos y notificaciones.
-- **Web**: vistas por rol para clientes, gerentes y recepcionistas. Algunas vistas de gestión de clientes para el personal todavía usan datos simulados.
+- **Backend**: la API principal está implementada, incluyendo autenticación, usuarios, clientes, personal, sucursales, turnos, catálogo de servicios y de estilos de corte, insumos, citas (crear, incluidos los walk-ins, listar, editar, cancelar, check-in y no-show; las citas se completan con un proceso periódico), disponibilidad, programa de lealtad con recompensa automática, recordatorios por Telegram, recomendaciones de IA y reporte de desempeño de barberos. Aún no están construidos: movimientos de stock de insumos, confirmaciones y avisos de cambios en las citas, y otros reportes.
+- **Web**: vistas por rol para clientes, gerentes y recepcionistas, conectadas a la API, incluidas las del programa de lealtad.
 - **Servicio de IA**: la detección de forma de rostro y la recomendación de cortes están implementadas. Todavía no forma parte del CI/CD.
 - **Android**: pantallas de inicio de sesión, inicio y perfil. Las pantallas de reservas, citas, recomendaciones y lealtad aún no están construidas.

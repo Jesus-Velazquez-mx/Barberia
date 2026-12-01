@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { Plus, Star, X } from 'lucide-react';
@@ -10,6 +10,7 @@ import {
   BookingConfirmationModal,
   type BookingConfirmationData
 } from '../components/appointments/BookingConfirmationModalComponent';
+import { BookingErrorModal, type BookingErrorData } from '../components/appointments/BookingErrorModalComponent';
 import { SlotPickerModal } from '../components/appointments/SlotPickerModalComponent';
 import { NextSlotPicker } from '../components/appointments/NextSlotPickerComponent';
 import { WalkInBadge } from '../components/appointments/WalkInBadgeComponent';
@@ -91,8 +92,13 @@ const DEFAULT_BOOKING_ERROR = 'No se pudo agendar la cita. Intenta de nuevo.';
 const WALK_IN_SUCCESS_MESSAGE = 'Servicio sin cita registrado correctamente.';
 const DEFAULT_WALK_IN_ERROR = 'No se pudo registrar el servicio sin cita. Intenta de nuevo.';
 const DEFAULT_NEXT_SLOT_ERROR = 'No se pudo consultar el próximo horario disponible. Intenta de nuevo.';
-const WALK_IN_SLOT_TAKEN_MESSAGE =
-  'El horario seleccionado se ocupó mientras tanto. Se recalculó el próximo horario disponible.';
+const WALK_IN_ERROR_TITLE = 'No se registró el servicio';
+const WALK_IN_SLOT_TAKEN_MESSAGE = 'El horario seleccionado se ocupó mientras tanto.';
+const WALK_IN_SLOT_PASSED_MESSAGE = 'El horario seleccionado ya pasó.';
+const WALK_IN_CONFLICT_DETAIL =
+  'Los datos capturados se conservan y los horarios se consultan de nuevo. Revisa el horario antes de registrar.';
+/* Mensaje con el que el backend marca el 409 de un horario que ya pasó (según el reloj del servidor). */
+const SLOT_PASSED_API_MESSAGE = 'Selected time slot has already passed';
 
 interface BookAppointmentContainerProps {
   /* true: registrar un servicio sin cita en el próximo slot de hoy en lugar de elegir día en el calendario. */
@@ -135,6 +141,15 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
   const [nextSlots, setNextSlots] = useState<AvailableSlot[]>([]);
   const [isFetchingNextSlots, setIsFetchingNextSlots] = useState(false);
   const [nextSlotsError, setNextSlotsError] = useState<string | null>(null);
+  /* Walk-in: aviso cuando un recálculo cambia el horario del barbero elegido o lo deja sin horarios. */
+  const [slotNotice, setSlotNotice] = useState<string | null>(null);
+  /* Walk-in: por qué no se registró el servicio; se muestra en un modal. */
+  const [walkInError, setWalkInError] = useState<BookingErrorData | null>(null);
+  /* Walk-in: barbero seleccionado (preseleccionado o elegido por el personal). Es ref para que el efecto 5
+     lo lea sin volver a dispararse. */
+  const chosenBarberIdRef = useRef<string | null>(null);
+  /* Último horario confirmado, para que el efecto 5 compare sin depender de confirmedSlot. */
+  const confirmedSlotRef = useRef<AvailableSlot | null>(null);
   const [loyaltyStatus, setLoyaltyStatus] = useState<LoyaltyStatus | null>(null);
   const [loyaltyVersion, setLoyaltyVersion] = useState(0);
   const [bookingConfirmation, setBookingConfirmation] = useState<BookingConfirmationData | null>(null);
@@ -361,7 +376,13 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
     };
   }, [isWalkIn, shopId, selectedDate, serviceKey, barbers, availabilityVersion]);
 
-  /* 5. Walk-in: próximo slot de hoy de cada barbero; el más próximo en general queda preseleccionado */
+  useEffect(() => {
+    confirmedSlotRef.current = confirmedSlot;
+  }, [confirmedSlot]);
+
+  /* 5. Walk-in: próximo slot de hoy de cada barbero. La primera vez se preselecciona el más próximo en general.
+     Desde que hay un barbero seleccionado, al recalcular se conserva (con su nuevo horario) o se deja sin
+     selección; nunca se cambia por otro barbero. */
   useEffect(() => {
     if (!isWalkIn || !token || !shopId || selectedServiceIds.length === 0) {
       setNextSlots([]);
@@ -378,7 +399,26 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
       .then((data) => {
         if (!active) return;
         setNextSlots(data);
-        setConfirmedSlot(data[0] ?? null);
+
+        const previous = confirmedSlotRef.current;
+        const chosenBarberId = chosenBarberIdRef.current;
+        if (!chosenBarberId) {
+          const nearest = data[0] ?? null;
+          // El preseleccionado cuenta como elegido: el personal puede aceptarlo sin hacer clic.
+          chosenBarberIdRef.current = nearest?.barberId ?? null;
+          setConfirmedSlot(nearest);
+          return;
+        }
+
+        const sameBarber = data.find((slot) => slot.barberId === chosenBarberId) ?? null;
+        if (!sameBarber) {
+          const unavailable = 'El barbero elegido ya no tiene horarios disponibles hoy.';
+          setSlotNotice(data.length > 0 ? `${unavailable} Selecciona otro.` : unavailable);
+        } else if (previous && previous.startTime !== sameBarber.startTime) {
+          setSlotNotice(`El horario de ${sameBarber.barberName} cambió a las ${formatSlotTime(sameBarber.startTime)}.`);
+        }
+        // null deshabilita el botón: canBook exige un horario confirmado.
+        setConfirmedSlot(sameBarber);
       })
       .catch((error) => {
         if (!active) return;
@@ -440,6 +480,20 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
     setSelectedSlot(null);
     setConfirmedSlot(null);
     setIsModalOpen(false);
+    setSlotNotice(null);
+  };
+
+  /* Cambiar de sucursal o cancelar sí olvida el barbero elegido en el walk-in (cambiar servicios no). */
+  const resetSelectionAndBarber = () => {
+    resetSelection();
+    chosenBarberIdRef.current = null;
+  };
+
+  /* Walk-in: el personal elige un horario; se recuerda el barbero para conservarlo en los recálculos. */
+  const handleSelectNextSlot = (slot: AvailableSlot) => {
+    chosenBarberIdRef.current = slot.barberId;
+    setSlotNotice(null);
+    setConfirmedSlot(slot);
   };
 
   /* Al cambiar de modo se limpia lo escrito en el otro, para no arrastrar datos de un tipo de cliente al otro. */
@@ -456,7 +510,7 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
     reset({ clientSearch: '', guestClientName: '', shopId: '', services: [{ serviceId: '' }] });
     setClientMode(null);
     setSelectedClient(null);
-    resetSelection();
+    resetSelectionAndBarber();
     setView({ year: todayYear, month: todayMonth - 1 });
   };
 
@@ -492,13 +546,18 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
         serviceNames: new Map(offeredServices.map((service) => [service.id, service.name]))
       });
     } catch (error) {
-      // Walk-in: si el slot lo tomó alguien más, se recalcula el próximo horario (efecto 5) y se preselecciona.
+      // Walk-in: el motivo se muestra en un modal y el formulario se conserva. Con un 409 se recalculan los
+      // horarios (efecto 5); el message del backend indica si la hora pasó o si el horario se ocupó.
       if (isWalkIn) {
-        const isSlotTaken = error instanceof ApiError && error.status === 409;
-        setBookingError(isSlotTaken ? WALK_IN_SLOT_TAKEN_MESSAGE : formatApiError(error, DEFAULT_WALK_IN_ERROR));
-        if (isSlotTaken) {
-          setConfirmedSlot(null);
+        if (error instanceof ApiError && error.status === 409) {
+          setWalkInError({
+            reason:
+              error.message === SLOT_PASSED_API_MESSAGE ? WALK_IN_SLOT_PASSED_MESSAGE : WALK_IN_SLOT_TAKEN_MESSAGE,
+            detail: WALK_IN_CONFLICT_DETAIL
+          });
           setAvailabilityVersion((version) => version + 1);
+        } else {
+          setWalkInError({ reason: formatApiError(error, DEFAULT_WALK_IN_ERROR) });
         }
         return;
       }
@@ -590,7 +649,7 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
             id="booking-shop"
             label="Sucursal"
             options={SHOP_OPTIONS}
-            registerProps={register('shopId', { onChange: resetSelection })}
+            registerProps={register('shopId', { onChange: resetSelectionAndBarber })}
           />
 
           <div className="flex flex-col gap-3">
@@ -745,13 +804,23 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
         {/* Calendario (en un walk-in, el próximo horario de hoy de cada barbero) */}
         <div className="w-full max-w-190 min-[110rem]:col-start-2 min-[110rem]:row-span-2 min-[110rem]:row-start-1">
           {isWalkIn && shopId && selectedServiceIds.length > 0 ? (
-            <NextSlotPicker
-              slots={nextSlots}
-              isLoading={isFetchingNextSlots}
-              error={nextSlotsError}
-              selectedSlot={confirmedSlot}
-              onSelectSlot={setConfirmedSlot}
-            />
+            <>
+              {slotNotice && (
+                <p
+                  role="status"
+                  className="mb-3 mt-0 rounded-lg border border-(--accent)/40 px-4 py-2 text-sm text-(--accent)"
+                >
+                  {slotNotice}
+                </p>
+              )}
+              <NextSlotPicker
+                slots={nextSlots}
+                isLoading={isFetchingNextSlots}
+                error={nextSlotsError}
+                selectedSlot={confirmedSlot}
+                onSelectSlot={handleSelectNextSlot}
+              />
+            </>
           ) : shopId && selectedServiceIds.length > 0 ? (
             <AvailabilityCalendar
               year={view.year}
@@ -907,6 +976,8 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
         onViewAppointments={handleViewAppointments}
         onBookAnother={handleBookAnother}
       />
+
+      <BookingErrorModal error={walkInError} title={WALK_IN_ERROR_TITLE} onClose={() => setWalkInError(null)} />
 
       <Toast message={bookingError} type="error" onDismiss={() => setBookingError(null)} />
     </div>
