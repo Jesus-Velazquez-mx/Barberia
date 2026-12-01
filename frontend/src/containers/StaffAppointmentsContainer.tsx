@@ -45,6 +45,7 @@ import { paginate } from '../utils/listUtils';
 const INVALID_DATE_MESSAGE = 'Fecha no válida (dd/mm/aaaa).';
 const RANGE_MESSAGE = 'No puede ser anterior a la fecha inicial.';
 const RANGE_TOO_LONG_MESSAGE = 'El rango de fechas no puede exceder 1 año.';
+const APPOINTMENTS_REFRESH_MS = 60_000;
 
 /* Vista de citas para manager y recepcionista (misma pantalla para ambos roles). */
 export function StaffAppointmentsContainer() {
@@ -60,6 +61,8 @@ export function StaffAppointmentsContainer() {
   const [loadError, setLoadError] = useState('');
   /* Identifica la consulta más reciente: una respuesta tardía de una consulta anterior se descarta. */
   const latestRequest = useRef(0);
+  /* true mientras la consulta más reciente es una carga visible (no silenciosa) que no ha terminado. */
+  const foregroundPending = useRef(false);
 
   const [search, setSearch] = useState('');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
@@ -111,33 +114,88 @@ export function StaffAppointmentsContainer() {
     // nextQueryKey representa el contenido de nextQuery (el objeto cambia en cada render).
   }, [nextQueryKey]);
 
-  const loadAppointments = useCallback(async () => {
-    if (!token) return;
+  const loadAppointments = useCallback(
+    async ({ silent = false }: { silent?: boolean } = {}) => {
+      if (!token) return;
+      /* Un refresco silencioso no reemplaza a una carga visible en curso: si la descartara y también fallara,
+         no se mostraría el error. */
+      if (silent && foregroundPending.current) return;
 
-    const requestId = ++latestRequest.current;
-    setIsLoading(true);
-    setLoadError('');
-    // Un error de check-in previo deja de ser relevante cuando la lista se vuelve a consultar.
-    setCheckInError('');
+      const requestId = ++latestRequest.current;
+      if (!silent) {
+        foregroundPending.current = true;
+        setIsLoading(true);
+        setLoadError('');
+        setCheckInError('');
+      }
 
-    try {
-      const data = await getAppointments(token, role, query);
-      if (requestId !== latestRequest.current) return;
+      try {
+        const data = await getAppointments(token, role, query);
+        if (requestId !== latestRequest.current) return;
 
-      setAppointments(data);
-      setShopCatalog((current) => mergeCatalog(current, collectShopLabels(data)));
-      setServiceCatalog((current) => mergeCatalog(current, collectServiceLabels(data)));
-    } catch (error) {
-      if (requestId !== latestRequest.current) return;
-      setLoadError(getApiErrorMessage(error, 'No se pudieron cargar las citas. Intenta de nuevo.'));
-    } finally {
-      if (requestId === latestRequest.current) setIsLoading(false);
-    }
-  }, [token, role, query]);
+        setAppointments(data);
+        // También limpia el error de una carga anterior cuando un refresco silencioso se recupera.
+        setLoadError('');
+        setShopCatalog((current) => mergeCatalog(current, collectShopLabels(data)));
+        setServiceCatalog((current) => mergeCatalog(current, collectServiceLabels(data)));
+      } catch (error) {
+        if (requestId !== latestRequest.current) return;
+        if (!silent) setLoadError(getApiErrorMessage(error, 'No se pudieron cargar las citas. Intenta de nuevo.'));
+      } finally {
+        if (requestId === latestRequest.current) {
+          foregroundPending.current = false;
+          setIsLoading(false);
+        }
+      }
+    },
+    [token, role, query]
+  );
+
+  /* Los jobs del backend (ausencia, completada, check-in de walk-ins) y otras personas cambian estados
+    sin avisar: la lista se vuelve a consultar cada minuto mientras la pestaña está visible. */
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === 'visible') void loadAppointments({ silent: true });
+    };
+    const interval = setInterval(refresh, APPOINTMENTS_REFRESH_MS);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [loadAppointments]);
 
   useEffect(() => {
     void loadAppointments();
   }, [loadAppointments]);
+
+  /* El detalle abierto se sincroniza con cada consulta. Si la cita ya no viene en la lista (p. ej. dejó de
+     cumplir el filtro de estado), se consulta por id para no mostrar datos ni acciones desactualizados. */
+  useEffect(() => {
+    const id = selectedAppointment?.id;
+    if (!token || !id) return;
+
+    let cancelled = false;
+    const apply = (fresh: AppointmentRecord) =>
+      setSelectedAppointment((current) => (current?.id === id ? fresh : current));
+    const listed = appointments.find((a) => a.id === id);
+
+    if (listed) {
+      apply(listed);
+    } else {
+      getAppointmentById(token, id)
+        .then((fresh) => {
+          if (!cancelled && fresh) apply(fresh);
+        })
+        // Si falla, se conserva lo que ya se mostraba; el siguiente refresco lo intenta de nuevo.
+        .catch(() => {});
+    }
+
+    return () => {
+      cancelled = true;
+    };
+    // Solo depende de la lista: al abrir el detalle se respeta la cita recibida, que puede ser más reciente.
+  }, [appointments]);
 
   useEffect(() => {
     if (!selectedAppointment || role !== 'receptionist') return;
@@ -146,10 +204,7 @@ export function StaffAppointmentsContainer() {
     const remaining = noShowAt - currentTime;
     if (remaining <= 0) return;
 
-    const timer = window.setTimeout(
-      () => setCurrentTime(Date.now()),
-      Math.min(remaining, 2_147_000_000)
-    );
+    const timer = window.setTimeout(() => setCurrentTime(Date.now()), Math.min(remaining, 2_147_000_000));
     return () => window.clearTimeout(timer);
   }, [currentTime, role, selectedAppointment?.id, selectedAppointment?.scheduledStart]);
 
@@ -207,6 +262,8 @@ export function StaffAppointmentsContainer() {
       await loadAppointments();
     } catch (error) {
       const message = getCheckInErrorMessage(error);
+      // se vuelve a consultar para que la fila y el detalle muestren el estado real.
+      await loadAppointments({ silent: true });
       if (source === 'modal') {
         setModalCheckInError(message);
       } else {
@@ -374,10 +431,10 @@ export function StaffAppointmentsContainer() {
         onMarkNoShow={
           selectedAppointment && role === 'receptionist'
             ? () => {
-              setModalCheckInError('');
-              setNoShowAppointment(selectedAppointment);
-              setSelectedAppointment(null);
-            }
+                setModalCheckInError('');
+                setNoShowAppointment(selectedAppointment);
+                setSelectedAppointment(null);
+              }
             : undefined
         }
         canMarkNoShow={
@@ -396,20 +453,20 @@ export function StaffAppointmentsContainer() {
         onEdit={
           selectedAppointment && canModify(selectedAppointment)
             ? () => {
-              // Se cierra el detalle antes de abrir la edición para no apilar dos modales.
-              setModalCheckInError('');
-              setEditingAppointment(selectedAppointment);
-              setSelectedAppointment(null);
-            }
+                // Se cierra el detalle antes de abrir la edición para no apilar dos modales.
+                setModalCheckInError('');
+                setEditingAppointment(selectedAppointment);
+                setSelectedAppointment(null);
+              }
             : undefined
         }
         onCancel={
           selectedAppointment && canModify(selectedAppointment)
             ? () => {
-              setModalCheckInError('');
-              setCancelingAppointment(selectedAppointment);
-              setSelectedAppointment(null);
-            }
+                setModalCheckInError('');
+                setCancelingAppointment(selectedAppointment);
+                setSelectedAppointment(null);
+              }
             : undefined
         }
       />
