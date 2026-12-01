@@ -61,6 +61,8 @@ export function StaffAppointmentsContainer() {
   const [loadError, setLoadError] = useState('');
   /* Identifica la consulta más reciente: una respuesta tardía de una consulta anterior se descarta. */
   const latestRequest = useRef(0);
+  /* true mientras la consulta más reciente es una carga visible (no silenciosa) que no ha terminado. */
+  const foregroundPending = useRef(false);
 
   const [search, setSearch] = useState('');
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
@@ -115,9 +117,13 @@ export function StaffAppointmentsContainer() {
   const loadAppointments = useCallback(
     async ({ silent = false }: { silent?: boolean } = {}) => {
       if (!token) return;
+      /* Un refresco silencioso no reemplaza a una carga visible en curso: si la descartara y también fallara,
+         no se mostraría el error. */
+      if (silent && foregroundPending.current) return;
 
       const requestId = ++latestRequest.current;
       if (!silent) {
+        foregroundPending.current = true;
         setIsLoading(true);
         setLoadError('');
         setCheckInError('');
@@ -128,13 +134,18 @@ export function StaffAppointmentsContainer() {
         if (requestId !== latestRequest.current) return;
 
         setAppointments(data);
+        // También limpia el error de una carga anterior cuando un refresco silencioso se recupera.
+        setLoadError('');
         setShopCatalog((current) => mergeCatalog(current, collectShopLabels(data)));
         setServiceCatalog((current) => mergeCatalog(current, collectServiceLabels(data)));
       } catch (error) {
         if (requestId !== latestRequest.current) return;
         if (!silent) setLoadError(getApiErrorMessage(error, 'No se pudieron cargar las citas. Intenta de nuevo.'));
       } finally {
-        if (requestId === latestRequest.current) setIsLoading(false);
+        if (requestId === latestRequest.current) {
+          foregroundPending.current = false;
+          setIsLoading(false);
+        }
       }
     },
     [token, role, query]
@@ -158,10 +169,32 @@ export function StaffAppointmentsContainer() {
     void loadAppointments();
   }, [loadAppointments]);
 
+  /* El detalle abierto se sincroniza con cada consulta. Si la cita ya no viene en la lista (p. ej. dejó de
+     cumplir el filtro de estado), se consulta por id para no mostrar datos ni acciones desactualizados. */
   useEffect(() => {
-    setSelectedAppointment((current) =>
-      current ? (appointments.find((a) => a.id === current.id) ?? current) : current
-    );
+    const id = selectedAppointment?.id;
+    if (!token || !id) return;
+
+    let cancelled = false;
+    const apply = (fresh: AppointmentRecord) =>
+      setSelectedAppointment((current) => (current?.id === id ? fresh : current));
+    const listed = appointments.find((a) => a.id === id);
+
+    if (listed) {
+      apply(listed);
+    } else {
+      getAppointmentById(token, id)
+        .then((fresh) => {
+          if (!cancelled && fresh) apply(fresh);
+        })
+        // Si falla, se conserva lo que ya se mostraba; el siguiente refresco lo intenta de nuevo.
+        .catch(() => {});
+    }
+
+    return () => {
+      cancelled = true;
+    };
+    // Solo depende de la lista: al abrir el detalle se respeta la cita recibida, que puede ser más reciente.
   }, [appointments]);
 
   useEffect(() => {
