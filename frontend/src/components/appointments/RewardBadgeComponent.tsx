@@ -7,7 +7,7 @@ export function RewardBadge() {
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--accent)]/55 bg-[var(--accent)]/15 px-3 py-1 text-xs font-semibold text-[var(--accent)]">
       <Star size={12} fill="currentColor" aria-hidden="true" />
-      Recompensa otorgada
+      Incluye un servicio gratis
     </span>
   );
 }

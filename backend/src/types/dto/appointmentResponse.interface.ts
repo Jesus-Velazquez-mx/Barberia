@@ -5,10 +5,22 @@ export interface AppointmentServiceResponse {
     priceAtBooking: number;
     durationMinutesAtBooking: number;
 }
+export interface RewardDiscountResponse {
+    serviceId: string;
+    amount: number;
+}
+
+export interface AppointmentBarber {
+    id: string;
+    firstName: string;
+    lastName: string;
+}
+
 export interface ClientAppointmentResponse {
     id: string;
     shopId: string;
     barberId: string;
+    barber: AppointmentBarber | null;
     isWalkIn: boolean;
     status: AppointmentStatus;
     originalScheduledStart: Date;
@@ -17,9 +29,11 @@ export interface ClientAppointmentResponse {
     checkedInAt: Date | null;
     completedAt: Date | null;
     cancelledAt: Date | null;
-    cancelationReason: string | null;
+    cancellationReason: string | null;
     notes: string | null;
     isRewardRedemption: boolean;
+    rewardDiscount: RewardDiscountResponse | null;
+    amountDue: number;
     services: AppointmentServiceResponse[];
     createdAt: Date;
     updatedAt: Date;
