@@ -64,6 +64,10 @@
    - 6.9 [Insumos](#69-insumos)
    - 6.10 [Estilos y cortes](#610-estilos-y-cortes)
 7. [Soporte técnico](#7-soporte-técnico)
+   - 7.1 [Antes de contactar a soporte](#71-antes-de-contactar-a-soporte)
+   - 7.2 [Cuentas y contraseñas](#72-cuentas-y-contraseñas)
+   - 7.3 [Otras situaciones que atiende soporte](#73-otras-situaciones-que-atiende-soporte)
+   - 7.4 [Cómo reportar un problema](#74-cómo-reportar-un-problema)
 - [Anexo A. Glosario](#anexo-a-glosario)
 - [Anexo B. Resumen de reglas de negocio](#anexo-b-resumen-de-reglas-de-negocio)
 
@@ -296,7 +300,12 @@ Cierre siempre su sesión al terminar de usar el sistema, especialmente en equip
 
 La pantalla de inicio de sesión muestra el enlace **¿Olvidaste tu contraseña?**; sin embargo, **la recuperación de contraseña por cuenta propia aún no está disponible** en la plataforma: al presionar el enlace el sistema lo regresa a la pantalla de inicio de sesión.
 
-Si olvidó su contraseña, contacte a soporte técnico (sección [7](#7-soporte-técnico)) indicando el correo con el que está registrado. Si tiene una sesión abierta y solo desea cambiarla, un cliente puede hacerlo desde **Mi Perfil** (opción de cambio de contraseña), **sin necesidad de ingresar su contraseña actual** (ver [5.5](#55-mi-perfil)).
+Si olvidó su contraseña o desea cambiarla, proceda según su caso:
+
+- **Cliente con la sesión todavía abierta:** cambie la contraseña desde **Mi Perfil** (opción de cambio de contraseña), **sin necesidad de ingresar su contraseña actual** (ver [5.5](#55-mi-perfil)). No necesita contactar a soporte.
+- **Cliente sin una sesión abierta:** contacte a soporte técnico (ver [7.2](#72-cuentas-y-contraseñas)) e indique el correo con el que está registrado.
+- **Recepcionista:** solicite al gerente o asistente que le asigne una contraseña nueva (ver *Restablecer la contraseña de un recepcionista* en [6.6](#66-personal)). Si no es posible, contacte a soporte técnico (ver [7.2](#72-cuentas-y-contraseñas)).
+- **Gerente / Asistente:** contacte a soporte técnico (ver [7.2](#72-cuentas-y-contraseñas)) e indique el correo con el que está registrado.
 
 ---
 
@@ -4949,17 +4958,150 @@ Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales
 
 ## 7. Soporte técnico
 
-*(por desarrollar: incluye recuperación de contraseña y solicitud de cuentas de personal.)*
+El soporte técnico de la plataforma está a cargo del **equipo de desarrollo**. Para solicitar ayuda, envíe un correo electrónico a:
+
+**[soporte@prsolutions.com](mailto:soporte@prsolutions.com)**
+
+### 7.1 Antes de contactar a soporte
+
+Muchas situaciones pueden resolverse sin ayuda. Antes de escribir:
+
+1. **Revise la tabla *Errores frecuentes y cómo resolverlos*** del apartado que corresponde a la tarea que estaba realizando.
+2. **Verifique su conexión a internet** y que utilice un navegador compatible (ver [2. Requisitos de acceso](#2-requisitos-de-acceso)).
+3. **Compruebe que haya iniciado sesión con la cuenta correcta.** Las opciones y los registros visibles dependen del perfil y, en el caso del personal, de las sucursales asignadas.
+4. **Recargue la página.** Antes de hacerlo, tome nota del mensaje que aparece y considere que los datos sin guardar se perderán.
+5. **Revise si la operación sí se registró** antes de repetirla, por ejemplo, en el listado de citas. Así evita registros duplicados.
+
+Si el problema continúa, envíe su reporte a soporte.
+
+### 7.2 Cuentas y contraseñas
+
+**Contraseña olvidada**
+
+La plataforma aún no permite recuperar la contraseña desde la pantalla de inicio de sesión (ver [3.6](#36-recuperación-de-contraseña)). Proceda según su caso:
+
+| Situación | Qué hacer |
+|---|---|
+| **Cliente** con la sesión todavía abierta | Cambie la contraseña desde **Mi perfil**; no se solicita la contraseña actual (ver [5.5](#55-mi-perfil)). No necesita contactar a soporte. |
+| **Cliente** sin una sesión abierta | Escriba a soporte e indique el correo con el que está registrado. |
+| **Recepcionista** | Solicite al gerente o asistente que le asigne una contraseña nueva (ver *Restablecer la contraseña de un recepcionista* en [6.6](#66-personal)). Si no es posible, escriba a soporte. |
+| **Gerente / Asistente** | Escriba a soporte e indique el correo con el que está registrado. |
+
+> **Importante:** si un cliente olvidó su contraseña, **no elimine su cuenta para registrarla de nuevo**. Se perderían de forma definitiva su avance en el programa de fidelidad y otros datos (ver [6.7](#67-clientes)).
+
+**Solicitud de cuentas**
+
+| Tipo de cuenta | Cómo obtenerla |
+|---|---|
+| **Cliente** | No requiere solicitud: cada persona puede crear su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)). El personal también puede registrar clientes (ver [6.7](#67-clientes)). |
+| **Recepcionista** | La crea el gerente o asistente de la sucursal desde la pantalla **Personal** (ver [6.6](#66-personal)). Quien vaya a usar la cuenta debe solicitarla a esa persona, no a soporte. |
+| **Gerente / Asistente** | Solicítela por correo a soporte. Incluya el nombre completo, el correo y el teléfono de la persona que usará la cuenta, así como las sucursales que tendrá a su cargo. |
+
+> Los **barberos** no necesitan cuenta, porque no ingresan a la plataforma. El gerente o asistente los registra desde la pantalla **Personal** (ver [6.6](#66-personal)).
+
+### 7.3 Otras situaciones que atiende soporte
+
+Además de los problemas que persistan después de las revisiones anteriores, escriba a soporte en los siguientes casos:
+
+- **Cambiar al gerente de una sucursal** o corregir las sucursales asignadas a una cuenta de gerente. La plataforma no permite hacerlo desde sus pantallas. Cuando este manual indique acudir al *administrador del sistema*, utilice el mismo correo de soporte.
+- **Cambiar o desvincular la cuenta de Telegram** que recibe los recordatorios (ver [5.4](#54-recordatorios)).
+
+Las solicitudes relacionadas con la operación diaria de la barbería, como los cambios de turno o las modificaciones al catálogo de servicios, corresponden al gerente o asistente.
+
+### 7.4 Cómo reportar un problema
+
+Un reporte completo permite identificar la falla con mayor facilidad. Escriba un asunto breve y descriptivo, por ejemplo, *Error al reprogramar una cita*, e incluya:
+
+| Dato | Qué indicar |
+|---|---|
+| **Identificación** | Su nombre, su perfil (cliente, recepcionista o gerente/asistente) y el correo con el que inicia sesión. |
+| **Sucursal** | La sucursal relacionada con el problema, si corresponde. |
+| **Fecha y hora** | Cuándo ocurrió el problema. |
+| **Tarea** | La pantalla en la que estaba y lo que intentaba hacer. |
+| **Pasos** | Lo que hizo, en orden, antes de que apareciera el problema, y si vuelve a ocurrir al repetirlo. |
+| **Resultado** | Lo que esperaba que sucediera y lo que sucedió. |
+| **Mensaje de error** | El texto exacto que apareció en pantalla. |
+| **Equipo** | El tipo de dispositivo (computadora, tableta o teléfono), el sistema operativo y el navegador que utiliza, con su versión si la conoce. |
+| **Capturas de pantalla** | Si es posible, adjunte imágenes en las que se aprecie el problema. |
+
+Según el problema, agregue también:
+
+- **Citas:** la fecha y hora de las citas afectadas, la sucursal y el barbero.
+- **Programa de fidelidad:** la fecha y hora de las citas afectadas y el avance que muestra la pantalla.
+- **Recordatorios:** la fecha y hora de la cita afectada.
+- **Reportes:** la sucursal, el periodo y los datos de búsqueda utilizados.
+
+**Cuide la información que envía**
+
+- **Nunca envíe contraseñas**, ni la suya ni la de otra persona. Revise que tampoco sean visibles en las capturas.
+- **No envíe el código QR para vincular Telegram** ni capturas en las que aparezca.
+- **Oculte en las capturas los datos personales de otras personas** que no sean necesarios para explicar el problema, como nombres, teléfonos o correos de clientes.
+- **No adjunte fotografías de rostros.** Si el problema es con la recomendación de cortes, describa lo ocurrido y copie el mensaje que apareció.
 
 ---
 
 ## Anexo A. Glosario
 
-*(por desarrollar)*
+Este glosario reúne, en orden alfabético, los términos que se utilizan en la plataforma y en este manual. Las definiciones describen el significado de cada término **dentro de este sistema**. Cuando corresponde, se indica el apartado donde se explica con más detalle.
 
-## Anexo B. Resumen de reglas de negocio
-
-*(por desarrollar)*
+| Término | Definición | Ver |
+|---|---|---|
+| **Agendada** | Estado de una cita programada que está pendiente de atenderse. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Agendar** | Reservar un horario con un barbero para recibir uno o más servicios. También se le llama *programar* una cita. | [4.2.1](#421-programación-de-citas) |
+| **Almacenamiento local** | Espacio del navegador (`localStorage`) en el que el sistema guarda los datos necesarios para conservar la sesión iniciada. | [2.1](#21-navegador-web-compatible) |
+| **Asistente** | Véase **Gerente / Asistente**. | — |
+| **Ausencia** | Estado de una cita a la que el cliente no se presentó. Puede asignarse automáticamente o ser marcada por la recepción. En algunas pantallas se utiliza el término *inasistencia*. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Baja (dar de baja)** | Acción que deja un registro fuera de operación, pero lo conserva como **inactivo** junto con su historial. En algunos catálogos se le llama *desactivación*. No es lo mismo que una **eliminación definitiva**. | [6.1](#61-conceptos-generales) |
+| **Barbero** | Persona que atiende las citas. El gerente o asistente la registra como parte del personal, pero no tiene cuenta ni acceso a la plataforma. | [6.6](#66-personal) |
+| **Bot de Telegram** | Cuenta automatizada de Mr. Barber en Telegram. Confirma la vinculación de la cuenta del cliente y envía los recordatorios. | [4.3](#43-recordatorios-automáticos) |
+| **Cancelada** | Estado de una cita que se canceló antes de iniciar. Se conserva en el historial y deja libre el horario del barbero. | [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) |
+| **Catálogo** | Lista de información base que la barbería registra y mantiene para que el sistema funcione, como las sucursales, el personal, los servicios o los insumos. | [6.1](#61-conceptos-generales) |
+| **Categoría** | Grupo que sirve para clasificar los servicios o los insumos. Cada uno de estos dos catálogos tiene sus propias categorías. | [6.4](#64-categorías-de-servicios) y [6.8](#68-categorías-de-insumos) |
+| **Check-in** | Registro de la llegada del cliente. La cita pasa al estado **Iniciada**. Lo realiza el personal, salvo en los servicios sin cita, en los que el sistema lo registra automáticamente. | [5.2.6](#526-registrar-la-llegada-del-cliente-check-in) |
+| **Cita** | Reservación de un horario con un barbero, en una sucursal, para recibir uno o más servicios. | [4.2](#42-gestión-de-citas) |
+| **Cita con recompensa** | Cita que incluye un servicio gratis del programa de fidelidad. El servicio gratuito es el más barato de la cita. | [4.6](#46-programa-de-fidelidad) |
+| **Cliente** | Perfil de la persona que recibe los servicios y que, con su cuenta, puede gestionar sus propias citas. | [1.3](#13-perfiles-de-usuario) |
+| **Cliente registrado** | Cliente que tiene una cuenta en la plataforma. Sus citas aparecen en su historial, suman al programa de fidelidad y pueden generar recordatorios. | [4.2.1](#421-programación-de-citas) |
+| **Código QR** | Imagen que el cliente escanea con su teléfono para vincular su cuenta de la plataforma con Telegram. | [5.4](#54-recordatorios) |
+| **Completada** | Estado de una cita que ya se atendió y terminó. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Confianza** | Porcentaje orientativo que indica qué tan seguro está el sistema de una recomendación de corte. | [4.5](#45-recomendación-personalizada-de-cortes) |
+| **Credenciales** | Correo electrónico y contraseña con los que se inicia sesión. | [2.3](#23-credenciales-de-acceso) |
+| **CRUD** | Nombre que reciben las cuatro operaciones básicas sobre un registro: crear, consultar, actualizar y eliminar. | [6.1](#61-conceptos-generales) |
+| **Disponibilidad** | Horarios libres de un barbero en los que cabe la duración completa de una cita. El sistema la calcula según su turno, sus demás citas y los días de operación. | [4.2.1](#421-programación-de-citas) |
+| **Eliminación definitiva** | Acción que borra un registro. No se puede deshacer. | [6.1](#61-conceptos-generales) |
+| **Estado de una cita** | Indicador del punto en que se encuentra una cita: **Agendada**, **Reagendada**, **Iniciada**, **Completada**, **Cancelada** o **Ausencia**. Los tres últimos son estados finales. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Estilo de corte** | Corte de cabello registrado en el catálogo de la barbería, que el sistema puede sugerir en una recomendación. | [6.10](#610-estilos-y-cortes) |
+| **Estructura facial** | Forma del rostro que el sistema identifica a partir de una fotografía para sugerir cortes: ovalada, redonda, cuadrada, rectangular o de corazón. | [4.5](#45-recomendación-personalizada-de-cortes) |
+| **Existencias** | Cantidad disponible de un insumo. El control de existencias aún no está disponible. | [4.8](#48-funcionalidades-en-desarrollo) |
+| **Gerente / Asistente** | Perfil de usuario que administra las sucursales a su cargo: sus citas, personal e insumos, además de consultar reportes. También administra clientes y catálogos compartidos. | [1.3](#13-perfiles-de-usuario) |
+| **Inactivo** | Registro que se conserva en el sistema, pero que no está disponible para operaciones nuevas. | [6.1](#61-conceptos-generales) |
+| **Inasistencia** | Véase **Ausencia**. | — |
+| **Iniciada** | Estado de una cita en curso, después de que se registra la llegada del cliente. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Insumo** | Producto o material de uso interno de una sucursal, como tijeras o shampoo. En las pantallas de la plataforma aparece como **suministro**. | [6.9](#69-insumos) |
+| **Modo consulta** | Forma de acceso a una pantalla en la que se pueden ver, buscar y filtrar los registros, pero no crearlos, modificarlos ni eliminarlos. | [6.1](#61-conceptos-generales) |
+| **Perfil** | Tipo de usuario que determina las pantallas y las acciones disponibles: **Cliente**, **Recepcionista** o **Gerente / Asistente**. También se le llama *rol*. No debe confundirse con la pantalla **Mi Perfil**, donde el cliente administra sus datos. | [1.3](#13-perfiles-de-usuario) |
+| **Personal** | En general, los usuarios que trabajan en la barbería: recepcionistas y gerentes o asistentes. En la pantalla **Personal** se administran únicamente barberos y recepcionistas. | [6.6](#66-personal) |
+| **Preferencias** | Texto opcional con el que el cliente describe lo que busca al solicitar una recomendación de corte. | [5.3](#53-obtener-una-recomendación-de-corte) |
+| **Programa de fidelidad** | Beneficio para clientes registrados: al completar 6 citas, la siguiente que se agende incluye un servicio gratis. En las pantallas aparece como **Programa de lealtad**. | [4.6](#46-programa-de-fidelidad) |
+| **Reagendada** | Estado de una cita a la que se le cambió la fecha, la hora o el barbero. Se comporta igual que una cita **Agendada**. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Reactivar** | Volver a poner en operación un registro **inactivo**. | [6.1](#61-conceptos-generales) |
+| **Recepcionista** | Perfil del personal que atiende la operación de su sucursal: gestiona sus citas e insumos y también administra clientes. | [1.3](#13-perfiles-de-usuario) |
+| **Recomendación de corte** | Sugerencia de estilos del catálogo basada en la estructura facial del cliente y en sus preferencias. Es solo una guía de apoyo. | [4.5](#45-recomendación-personalizada-de-cortes) |
+| **Recompensa** | Servicio gratis que otorga el programa de fidelidad y que se aplica automáticamente al agendar una cita. | [4.6](#46-programa-de-fidelidad) |
+| **Recordatorio** | Aviso sobre una cita próxima que el cliente recibe por Telegram, aproximadamente 24 y 4 horas antes, según la anticipación con la que se haya agendado. | [4.3](#43-recordatorios-automáticos) |
+| **Reporte de desempeño** | Consulta de las citas y los servicios agendados y finalizados por los barberos de una sucursal durante un periodo. | [4.7](#47-generación-de-reportes-administrativos) |
+| **Reprogramar** | Cambiar la fecha, la hora o el barbero de una cita. La cita pasa al estado **Reagendada**. | [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) |
+| **Seguimiento** | Línea de tiempo del detalle de una cita que muestra sus hechos relevantes, con fecha y hora. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Servicio** | Trabajo que ofrece la barbería y que puede incluirse en una cita. Tiene una duración y un precio. | [6.5](#65-servicios) |
+| **Servicio sin cita (*walk-in*)** | Atención a un cliente que llega sin haber agendado. El personal la registra el mismo día y en los listados se identifica con la etiqueta **Walk-in**. | [5.2.7](#527-registrar-un-servicio-sin-cita) |
+| **Servicios agendados y finalizados** | En los reportes, los *agendados* son todos los servicios de las citas del periodo, sin importar su estado; los *finalizados* son solo los de citas **Completadas**. | [4.7](#47-generación-de-reportes-administrativos) |
+| **Sesión** | Periodo durante el cual una persona permanece identificada en la plataforma después de ingresar sus credenciales. Dura hasta 24 horas. | [3.4](#34-expiración-de-la-sesión) |
+| **SKU** | Clave opcional que sirve para identificar un insumo. No puede repetirse dentro de la misma sucursal. | [6.9](#69-insumos) |
+| **Sucursal** | Cada uno de los locales de la barbería. | [6.2](#62-sucursales) |
+| **Suministro** | Véase **Insumo**. | — |
+| **Turno** | Horario de trabajo, con hora de inicio y de fin, que se asigna a barberos y recepcionistas. En el caso de los barberos, delimita los horarios en que pueden recibir citas. | [6.3](#63-turnos) |
+| **Unidad de medida** | Unidad en la que se maneja un insumo, por ejemplo, *botella*. | [6.9](#69-insumos) |
+| **Visitante** | Persona sin cuenta para quien el personal registra una cita, capturando solo su nombre. Su cita no suma al programa de fidelidad ni genera recordatorios. | [4.2.1](#421-programación-de-citas) |
 
 ---
 
