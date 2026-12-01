@@ -298,6 +298,8 @@ router.get('/appointments/:id', getById);
  *       - Un nuevo `scheduledStart` debe ser uno de los `startTimes` de `GET /api/shops/{id}/availability` para el barbero y los servicios finales,
  *         **enviando `excludeAppointmentId` con el id de esta cita** para que su horario actual no la bloquee, y caer dentro de los 30 días
  *         posteriores a la fecha en que se agendó. Puede ser un día anterior o posterior, o el mismo día a otra hora.
+ *       - En un servicio sin cita (walk-in) la fecha y la hora no se pueden cambiar: un `scheduledStart` distinto del actual responde 422
+ *         (enviar el actual se acepta). El barbero, los servicios y las notas se pueden editar si hay disponibilidad a esa misma hora.
  *       - `barberId` debe ser un barbero activo de la misma sucursal que la cita; se puede conservar el mismo.
  *       - La duración es la suma de las duraciones de los servicios; si crece, el barbero debe tener tiempo libre suficiente. Los servicios que se
  *         conservan mantienen su precio y duración originales; los nuevos usan los valores actuales del catálogo.
@@ -350,7 +352,7 @@ router.get('/appointments/:id', getById);
  *       409:
  *         description: La cita ya no es editable (estado distinto de scheduled / rescheduled o ya inició) o el horario no está disponible.
  *       422:
- *         description: Barbero de otra sucursal o que no acepta reservas, o nuevo horario fuera de los 30 días posteriores a la fecha en que se agendó.
+ *         description: Barbero de otra sucursal o que no acepta reservas, nuevo horario fuera de los 30 días posteriores a la fecha en que se agendó, o intento de cambiar la fecha u hora de un walk-in.
  *       500:
  *         description: Error interno del servidor.
  */

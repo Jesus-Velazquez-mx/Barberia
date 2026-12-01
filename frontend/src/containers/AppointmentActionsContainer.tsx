@@ -15,6 +15,11 @@ import { cancelAppointment, updateAppointment, type AppointmentClientInfo } from
 import { getShopAvailability } from '../services/availabilityService';
 import { getActiveBarbersByShop, getOfferedServices } from '../services/shopService';
 import { getApiErrorMessage } from '../utils/apiErrorUtils';
+import { WALK_IN_UNAVAILABLE_MESSAGE } from '../utils/appointmentUtils';
+import { ApiError } from '../types/api';
+
+/* Errores de disponibilidad cuya traducción general pide elegir otro horario. */
+const SLOT_CONFLICT_MESSAGES = ['Selected time slot is not available', 'Selected time slot is no longer available'];
 
 interface ActionProps {
   appointment: AppointmentRecord;
@@ -91,6 +96,9 @@ export function EditAppointmentContainer({ appointment, role, client, onDone, on
     try {
       await updateAppointment(token, appointmentId, payload, client);
     } catch (error) {
+      if (appointment.isWalkIn && error instanceof ApiError && SLOT_CONFLICT_MESSAGES.includes(error.message)) {
+        throw new Error(WALK_IN_UNAVAILABLE_MESSAGE);
+      }
       throw new Error(getApiErrorMessage(error, 'No se pudo guardar la cita.'));
     }
     await onDone();
