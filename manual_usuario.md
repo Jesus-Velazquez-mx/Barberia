@@ -1,7 +1,7 @@
 # Manual de Usuario — Plataforma Web Mr. Barber
 
 > **Versión del documento:** 0.2 (borrador en desarrollo)
-> **Última actualización:** 24 de noviembre de 2026
+> **Última actualización:** 30 de noviembre de 2026
 > **Dirigido a:** clientes, recepcionistas y gerentes/asistentes de la barbería
 
 ---
@@ -1464,6 +1464,16 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 7. Para ver el detalle de una cita, **presione su fila**. Se abre la ventana **Detalle de la cita** con la fecha, el horario y la duración, la sucursal, el barbero, el cliente, el total (en citas con recompensa, el **total a pagar**, con el servicio gratuito marcado), los servicios con su precio y duración, el **seguimiento** y las notas. Desde ahí, según el estado y la hora de la cita, el personal puede usar las acciones **Check-in**, **Marcar inasistencia** (solo la recepción), **Editar cita** y **Cancelar cita** (ver [5.2.4](#524-editar-o-reprogramar-una-cita), [5.2.5](#525-cancelar-una-cita) y [5.2.6](#526-registrar-la-llegada-del-cliente-check-in)). Para cerrar la ventana, presione la **X**, haga clic fuera de ella o presione la tecla **Esc**.
 8. En la columna **Acciones** del listado aparece el botón **Check-in** de las citas que están dentro de su ventana de registro (de 15 minutos antes a 10 minutos después de la hora de inicio), sin necesidad de abrir el detalle. Los servicios sin cita muestran **Automático**, porque pasan solos al estado *Iniciada* al llegar su hora; las demás citas muestran un guion (—).
 
+**Actualización automática del listado**
+
+*Aplica solo a la pantalla **Citas** del personal. La vista del cliente no se actualiza sola.*
+
+- Mientras la pestaña del navegador esté visible, el listado se vuelve a consultar **cada minuto**. Si la pestaña está oculta (por ejemplo, porque cambió a otra pestaña o minimizó el navegador), la consulta se pausa y se realiza **en cuanto regresa**.
+- Así se reflejan los cambios automáticos de estado y los registros hechos por otras personas, sin actualizar la página. Se conservan la búsqueda, los filtros y el orden. Si una cita deja de cumplir los filtros activos, desaparece del listado.
+- La ventana **Detalle de la cita** abierta también se actualiza (el estado, los datos y las acciones disponibles), incluso si la cita deja de verse en el listado por los filtros.
+- Las ventanas **Editar cita**, **Cancelar cita** y **Confirmar inasistencia** **no** se actualizan solas. Para revisar los datos más recientes, ciérrelas y vuelva a abrir el detalle de la cita.
+- Si una actualización automática falla (por ejemplo, por falta de conexión), **no aparece ningún aviso** y se conserva la última información consultada. El sistema vuelve a intentarlo en la siguiente actualización. Para consultar de inmediato, actualice la página.
+
 **Cómo filtrar las citas**
 
 1. Presione el botón **Filtros**, junto a la barra de búsqueda. Se despliega el panel de filtros.
@@ -1492,7 +1502,7 @@ El personal no cuenta con una página dedicada al historial de un cliente (ver [
 
 | Situación o mensaje | Causa | Qué hacer |
 |---|---|---|
-| *No se pudieron cargar tus citas.* (cliente) / *No se pudieron cargar las citas. Intenta de nuevo.* (personal) | Falla de conexión o del servidor. | Presione **Reintentar** o recargue la página. |
+| *No se pudieron cargar tus citas.* (cliente) / *No se pudieron cargar las citas. Intenta de nuevo.* (personal) | Falla de conexión o del servidor. | Presione **Reintentar** o recargue la página. En la vista del personal, el listado también aparece solo cuando una actualización automática logra consultarlo. |
 | *No tienes citas próximas.* / *Aún no tienes citas pasadas.* / *No tienes citas canceladas.* | La pestaña no tiene citas. | No es un error: significa que aún no hay citas en esa categoría. |
 | *No hay citas que coincidan con los filtros.* (cliente) / *No se encontraron citas con los filtros aplicados.* (personal) | Los filtros o la búsqueda excluyen todas las citas. | Presione **Restablecer filtros** o amplíe los criterios. |
 | *No hay citas en este periodo.* (personal) | No hay citas en el periodo consultado y no hay filtros activos. | Cambie el periodo en **Fecha de servicio**. |
@@ -1630,7 +1640,7 @@ Para **salir sin guardar**, presione **Cancelar** o la **X** de la ventana. Tamb
 |---|---|---|
 | No aparece el botón **Editar cita**. | La cita ya comenzó o su estado es *Iniciada*, *Completada*, *Cancelada* o *Ausencia*. | Esa cita ya no puede editarse. Si necesita otro horario, agende una cita nueva. |
 | *No puedes modificar la cita con menos de 8 horas de anticipación.* | El cliente intenta editar fuera del plazo permitido. | Comuníquese con la barbería: el personal puede hacer el cambio mientras la cita no haya comenzado. |
-| *Esta cita ya comenzó, no se puede editar.* / *Solo se pueden editar citas agendadas o reagendadas.* | La cita dejó de cumplir las condiciones de edición. | Cierre la ventana y actualice la página para ver su estado actual. |
+| *Esta cita ya comenzó, no se puede editar.* / *Solo se pueden editar citas agendadas o reagendadas.* | La cita dejó de cumplir las condiciones de edición. | Cierre la ventana para revisar su estado actual. El listado del personal se actualiza solo (ver [5.2.3](#523-consultar-y-filtrar-citas)); el cliente debe actualizar la página. |
 | *Elige un horario disponible.* | Se presionó *Guardar cambios* sin una hora válida; suele ocurrir al cambiar de fecha, barbero o servicios. La lista de horarios se despliega automáticamente. | Elija una hora. Si la lista está vacía, cambie la fecha, el barbero o los servicios. |
 | *No hay cambios que guardar.* | Los datos son iguales a los de la cita. | Modifique algún dato o cierre la ventana. |
 | *Elige al menos un servicio.* | La cita no tiene servicios seleccionados. | Agregue al menos uno. |
@@ -1743,7 +1753,7 @@ El seguimiento de la cita muestra el evento **Cita cancelada** con su fecha y ho
 | No aparece el botón **Cancelar cita**. | La cita ya comenzó o su estado es *Iniciada*, *Completada*, *Cancelada* o *Ausencia*. | Esa cita ya no puede cancelarse. |
 | *No puedes cancelar la cita con menos de 8 horas de anticipación.* | El cliente intenta cancelar fuera del plazo permitido. | Comuníquese con la barbería: el personal puede cancelarla mientras no haya comenzado. |
 | *Esta cita ya comenzó, no se puede cancelar.* | La hora de inicio ya llegó. | Cierre la ventana. Si el cliente no se presentó, la cita pasará a *Ausencia* (ver [4.2.3](#423-estado-y-progreso-de-la-cita)). |
-| *Solo se pueden cancelar citas agendadas o reagendadas.* | El estado de la cita no permite cancelarla. | Cierre la ventana y actualice la página para ver el estado actual. |
+| *Solo se pueden cancelar citas agendadas o reagendadas.* | El estado de la cita no permite cancelarla. | Cierre la ventana para revisar el estado actual. El listado del personal se actualiza solo; el cliente debe actualizar la página. |
 | No se encuentra la cita que se desea cancelar. | Está en otro periodo o hay filtros activos. | Presione **Restablecer filtros** y ajuste el periodo en **Fecha de servicio** (personal), o revise la pestaña **Próximas citas** (cliente). |
 
 *Mensajes que pueden aparecer al confirmar.* Se muestran dentro de la ventana **Cancelar cita**:
@@ -1877,17 +1887,17 @@ Los servicios sin cita **no requieren check-in manual**: el sistema lo registra 
 | No aparece el botón y la cita está *Iniciada*, *Completada*, *Cancelada* o *Ausencia*. | El estado de la cita no admite check-in. | Abra el detalle y revise el seguimiento para saber qué ocurrió. |
 | No se encuentra la cita del cliente. | Hay filtros activos, la cita es de otra fecha o sucursal, o no fue agendada. | Presione **Restablecer filtros** y busque de nuevo. Confirme la fecha y la sucursal con el cliente. Si no tiene cita, puede registrar un servicio sin cita (ver [5.2.7](#527-registrar-un-servicio-sin-cita)). |
 
-*Mensajes que pueden aparecer al registrar el check-in.* Si usó el listado, el mensaje aparece **arriba de la tabla** y puede cerrarse con la **X**; si usó el detalle, aparece **dentro de la ventana**.
+*Mensajes que pueden aparecer al registrar el check-in.* Si usó el listado, el mensaje aparece **arriba de la tabla** y puede cerrarse con la **X**; si usó el detalle, aparece **dentro de la ventana**. Después del error, el sistema **vuelve a consultar el listado**, por lo que, si hay conexión, la fila y el detalle muestran el estado actual sin actualizar la página. Si la cita deja de cumplir los filtros activos, desaparece del listado.
 
 | Mensaje | Causa | Qué hacer |
 |---|---|---|
 | *No se puede hacer check-in anticipado: el barbero tiene otra cita en el horario previo.* | El mismo barbero tiene una cita pendiente o en curso en los 15 minutos previos. Esto incluye la cita de un cliente que aún no llega. | Pida al cliente que espere y registre el check-in **a partir de la hora de inicio** de su cita, antes de que se cumplan 10 minutos. |
-| *Es demasiado pronto para hacer check-in. Se habilita 15 minutos antes de la hora de inicio.* | Faltan más de 15 minutos, por ejemplo, porque la cita se reagendó o la hora del dispositivo está adelantada. | Actualice la página, revise el horario de la cita y espere a que se abra la ventana. |
+| *Es demasiado pronto para hacer check-in. Se habilita 15 minutos antes de la hora de inicio.* | Faltan más de 15 minutos, por ejemplo, porque la cita se reagendó o la hora del dispositivo está adelantada. | Revise el horario actualizado de la cita y la hora del dispositivo, y espere a que se abra la ventana. |
 | *La ventana de check-in venció (10 minutos después de la hora de inicio).* | Pasaron 10 minutos o más desde la hora de inicio. | No es posible registrar la llegada en esa cita. |
-| *Esta cita ya no admite check-in porque su estado cambió.* | Otra persona registró la llegada o canceló la cita, o el sistema la marcó como *Ausencia*. | Actualice la página y revise el estado actual. |
-| *No se pudo registrar el check-in porque el estado o el horario de la cita ya no lo permite.* | La cita cambió antes de completar el registro. | Actualice la página y revise la cita. |
+| *Esta cita ya no admite check-in porque su estado cambió.* | Otra persona registró la llegada o canceló la cita, o el sistema la marcó como *Ausencia*. | Revise el estado actual en el listado o en el detalle. |
+| *No se pudo registrar el check-in porque el estado o el horario de la cita ya no lo permite.* | La cita cambió antes de completar el registro. | Revise los datos actuales de la cita en el listado o en el detalle. |
 | *No tienes permiso para registrar el check-in de esta cita.* | La cita no pertenece a su sucursal o a las sucursales a su cargo. | Verifique que haya iniciado sesión con la cuenta correcta. Si el problema continúa, contacte al gerente o a soporte. |
-| *No se encontró la cita solicitada.* | La cita ya no existe en el sistema. | Actualice la página y vuelva a buscarla. |
+| *No se encontró la cita solicitada.* | La cita ya no existe en el sistema. | Si el detalle está abierto, ciérrelo y vuelva a buscar la cita en el listado. |
 | *No se pudo conectar con el servidor. Verifica tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Iniciada*. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y compruebe el estado de la cita antes de repetir el registro. |
 
@@ -1901,7 +1911,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Confirme que sea la cita correcta antes de presionar el botón**, sobre todo si hay clientes con nombres parecidos o un cliente con varias citas. No hay confirmación previa ni forma de revertir el registro.
 - **No registre llegadas por adelantado** para clientes que aún no están presentes: la cita pasaría a *Completada* y contaría como servicio atendido en el programa de fidelidad.
 - **Haga los cambios necesarios antes del check-in.** Los servicios, el barbero y las notas solo pueden modificarse antes de la hora de inicio y mientras la cita no esté *Iniciada* (ver [5.2.4](#524-editar-o-reprogramar-una-cita)).
-- **Actualice la página periódicamente** si mantiene abierto el listado. Los cambios automáticos de estado y los registros de otras personas no se reflejan por sí solos.
+- **Mantenga visible la pestaña** del listado para que se actualice cada minuto (ver [5.2.3](#523-consultar-y-filtrar-citas)). Si necesita la información más reciente de inmediato, actualice la página.
 - Para registrar que un cliente **no se presentó**, consulte el apartado [5.2.8](#528-seguimiento-de-estados).
 
 #### 5.2.7 Registrar un servicio sin cita
@@ -1990,7 +2000,7 @@ El servicio avanza así:
 | A partir de la hora de inicio (la actualización puede tardar cerca de un minuto) | **Iniciada** | El seguimiento agrega **Check-in registrado**, con la indicación *Check-in automático (Walk-in)* y la hora de inicio programada. |
 | A partir de la hora de término | **Completada** | El seguimiento agrega **Cita completada**. |
 
-El personal **no necesita registrar el check-in** y un servicio sin cita **nunca pasa a *Ausencia***. Para ver los cambios de estado, actualice la página.
+El personal **no necesita registrar el check-in** y un servicio sin cita **nunca pasa a *Ausencia***. Los cambios de estado aparecen en el listado del personal con su actualización automática (ver [5.2.3](#523-consultar-y-filtrar-citas)).
 
 > 📷 **[Apoyo visual pendiente — Figura 5.2.7-F]** Listado *Citas* con un servicio sin cita recién registrado: aviso de confirmación, etiqueta *Walk-in* y leyenda *Automático*.
 
@@ -2058,7 +2068,7 @@ El seguimiento permite saber **en qué punto se encuentra una cita** y **qué ha
 
 No existe una opción para elegir o cambiar libremente el estado de una cita: este cambia como resultado de una acción (reprogramar, registrar la llegada, cancelar o marcar la inasistencia) o de forma **automática** según la hora.
 
-> **Importante:** las pantallas **no se actualizan solas**. Si mantiene abierto un listado o un detalle, **actualice la página** para ver los cambios automáticos y los que hayan hecho otras personas.
+> **Importante:** la pantalla **Citas** del **personal** se actualiza sola cada minuto mientras la pestaña está visible, incluida la ventana **Detalle de la cita** (ver [5.2.3](#523-consultar-y-filtrar-citas)). La vista del **cliente** **no se actualiza sola**: si mantiene abierto un listado o un detalle, **actualice la página** para ver los cambios automáticos y los que hayan hecho otras personas.
 
 **Cómo identificar el estado**
 
@@ -2113,7 +2123,7 @@ El **recepcionista** consulta las citas de su sucursal; el **gerente o asistente
 4. Presione la fila de la cita. Se abre la ventana **Detalle de la cita**.
 5. Revise la etiqueta de estado, en la parte superior, y la sección **Seguimiento**.
 
-La ventana muestra los datos que tenía la cita al abrirla desde el listado. Para comprobar si hubo cambios, ciérrela, actualice la página y vuelva a abrirla.
+La ventana se actualiza junto con el listado, cada minuto mientras la pestaña está visible, por lo que no es necesario cerrarla para ver los cambios. Si necesita consultarlos de inmediato, actualice la página y vuelva a abrir el detalle.
 
 Las acciones disponibles en el detalle dependen del estado y de la hora de la cita:
 
@@ -2159,7 +2169,7 @@ Tenga en cuenta lo siguiente:
 
 **Cambios automáticos de estado**
 
-El sistema aplica estos cambios sin intervención del personal. Los revisa cada minuto, por lo que pueden tardar un poco en reflejarse y requieren actualizar la página:
+El sistema aplica estos cambios sin intervención del personal. Los revisa cada minuto, por lo que pueden tardar un poco en reflejarse. La pantalla **Citas** del personal los muestra con su actualización automática, también cada minuto, así que pueden pasar cerca de dos minutos hasta que aparezcan; el cliente debe actualizar la página.
 
 | Cuándo | Cambio | Qué debe hacer el personal |
 |---|---|---|
@@ -2216,7 +2226,7 @@ Si la operación es correcta:
 
 | Situación | Causa | Qué hacer |
 |---|---|---|
-| El estado no cambió aunque ya pasó la hora. | La pantalla no se actualiza sola, o el sistema aún no ha revisado la cita. | Espere cerca de un minuto y actualice la página. Si continúa igual, informe a la gerencia o a soporte (sección [7](#7-soporte-técnico)). |
+| El estado no cambió aunque ya pasó la hora. | El sistema aún no ha revisado la cita o la pantalla todavía no se ha actualizado. | **Personal:** con la pestaña visible, espere cerca de dos minutos. **Cliente:** espere cerca de un minuto y actualice la página. Si continúa igual, actualice la página y, si el estado no cambia, informe a la gerencia o a soporte (sección [7](#7-soporte-técnico)). |
 | La cita aparece como **Ausencia**, pero el cliente sí asistió. | No se registró el check-in antes de cumplirse los 10 minutos, o la recepción marcó la inasistencia. | El estado es final y no puede corregirse. Para evitarlo, registre la llegada a tiempo (ver [5.2.6](#526-registrar-la-llegada-del-cliente-check-in)). |
 | La cita aparece como **Completada**, pero el servicio no se realizó. | Se había registrado el check-in, o era un servicio sin cita que no se canceló antes de su hora de inicio. | El estado es final y no puede corregirse. Informe a la gerencia. |
 | La cita está en **Citas pasadas**, pero su estado aún es *Agendada*, *Reagendada* o *Iniciada* (cliente). | Su horario ya terminó y la pantalla no muestra todavía el estado actualizado. | Espere cerca de un minuto y actualice la página. |
@@ -2254,7 +2264,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 **Recomendaciones de uso**
 
 - **Personal:** al comenzar la jornada, filtre **Fecha de servicio** con el día de hoy en ambas fechas para dar seguimiento a las citas del día.
-- **Personal:** actualice la página antes de tomar una decisión sobre una cita, en especial cerca de su hora de inicio.
+- **Personal:** antes de tomar una decisión que no pueda deshacerse sobre una cita, en especial cerca de su hora de inicio, actualice la página. La actualización automática no avisa cuando falla.
 - **Personal:** antes de cerrar la jornada, revise las citas del día y confirme que sus estados correspondan con lo ocurrido. Comunique las diferencias a la gerencia.
 - **Recepción:** antes de marcar una inasistencia, confirme que el cliente **no esté en la barbería** y que no haya avisado que viene en camino dentro de la tolerancia.
 - **Recepción:** si no tiene certeza, **no marque la inasistencia**; el sistema lo hará al terminar el plazo si no se registra el check-in.
