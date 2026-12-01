@@ -10,6 +10,7 @@ import {
   BookingConfirmationModal,
   type BookingConfirmationData
 } from '../components/appointments/BookingConfirmationModalComponent';
+import { BookingErrorModal, type BookingErrorData } from '../components/appointments/BookingErrorModalComponent';
 import { SlotPickerModal } from '../components/appointments/SlotPickerModalComponent';
 import { NextSlotPicker } from '../components/appointments/NextSlotPickerComponent';
 import { WalkInBadge } from '../components/appointments/WalkInBadgeComponent';
@@ -91,13 +92,13 @@ const DEFAULT_BOOKING_ERROR = 'No se pudo agendar la cita. Intenta de nuevo.';
 const WALK_IN_SUCCESS_MESSAGE = 'Servicio sin cita registrado correctamente.';
 const DEFAULT_WALK_IN_ERROR = 'No se pudo registrar el servicio sin cita. Intenta de nuevo.';
 const DEFAULT_NEXT_SLOT_ERROR = 'No se pudo consultar el próximo horario disponible. Intenta de nuevo.';
-const WALK_IN_SLOT_TAKEN_MESSAGE =
-  'El horario seleccionado se ocupó mientras tanto. Se recalculó el próximo horario disponible.';
-const WALK_IN_SLOT_PASSED_MESSAGE = 'El horario seleccionado ya pasó. Se recalculó el próximo horario disponible.';
-/* Cada cuánto se recalculan los próximos horarios de hoy mientras se captura un walk-in. */
-const WALK_IN_REFRESH_INTERVAL_MS = 60_000;
-
-const hasSlotStarted = (slot: AvailableSlot): boolean => new Date(slot.startTime).getTime() <= Date.now();
+const WALK_IN_ERROR_TITLE = 'No se registró el servicio';
+const WALK_IN_SLOT_TAKEN_MESSAGE = 'El horario seleccionado se ocupó mientras tanto.';
+const WALK_IN_SLOT_PASSED_MESSAGE = 'El horario seleccionado ya pasó.';
+const WALK_IN_CONFLICT_DETAIL =
+  'Los datos capturados se conservan y los horarios se consultan de nuevo. Revisa el horario antes de registrar.';
+/* Mensaje con el que el backend marca el 409 de un horario que ya pasó (según el reloj del servidor). */
+const SLOT_PASSED_API_MESSAGE = 'Selected time slot has already passed';
 
 interface BookAppointmentContainerProps {
   /* true: registrar un servicio sin cita en el próximo slot de hoy en lugar de elegir día en el calendario. */
@@ -142,7 +143,10 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
   const [nextSlotsError, setNextSlotsError] = useState<string | null>(null);
   /* Walk-in: aviso cuando un recálculo cambia el horario del barbero elegido o lo deja sin horarios. */
   const [slotNotice, setSlotNotice] = useState<string | null>(null);
-  /* Walk-in: barbero que eligió el personal. Es ref para que el efecto 5 lo lea sin volver a dispararse. */
+  /* Walk-in: por qué no se registró el servicio; se muestra en un modal. */
+  const [walkInError, setWalkInError] = useState<BookingErrorData | null>(null);
+  /* Walk-in: barbero seleccionado (preseleccionado o elegido por el personal). Es ref para que el efecto 5
+     lo lea sin volver a dispararse. */
   const chosenBarberIdRef = useRef<string | null>(null);
   /* Último horario confirmado, para que el efecto 5 compare sin depender de confirmedSlot. */
   const confirmedSlotRef = useRef<AvailableSlot | null>(null);
@@ -376,9 +380,9 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
     confirmedSlotRef.current = confirmedSlot;
   }, [confirmedSlot]);
 
-  /* 5. Walk-in: próximo slot de hoy de cada barbero. Si el personal ya eligió un barbero, se conserva
-     (con su nuevo horario) o se deja sin selección; nunca se cambia por otro barbero sin avisar.
-     Si nadie ha elegido, se preselecciona el más próximo en general. */
+  /* 5. Walk-in: próximo slot de hoy de cada barbero. La primera vez se preselecciona el más próximo en general.
+     Desde que hay un barbero seleccionado, al recalcular se conserva (con su nuevo horario) o se deja sin
+     selección; nunca se cambia por otro barbero. */
   useEffect(() => {
     if (!isWalkIn || !token || !shopId || selectedServiceIds.length === 0) {
       setNextSlots([]);
@@ -400,19 +404,16 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
         const chosenBarberId = chosenBarberIdRef.current;
         if (!chosenBarberId) {
           const nearest = data[0] ?? null;
-          // El preseleccionado también se muestra en el resumen: si el refresco lo cambia, se avisa.
-          if (previous && nearest && previous.barberId !== nearest.barberId) {
-            setSlotNotice(
-              `Se actualizó el próximo horario disponible: ${nearest.barberName} a las ${formatSlotTime(nearest.startTime)}.`
-            );
-          }
+          // El preseleccionado cuenta como elegido: el personal puede aceptarlo sin hacer clic.
+          chosenBarberIdRef.current = nearest?.barberId ?? null;
           setConfirmedSlot(nearest);
           return;
         }
 
         const sameBarber = data.find((slot) => slot.barberId === chosenBarberId) ?? null;
         if (!sameBarber) {
-          setSlotNotice('El barbero elegido ya no tiene horarios disponibles hoy. Selecciona otro.');
+          const unavailable = 'El barbero elegido ya no tiene horarios disponibles hoy.';
+          setSlotNotice(data.length > 0 ? `${unavailable} Selecciona otro.` : unavailable);
         } else if (previous && previous.startTime !== sameBarber.startTime) {
           setSlotNotice(`El horario de ${sameBarber.barberName} cambió a las ${formatSlotTime(sameBarber.startTime)}.`);
         }
@@ -433,24 +434,6 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
       active = false;
     };
   }, [isWalkIn, token, shopId, serviceKey, availabilityVersion]);
-
-  /* Walk-in: los horarios de hoy caducan con el paso del tiempo. Se recalculan cada minuto y justo
-     después de la hora del horario confirmado, para no ofrecer uno que ya pasó. */
-  const confirmedStartTime = confirmedSlot?.startTime ?? null;
-  useEffect(() => {
-    if (!isWalkIn || !shopId || !serviceKey) return;
-
-    const refresh = () => setAvailabilityVersion((version) => version + 1);
-    const interval = setInterval(refresh, WALK_IN_REFRESH_INTERVAL_MS);
-
-    const msToSlot = confirmedStartTime ? new Date(confirmedStartTime).getTime() - Date.now() : null;
-    const timeout = msToSlot !== null && msToSlot > 0 ? setTimeout(refresh, msToSlot + 1_000) : undefined;
-
-    return () => {
-      clearInterval(interval);
-      if (timeout) clearTimeout(timeout);
-    };
-  }, [isWalkIn, shopId, serviceKey, confirmedStartTime]);
 
   /* Walk-in: si el personal solo tiene una sucursal (p. ej. recepcionista), se preselecciona. */
   useEffect(() => {
@@ -536,13 +519,6 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
   const handleBook = async () => {
     if (!canBook || !confirmedSlot || !token) return;
 
-    // Walk-in: si la hora ya pasó no se envía; se recalcula y el efecto 5 conserva al barbero elegido.
-    if (isWalkIn && hasSlotStarted(confirmedSlot)) {
-      setBookingError(WALK_IN_SLOT_PASSED_MESSAGE);
-      setAvailabilityVersion((version) => version + 1);
-      return;
-    }
-
     setIsBooking(true);
     try {
       const created = await createAppointment(token, {
@@ -570,15 +546,18 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
         serviceNames: new Map(offeredServices.map((service) => [service.id, service.name]))
       });
     } catch (error) {
-      // Walk-in: el backend responde 409 tanto si el horario pasó como si alguien lo ocupó; se distingue por la hora.
-      // Se recalcula y el efecto 5 conserva al barbero elegido o deja sin selección, nunca elige otro barbero.
+      // Walk-in: el motivo se muestra en un modal y el formulario se conserva. Con un 409 se recalculan los
+      // horarios (efecto 5); el message del backend indica si la hora pasó o si el horario se ocupó.
       if (isWalkIn) {
-        const isSlotUnavailable = error instanceof ApiError && error.status === 409;
-        if (isSlotUnavailable) {
-          setBookingError(hasSlotStarted(confirmedSlot) ? WALK_IN_SLOT_PASSED_MESSAGE : WALK_IN_SLOT_TAKEN_MESSAGE);
+        if (error instanceof ApiError && error.status === 409) {
+          setWalkInError({
+            reason:
+              error.message === SLOT_PASSED_API_MESSAGE ? WALK_IN_SLOT_PASSED_MESSAGE : WALK_IN_SLOT_TAKEN_MESSAGE,
+            detail: WALK_IN_CONFLICT_DETAIL
+          });
           setAvailabilityVersion((version) => version + 1);
         } else {
-          setBookingError(formatApiError(error, DEFAULT_WALK_IN_ERROR));
+          setWalkInError({ reason: formatApiError(error, DEFAULT_WALK_IN_ERROR) });
         }
         return;
       }
@@ -997,6 +976,8 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
         onViewAppointments={handleViewAppointments}
         onBookAnother={handleBookAnother}
       />
+
+      <BookingErrorModal error={walkInError} title={WALK_IN_ERROR_TITLE} onClose={() => setWalkInError(null)} />
 
       <Toast message={bookingError} type="error" onDismiss={() => setBookingError(null)} />
     </div>
