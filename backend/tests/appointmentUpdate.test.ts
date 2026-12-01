@@ -491,63 +491,51 @@ describe('PUT /api/appointments/:id', () => {
     });
 
     test('ISS-10: un servicio sin cita bloquea cambios de fecha u hora, pero permite editar notas, servicios y barbero en su mismo horario', async () => {
-        const start = new Date(Date.now() + 2 * MS_PER_HOUR);
-        const stepMs = 15 * 60_000;
-        const alignedStart = new Date(Math.ceil(start.getTime() / stepMs) * stepMs);
-        const alignedEnd = new Date(alignedStart.getTime() + 30 * 60_000);
-
         const walkInBarber = (await insertBarber(shopId)).id;
         const otherWalkInBarber = (await insertBarber(shopId)).id;
-        const fullDayShift = await getPool().query(
-            `INSERT INTO shifts (name, start_time, end_time) VALUES ($1, '00:00:00', '23:59:00') RETURNING id`,
-            [`Turno24h-${Date.now()}`]
+        // Se inserta por SQL en un día abierto y dentro del turno, así no depende de cuándo corra la prueba.
+        const start = at(dayA, '12:00');
+        const walkInId = await insertAppointment(shopId, walkInBarber, start, at(dayA, '12:30'), { isWalkIn: true });
+        await getPool().query(
+            `INSERT INTO appointment_services (appointment_id, service_id, price_at_booking, duration_minutes_at_booking)
+             VALUES ($1, $2, 200, 30)`,
+            [walkInId, serviceId]
         );
-        const shift24hId = fullDayShift.rows[0].id as string;
-        await getPool().query(`UPDATE barbers SET shift_id = $1 WHERE id = ANY($2::uuid[])`, [
-            shift24hId,
-            [walkInBarber, otherWalkInBarber],
-        ]);
 
-        try {
-            const walkInId = await insertAppointment(shopId, walkInBarber, alignedStart, alignedEnd, {
-                isWalkIn: true,
-            });
-            await getPool().query(
-                `INSERT INTO appointment_services (appointment_id, service_id, price_at_booking, duration_minutes_at_booking)
-                 VALUES ($1, $2, 200, 30)`,
-                [walkInId, serviceId]
-            );
+        // 1. Intentar mover el walk-in a otra fecha se rechaza con 422.
+        const moveDay = await edit(receptionistToken, walkInId, { scheduledStart: at(dayB, '12:00') });
+        expect(moveDay.status).toBe(422);
 
-            // 1. Intentar mover el walk-in a otra fecha se rechaza con 422.
-            const moveDay = await edit(receptionistToken, walkInId, { scheduledStart: at(dayB, '12:00') });
-            expect(moveDay.status).toBe(422);
+        // 2. Intentar cambiar la hora el mismo día también se rechaza con 422.
+        const moveTime = await edit(receptionistToken, walkInId, { scheduledStart: at(dayA, '12:15') });
+        expect(moveTime.status).toBe(422);
 
-            // 2. Intentar cambiar la hora el mismo día también se rechaza con 422.
-            const moveTime = await edit(receptionistToken, walkInId, {
-                scheduledStart: new Date(alignedStart.getTime() + stepMs).toISOString(),
-            });
-            expect(moveTime.status).toBe(422);
+        // 3. Reenviar la hora actual no es un cambio: con notas conserva el estado.
+        const sameStartNotes = await edit(receptionistToken, walkInId, { scheduledStart: start, notes: 'Misma hora' });
+        expect(sameStartNotes.status).toBe(200);
+        expect(sameStartNotes.body.data.status).toBe('scheduled');
+        expect(sameStartNotes.body.data.notes).toBe('Misma hora');
 
-            // 3. Editar notas, agregar servicio y cambiar de barbero conservando fecha/hora funciona (200) y mantiene isWalkIn = true.
-            const editAllowed = await edit(receptionistToken, walkInId, {
-                barberId: otherWalkInBarber,
-                serviceIds: [serviceId, shortServiceId],
-                notes: 'Walk-in actualizado',
-            });
-            expect(editAllowed.status).toBe(200);
-            expect(editAllowed.body.data.isWalkIn).toBe(true);
-            expect(editAllowed.body.data.barberId).toBe(otherWalkInBarber);
-            expect(editAllowed.body.data.notes).toBe('Walk-in actualizado');
-            expect(new Date(editAllowed.body.data.scheduledStart).toISOString()).toBe(alignedStart.toISOString());
-            expect(new Date(editAllowed.body.data.scheduledEnd).toISOString()).toBe(
-                new Date(alignedStart.getTime() + 45 * 60_000).toISOString()
-            );
-        } finally {
-            await getPool().query(`DELETE FROM appointments WHERE barber_id = ANY($1::uuid[])`, [
-                [walkInBarber, otherWalkInBarber],
-            ]);
-            await getPool().query(`DELETE FROM barbers WHERE id = ANY($1::uuid[])`, [[walkInBarber, otherWalkInBarber]]);
-            await getPool().query(`DELETE FROM shifts WHERE id = $1`, [shift24hId]);
-        }
+        // 4. La hora actual junto con otro barbero (así lo envía la app móvil) también se acepta.
+        const sameStartBarber = await edit(receptionistToken, walkInId, {
+            scheduledStart: start,
+            barberId: otherWalkInBarber,
+        });
+        expect(sameStartBarber.status).toBe(200);
+        expect(sameStartBarber.body.data.status).toBe('rescheduled');
+        expect(sameStartBarber.body.data.barberId).toBe(otherWalkInBarber);
+
+        // 5. Editar notas, agregar servicio y cambiar de barbero sin enviar la hora funciona y mantiene isWalkIn = true.
+        const editAllowed = await edit(receptionistToken, walkInId, {
+            barberId: walkInBarber,
+            serviceIds: [serviceId, shortServiceId],
+            notes: 'Walk-in actualizado',
+        });
+        expect(editAllowed.status).toBe(200);
+        expect(editAllowed.body.data.isWalkIn).toBe(true);
+        expect(editAllowed.body.data.barberId).toBe(walkInBarber);
+        expect(editAllowed.body.data.notes).toBe('Walk-in actualizado');
+        expect(new Date(editAllowed.body.data.scheduledStart).toISOString()).toBe(start);
+        expect(new Date(editAllowed.body.data.scheduledEnd).toISOString()).toBe(at(dayA, '12:45'));
     });
 });

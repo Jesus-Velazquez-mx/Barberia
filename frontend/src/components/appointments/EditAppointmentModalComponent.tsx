@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Calendar, Check, ChevronDown, Lock, Plus, X } from 'lucide-react';
 import type { AppointmentRecord } from '../../types/appointmentType';
-import { formatAppointmentTime, formatPrice } from '../../utils/appointmentUtils';
+import { formatAppointmentTime, formatPrice, WALK_IN_UNAVAILABLE_MESSAGE } from '../../utils/appointmentUtils';
 import { isoToDisplayDate } from '../../utils/dateFormat';
 import { getBusinessTimezone } from '../../services/timezoneService';
 import { Button } from '../common/ButtonComponent';
@@ -293,12 +293,21 @@ export function EditAppointmentModal({
   const totalPrice = selectedServices.reduce((sum, s) => sum + s.price, 0);
   const originalTotal = currentServices.reduce((sum, s) => sum + s.price, 0);
 
+  /* Al cambiar barbero o servicios se borra el error anterior, que puede ya no aplicar. */
+  const changeBarber = (id: string) => {
+    setError(null);
+    setBarberId(id);
+  };
   const addService = (id: string) => {
+    setError(null);
     setServiceIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
     // Si ya no queda nada por agregar, se cierra la lista.
     if (availableToAdd.length <= 1) setIsAddingService(false);
   };
-  const removeService = (id: string) => setServiceIds((prev) => prev.filter((x) => x !== id));
+  const removeService = (id: string) => {
+    setError(null);
+    setServiceIds((prev) => prev.filter((x) => x !== id));
+  };
 
   /* ---------- Bloqueos (mismas reglas que loadModifiableAppointment) ---------- */
 
@@ -324,12 +333,8 @@ export function EditAppointmentModal({
 
   const serviceKey = [...serviceIds].sort().join(',');
 
+  /* En un walk-in la consulta no ofrece horarios: solo comprueba el barbero y los servicios a la hora fija. */
   useEffect(() => {
-    // En un servicio sin cita (walk-in) la fecha y la hora son fijas; no se cargan otros horarios.
-    if (isWalkIn) {
-      setSlots([]);
-      return;
-    }
     // Se usa serviceKey (y no serviceIds) para no volver a consultar solo porque cambió el orden.
     const ids = serviceKey ? serviceKey.split(',') : [];
     if (lockReason || ids.length === 0 || !date) {
@@ -355,7 +360,7 @@ export function EditAppointmentModal({
     return () => {
       cancelled = true;
     };
-  }, [isWalkIn, date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots]);
+  }, [date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots]);
 
   const slotOptions = useMemo(() => {
     if (isWalkIn) return [originalStartIso];
@@ -380,7 +385,18 @@ export function EditAppointmentModal({
   const notesChanged = notes.trim() !== (appointment.notes ?? '').trim();
   const willReschedule = startChanged || barberChanged;
   const dirty = willReschedule || servicesChanged || notesChanged;
-  const canSave = !lockReason && dirty && serviceIds.length > 0 && effectiveStart !== '' && !saving;
+
+  /* ---------- Disponibilidad a la hora fija de un walk-in ---------- */
+
+  const walkInChecked = isWalkIn && !loadingSlots && !slotsError && serviceIds.length > 0;
+  const walkInTimeOffered = slots.find((s) => s.barberId === barberId)?.startTimes.includes(originalStartIso) ?? false;
+  const originalMinutes = currentServices.reduce((sum, s) => sum + s.durationMinutes, 0);
+  // Con otro barbero el backend exige que la hora esté entre sus horarios, así que se bloquea el guardado.
+  const walkInBlocked = walkInChecked && barberChanged && !walkInTimeOffered;
+  // Con el mismo barbero no lo exige (la hora puede haber quedado fuera de la rejilla de 15 min): solo se advierte.
+  const walkInMayNotFit = walkInChecked && !barberChanged && totalMinutes > originalMinutes && !walkInTimeOffered;
+
+  const canSave = !lockReason && dirty && serviceIds.length > 0 && effectiveStart !== '' && !walkInBlocked && !saving;
 
   /* ---------- Guardar: solo se envía lo que cambió ---------- */
 
@@ -394,6 +410,7 @@ export function EditAppointmentModal({
       // El botón de envío no se deshabilita, así que se explica por qué no se guardó.
       if (!lockReason) {
         if (serviceIds.length === 0) setError('Elige al menos un servicio.');
+        else if (walkInBlocked) setError(WALK_IN_UNAVAILABLE_MESSAGE);
         else if (effectiveStart === '') {
           // Se despliegan los horarios para que se vea qué falta elegir.
           setIsSlotsOpen(true);
@@ -502,7 +519,7 @@ export function EditAppointmentModal({
             )}
 
             <Tile label="Barbero" editable className="relative">
-              <BarberSelect value={barberId} options={barbers} onChange={setBarberId} />
+              <BarberSelect value={barberId} options={barbers} onChange={changeBarber} />
             </Tile>
 
             <Tile label="Sucursal" locked>
@@ -510,10 +527,7 @@ export function EditAppointmentModal({
             </Tile>
           </div>
 
-          <Tile
-            label={`Horarios disponibles ${totalMinutes > 0 ? `· ${totalMinutes} min` : ''}`}
-            locked={isWalkIn}
-          >
+          <Tile label={`Horarios disponibles ${totalMinutes > 0 ? `· ${totalMinutes} min` : ''}`} locked={isWalkIn}>
             <div className="flex w-full justify-between">
               {/* Resumen siempre visible, aunque la lista esté plegada. */}
               <span className="mt-1 block text-sm text-white">
@@ -541,9 +555,8 @@ export function EditAppointmentModal({
                 </button>
               )}
             </div>
-
             {!isWalkIn && isSlotsOpen && (
-              <div id="available-slots" className="mt-3">
+              <div id="available-slots" className="mt-2">
                 {loadingSlots && <span className="text-sm text-(--text)">Cargando horarios…</span>}
                 {slotsError && (
                   <div className={`${notice} border-[#ff4d4d]/40 bg-[#ff4d4d]/10 text-[#ff4d4d]`}>{slotsError}</div>
@@ -577,6 +590,22 @@ export function EditAppointmentModal({
               </div>
             )}
           </Tile>
+          {walkInBlocked && (
+            <div role="alert" className={`${notice} border-[#ff4d4d]/40 bg-[#ff4d4d]/10 text-[#ff4d4d]`}>
+              {WALK_IN_UNAVAILABLE_MESSAGE}
+            </div>
+          )}
+          {walkInMayNotFit && (
+            <div role="status" className={`${notice} border-(--accent)/40 bg-(--accent)/10 font-normal`}>
+              Es posible que estos servicios no quepan a esta hora. Si no se puede guardar, quita un servicio o cambia
+              de barbero.
+            </div>
+          )}
+          {isWalkIn && slotsError && (
+            <div role="status" className={`${notice} border-(--accent)/40 bg-(--accent)/10 font-normal`}>
+              No se pudo comprobar la disponibilidad. Se validará al guardar.
+            </div>
+          )}
 
           <section>
             <SectionTitle>Servicios</SectionTitle>
@@ -675,7 +704,7 @@ export function EditAppointmentModal({
           </section>
         </fieldset>
 
-        {!lockReason && willReschedule && (
+        {!lockReason && willReschedule && !walkInBlocked && (
           <div className={`${notice} border-(--accent)/40 bg-(--accent)/10 text-(--text-h)`}>
             Al guardar, la cita pasará a <strong>Reagendada</strong>.
           </div>
