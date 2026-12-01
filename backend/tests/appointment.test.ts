@@ -352,6 +352,27 @@ describe('POST /api/appointments', () => {
                     guestClientName: 'Segundo Invitado',
                 });
                 expect(res.status).toBe(409);
+                expect(res.body.message).toBe('Selected time slot is not available');
+            });
+
+            test('409 con motivo propio si la hora del walk-in ya pasó', async () => {
+                // El reloj simulado marca las 09:00
+                const res = await book(curManagerToken(), {
+                    scheduledStart: atToday('08:45'),
+                    isWalkIn: true,
+                    guestClientName: 'Tarde',
+                });
+                expect(res.status).toBe(409);
+                expect(res.body.message).toBe('Selected time slot has already passed');
+            });
+
+            test('sin isWalkIn, una hora que ya pasó conserva el mensaje de no disponible', async () => {
+                const res = await book(curManagerToken(), {
+                    scheduledStart: atToday('08:45'),
+                    guestClientName: 'Cita Normal Tarde',
+                });
+                expect(res.status).toBe(409);
+                expect(res.body.message).toBe('Selected time slot is not available');
             });
 
             test('409 si el horario del walk-in no es un slot válido', async () => {
