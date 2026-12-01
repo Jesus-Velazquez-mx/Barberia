@@ -3,6 +3,8 @@ import db from '../connection/connection.js';
 import type { Appointment, AppointmentStatus } from '../types/entities/appointment.interface.js';
 import type { AppointmentService } from '../types/entities/appointmentService.interface.js';
 import { ApiError, ApiErrorCode } from '../errors/ApiError.js';
+import { getLoyaltyStateForUpdate } from './clientRepository.js';
+import { evaluateReward } from '../utils/loyalty.js';
 
 const APPOINTMENT_COLUMNS = `id, shop_id, client_id, is_registered_client, guest_client_name, barber_id, is_walk_in,
     status, original_scheduled_start, scheduled_start, scheduled_end, checked_in_at, completed_at, cancelled_at,
@@ -201,10 +203,21 @@ export const createAppointmentWithServices = async (
             throw new ApiError(ApiErrorCode.USER_ALREADY_EXISTS, 'Selected time slot is no longer available');
         }
 
+        let isRewardRedemption = false;
+        if (data.clientId !== null) {
+            const loyaltyState = await getLoyaltyStateForUpdate(client, data.clientId);
+            if (loyaltyState !== null) {
+                isRewardRedemption = evaluateReward(
+                    loyaltyState.completedServicesCount,
+                    loyaltyState.hasOpenRewardAppointment
+                ).rewardAppliesOnNextBooking;
+            }
+        }
+
         const result = await client.query(
             `INSERT INTO appointments (shop_id, client_id, is_registered_client, guest_client_name, barber_id,
-                                       scheduled_start, scheduled_end, notes, is_walk_in)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+                                       scheduled_start, scheduled_end, notes, is_walk_in, is_reward_redemption)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
              RETURNING id, shop_id, client_id, is_registered_client, guest_client_name, barber_id, is_walk_in,
                        status, original_scheduled_start, scheduled_start, scheduled_end, checked_in_at, completed_at, cancelled_at,
                        cancellation_reason, notes, is_reward_redemption, created_at, updated_at`,
@@ -218,6 +231,7 @@ export const createAppointmentWithServices = async (
                 data.scheduledEnd,
                 data.notes,
                 data.isWalkIn ?? false,
+                isRewardRedemption,
             ]
         );
         const appointment: Appointment = result.rows[0];
@@ -260,19 +274,25 @@ export const updateAppointmentWithServices = async (
         await client.query('BEGIN');
 
         const current = await client.query(
-            `SELECT shop_id, status FROM appointments WHERE id = $1 FOR UPDATE`,
+            `SELECT shop_id, barber_id, status FROM appointments WHERE id = $1 FOR UPDATE`,
             [data.appointmentId]
         );
+
         if (current.rows.length === 0) {
             throw new ApiError(ApiErrorCode.NOT_FOUND, 'Appointment not found');
         }
+        
         if (!['scheduled', 'rescheduled'].includes(current.rows[0].status)) {
             throw new ApiError(ApiErrorCode.CONFLICT, 'Only scheduled or rescheduled appointments can be edited');
         }
 
+        const barberChanged = data.barberId !== current.rows[0].barber_id;
         const barber = await client.query(
             `SELECT id FROM barbers
-             WHERE id = $1 AND shop_id = $2 AND deleted_at IS NULL AND is_accepting_bookings = true
+             WHERE id = $1
+               AND shop_id = $2
+               AND deleted_at IS NULL
+               ${barberChanged ? 'AND is_accepting_bookings = true' : ''}
              FOR UPDATE`,
             [data.barberId, current.rows[0].shop_id]
         );
@@ -457,4 +477,63 @@ export const checkInAppointmentById = async (
     } finally {
         client.release();
     }
+};
+
+export const markAppointmentAsNoShow = async (now: Date, graceMinutes: number): Promise<number> => {
+    const result = await db.getPool().query(
+        `UPDATE appointments
+         SET status = 'no_show'
+         WHERE status IN ('scheduled', 'rescheduled')
+           AND is_walk_in = false
+           AND scheduled_start + ($2 * INTERVAL '1 minute') <= $1`,
+        [now, graceMinutes]
+    );
+
+    return result.rowCount ?? 0;
+};
+
+export const autoCheckInWalkInAppointments = async (now: Date): Promise<number> => {
+    const result = await db.getPool().query(
+        `UPDATE appointments
+         SET status = 'checked_in',
+             checked_in_at = scheduled_start
+         WHERE is_walk_in = true
+           AND status IN ('scheduled', 'rescheduled')
+           AND scheduled_start <= $1`,
+        [now]
+    );
+
+    return result.rowCount ?? 0;
+};
+
+export const markAppointmentAsNoShowById = async (
+    appointmentId: string,
+    now: Date,
+    graceMinutes: number
+): Promise<Appointment | null> => {
+    const result = await db.getPool().query(
+        `UPDATE appointments
+         SET status = 'no_show'
+         WHERE id = $1
+           AND status IN ('scheduled', 'rescheduled')
+           AND is_walk_in = false
+           AND scheduled_start + ($3 * INTERVAL '1 minute') <= $2
+         RETURNING ${APPOINTMENT_COLUMNS}`,
+        [appointmentId, now, graceMinutes]
+    );
+
+    return result.rows[0] ?? null;
+};
+
+export const completeCheckedInAppointments = async (now: Date): Promise<number> => {
+    const result = await db.getPool().query(
+        `UPDATE appointments
+         SET status = 'completed',
+             completed_at = scheduled_end
+         WHERE status = 'checked_in'
+           AND scheduled_end <= $1`,
+        [now]
+    );
+
+    return result.rowCount ?? 0;
 };

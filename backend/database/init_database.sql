@@ -183,7 +183,7 @@ CREATE TRIGGER trg_barbers_updated_at BEFORE UPDATE ON barbers
 CREATE TABLE clients (
     user_id                    uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     facial_structure_type      facial_structure_type,
-    completed_services_count   integer NOT NULL DEFAULT 0 CHECK (completed_services_count >= 0), -- paid services since the last free reward; resets to 0 on redemption
+    completed_services_count   integer NOT NULL DEFAULT 0 CHECK (completed_services_count >= 0), -- completed appointments toward the next free reward; completing a reward subtracts 6 (surplus kept), a reward no-show resets to 0
     client_telegram_id          VARCHAR(64) NULL
 );
 
@@ -407,13 +407,17 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER trg_appointments_set_client_email BEFORE INSERT ON appointments
     FOR EACH ROW EXECUTE FUNCTION set_appointment_client_email();
 
--- Loyalty: every completed, non-reward appointment counts as one paid service
--- toward the client's next free service; completing a reward-redemption
--- appointment resets the count back to 0 (see clients.completed_services_count).
+-- Loyalty: every completed, non-reward appointment counts as one completed
+-- appointment toward the client's next free service; completing a reward-redemption
+-- appointment subtracts the threshold (6) and keeps any surplus, e.g. 8 -> 2
+-- (see clients.completed_services_count); GREATEST is a safety net for the CHECK (>= 0).
+-- The 6 is the same literal as the backend's LOYALTY_REWARD_THRESHOLD (#285) and the one in
+-- check_reward_redemption_insert() (#284): the two SQL literals and the constant change together.
 CREATE FUNCTION update_client_loyalty_count() RETURNS trigger AS $$
 BEGIN
     IF NEW.is_reward_redemption THEN
-        UPDATE clients SET completed_services_count = 0 WHERE user_id = NEW.client_id;
+        UPDATE clients SET completed_services_count = GREATEST(completed_services_count - 6, 0)
+        WHERE user_id = NEW.client_id;
     ELSE
         UPDATE clients SET completed_services_count = completed_services_count + 1 WHERE user_id = NEW.client_id;
     END IF;
@@ -427,6 +431,87 @@ CREATE TRIGGER trg_appointments_loyalty_count_insert AFTER INSERT ON appointment
 CREATE TRIGGER trg_appointments_loyalty_count_update AFTER UPDATE ON appointments
     FOR EACH ROW WHEN (NEW.status = 'completed' AND OLD.status IS DISTINCT FROM 'completed' AND NEW.client_id IS NOT NULL)
     EXECUTE FUNCTION update_client_loyalty_count();
+
+-- A registered client loses a redeemed reward when the appointment becomes a no-show.
+CREATE FUNCTION reset_client_loyalty_count_on_no_show() RETURNS trigger AS $$
+BEGIN
+    UPDATE clients SET completed_services_count = 0 WHERE user_id = NEW.client_id;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_appointments_reward_no_show AFTER UPDATE ON appointments
+    FOR EACH ROW WHEN (
+        NEW.status = 'no_show'
+        AND OLD.status IS DISTINCT FROM 'no_show'
+        AND NEW.is_reward_redemption
+        AND NEW.client_id IS NOT NULL
+    )
+    EXECUTE FUNCTION reset_client_loyalty_count_on_no_show();
+
+-- Reward-redemption guards (safety net). The booking transaction decides the reward and only
+-- sets the flag when the client qualifies, so in normal operation these never fire; they stop
+-- any other path (a script, a future endpoint, a bug) from creating an invalid reward appointment.
+-- Rules: registered client only, completed_services_count >= 6 (same literal as the backend's
+-- LOYALTY_REWARD_THRESHOLD), and at most one open (scheduled/rescheduled/checked_in) reward
+-- appointment per client. The counter is checked at creation only: it legitimately stays >= 6
+-- until the reward appointment completes, so edits, cancel, check-in, no-show and completion are
+-- not revalidated. Custom SQLSTATEs (same pattern as 'BB001' / 'BM001') tell the guards apart in
+-- tests and logs; they are not part of the public API error contract.
+CREATE FUNCTION check_reward_redemption_insert() RETURNS trigger AS $$
+DECLARE
+    v_completed_services_count integer;
+BEGIN
+    IF NEW.client_id IS NULL THEN
+        RAISE EXCEPTION 'reward redemption requires a registered client'
+            USING ERRCODE = 'BR001';
+    END IF;
+
+    -- Lock the client row before validating, so concurrent bookings for the same client are
+    -- serialized and both checks below read a state nobody else can change. The booking
+    -- transaction already holds this lock (taken after the barber row), so here it is a re-lock;
+    -- on any other path this trigger is the only one taking it.
+    SELECT completed_services_count INTO v_completed_services_count
+    FROM clients
+    WHERE user_id = NEW.client_id
+    FOR UPDATE;
+
+    IF NOT FOUND OR v_completed_services_count < 6 THEN
+        RAISE EXCEPTION 'client % has not reached the loyalty reward threshold', NEW.client_id
+            USING ERRCODE = 'BR002';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1 FROM appointments
+        WHERE client_id = NEW.client_id
+          AND is_reward_redemption
+          AND status IN ('scheduled', 'rescheduled', 'checked_in')
+    ) THEN
+        RAISE EXCEPTION 'client % already has an open reward appointment', NEW.client_id
+            USING ERRCODE = 'BR003';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_appointments_check_reward_insert BEFORE INSERT ON appointments
+    FOR EACH ROW WHEN (NEW.is_reward_redemption)
+    EXECUTE FUNCTION check_reward_redemption_insert();
+
+-- is_reward_redemption is set only by the system at creation and never changes afterwards.
+-- To change it, the appointment is cancelled and booked again (cancelling keeps the counter,
+-- so the new appointment gets the reward again if the client still qualifies).
+CREATE FUNCTION prevent_reward_redemption_change() RETURNS trigger AS $$
+BEGIN
+    RAISE EXCEPTION 'is_reward_redemption is immutable (appointment %)', OLD.id
+        USING ERRCODE = 'BR004';
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_appointments_reward_immutable BEFORE UPDATE ON appointments
+    FOR EACH ROW WHEN (OLD.is_reward_redemption IS DISTINCT FROM NEW.is_reward_redemption)
+    EXECUTE FUNCTION prevent_reward_redemption_change();
 
 -- ---------- staff soft-delete guards ----------
 -- Barbers/managers/receptionists are soft-deleted (deleted_at set) instead of
