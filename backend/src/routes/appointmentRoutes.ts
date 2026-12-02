@@ -103,6 +103,7 @@ const router = Router();
  *                           serviceId: { type: string, format: uuid }
  *                           priceAtBooking: { type: number, example: 200 }
  *                           durationMinutesAtBooking: { type: integer, example: 30 }
+ *                     rescheduledAt: { type: string, format: date-time, nullable: true, description: Último cambio de fecha, hora o barbero; null si nunca se reagendó. }
  *                     createdAt: { type: string, format: date-time }
  *                     updatedAt: { type: string, format: date-time }
  *                 message: { type: string, example: Appointment created successfully }
@@ -231,6 +232,7 @@ router.post('/appointments', create);
  *                             serviceId: { type: string, format: uuid }
  *                             priceAtBooking: { type: number, example: 200 }
  *                             durationMinutesAtBooking: { type: integer, example: 30 }
+ *                       rescheduledAt: { type: string, format: date-time, nullable: true, description: Último cambio de fecha, hora o barbero; null si nunca se reagendó. }
  *                       createdAt: { type: string, format: date-time }
  *                       updatedAt: { type: string, format: date-time }
  *                 message: { type: string, example: Appointments retrieved successfully }
@@ -306,7 +308,8 @@ router.get('/appointments/:id', getById);
  *       - `barberId` debe ser un barbero activo de la misma sucursal que la cita; se puede conservar el mismo.
  *       - La duración es la suma de las duraciones de los servicios; si crece, el barbero debe tener tiempo libre suficiente. Los servicios que se
  *         conservan mantienen su precio y duración originales; los nuevos usan los valores actuales del catálogo.
- *       - Cambiar `scheduledStart` o `barberId` deja la cita en `rescheduled`; editar solo servicios o notas conserva su estado.
+ *       - Cambiar `scheduledStart` o `barberId` deja la cita en `rescheduled` y actualiza `rescheduledAt`; editar solo servicios o notas conserva
+ *         ambos. `rescheduledAt` se mantiene aunque la cita pase después a otro estado.
  *       - La edición no agrega ni quita la recompensa de lealtad; si la cita la canjea, al cambiar los servicios se recalcula cuál es el gratis.
  *       Si una edición y otra reserva compiten por el mismo horario, solo una lo obtiene; la otra recibe 409.
  *     security:
@@ -343,7 +346,7 @@ router.get('/appointments/:id', getById);
  *                 description: Envía null para borrar las notas.
  *     responses:
  *       200:
- *         description: Cita actualizada. `data` tiene la misma forma que la respuesta de `POST /api/appointments` (con `originalScheduledStart` sin cambios).
+ *         description: Cita actualizada. `data` tiene la misma forma que la respuesta de `POST /api/appointments` (con `originalScheduledStart` sin cambios y `rescheduledAt` con la fecha del último cambio de horario o barbero).
  *       400:
  *         description: Error de validación (UUID, fecha, servicios repetidos, cuerpo vacío o campos no editables).
  *       401:

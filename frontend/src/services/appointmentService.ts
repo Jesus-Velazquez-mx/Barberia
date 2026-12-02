@@ -43,6 +43,8 @@ interface AppointmentApi {
     clientEmail: string;
     isRegisteredClient?: boolean;
     originalScheduledStart: string;
+    /* null si la cita nunca cambió de fecha, hora o barbero. */
+    rescheduledAt?: string | null;
     scheduledStart: string;
     scheduledEnd: string;
     checkedInAt: string | null;
@@ -197,6 +199,7 @@ function toRecord(a: AppointmentApi, catalogs: Catalogs, client?: AppointmentCli
         checkedInAt: a.checkedInAt,
         completedAt: a.completedAt,
         originalScheduledStart: a.originalScheduledStart,
+        rescheduledAt: a.rescheduledAt ?? null,
         cancelledAt: a.cancelledAt,
         cancellationReason: a.cancellationReason,
         notes: a.notes,
