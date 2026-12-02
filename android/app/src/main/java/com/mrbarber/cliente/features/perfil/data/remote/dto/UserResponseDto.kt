@@ -2,7 +2,7 @@ package com.mrbarber.cliente.features.perfil.data.remote.dto
 
 import kotlinx.serialization.Serializable
 
-/** Contenido de `data` en la respuesta de PUT /api/users. */
+/** Contenido de `data` en la respuesta de PUT /api/clients/{id} (los campos que no se usan se ignoran). */
 @Serializable
 data class UserResponseDto(
     val id: String,
