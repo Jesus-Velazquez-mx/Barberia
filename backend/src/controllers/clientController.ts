@@ -12,7 +12,11 @@ import {
     deleteClient,
 } from '../services/clientService.js';
 import { getLoyaltyStatus } from '../services/loyaltyService.js';
-import type { ClientDetailResponse, LoyaltyStatusResponse } from '../types/dto/clientResponse.interface.js';
+import type {
+    ClientDetailResponse,
+    ClientUpdateResponse,
+    LoyaltyStatusResponse,
+} from '../types/dto/clientResponse.interface.js';
 import { extractBearerFromHeader } from '../utils/headerHandling.js';
 
 const clientIdParamSchema = z.object({
@@ -160,7 +164,7 @@ export const getLoyalty: ApiHandler<LoyaltyStatusResponse> = async (req, res) =>
  * Actualiza la información de un cliente.
  * Soporta recibir el ID en req.params.id o en el body (req.body.id o req.body.client.id).
  */
-export const update: ApiHandler<ClientDetailResponse> = async (req, res) => {
+export const update: ApiHandler<ClientUpdateResponse> = async (req, res) => {
     try {
         const token = extractBearerFromHeader(req);
 
