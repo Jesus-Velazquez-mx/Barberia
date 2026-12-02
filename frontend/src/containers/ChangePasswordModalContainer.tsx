@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { changePassword } from '../services/userService';
+import { changeOwnPassword } from '../services/clientService';
 import { ApiError } from '../types/api';
 import type { ChangePasswordFormValues } from '../types/auth';
 import { ChangePasswordModal } from '../components/profile/ChangePasswordModalComponent';
@@ -50,7 +50,7 @@ export function ChangePasswordModalContainer({ isOpen, onClose }: ChangePassword
     }
 
     try {
-      await changePassword(user.id, { newPassword: values.newPassword }, token);
+      await changeOwnPassword(user.id, values.newPassword, token);
       reset();
       // El modal ya cumplió su propósito: se cierra y el aviso vive como toast flotante.
       onClose();
