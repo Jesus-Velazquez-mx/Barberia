@@ -1,7 +1,7 @@
 # Manual de Usuario — Plataforma Web Mr. Barber
 
-> **Versión del documento:** 0.2 (borrador en desarrollo)
-> **Última actualización:** 30 de noviembre de 2026
+> **Versión del documento:** 0.3 (borrador en desarrollo)
+> **Última actualización:** 02 de diciembre de 2026
 > **Dirigido a:** clientes, recepcionistas y gerentes/asistentes de la barbería
 
 ---
@@ -35,42 +35,39 @@
    - 4.6 [Recomendación personalizada de cortes](#46-recomendación-personalizada-de-cortes)
    - 4.7 [Programa de fidelidad](#47-programa-de-fidelidad)
    - 4.8 [Generación de reportes administrativos](#48-generación-de-reportes-administrativos)
-   - 4.9 [Funcionalidades en desarrollo](#49-funcionalidades-en-desarrollo)
 5. [Instrucciones de uso](#5-instrucciones-de-uso)
    - 5.1 [Navegación general](#51-navegación-general)
-   - 5.2 [Citas](#52-citas)
-     - 5.2.1 [Agendar una cita (cliente)](#521-agendar-una-cita-cliente)
-     - 5.2.2 [Agendar una cita (personal)](#522-agendar-una-cita-personal)
-     - 5.2.3 [Consultar y filtrar citas](#523-consultar-y-filtrar-citas)
-     - 5.2.4 [Editar o reprogramar una cita](#524-editar-o-reprogramar-una-cita)
-     - 5.2.5 [Cancelar una cita](#525-cancelar-una-cita)
-     - 5.2.6 [Registrar la llegada del cliente (check-in)](#526-registrar-la-llegada-del-cliente-check-in)
-     - 5.2.7 [Registrar un servicio sin cita](#527-registrar-un-servicio-sin-cita)
-     - 5.2.8 [Seguimiento de estados](#528-seguimiento-de-estados)
-   - 5.3 [Obtener una recomendación de corte](#53-obtener-una-recomendación-de-corte)
-   - 5.4 [Recordatorios](#54-recordatorios)
-   - 5.5 [Mi perfil](#55-mi-perfil)
-   - 5.6 [Historial del cliente](#56-historial-del-cliente)
+   - 5.2 [Administración de catálogos](#52-administración-de-catálogos)
+     - 5.2.1 [Conceptos generales](#521-conceptos-generales)
+     - 5.2.2 [Sucursales](#522-sucursales)
+     - 5.2.3 [Turnos](#523-turnos)
+     - 5.2.4 [Categorías de servicios](#524-categorías-de-servicios)
+     - 5.2.5 [Servicios](#525-servicios)
+     - 5.2.6 [Personal](#526-personal)
+     - 5.2.7 [Clientes](#527-clientes)
+     - 5.2.8 [Categorías de insumos](#528-categorías-de-insumos)
+     - 5.2.9 [Insumos](#529-insumos)
+     - 5.2.10 [Estilos y cortes](#5210-estilos-y-cortes)
+   - 5.3 [Citas](#53-citas)
+     - 5.3.1 [Agendar una cita (cliente)](#531-agendar-una-cita-cliente)
+     - 5.3.2 [Agendar una cita (personal)](#532-agendar-una-cita-personal)
+     - 5.3.3 [Consultar y filtrar citas](#533-consultar-y-filtrar-citas)
+     - 5.3.4 [Editar o reprogramar una cita](#534-editar-o-reprogramar-una-cita)
+     - 5.3.5 [Cancelar una cita](#535-cancelar-una-cita)
+     - 5.3.6 [Registrar la llegada del cliente (check-in)](#536-registrar-la-llegada-del-cliente-check-in)
+     - 5.3.7 [Registrar un servicio sin cita](#537-registrar-un-servicio-sin-cita)
+     - 5.3.8 [Seguimiento de estados](#538-seguimiento-de-estados)
+   - 5.4 [Obtener una recomendación de corte](#54-obtener-una-recomendación-de-corte)
+   - 5.5 [Recordatorios](#55-recordatorios)
+   - 5.6 [Mi perfil](#56-mi-perfil)
    - 5.7 [Programa de fidelidad](#57-programa-de-fidelidad)
    - 5.8 [Generación de reportes administrativos](#58-generación-de-reportes-administrativos)
-6. [Administración de catálogos](#6-administración-de-catálogos)
-   - 6.1 [Conceptos generales](#61-conceptos-generales)
-   - 6.2 [Sucursales](#62-sucursales)
-   - 6.3 [Turnos](#63-turnos)
-   - 6.4 [Categorías de servicios](#64-categorías-de-servicios)
-   - 6.5 [Servicios](#65-servicios)
-   - 6.6 [Personal](#66-personal)
-   - 6.7 [Clientes](#67-clientes)
-   - 6.8 [Categorías de insumos](#68-categorías-de-insumos)
-   - 6.9 [Insumos](#69-insumos)
-   - 6.10 [Estilos y cortes](#610-estilos-y-cortes)
-7. [Soporte técnico](#7-soporte-técnico)
-   - 7.1 [Antes de contactar a soporte](#71-antes-de-contactar-a-soporte)
-   - 7.2 [Cuentas y contraseñas](#72-cuentas-y-contraseñas)
-   - 7.3 [Otras situaciones que atiende soporte](#73-otras-situaciones-que-atiende-soporte)
-   - 7.4 [Cómo reportar un problema](#74-cómo-reportar-un-problema)
+6. [Soporte técnico](#6-soporte-técnico)
+   - 6.1 [Antes de contactar a soporte](#61-antes-de-contactar-a-soporte)
+   - 6.2 [Cuentas y contraseñas](#62-cuentas-y-contraseñas)
+   - 6.3 [Otras situaciones que atiende soporte](#63-otras-situaciones-que-atiende-soporte)
+   - 6.4 [Cómo reportar un problema](#64-cómo-reportar-un-problema)
 - [Anexo A. Glosario](#anexo-a-glosario)
-- [Anexo B. Resumen de reglas de negocio](#anexo-b-resumen-de-reglas-de-negocio)
 
 ---
 
@@ -103,7 +100,7 @@ La plataforma web atiende a todos los perfiles de usuario; cada uno ve únicamen
 | | Sucursales y turnos | Administración de sucursales y de los turnos de trabajo del personal. |
 | | Personal | Alta y administración de barberos y recepcionistas. |
 | | Clientes | Consulta y administración de clientes por parte del personal. |
-| **Inventario** | Insumos por sucursal | Catálogo de los insumos internos de cada sucursal (tijeras, shampoo, etc.), organizados por categoría. El control de existencias aún no está disponible. |
+| **Inventario** | Insumos por sucursal | Catálogo de los insumos internos de cada sucursal (tijeras, shampoo, etc.), organizados por categoría. |
 | **Reportes** | Desempeño de barberos | El gerente consulta, por sucursal y periodo, las citas y los servicios agendados y finalizados de cada barbero. |
 | **Cuenta** | Perfil | Consulta y edición de datos personales, y eliminación de la cuenta. |
 
@@ -116,8 +113,6 @@ La plataforma web atiende a todos los perfiles de usuario; cada uno ve únicamen
 - Los **clientes** solo pueden editar o cancelar una cita si faltan **8 horas o más** para la hora agendada. Esta restricción no aplica al personal.
 - Solo las citas futuras con estado *programada* o *reprogramada* pueden editarse o cancelarse.
 - Si una cita cancelada incluía un corte gratis del programa de lealtad, el cliente **conserva** el beneficio; este solo se pierde si la cita se marca como *no se presentó*.
-
-**Fuera del alcance actual** (funciones aún no disponibles o en desarrollo): entrada y salida de insumos.
 
 ### 1.3 Perfiles de usuario
 
@@ -191,7 +186,7 @@ Para iniciar sesión se necesitan un **correo electrónico** y una **contraseña
 - Cada correo electrónico y cada número de teléfono pueden estar asociados a **una sola cuenta**; si ya existe, el sistema rechazará el registro.
 - La sesión iniciada tiene una **duración de 24 horas**. Transcurrido ese tiempo, el sistema solicitará iniciar sesión nuevamente.
 - La contraseña es personal e intransferible. No la comparta ni la deje guardada en equipos de uso público.
-- Si olvida sus credenciales o necesita una cuenta de personal, consulte la sección [7. Soporte técnico](#7-soporte-técnico) de este manual.
+- Si olvida sus credenciales o necesita una cuenta de personal, consulte la sección [6. Soporte técnico](#6-soporte-técnico) de este manual.
 
 ---
 
@@ -299,69 +294,58 @@ Cierre siempre su sesión al terminar de usar el sistema, especialmente en equip
 
 ### 3.6 Recuperación de contraseña
 
-La pantalla de inicio de sesión muestra el enlace **¿Olvidaste tu contraseña?**; sin embargo, **la recuperación de contraseña por cuenta propia aún no está disponible** en la plataforma: al presionar el enlace el sistema lo regresa a la pantalla de inicio de sesión.
-
 Si olvidó su contraseña o desea cambiarla, proceda según su caso:
 
-- **Cliente con la sesión todavía abierta:** cambie la contraseña desde **Mi Perfil** (opción de cambio de contraseña), **sin necesidad de ingresar su contraseña actual** (ver [5.5](#55-mi-perfil)). No necesita contactar a soporte.
-- **Cliente sin una sesión abierta:** contacte a soporte técnico (ver [7.2](#72-cuentas-y-contraseñas)) e indique el correo con el que está registrado.
-- **Recepcionista:** solicite al gerente o asistente que le asigne una contraseña nueva (ver *Restablecer la contraseña de un recepcionista* en [6.6](#66-personal)). Si no es posible, contacte a soporte técnico (ver [7.2](#72-cuentas-y-contraseñas)).
-- **Gerente / Asistente:** contacte a soporte técnico (ver [7.2](#72-cuentas-y-contraseñas)) e indique el correo con el que está registrado.
+- **Cliente con la sesión todavía abierta:** cambie la contraseña desde **Mi Perfil** (opción de cambio de contraseña), **sin necesidad de ingresar su contraseña actual** (ver [5.6](#56-mi-perfil)). No necesita contactar a soporte.
+- **Cliente sin una sesión abierta:** contacte a soporte técnico (ver [6.2](#62-cuentas-y-contraseñas)) e indique el correo con el que está registrado.
+- **Recepcionista:** solicite al gerente o asistente que le asigne una contraseña nueva (ver *Restablecer la contraseña de un recepcionista* en [5.2.6](#526-personal)). Si no es posible, contacte a soporte técnico (ver [6.2](#62-cuentas-y-contraseñas)).
+- **Gerente / Asistente:** contacte a soporte técnico (ver [6.2](#62-cuentas-y-contraseñas)) e indique el correo con el que está registrado.
 
 ---
 
 ## 4. Descripción de funcionalidades
 
-Esta sección explica **qué hace** cada funcionalidad del sistema, quién puede usarla y qué reglas la gobiernan. Los pasos detallados para utilizarlas se encuentran en la sección [5. Instrucciones de uso](#5-instrucciones-de-uso); la administración de catálogos, en la sección [6](#6-administración-de-catálogos).
+Esta sección explica **qué hace** cada funcionalidad del sistema, quién puede usarla y qué reglas la gobiernan. Los pasos detallados para utilizarlas se encuentran en la sección [5. Instrucciones de uso](#5-instrucciones-de-uso); la administración de catálogos, en la sección [5.2](#52-administración-de-catálogos).
 
 ### 4.1 Panorama y matriz de funcionalidades por perfil
 
-Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma, quién puede usarlas y en qué estado se encuentran**. Cada funcionalidad disponible se explica con detalle en los apartados 4.2 a 4.8; las que aún no lo están se enumeran en el 4.9.
-
-**Estados de las funcionalidades**
-
-| Estado | Significado |
-|---|---|
-| **Disponible** | Funciona actualmente en la plataforma. |
-| **No disponible aún** | Está contemplada, pero todavía no puede utilizarse. Se enumera en el apartado [4.9](#49-funcionalidades-en-desarrollo). |
+Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma y quién puede usarlas**. Cada funcionalidad se explica con detalle en los apartados 4.2 a 4.8.
 
 **Funcionalidades por perfil**
 
-| Funcionalidad | Cliente | Recepcionista | Gerente / Asistente | Estado | Detalle |
-|---|---|---|---|---|---|
-| Acceso al sistema (registro, inicio y cierre de sesión, recuperación de contraseña) | ✔ | ✔ | ✔ | Disponible | [Sección 3](#3-acceso-al-sistema) |
-| Manejo de catálogos | — | ✔ Según el catálogo | ✔ | Disponible | [4.2](#42-manejo-de-catálogos) |
-| Programación de citas | ✔ Propias | ✔ A nombre de un cliente, de su sucursal | ✔ A nombre de un cliente, de sus sucursales | Disponible | [4.3.1](#431-programación-de-citas) |
-| Consulta, edición, reprogramación y cancelación de citas | ✔ Propias, con 8 horas o más de anticipación | ✔ De su sucursal | ✔ De todas sus sucursales | Disponible | [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) |
-| Estado y progreso de la cita | ✔ Solo consulta | ✔ | ✔ | Disponible | [4.3.3](#433-estado-y-progreso-de-la-cita) |
-| Recordatorios automáticos | ✔ Los recibe | — | — | Disponible | [4.4](#44-recordatorios-automáticos) |
-| Historial del cliente | ✔ El propio | ✔ Parcial (ver nota 1) | ✔ Parcial (ver nota 1) | Disponible para el cliente; página dedicada para el personal no disponible aún | [4.5](#45-historial-del-cliente) |
-| Recomendación personalizada de cortes | ✔ | — | — | Disponible | [4.6](#46-recomendación-personalizada-de-cortes) |
-| Programa de fidelidad: conteo de citas completadas y consulta de avance | ✔ Consulta su avance | ✔ Consulta el avance de los clientes | ✔ Consulta el avance de los clientes | Disponible | [4.7](#47-programa-de-fidelidad) |
-| Programa de fidelidad: recompensa automática | ✔ | ✔ | ✔ | Disponible | [4.7](#47-programa-de-fidelidad) |
-| Gestión de niveles de stock mínimo | — | ✔ | ✔ | No disponible aún | [4.9](#49-funcionalidades-en-desarrollo) |
-| Control de movimientos de inventario | — | ✔ | ✔ | No disponible aún | [4.9](#49-funcionalidades-en-desarrollo) |
-| Generación de reportes administrativos | — | — | ✔ | Disponible | [4.8](#48-generación-de-reportes-administrativos) |
+| Funcionalidad | Cliente | Recepcionista | Gerente / Asistente | Detalle |
+|---|---|---|---|---|
+| Acceso al sistema (registro, inicio y cierre de sesión) | ✔ | ✔ | ✔ | [Sección 3](#3-acceso-al-sistema) |
+| Manejo de catálogos | — | ✔ Según el catálogo | ✔ | [4.2](#42-manejo-de-catálogos) |
+| Programación de citas | ✔ Propias | ✔ A nombre de un cliente, de su sucursal | ✔ A nombre de un cliente, de sus sucursales | [4.3.1](#431-programación-de-citas) |
+| Consulta, edición, reprogramación y cancelación de citas | ✔ Propias, con 8 horas o más de anticipación | ✔ De su sucursal | ✔ De todas sus sucursales | [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) |
+| Estado y progreso de la cita | ✔ Solo consulta | ✔ | ✔ | [4.3.3](#433-estado-y-progreso-de-la-cita) |
+| Recordatorios automáticos | ✔ Los recibe | — | — | [4.4](#44-recordatorios-automáticos) |
+| Historial del cliente | ✔ El propio | ✔ Mediante filtros de citas (ver nota 1) | ✔ Mediante filtros de citas (ver nota 1) | [4.5](#45-historial-del-cliente) |
+| Recomendación personalizada de cortes | ✔ | — | — | [4.6](#46-recomendación-personalizada-de-cortes) |
+| Programa de fidelidad: conteo de citas completadas y consulta de avance | ✔ Consulta su avance | ✔ Consulta el avance de los clientes | ✔ Consulta el avance de los clientes | [4.7](#47-programa-de-fidelidad) |
+| Programa de fidelidad: recompensa automática | ✔ | ✔ | ✔ | [4.7](#47-programa-de-fidelidad) |
+| Generación de reportes administrativos | — | — | ✔ | [4.8](#48-generación-de-reportes-administrativos) |
 
-> **Nota:** el símbolo ✔ indica que el perfil puede usar la funcionalidad; el guion (—) indica que no forma parte de su perfil. Para las funcionalidades aún no disponibles, la columna muestra el perfil al que está destinada.
+> **Nota:** el símbolo ✔ indica que el perfil puede usar la funcionalidad; el guion (—) indica que no forma parte de su perfil.
 >
-> **Nota 1 — Historial del cliente:** actualmente el cliente puede consultar su propio historial. El personal (recepcionista y gerente/asistente) no cuenta con una página dedicada para ello; en su lugar, puede consultar el historial de un cliente **filtrando las citas por nombre y fecha**. Una página dedicada al historial del cliente para el personal se desarrollará en el futuro (no disponible aún).
+> **Nota 1 — Historial del cliente:** el cliente consulta su propio historial en **Mis Citas**. El personal (recepcionista y gerente/asistente) consulta el historial de un cliente **filtrando las citas por nombre y fecha**.
 
 **Catálogos por perfil**
 
-Además de las funcionalidades anteriores, el personal administra la información base de la barbería mediante catálogos. Su funcionamiento general se explica en el apartado [4.2](#42-manejo-de-catálogos) y las instrucciones de cada uno, en la sección [6. Administración de catálogos](#6-administración-de-catálogos).
+Además de las funcionalidades anteriores, el personal administra la información base de la barbería mediante catálogos. Su funcionamiento general se explica en el apartado [4.2](#42-manejo-de-catálogos) y las instrucciones de cada uno, en la sección [5.2 Administración de catálogos](#52-administración-de-catálogos).
 
 | Catálogo | Cliente | Recepcionista | Gerente / Asistente | Detalle |
 |---|---|---|---|---|
-| Sucursales | — | Solo informativo, dentro de las citas | ✔ Administra | [6.2](#62-sucursales) |
-| Turnos | — | — | ✔ Administra | [6.3](#63-turnos) |
-| Categorías de servicios | — | Solo consulta | ✔ Administra | [6.4](#64-categorías-de-servicios) |
-| Servicios | — | Solo consulta | ✔ Administra | [6.5](#65-servicios) |
-| Personal (barberos y recepcionistas) | — | — | ✔ Administra | [6.6](#66-personal) |
-| Clientes | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [6.7](#67-clientes) |
-| Categorías de insumos | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [6.8](#68-categorías-de-insumos) |
-| Insumos | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [6.9](#69-insumos) |
-| Estilos y cortes | — | — | ✔ Administra | [6.10](#610-estilos-y-cortes) |
+| Sucursales | — | Solo informativo, dentro de las citas | ✔ Administra | [5.2.2](#522-sucursales) |
+| Turnos | — | — | ✔ Administra | [5.2.3](#523-turnos) |
+| Categorías de servicios | — | Solo consulta | ✔ Administra | [5.2.4](#524-categorías-de-servicios) |
+| Servicios | — | Solo consulta | ✔ Administra | [5.2.5](#525-servicios) |
+| Personal (barberos y recepcionistas) | — | — | ✔ Administra | [5.2.6](#526-personal) |
+| Clientes | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [5.2.7](#527-clientes) |
+| Categorías de insumos | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [5.2.8](#528-categorías-de-insumos) |
+| Insumos | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [5.2.9](#529-insumos) |
+| Estilos y cortes | — | — | ✔ Administra | [5.2.10](#5210-estilos-y-cortes) |
 
 > **Nota:** el catálogo de *Estilos y cortes* lo administra únicamente el gerente o asistente, desde **Gestión › Estilos de corte**; su información alimenta las recomendaciones de corte (apartado 4.6).
 
@@ -413,7 +397,7 @@ Los permisos de cada perfil sobre estos catálogos se resumen en la tabla *Catá
 - El sistema **impide algunas eliminaciones o bajas**, por ejemplo, la de un cliente o un barbero con citas pendientes.
 - Un cambio en un catálogo **compartido** afecta a toda la barbería.
 
-Las reglas comunes y el orden recomendado de configuración se detallan en el apartado [6.1](#61-conceptos-generales); los campos, procedimientos y errores frecuentes de cada catálogo, en los apartados [6.2](#62-sucursales) a [6.10](#610-estilos-y-cortes).
+Las reglas comunes y el orden recomendado de configuración se detallan en el apartado [5.2.1](#521-conceptos-generales); los campos, procedimientos y errores frecuentes de cada catálogo, en los apartados [5.2.2](#522-sucursales) a [5.2.10](#5210-estilos-y-cortes).
 
 ### 4.3 Gestión de citas
 
@@ -474,13 +458,13 @@ El personal debe indicar para quién es la cita. Hay dos opciones:
 - Los clientes que llegan sin cita se registran como *servicio sin cita*, función exclusiva del personal que se describe en el apartado [4.3.3](#433-estado-y-progreso-de-la-cita).
 - Si al cliente le corresponde una recompensa del programa de fidelidad, esta se aplica automáticamente a la cita que se agende. El resumen muestra antes de confirmar el **servicio gratuito** y el **total a pagar**; consulte el apartado [4.7](#47-programa-de-fidelidad).
 
-Los pasos detallados se encuentran en los apartados [5.2.1 Agendar una cita (cliente)](#521-agendar-una-cita-cliente) y [5.2.2 Agendar una cita (personal)](#522-agendar-una-cita-personal).
+Los pasos detallados se encuentran en los apartados [5.3.1 Agendar una cita (cliente)](#531-agendar-una-cita-cliente) y [5.3.2 Agendar una cita (personal)](#532-agendar-una-cita-personal).
 
 #### 4.3.2 Consulta, edición, reprogramación y cancelación
 
 **Disponible para:** Cliente · Recepcionista · Gerente/Asistente
 
-Una vez programada, la cita puede **consultarse, modificarse y cancelarse**. Esta función se encuentra en la opción **Mis Citas** del menú del cliente y en la opción **Citas** del menú del personal. Los pasos detallados están en los apartados [5.2.3](#523-consultar-y-filtrar-citas), [5.2.4](#524-editar-o-reprogramar-una-cita) y [5.2.5](#525-cancelar-una-cita).
+Una vez programada, la cita puede **consultarse, modificarse y cancelarse**. Esta función se encuentra en la opción **Mis Citas** del menú del cliente y en la opción **Citas** del menú del personal. Los pasos detallados están en los apartados [5.3.3](#533-consultar-y-filtrar-citas), [5.3.4](#534-editar-o-reprogramar-una-cita) y [5.3.5](#535-cancelar-una-cita).
 
 **Consulta de citas**
 
@@ -494,7 +478,7 @@ Cada cita del listado muestra su identificador, la fecha de servicio, el cliente
 
 Para ubicar una cita, el personal cuenta con una **búsqueda por nombre o correo del cliente** y con filtros por fecha de servicio, fecha de creación, servicio y estado (además de sucursal para el gerente). El cliente puede filtrar por fecha de creación y servicio. Los filtros se aplican de inmediato. Cuando el personal no indica fechas de servicio, el listado muestra las citas **de hoy a los próximos 30 días**; el rango de fechas que se consulta no puede exceder **un año**.
 
-> **Nota:** el personal no cuenta con una página dedicada al historial de un cliente; puede consultarlo buscando por su nombre o correo en el listado de citas (ver apartado [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil), nota 1).
+> **Nota:** el personal puede consultar el historial de un cliente buscando por su nombre o correo en el listado de citas (ver apartado [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil), nota 1).
 
 **Detalle de la cita**
 
@@ -544,7 +528,7 @@ El **precio y la duración** de cada servicio corresponden a los vigentes **al m
 
 - Las citas de un **visitante** pueden editarse y cancelarse solo por el personal, ya que no tienen una cuenta asociada.
 - Los **barberos no son usuarios** del sistema: no pueden consultar ni modificar citas. Quien reasigna o reprograma las citas de un barbero es el personal.
-- Por ahora el sistema **no envía notificaciones** al cliente cuando el personal edita o cancela su cita; se recomienda avisarle directamente.
+- El sistema **no envía notificaciones** al cliente cuando el personal edita o cancela su cita; se recomienda avisarle directamente.
 
 #### 4.3.3 Estado y progreso de la cita
 
@@ -611,7 +595,7 @@ Es el caso del cliente que **llega sin haber agendado**. El personal lo registra
 - **Nunca pasan a *Ausencia***, porque el cliente ya se encuentra en la barbería. No requieren que el personal registre su llegada.
 - En los listados se identifican con la etiqueta **Walk-in**, y en su seguimiento aparece como *Walk-in registrado*.
 
-El procedimiento paso a paso se encuentra en el apartado [5.2.7](#527-registrar-un-servicio-sin-cita).
+El procedimiento paso a paso se encuentra en el apartado [5.3.7](#537-registrar-un-servicio-sin-cita).
 
 **Seguimiento de la cita**
 
@@ -707,7 +691,7 @@ La vinculación se hace una sola vez desde la opción **Recordatorios** del men�
 
 - El personal **no** puede ver ni editar los recordatorios de un cliente, ni vincular Telegram a su nombre: la vinculación solo la hace el propio cliente, desde su cuenta.
 - Si el cliente pregunta por qué no recibe avisos, el personal puede orientarlo con las tablas de esta sección y con los errores frecuentes que se muestran a continuación.
-- Al agendar una cita para un cliente registrado, conviene recordarle que active **Recordatorios** en su cuenta (ver [5.2.2](#522-agendar-una-cita-personal)).
+- Al agendar una cita para un cliente registrado, conviene recordarle que active **Recordatorios** en su cuenta (ver [5.3.2](#532-agendar-una-cita-personal)).
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -735,7 +719,7 @@ La vinculación se hace una sola vez desde la opción **Recordatorios** del men�
 
 **Disponible para:** Cliente
 
-> **Perfil de personal (recepcionista y gerente/asistente):** la consulta del historial de un cliente mediante una **página dedicada** es una **funcionalidad en desarrollo** (ver [4.9](#49-funcionalidades-en-desarrollo)). Mientras tanto, el personal puede localizar las citas de un cliente buscándolo por nombre o correo y filtrando por fecha en el listado de **Citas** (ver [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) y la nota 1 de [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil)). Esta sección describe únicamente el historial que consulta el **cliente**.
+> **Perfil de personal (recepcionista y gerente/asistente):** el personal localiza las citas de un cliente buscándolo por nombre o correo y filtrando por fecha en el listado de **Citas** (ver [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) y la nota 1 de [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil)). Esta sección describe el historial que consulta el **cliente**.
 
 El historial del cliente es el registro de **todas las citas ligadas a su cuenta**: las que ya se atendieron, las que no se concretaron y las que canceló. Se consulta en la opción **Mis Citas** del menú, que reúne en una sola pantalla las citas próximas y el historial. Las citas agendadas a nombre del cliente por la recepción o la gerencia también aparecen aquí, siempre que se hayan registrado como **cliente registrado** (las citas de visitantes no pertenecen a ninguna cuenta).
 
@@ -808,7 +792,7 @@ Los filtros se aplican de inmediato y el botón **Filtros** indica cuántos hay 
 - Consulte **Citas canceladas** si necesita confirmar que una cita quedó cancelada.
 - Use el filtro por **Servicio** para ver cuántas veces ha agendado un servicio en particular.
 - Si una cita no aparece donde espera, revise las **otras pestañas** y los **filtros activos** (el contador del botón *Filtros* lo indica).
-- Para el procedimiento paso a paso, consulte [5.2.3](#523-consultar-y-filtrar-citas) y [5.6](#56-historial-del-cliente).
+- Para el procedimiento paso a paso, consulte [5.3.3](#533-consultar-y-filtrar-citas).
 
 ### 4.6 Recomendación personalizada de cortes
 
@@ -821,7 +805,7 @@ La plataforma sugiere al cliente cortes de cabello adecuados a su **estructura f
 1. **El cliente aporta una foto.** Puede **subir** una imagen de su dispositivo (también arrastrándola a la zona indicada) o **tomarla con la cámara**. Si ya generó una recomendación antes, puede **reutilizar la última foto** que subió.
 2. **Opcionalmente describe lo que busca.** El campo **Preferencias** admite hasta **500 caracteres** (largo, estilo, mantenimiento, ocasión, etc.).
 3. **El sistema analiza la foto.** La primera vez, identifica la **estructura facial** del cliente (por ejemplo, ovalada, redonda o cuadrada) y la guarda en su cuenta, de modo que no se vuelve a calcular en las siguientes solicitudes mientras no se cambie la foto.
-4. **El sistema selecciona cortes del catálogo.** Solo se pueden recomendar **cortes registrados en el catálogo de la barbería** (ver [6.10](#610-estilos-y-cortes)); se consideran los que corresponden a la estructura facial del cliente y, si no hay ninguno, el resto de los cortes activos.
+4. **El sistema selecciona cortes del catálogo.** Solo se pueden recomendar **cortes registrados en el catálogo de la barbería** (ver [5.2.10](#5210-estilos-y-cortes)); se consideran los que corresponden a la estructura facial del cliente y, si no hay ninguno, el resto de los cortes activos.
 5. **Se muestra el resultado** en una ventana llamada **Tu recomendación** y se guarda en el historial del cliente.
 
 **Qué incluye una recomendación**
@@ -884,7 +868,7 @@ En la misma pantalla, el apartado **Recomendaciones anteriores** lista las recom
 - Escriba **preferencias concretas** (largo deseado, tiempo que desea dedicarle al peinado, ocasión) para obtener sugerencias más útiles; puede dejarlas en blanco.
 - Considere la recomendación como una **orientación**, no como una indicación obligatoria: confírmela con su barbero antes o durante la cita.
 - Revise **Recomendaciones anteriores** para volver a ver un corte que le interesó y mencionárselo al barbero.
-- Para ver el procedimiento paso a paso, consulte [5.3](#53-obtener-una-recomendación-de-corte).
+- Para ver el procedimiento paso a paso, consulte [5.4](#54-obtener-una-recomendación-de-corte).
 
 ### 4.7 Programa de fidelidad
 
@@ -943,7 +927,7 @@ El programa de fidelidad premia la constancia de los **clientes registrados**: a
 
 **Consulta del avance (cliente)**
 
-El cliente consulta su avance en la tarjeta **Programa de lealtad** de la página **Mi Perfil** (ver [5.5](#55-mi-perfil)). La tarjeta muestra:
+El cliente consulta su avance en la tarjeta **Programa de lealtad** de la página **Mi Perfil** (ver [5.6](#56-mi-perfil)). La tarjeta muestra:
 
 - El texto **«N de 6 citas completadas»** y **6 estrellas**, que se rellenan conforme avanza el conteo.
 - Cuánto falta para la meta (**Faltan N citas** o **Falta 1 cita**). Al alcanzarla indica **Meta alcanzada** o, si hay avance adicional, cuántas citas extra lleva acumuladas (por ejemplo, **+2 citas extra acumuladas**).
@@ -1024,13 +1008,13 @@ Al confirmar, se abre la ventana **Cita agendada** (o **Servicio sin cita regist
 - **Para el personal:** al agendar a nombre de un cliente, selecciónelo como **cliente registrado**; con un visitante no hay conteo ni recompensa (ver [4.3.1](#431-programación-de-citas)).
 - **Para el personal:** si cambia los servicios de una cita con recompensa, recuerde que el servicio gratuito pasa a ser el más barato de la nueva selección; informe al cliente para que el cobro en la barbería sea el correcto.
 
-Para ver cómo agendar una cita, consulte [5.2.1](#521-agendar-una-cita-cliente) y [5.2.2](#522-agendar-una-cita-personal); para la consulta del avance, el apartado [5.7](#57-programa-de-fidelidad).
+Para ver cómo agendar una cita, consulte [5.3.1](#531-agendar-una-cita-cliente) y [5.3.2](#532-agendar-una-cita-personal); para la consulta del avance, el apartado [5.7](#57-programa-de-fidelidad).
 
 ### 4.8 Generación de reportes administrativos
 
 **Disponible para:** Gerente/Asistente
 
-La plataforma genera un **reporte de desempeño de los barberos** de una sucursal en el periodo que se elija: cuántas citas y servicios tuvieron agendados, cuántos finalizaron y qué pasó con el resto. Se utiliza desde la opción **Reportes** del menú del gerente. Es el único reporte disponible actualmente y **no incluye importes, ingresos ni información de inventario**.
+La plataforma genera un **reporte de desempeño de los barberos** de una sucursal en el periodo que se elija: cuántas citas y servicios tuvieron agendados, cuántos finalizaron y qué pasó con el resto. Se utiliza desde la opción **Reportes** del menú del gerente. El reporte **no incluye importes, ingresos ni información de inventario**.
 
 **Cómo funciona**
 
@@ -1162,24 +1146,16 @@ Al final se muestra el **detalle por barbero**, ordenado por nombre y con **10 b
 
 Para ver el procedimiento paso a paso, consulte [5.8](#58-generación-de-reportes-administrativos).
 
-### 4.9 Funcionalidades en desarrollo
-
-Funcionalidades contempladas que aún no están disponibles en el sistema:
-
-- Gestión de niveles de stock mínimo de insumos.
-- Control de movimientos de inventario (entradas y salidas).
-- Página dedicada al historial del cliente para el personal (recepcionista y gerente/asistente); ver [4.5](#45-historial-del-cliente).
-
-*(por desarrollar: descripción de cada una según sus casos de uso.)*
-
 ---
 
 ## 5. Instrucciones de uso
 
 Esta sección presenta los procedimientos paso a paso para cada funcionalidad descrita en la sección 4.
 
+La sección está **dividida por funcionalidad**: después de la [navegación general](#51-navegación-general), común a todos los perfiles, cada subsección reúne las instrucciones de una funcionalidad, como los catálogos, las citas o los reportes. Puede consultar directamente la que necesite; al inicio de cada procedimiento o apartado se indica qué perfiles pueden utilizarlo.
+
 <!--
-Cada procedimiento (5.2.x a 5.8) incluye, dentro de su propia subsección y sin encabezados dedicados:
+Cada procedimiento (5.3.x a 5.8) incluye, dentro de su propia subsección y sin encabezados dedicados:
   - Apoyo visual (capturas de pantalla, diagramas)
   - Errores frecuentes y cómo resolverlos
   - Recomendaciones de uso
@@ -1213,32 +1189,32 @@ En una computadora con la ventana amplia, el menú permanece fijo en el costado 
 
 | Opción | Para qué sirve | Apartado |
 |---|---|---|
-| **Agendar Cita** | Reservar una cita. | [5.2.1](#521-agendar-una-cita-cliente) |
-| **Mis Citas** | Consultar sus citas, abrir su detalle y, cuando las reglas lo permiten, modificarlas o cancelarlas. | [5.2.3](#523-consultar-y-filtrar-citas) a [5.2.5](#525-cancelar-una-cita) |
-| **Recomendación de corte** | Obtener sugerencias de corte a partir de una fotografía y consultar las recomendaciones anteriores. | [5.3](#53-obtener-una-recomendación-de-corte) |
-| **Mi Perfil** | Consultar y actualizar sus datos, cambiar la contraseña, ver su avance en el programa de fidelidad, cerrar sesión o eliminar la cuenta. | [5.5](#55-mi-perfil) y [5.7](#57-programa-de-fidelidad) |
-| **Recordatorios** | Vincular Telegram para recibir los avisos de sus citas. | [5.4](#54-recordatorios) |
+| **Agendar Cita** | Reservar una cita. | [5.3.1](#531-agendar-una-cita-cliente) |
+| **Mis Citas** | Consultar sus citas, abrir su detalle y, cuando las reglas lo permiten, modificarlas o cancelarlas. | [5.3.3](#533-consultar-y-filtrar-citas) a [5.3.5](#535-cancelar-una-cita) |
+| **Recomendación de corte** | Obtener sugerencias de corte a partir de una fotografía y consultar las recomendaciones anteriores. | [5.4](#54-obtener-una-recomendación-de-corte) |
+| **Mi Perfil** | Consultar y actualizar sus datos, cambiar la contraseña, ver su avance en el programa de fidelidad, cerrar sesión o eliminar la cuenta. | [5.6](#56-mi-perfil) y [5.7](#57-programa-de-fidelidad) |
+| **Recordatorios** | Vincular Telegram para recibir los avisos de sus citas. | [5.5](#55-recordatorios) |
 
 **Menú del recepcionista**
 
 | Opción | Para qué sirve | Apartado |
 |---|---|---|
-| **Citas** | Consultar y gestionar las citas, y registrar la llegada de los clientes. | [5.2.3](#523-consultar-y-filtrar-citas) a [5.2.8](#528-seguimiento-de-estados) |
-| **Agendar Cita** | Agendar a nombre de un cliente o registrar un servicio sin cita. | [5.2.2](#522-agendar-una-cita-personal) y [5.2.7](#527-registrar-un-servicio-sin-cita) |
-| **Clientes** | Administrar a los clientes y consultar su avance de fidelidad. | [6.7](#67-clientes) y [5.7](#57-programa-de-fidelidad) |
-| **Inventario** | Abrir los catálogos de insumos y sus categorías. | [6.8](#68-categorías-de-insumos) y [6.9](#69-insumos) |
-| **Servicios** | Consultar los servicios y sus categorías, sin modificarlos. | [6.4](#64-categorías-de-servicios) y [6.5](#65-servicios) |
+| **Citas** | Consultar y gestionar las citas, y registrar la llegada de los clientes. | [5.3.3](#533-consultar-y-filtrar-citas) a [5.3.8](#538-seguimiento-de-estados) |
+| **Agendar Cita** | Agendar a nombre de un cliente o registrar un servicio sin cita. | [5.3.2](#532-agendar-una-cita-personal) y [5.3.7](#537-registrar-un-servicio-sin-cita) |
+| **Clientes** | Administrar a los clientes y consultar su avance de fidelidad. | [5.2.7](#527-clientes) y [5.7](#57-programa-de-fidelidad) |
+| **Inventario** | Abrir los catálogos de insumos y sus categorías. | [5.2.8](#528-categorías-de-insumos) y [5.2.9](#529-insumos) |
+| **Servicios** | Consultar los servicios y sus categorías, sin modificarlos. | [5.2.4](#524-categorías-de-servicios) y [5.2.5](#525-servicios) |
 
 **Menú del gerente o asistente**
 
 | Opción | Para qué sirve | Apartado |
 |---|---|---|
-| **Personal** | Administrar barberos y recepcionistas. | [6.6](#66-personal) |
-| **Clientes** | Administrar a los clientes y consultar su avance de fidelidad. | [6.7](#67-clientes) y [5.7](#57-programa-de-fidelidad) |
-| **Citas** | Consultar y gestionar las citas, y registrar la llegada de los clientes. | [5.2.3](#523-consultar-y-filtrar-citas) a [5.2.8](#528-seguimiento-de-estados) |
-| **Agendar Cita** | Agendar a nombre de un cliente o registrar un servicio sin cita. | [5.2.2](#522-agendar-una-cita-personal) y [5.2.7](#527-registrar-un-servicio-sin-cita) |
-| **Inventario** | Abrir los catálogos de insumos y sus categorías. | [6.8](#68-categorías-de-insumos) y [6.9](#69-insumos) |
-| **Gestión** | Abrir los catálogos de sucursales, turnos, servicios, categorías de servicios y estilos de corte. | [6. Administración de catálogos](#6-administración-de-catálogos) |
+| **Personal** | Administrar barberos y recepcionistas. | [5.2.6](#526-personal) |
+| **Clientes** | Administrar a los clientes y consultar su avance de fidelidad. | [5.2.7](#527-clientes) y [5.7](#57-programa-de-fidelidad) |
+| **Citas** | Consultar y gestionar las citas, y registrar la llegada de los clientes. | [5.3.3](#533-consultar-y-filtrar-citas) a [5.3.8](#538-seguimiento-de-estados) |
+| **Agendar Cita** | Agendar a nombre de un cliente o registrar un servicio sin cita. | [5.3.2](#532-agendar-una-cita-personal) y [5.3.7](#537-registrar-un-servicio-sin-cita) |
+| **Inventario** | Abrir los catálogos de insumos y sus categorías. | [5.2.8](#528-categorías-de-insumos) y [5.2.9](#529-insumos) |
+| **Gestión** | Abrir los catálogos de sucursales, turnos, servicios, categorías de servicios y estilos de corte. | [5.2 Administración de catálogos](#52-administración-de-catálogos) |
 | **Reportes** | Generar reportes del desempeño de los barberos. | [5.8](#58-generación-de-reportes-administrativos) |
 
 **Opciones con pantallas secundarias**
@@ -1256,8 +1232,6 @@ En una computadora con la ventana amplia, el menú permanece fijo en el costado 
 3. Para regresar a las tarjetas, presione el enlace **Volver a Gestión**, **Volver a Inventario** o **Volver a Servicios**, en la parte superior de la pantalla. También puede presionar de nuevo la opción en el menú.
 
 En **Mis Citas**, el detalle de una cita funciona de forma similar: para regresar al listado, el cliente presiona **Volver a mis citas**.
-
-> **Nota:** la pantalla *Inventario* menciona **existencias**, pero el control de existencias aún no está disponible (ver [4.9](#49-funcionalidades-en-desarrollo)).
 
 > 📷 **[Apoyo visual pendiente — Figura 5.1-B]** Una pantalla secundaria (por ejemplo, *Turnos*) con el enlace *Volver a Gestión* señalado y la opción *Gestión* resaltada en el menú.
 
@@ -1294,7 +1268,7 @@ Para conocer qué ocurre si escribe la dirección de una pantalla que no existe 
 | Los datos que estaba capturando ya no aparecen. | Cambió de pantalla antes de guardarlos o confirmarlos. | Capture los datos de nuevo y guarde antes de salir. Si no sabe si se guardaron, revise el listado antes de repetir la operación. |
 | Aparece **Tu sesión expiró**. | La sesión dejó de ser válida. | Inicie sesión de nuevo (ver [3.4](#34-expiración-de-la-sesión)). |
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
 
 **Recomendaciones de uso**
 
@@ -1303,13 +1277,1860 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Compruebe la opción resaltada** para saber en qué sección se encuentra.
 - **Cierre la sesión** al terminar, sobre todo en un equipo compartido (ver [3.5](#35-cierre-de-sesión)).
 
-### 5.2 Citas
+### 5.2 Administración de catálogos
 
-#### 5.2.1 Agendar una cita (cliente)
+<!--
+Plantilla de cada catálogo (5.2.2 a 5.2.10):
+  - Para qué sirve
+  - Quién accede
+  - Campos y reglas
+  - Procedimientos (consultar, crear, editar, eliminar), con capturas de pantalla
+  - Errores frecuentes y cómo resolverlos
+  - Recomendaciones de uso
+-->
+
+#### 5.2.1 Conceptos generales
+
+**Disponible para:** Gerente/Asistente · Recepcionista (según el catálogo). El cliente no tiene acceso a los catálogos.
+
+Un **catálogo** es una lista de información base que la barbería registra y mantiene para que el sistema funcione: las sucursales, el personal, los servicios que se ofrecen o los insumos, por ejemplo. En cada catálogo se pueden realizar las cuatro operaciones básicas, según los permisos de cada perfil: **crear** (dar de alta), **consultar**, **actualizar** (editar) y **eliminar** o dar de baja. A estas operaciones también se les conoce como **CRUD**.
+
+Este apartado explica las reglas e instrucciones **comunes a todos los catálogos**. Los apartados 5.2.2 a 5.2.10 describen los campos, procedimientos y casos particulares de cada uno.
+
+**Catálogos, ubicación y permisos**
+
+| Catálogo (apartado) | Gerente / Asistente: ruta en el menú | Recepcionista: ruta en el menú |
+|---|---|---|
+| Sucursales ([5.2.2](#522-sucursales)) | **Gestión › Sucursales**. Administra. | Sin pantalla; solo ve el dato en las citas. |
+| Turnos ([5.2.3](#523-turnos)) | **Gestión › Turnos**. Administra. | Sin acceso. |
+| Categorías de servicios ([5.2.4](#524-categorías-de-servicios)) | **Gestión › Categorías de servicios**. Administra. | **Servicios › Categorías de servicios**. Solo consulta. |
+| Servicios ([5.2.5](#525-servicios)) | **Gestión › Servicios ofrecidos**. Administra. | **Servicios › Servicios ofrecidos**. Solo consulta. |
+| Personal: barberos y recepcionistas ([5.2.6](#526-personal)) | **Personal**. Administra. | Sin acceso. |
+| Clientes ([5.2.7](#527-clientes)) | **Clientes**. Administra. | **Clientes**. Administra. |
+| Categorías de insumos ([5.2.8](#528-categorías-de-insumos)) | **Inventario › Categorías de suministros**. Administra. | **Inventario › Categorías de suministros**. Administra. |
+| Insumos ([5.2.9](#529-insumos)) | **Inventario › Suministros**. Administra. | **Inventario › Suministros**. Administra. |
+| Estilos y cortes ([5.2.10](#5210-estilos-y-cortes)) | **Gestión › Estilos de corte**. Administra. | Sin acceso. |
+
+En esta tabla, *Administra* significa que el perfil puede crear, consultar, editar y eliminar o dar de baja registros.
+
+> **Nota:** en las pantallas de la plataforma, los *insumos* aparecen con el nombre de **suministros**. Ambos términos se refieren a lo mismo.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.1-A]** Menú *Gestión* del gerente con sus cinco accesos: *Sucursales*, *Turnos*, *Servicios ofrecidos*, *Categorías de servicios* y *Estilos de corte*.
+>
+> 📷 **[Apoyo visual pendiente — Figura 5.2.1-B]** Menús *Inventario* y *Servicios* del recepcionista.
+
+**A quién afectan los cambios**
+
+Antes de modificar un catálogo, tenga presente si la información es **compartida** por toda la barbería o pertenece a una **sucursal**.
+
+| Catálogo | Alcance |
+|---|---|
+| Categorías de servicios, servicios, turnos, categorías de insumos y estilos de corte | **Compartidos por todas las sucursales.** Un cambio afecta a toda la barbería, aunque lo realice una persona que solo atiende una sucursal. |
+| Clientes | **Compartido.** El personal consulta y administra a todos los clientes registrados, sin importar en qué sucursal se atiendan. |
+| Sucursales | El gerente o asistente ve y administra **las sucursales a su cargo**. Una sucursal nueva queda asignada a quien la registra. |
+| Personal (barberos y recepcionistas) | El gerente o asistente administra al personal de **las sucursales a su cargo**. |
+| Insumos | **Por sucursal.** El recepcionista administra los de su sucursal; el gerente o asistente, los de las sucursales a su cargo. |
+
+> **Importante:** en *Suministros*, las listas **Sucursal** del filtro y del formulario pueden mostrar sucursales que no le corresponden. Aunque aparezcan, el sistema no permite guardar insumos en ellas.
+
+**Orden recomendado de configuración inicial**
+
+Algunos registros dependen de otros: por ejemplo, no puede registrar un servicio si todavía no existe su categoría. Al poner en marcha el sistema o abrir una sucursal, siga este orden. Los catálogos compartidos que ya tengan registros no necesitan capturarse de nuevo.
+
+| Paso | Registre | Requisito previo | Para qué se necesita |
+|---|---|---|---|
+| 1 | Sucursales | — | Asignar personal e insumos y recibir citas. |
+| 2 | Turnos | — | Asignar el horario de trabajo del personal. |
+| 3 | Categorías de servicios | — | Clasificar los servicios. |
+| 4 | Servicios | Una categoría de servicios activa. | Ofrecerlos al agendar citas. |
+| 5 | Barberos y recepcionistas | Una sucursal activa y un turno. | Ofrecer horarios de atención (barberos) y operar la sucursal (recepcionistas). |
+| 6 | Categorías de insumos | — | Clasificar los insumos. |
+| 7 | Insumos | Una sucursal y una categoría de insumos. | Llevar el registro de los insumos de cada sucursal. |
+
+- Para que una sucursal **pueda recibir citas**, debe estar activa, tener al menos un barbero activo con turno asignado y debe existir al menos un servicio activo.
+- Los **estilos de corte** no dependen de otros catálogos; se necesitan para las recomendaciones de corte (ver [4.6](#46-recomendación-personalizada-de-cortes)).
+- Los **clientes** pueden registrarse en cualquier momento, ya sea por su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)) o por el personal.
+
+**Cómo está organizada una pantalla de catálogo**
+
+Las pantallas de catálogo comparten la misma estructura. Cuando aprende a usar una, puede usar las demás.
+
+| Elemento | Función |
+|---|---|
+| **Título y subtítulo** | Indican el catálogo en el que se encuentra. |
+| **Enlace «Volver a…»** | Regresa al menú de *Gestión*, *Inventario* o *Servicios*. No aparece en *Personal* ni en *Clientes*, que se abren directamente desde el menú principal. |
+| **Botón para crear** | Está arriba a la derecha, con el signo **+** y un nombre según el catálogo, por ejemplo **Nueva Sucursal**, **Nuevo Servicio** o **Nuevo Cliente**. |
+| **Botones de filtro** | Limitan la lista según un criterio. Solo existen en algunos catálogos. |
+| **Barra de búsqueda** | Localiza registros por texto. El mensaje dentro de la barra indica por qué datos puede buscar. |
+| **Tabla de registros** | Muestra un registro por fila, con sus datos principales. |
+| **Columna Acciones** | Contiene el icono de **lápiz** (editar) y el de **bote de basura** (eliminar o dar de baja). |
+| **Paginación** | Al pie de la tabla. Muestra cuántos registros se están viendo y permite cambiar de página. |
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.1-C]** Pantalla de catálogo (por ejemplo, *Servicios ofrecidos*) con cada elemento de la tabla anterior señalado.
+
+**Consultar, buscar y filtrar**
+
+1. Abra el catálogo desde el menú de navegación, siguiendo la ruta indicada en la tabla *Catálogos, ubicación y permisos*. En teléfonos y tabletas, abra primero el menú ☰.
+2. Espere a que cargue la tabla. Se muestran **10 registros por página**; use las flechas o los números de página para recorrerla.
+3. Para buscar, escriba en la **barra de búsqueda**. La lista se actualiza mientras escribe. Puede escribir solo una parte del dato, y no importan las mayúsculas ni los acentos: *jose* también encuentra *José*.
+4. Si el catálogo tiene filtros, presione el botón del filtro y elija una opción. El filtro se aplica de inmediato y el botón muestra un **punto** mientras esté activo. La búsqueda y los filtros se combinan.
+5. Para volver a ver todo, borre el texto de búsqueda y regrese cada filtro a su opción inicial (**Todos** o **Todas**).
+
+| Pantalla | Filtros disponibles |
+|---|---|
+| Sucursales, Categorías de servicios y Estilos de corte | **Estado** (*Todos*, *Activos*, *Inactivos*). |
+| Servicios ofrecidos | **Categoría** y **Estado**. |
+| Personal | **Rol** (*Todos*, *Barberos*, *Recepcionistas*) y **Estado** (*Activos* o *Inactivos*). Al entrar muestra solo al personal **activo**. |
+| Suministros | **Sucursal** y **Categoría**. |
+| Turnos, Clientes y Categorías de suministros | Solo búsqueda, sin filtros. |
+
+> **Nota:** la columna **ID** (#1, #2, #3…) indica la **posición del registro en la lista**, no un número fijo. Puede cambiar al buscar, filtrar, crear o eliminar. Para referirse a un registro, use su nombre u otro dato propio, como el correo.
+
+**Crear un registro**
+
+1. Abra el catálogo y presione el botón para crear.
+2. Complete el formulario que se abre en una ventana. Los campos marcados con asterisco (`*`) son **obligatorios**.
+3. Presione el botón para guardar, en la parte inferior de la ventana (su nombre cambia según la pantalla, por ejemplo **Guardar Sucursal**). Espere a que termine sin presionarlo de nuevo.
+4. Si los datos son correctos, la ventana se cierra y aparece durante unos segundos un **aviso de confirmación** en la esquina superior derecha. El registro nuevo se muestra al **principio de la lista**. Si no lo ve, puede que la búsqueda o un filtro lo estén ocultando.
+5. Si hay un error, la ventana permanece abierta con lo que capturó. El mensaje aparece **debajo del campo** que debe corregir o **arriba de los botones**, en rojo. Corrija el dato y vuelva a guardar.
+
+**Editar un registro**
+
+1. Localice el registro con la búsqueda o los filtros.
+2. En la columna **Acciones**, presione el icono de **lápiz**.
+3. El formulario se abre con los datos actuales. Modifique solo lo necesario.
+4. Presione el botón para guardar los cambios (por ejemplo, **Actualizar Sucursal**).
+5. Verifique el aviso de confirmación y los datos en la tabla. Si el registro dejó de cumplir con el filtro activo (por ejemplo, lo cambió a *Inactivo* mientras veía solo los activos), dejará de mostrarse.
+
+> ⚠️ **Los cambios sin guardar se pierden sin pedir confirmación** si presiona **Cancelar** o la **X**, si oprime la tecla **Esc** o si **hace clic fuera de la ventana**. Si eso ocurre, abra de nuevo el formulario y capture los datos.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.1-D]** Formulario de alta con campos obligatorios, un mensaje de validación debajo de un campo y los botones de la parte inferior.
+
+**Reglas de captura comunes**
+
+- **No se permiten duplicados.** En general, no distinguen entre mayúsculas y minúsculas:
+
+  | Dato | No puede repetirse |
+  |---|---|
+  | Nombre de sucursal, turno, categoría de servicios, servicio o categoría de insumos | Dentro de su propio catálogo. |
+  | Nombre de estilo de corte | Dentro del catálogo; tampoco cuentan como diferencia los acentos ni los signos. |
+  | Nombre y SKU de un insumo | Dentro de la misma sucursal. Distintas sucursales sí pueden repetirlos. En el SKU, las mayúsculas y minúsculas sí se distinguen. |
+  | Horario de un turno | No puede haber dos turnos con la misma hora de inicio y de fin. |
+  | Correo electrónico y teléfono | No pueden pertenecer a otra persona registrada del mismo tipo. Además, clientes y recepcionistas son cuentas de usuario y no pueden compartirlos entre sí. En el correo **sí** se distinguen mayúsculas y minúsculas; captúrelo en minúsculas. |
+
+- **Los registros inactivos siguen ocupando su nombre o correo.** Si el sistema indica que un dato ya existe y no lo ve en la lista, búsquelo entre los **inactivos** y reactívelo en lugar de crearlo de nuevo.
+- Las listas desplegables de un formulario no siempre incluyen registros inactivos. Por ejemplo, al registrar un servicio solo se ofrecen **categorías activas**, y al registrar personal, solo **sucursales activas**.
+- Los límites de longitud y formato de cada campo se indican en el apartado de cada catálogo.
+
+**Eliminar, dar de baja y reactivar**
+
+El icono de **bote de basura** no funciona igual en todos los catálogos. Según el caso, el resultado es uno de estos:
+
+- **Desactivación o baja:** el registro **se conserva** como *Inactivo*, junto con su historial, y puede **reactivarse**. Mientras está inactivo, deja de estar disponible para operaciones nuevas.
+- **Eliminación definitiva:** el registro **se borra** y la acción **no se puede deshacer**.
+
+| Catálogo | Qué ocurre al usar el bote de basura | Condiciones y efectos | Cómo reactivar |
+|---|---|---|---|
+| Sucursales | Desactivación. | Deja de estar disponible para agendar. No cancela las citas ya agendadas ni da de baja a su personal; revise ambos antes de desactivarla. | **Editar** y cambiar *Estado* a **Activo**. |
+| Turnos | **Eliminación definitiva.** | No se permite si es el único turno o si tiene barberos o recepcionistas asignados, **incluso dados de baja**. | No es posible; registre el turno de nuevo. |
+| Categorías de servicios | Desactivación. | **También desactiva todos sus servicios.** Ocurre lo mismo si cambia su estado a *Inactivo* al editarla. | **Editar** la categoría y cambiar *Estado* a **Activo**. Después reactive **cada servicio** por separado. |
+| Servicios | Desactivación. | Deja de ofrecerse al agendar. Las citas ya agendadas lo conservan, con la duración y el precio que tenían. | **Editar** y cambiar *Estado* a **Activo**. |
+| Barberos | Baja. | No se permite si tiene citas **Agendadas, Reagendadas o Iniciadas**; antes cancélelas, reasígnelas a otro barbero o espere a que concluyan. | Desde **Nuevo Personal**, con el rol *Barbero* y su correo (ver [5.2.6](#526-personal)). |
+| Recepcionistas | Baja. | Se administra en la misma pantalla *Personal*. | Desde **Nuevo Personal**, con el rol *Recepcionista* y su correo; se pide una contraseña nueva. |
+| Clientes | **Eliminación definitiva** de la cuenta. | No se permite si tiene citas pendientes o en curso en cualquier sucursal. Se eliminan sus datos de acceso y su avance de fidelidad. | No es posible. |
+| Categorías de insumos | **Eliminación definitiva.** | No se permite si tiene insumos asignados, de cualquier sucursal. | No es posible; registre la categoría de nuevo. |
+| Insumos | **Eliminación definitiva.** | El registro se borra del catálogo. | No es posible. |
+| Estilos de corte | Desactivación. | Deja de usarse en las recomendaciones. | **Editar** y cambiar *Estado* a **Activo**. |
+
+**Procedimiento**
+
+1. Localice el registro. Verifique su nombre y, si aplica, su sucursal o correo.
+2. En la columna **Acciones**, presione el icono de **bote de basura**.
+3. Lea la ventana de confirmación: identifica el registro y describe la consecuencia.
+4. Presione el botón rojo para confirmar (por ejemplo, **Sí, eliminar** o **Sí, dar de baja**), o **Cancelar** para no hacer cambios.
+5. Compruebe el aviso de confirmación. En una desactivación, el registro cambia a **Inactivo** (o deja de verse, según el filtro); en una eliminación definitiva, desaparece de la tabla.
+
+Los registros inactivos de *Sucursales*, *Categorías de servicios*, *Servicios ofrecidos* y *Estilos de corte* ya no muestran el bote de basura, pero sí el lápiz para reactivarlos. En *Personal*, quienes están dados de baja no muestran ninguna de las dos acciones.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.1-E]** Ventana de confirmación de una desactivación y ventana de confirmación de una eliminación definitiva.
+
+**Modo consulta (recepcionista)**
+
+En **Categorías de servicios** y **Servicios ofrecidos**, el recepcionista puede ver, buscar y filtrar los registros, incluidos los inactivos. La pantalla muestra un aviso de **Modo consulta** y no incluye el botón para crear ni la columna *Acciones*. Si detecta un dato incorrecto, repórtelo al gerente o asistente.
+
+**Errores frecuentes y cómo resolverlos**
+
+La siguiente tabla reúne las situaciones comunes a todos los catálogos. Los mensajes propios de cada uno se explican en su apartado.
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| La tabla muestra un mensaje en rojo y el botón **Reintentar**. | No se pudo cargar la lista. | Verifique su conexión y presione **Reintentar**. |
+| *No se pudo conectar con el servidor…* | Falta de conexión o el servidor no responde. | Revise su conexión e intente de nuevo. Antes de repetir un alta, actualice la página y compruebe que el registro no se haya creado. |
+| El botón para crear aparece deshabilitado. | La pantalla todavía está cargando o la carga falló. | Espere un momento o presione **Reintentar**. |
+| *No se encontraron … con esos criterios.* (o *con esa búsqueda*) | Ningún registro coincide con la búsqueda y los filtros. | Borre la búsqueda y restablezca los filtros. |
+| *Aún no hay … registrados.* | El catálogo no tiene registros disponibles para usted. | Registre el primero, si su perfil lo permite. En catálogos por sucursal, confirme que tenga una sucursal asignada. |
+| Mensaje de que un nombre, correo, teléfono o SKU **ya existe** o está registrado. | El dato lo usa otro registro, que puede estar inactivo. | Búsquelo, también entre los inactivos. Reactívelo o capture un dato distinto. |
+| *No tienes permiso…* | La operación no corresponde a su perfil o a sus sucursales. | Verifique la sucursal seleccionada o solicite apoyo al gerente o asistente. |
+| *… ya no existe. Actualiza la lista.* o *No encontramos…* | Otra persona cambió o eliminó el registro, o un dato relacionado. | Recargue la página y vuelva a intentarlo. |
+| *No se pudo eliminar el turno.* | Es el único turno o tiene personal asignado, incluso dado de baja. | Revise las condiciones en la tabla de eliminación y en [5.2.3](#523-turnos). |
+| *No se pudo eliminar al cliente.* | La causa más común es que tenga citas pendientes o en curso. | Revise sus citas (ver [5.3.3](#533-consultar-y-filtrar-citas)); cancélelas o espere a que concluyan. |
+| No aparece el icono de lápiz o de bote de basura. | Está en modo consulta o el registro ya está inactivo. | Consulte las reglas de eliminación y de modo consulta de este apartado. |
+| Aparece **Tu sesión expiró**. | La sesión dejó de ser válida. | Inicie sesión de nuevo (ver [3.4](#34-expiración-de-la-sesión)) y repita la operación. |
+
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
+
+**Recomendaciones de uso**
+
+- **Busque antes de crear** un registro, también entre los inactivos, para evitar duplicados.
+- **Piense en el alcance del cambio:** en los catálogos compartidos, renombrar o desactivar un registro afecta a todas las sucursales.
+- **Edite para corregir** un error de captura; no elimine el registro para volver a crearlo.
+- **Revise las citas pendientes** antes de desactivar una sucursal o un servicio, porque el sistema no las cancela. Avise a los clientes si es necesario hacer cambios.
+- **Confirme el registro** antes de una eliminación definitiva, ya que no hay forma de recuperarlo.
+- **Recargue la página** si varias personas están haciendo cambios al mismo tiempo, para consultar la información más reciente.
+- **Proteja los datos personales** de clientes y personal: consúltelos y compártalos solo cuando su trabajo lo requiera.
+
+#### 5.2.2 Sucursales
+
+**Disponible para:** Gerente/Asistente (página dedicada de administración). El recepcionista no cuenta con esta página; solo ve la sucursal de forma informativa en los registros de citas.
+
+Este apartado describe lo propio del catálogo de sucursales. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+**Para qué sirve**
+
+El catálogo de **Sucursales** es el directorio de los locales de la barbería. Cada sucursal registrada es la base para:
+
+- **Agendar citas:** el cliente o el personal eligen primero la sucursal.
+- **Asignar personal:** cada barbero y cada recepcionista trabaja en una sucursal.
+- **Controlar insumos:** cada insumo pertenece a una sucursal.
+- **Generar reportes:** los reportes de desempeño se consultan por sucursal (ver [4.8](#48-generación-de-reportes-administrativos)).
+
+**Quién accede**
+
+Solo el **gerente o asistente**, desde **Gestión › Sucursales**. En esa pantalla ve y administra **las sucursales a su cargo**.
+
+- Cada sucursal tiene **un solo gerente**. Un gerente puede tener varias sucursales.
+- Al registrar una sucursal, queda asignada automáticamente a **quien la registra**.
+- La pantalla **no permite cambiar al gerente** de una sucursal. Si necesita hacerlo, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
+
+**Campos y reglas**
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre de la Sucursal** | Sí | Hasta 50 caracteres. No puede coincidir con el de otra sucursal, aunque esté inactiva o la administre otro gerente; no se distinguen mayúsculas de minúsculas. | Mr. Barber Centro |
+| **Calle** | No | Hasta 50 caracteres. | Av. Revolución |
+| **Número** | No | Hasta 4 caracteres: letras sin acento, dígitos, guion (`-`) o diagonal (`/`). No admite espacios. | 1250, 12A, 5-B, S/N |
+| **Código Postal** | No | Exactamente 5 dígitos. | 82000 |
+| **Teléfono** | No | Exactamente 10 dígitos. Puede separarlos con espacios o guiones. | 669 123 4567 |
+| **Estado** | Sí | **Activo** o **Inactivo**. En una sucursal nueva aparece seleccionado **Activo**. | Activo |
+
+En este catálogo no se configuran **días ni horarios de atención**. La barbería agenda citas de lunes a sábado, y los horarios disponibles de cada sucursal dependen de los turnos de sus barberos (ver [5.2.3](#523-turnos) y [5.2.6](#526-personal)).
+
+> **Nota:** la sección de sucursales de la **página principal** del sitio **no se actualiza** con este catálogo. Registrar, editar o desactivar una sucursal aquí no cambia la información que se muestra en esa página.
+
+**Consultar sucursales**
+
+1. En el menú de navegación, presione **Gestión** y después **Sucursales**.
+2. Revise la tabla. Las sucursales aparecen en **orden alfabético** por nombre.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Sucursal** | Nombre de la sucursal. |
+   | **Dirección** | Calle, número y código postal capturados. |
+   | **Teléfono** | Teléfono de la sucursal. |
+   | **Gerente** | Nombre del gerente a cargo. |
+   | **Estado** | **Activo** o **Inactivo**. |
+   | **Acciones** | Editar y, solo en las sucursales activas, eliminar. |
+
+   Un guion largo (—) indica que no se capturó el dato.
+
+3. Para localizar una sucursal, escriba en la barra de búsqueda el **nombre**, la **calle**, el **código postal**, el **teléfono** o el nombre del **gerente**. Escriba **un solo dato a la vez**: una búsqueda como *calle y número* juntos no encuentra resultados, y el número exterior no se puede buscar.
+4. Para ver solo las sucursales activas o inactivas, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambas.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.2-A]** Pantalla *Sucursales* con el botón de filtro *Estado*, el botón *Nueva Sucursal*, la barra de búsqueda y la tabla con una sucursal activa y otra inactiva.
+
+**Registrar una sucursal**
+
+1. En la pantalla *Sucursales*, presione **Nueva Sucursal**.
+2. En la ventana **Registrar nueva sucursal**, capture el **Nombre de la Sucursal**.
+3. Complete la **Calle**, el **Número**, el **Código Postal** y el **Teléfono**. Son opcionales, pero conviene capturarlos.
+4. En **Estado**, deje **Activo** para que la sucursal esté disponible. Si todavía no abre, elija **Inactivo** y actívela cuando corresponda.
+5. Presione **Guardar Sucursal**. Mientras se procesa, el botón muestra *Guardando...*
+6. Compruebe el aviso **«Sucursal registrada correctamente.»** La sucursal aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden alfabético.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.2-B]** Ventana *Registrar nueva sucursal* con los campos completos.
+
+**Qué hacer después de registrarla**
+
+Una sucursal nueva todavía no puede ofrecer horarios. Para que reciba citas:
+
+1. Confirme que su estado sea **Activo**.
+2. Verifique que exista el **turno** que necesita (ver [5.2.3](#523-turnos)).
+3. Registre o reasigne al menos un **barbero** a la sucursal y asígnele un turno (ver [5.2.6](#526-personal)).
+4. Verifique que el catálogo tenga al menos un **servicio activo** (ver [5.2.5](#525-servicios)). Los servicios son compartidos, por lo que no es necesario registrarlos otra vez para cada sucursal.
+5. Entre a **Agendar Cita**, elija la sucursal y un servicio, y compruebe que el calendario muestre días disponibles (sin completar la reserva).
+
+Si lo requiere, registre también a sus recepcionistas ([5.2.6](#526-personal)) y sus insumos ([5.2.9](#529-insumos)).
+
+**Editar una sucursal**
+
+1. Localice la sucursal y presione el icono de **lápiz**.
+2. En la ventana **Editar sucursal**, modifique los datos necesarios. Para quitar un dato opcional, deje su campo vacío.
+3. Presione **Actualizar Sucursal**.
+4. Compruebe el aviso **«Sucursal actualizada correctamente.»**
+
+Al cambiar el **nombre**, la sucursal sigue siendo la misma: conserva sus citas, su personal y sus insumos.
+
+**Desactivar una sucursal**
+
+En este catálogo, **eliminar no borra la sucursal**: la deja **Inactiva** y conserva su información e historial. Úselo, por ejemplo, ante un cierre temporal o definitivo.
+
+*Antes de desactivarla:*
+
+1. En **Citas**, filtre por la sucursal y revise las citas pendientes (ver [5.3.3](#533-consultar-y-filtrar-citas)). Recuerde ajustar las fechas: sin ellas, el listado muestra de hoy a los próximos 30 días.
+2. Decida si esas citas se atenderán, se cancelarán o se agendarán en otra sucursal. Para cambiar de sucursal una cita, hay que **cancelarla y programar una nueva**. Avise a los clientes, ya que el sistema no les notifica la desactivación.
+3. En **Personal**, identifique a los barberos y recepcionistas de la sucursal y reasigne a quienes seguirán trabajando en otra (ver [5.2.6](#526-personal)).
+4. En **Suministros**, identifique los insumos de la sucursal (ver [5.2.9](#529-insumos)).
+
+*Para desactivarla:*
+
+1. Localice la sucursal y presione el icono de **bote de basura**.
+2. En la ventana **¿Eliminar sucursal?**, verifique el nombre.
+3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Sucursal desactivada correctamente.»** La sucursal cambia a **Inactivo**.
+
+También puede desactivarla al editarla, cambiando **Estado** a **Inactivo**. El efecto es el mismo, pero no aparece la ventana de confirmación.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.2-C]** Ventana de confirmación *¿Eliminar sucursal?* y la fila de la sucursal con estado *Inactivo*.
+
+**Qué cambia cuando una sucursal está inactiva**
+
+| Área | Efecto |
+|---|---|
+| **Citas nuevas** | La sucursal no se ofrece al agendar y no se pueden registrar citas ni servicios sin cita en ella. |
+| **Citas ya agendadas** | **No se cancelan** y siguen sus cambios automáticos de estado (ver [4.3.3](#433-estado-y-progreso-de-la-cita)). Se pueden cancelar, con las reglas habituales, pero **no se puede cambiar su fecha, hora ni barbero**. |
+| **Listado y detalle de citas** | En lugar del nombre de la sucursal puede mostrarse el texto genérico *Sucursal*. |
+| **Personal** | No se da de baja. En los formularios de *Personal*, la sucursal no se ofrece para nuevas asignaciones; al editar a alguien que ya pertenece a ella, aparece marcada como *(inactiva)*. |
+| **Recepcionista de la sucursal** | Conserva su cuenta, pero no puede agendar citas, porque su sucursal no está disponible. |
+| **Insumos** | No se eliminan. En *Suministros*, su sucursal se muestra con un guion (—) y la sucursal no aparece en las listas. |
+| **Reportes** | Se pueden seguir generando; la sucursal aparece marcada como *(inactiva)*. |
+
+**Reactivar una sucursal**
+
+1. En la pantalla *Sucursales*, presione **Estado** y elija **Inactivos**.
+2. Presione el icono de **lápiz** de la sucursal.
+3. Cambie **Estado** a **Activo** y presione **Actualizar Sucursal**.
+4. Revise a su personal y compruebe en **Agendar Cita** que haya horarios disponibles, como se indica en *Qué hacer después de registrarla*.
+
+No vuelva a registrar una sucursal que está inactiva: el sistema no permite repetir su nombre y, con un nombre distinto, el registro nuevo no tendría su historial.
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales).
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre de la sucursal. |
+| *Máximo 50 caracteres.* | El nombre o la calle exceden el límite. | Abrevie el dato. |
+| *Máximo 4 caracteres (ej. 123, 12A o S/N).* | El número es demasiado largo o tiene espacios u otros caracteres no admitidos. | Capture solo el número exterior. Si no hay, escriba `S/N` o deje el campo vacío. |
+| *Debe tener 5 dígitos.* | El código postal está incompleto o incluye otros caracteres. | Capture los 5 dígitos. |
+| *Debe tener 10 dígitos.* | El teléfono está incompleto, es demasiado largo o incluye signos como `+` o paréntesis. | Capture 10 dígitos, sin el código de país. |
+| *Ya existe una sucursal con ese nombre.* | Otra sucursal usa el nombre. Puede estar inactiva o a cargo de otro gerente. | Búsquela entre las inactivas y reactívela, o use otro nombre. Si no aparece en su lista, consulte a soporte. |
+| *No encontramos la sucursal.* | El registro ya no está disponible. | Recargue la página. |
+| *No tienes permiso para administrar sucursales.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
+| *No se pudieron cargar las sucursales. Intenta de nuevo.* | La lista no se pudo consultar. | Verifique su conexión y presione **Reintentar**. |
+| *No se pudo registrar la sucursal.* / *No se pudo actualizar la sucursal.* / *No se pudo eliminar la sucursal.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
+| La sucursal no aparece en **Agendar Cita**. | Está inactiva, o no está a su cargo. | Revise su estado en este catálogo. |
+| La sucursal aparece al agendar, pero no hay horarios. | No tiene barberos disponibles, o su agenda no tiene espacios para los servicios elegidos. | Revise los pasos de *Qué hacer después de registrarla* y pruebe con otro día. |
+
+**Recomendaciones de uso**
+
+- **Use nombres que distingan cada local**, como el nombre de la plaza o la zona, para que los clientes elijan la sucursal correcta.
+- **Capture la dirección y el teléfono completos** para identificar mejor cada sucursal.
+- **Registre como inactiva** una sucursal que todavía no abre y actívela cuando esté lista para recibir citas.
+- **Atienda primero las citas, el personal y los insumos** antes de desactivar una sucursal.
+- **No reutilice una sucursal para otro local** cambiando su nombre y dirección: su historial de citas y reportes quedaría asociado al local nuevo. Registre una sucursal distinta.
+
+#### 5.2.3 Turnos
+
+**Disponible para:** Gerente/Asistente (página dedicada de administración). El recepcionista no tiene acceso a esta página.
+
+Este apartado describe lo propio del catálogo de turnos. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+**Para qué sirve**
+
+Un **turno** es un horario de trabajo con hora de inicio y hora de fin. Cada barbero y cada recepcionista tiene asignado **un turno**.
+
+- En los **barberos**, el turno define las horas en las que se les pueden agendar citas. Solo se ofrecen horarios en los que **la cita completa** cabe dentro del turno y no se empalma con otra cita.
+- En los **recepcionistas**, el turno registra su horario de trabajo; no limita su acceso a la plataforma.
+
+La plataforma incluye inicialmente estos dos turnos, que se pueden modificar:
+
+| Turno | Horario | Duración |
+|---|---|---|
+| **Matutino** | 08:00 - 16:00 | 8 h |
+| **Vespertino** | 12:00 - 20:00 | 8 h |
+
+**Quién accede**
+
+Solo el **gerente o asistente**, desde **Gestión › Turnos**.
+
+> **Importante:** los turnos son **compartidos por todas las sucursales**. Al editar un turno cambia el horario de todo el personal que lo tiene asignado, incluido el de sucursales a cargo de otros gerentes. Pónganse de acuerdo antes de modificarlo.
+
+**Campos y reglas**
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre del Turno** | Sí | Hasta 50 caracteres. No puede repetirse; no se distinguen mayúsculas de minúsculas. | Intermedio |
+| **Hora de inicio** | Sí | Hora válida. | 10:00 |
+| **Hora de fin** | Sí | Posterior a la hora de inicio. | 18:00 |
+
+Reglas del horario:
+
+- La duración debe ser de **exactamente 4, 6 u 8 horas**. Por ejemplo, de 10:00 a 18:00 es válido, pero de 10:00 a 17:30 no.
+- El turno debe comenzar y terminar **el mismo día**: no puede cruzar la medianoche.
+- **No puede haber dos turnos con el mismo horario**, aunque tengan nombres distintos.
+- Los turnos **sí pueden traslaparse**, como ocurre con el Matutino y el Vespertino iniciales.
+- El sistema **no comprueba que el turno coincida con el horario de apertura de la barbería**. Verifique las horas antes de guardar.
+- El campo de hora usa el formato configurado en su dispositivo, que puede ser de 12 horas (a. m. / p. m.). La tabla muestra las horas en formato de **24 horas**.
+
+Los turnos **no definen días de la semana ni descansos**. El horario se aplica a todos los días en que se agendan citas, de lunes a sábado, y no es posible registrar en él una hora de comida.
+
+> **Sugerencia:** los horarios de cita se calculan en intervalos de 15 minutos a partir del inicio del turno o del fin de una cita. Para que resulten fáciles de comunicar, haga que el turno comience en la hora en punto o a los 15, 30 o 45 minutos.
+
+**Consultar turnos**
+
+1. En el menú de navegación, presione **Gestión** y después **Turnos**.
+2. Revise la tabla. Los turnos aparecen ordenados por **hora de inicio**.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Turno** | Nombre del turno. |
+   | **Horario** | Hora de inicio y de fin. |
+   | **Duración** | Horas que dura el turno. |
+   | **Acciones** | Editar y eliminar. |
+
+3. Para localizar un turno, escriba en la barra de búsqueda su **nombre** o una **hora** (por ejemplo, `12:00`). Este catálogo no tiene filtros ni estados.
+
+**Saber quién tiene asignado un turno**
+
+La pantalla *Turnos* no indica quién usa cada uno. Para saberlo:
+
+1. Entre a **Personal**.
+2. Escriba el nombre del turno en la barra de búsqueda.
+3. Revise la lista con el filtro **Estado** en **Activos** y después en **Inactivos**.
+4. Compruebe la información del turno en cada resultado, ya que la búsqueda también puede coincidir con otros datos.
+
+En *Personal* solo aparece la gente de **las sucursales a su cargo**. Si el turno también se usa en otras, consulte a sus gerentes.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.3-A]** Pantalla *Turnos* con el botón *Nuevo Turno*, la barra de búsqueda y la tabla con los turnos Matutino y Vespertino.
+
+**Registrar un turno**
+
+1. En la pantalla *Turnos*, revise que no exista uno con el mismo nombre u horario.
+2. Presione **Nuevo Turno**.
+3. En la ventana **Registrar nuevo turno**, capture el **Nombre del Turno**.
+4. Indique la **Hora de inicio** y la **Hora de fin**. Cuando el horario es válido, la ventana muestra la **Duración del turno**.
+5. Presione **Guardar Turno**. Mientras se procesa, el botón muestra *Guardando...*
+6. Compruebe el aviso **«Turno registrado correctamente.»** El turno aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar según la hora de inicio.
+
+Registrar un turno no lo asigna a nadie. Para usarlo, selecciónelo al registrar o editar a un integrante en **Personal** (ver [5.2.6](#526-personal)).
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.3-B]** Ventana *Registrar nuevo turno* con un horario válido y el recuadro *Duración del turno*.
+
+**Editar un turno**
+
+Antes de cambiar el **horario**, tenga presente que:
+
+- La disponibilidad de **todos los barberos** con ese turno cambia al guardar.
+- Las citas ya agendadas **no se mueven ni se cancelan**, aunque queden fuera del horario nuevo.
+- El sistema **no le advierte** si hay citas afectadas y no notifica a los clientes.
+- Una cita que quede fuera del horario solo puede reprogramarse a un horario disponible según el turno nuevo. Si se cambian sus servicios sin cambiar fecha, hora ni barbero, se rechaza si la nueva duración termina después del fin del turno.
+
+*Antes de cambiar el horario:*
+
+1. Identifique a los barberos con ese turno, como se indica en *Saber quién tiene asignado un turno*.
+2. En **Citas**, revise las citas pendientes de esos barberos. La columna del barbero permite identificarlas; sin indicar fechas, el listado muestra de hoy a los próximos 30 días (ver [5.3.3](#533-consultar-y-filtrar-citas)).
+3. Reprograme, reasigne o cancele las citas que no podrán atenderse y avise a los clientes (ver [5.3.4](#534-editar-o-reprogramar-una-cita) y [5.3.5](#535-cancelar-una-cita)). Como el horario nuevo todavía no está disponible, las citas que deban moverse a horas que solo existen en él tendrán que reprogramarse después de guardar.
+
+*Para editarlo:*
+
+1. Localice el turno y presione el icono de **lápiz**.
+2. En la ventana **Editar turno**, modifique el nombre o las horas.
+3. Presione **Actualizar Turno**.
+4. Compruebe el aviso **«Turno actualizado correctamente.»**
+5. Si cambió el horario, entre a **Agendar Cita** y compruebe las horas disponibles, sin completar la reserva. Revise nuevamente las citas pendientes.
+
+> **¿Cambiar el turno o cambiar de turno a una persona?** Si el cambio es para **una sola persona**, no edite el turno: asígnele otro desde **Personal**. A un **barbero** con citas Agendadas, Reagendadas o Iniciadas no se le puede cambiar el turno hasta atender esa condición (ver [5.2.6](#526-personal)).
+
+**Eliminar un turno**
+
+> ⚠️ La eliminación de un turno es **definitiva**: no queda como inactivo ni puede reactivarse.
+
+Un turno **solo puede eliminarse** si cumple las dos condiciones:
+
+- **No es el único turno** registrado.
+- **No tiene ningún barbero ni recepcionista asignado**, en ninguna sucursal. El personal **dado de baja también cuenta**.
+
+*Para liberar un turno:*
+
+1. Si es el único turno, registre otro.
+2. Identifique al personal que lo tiene asignado, como se indica en *Saber quién tiene asignado un turno*.
+3. En **Personal**, edite a cada integrante **activo** y asígnele otro turno. En el caso de los barberos, atienda primero sus citas pendientes.
+4. Si hay personal **dado de baja** con ese turno, no se puede editar directamente. Para cambiarlo:
+   1. Reactívelo desde **Nuevo Personal**, con su rol y correo (ver [5.2.6](#526-personal)). La reactivación conserva el turno anterior.
+   2. Edítelo y asígnele otro turno.
+   3. Vuelva a darlo de baja.
+
+   Mientras está reactivado, esa persona vuelve a estar activa: un barbero puede recibir citas y un recepcionista puede ingresar con la contraseña nueva. Complete los tres pasos de inmediato y no comparta esa contraseña. Si no necesita eliminar el turno, es preferible conservarlo.
+
+*Para eliminarlo:*
+
+1. Localice el turno y presione el icono de **bote de basura**.
+2. En la ventana **¿Eliminar turno?**, verifique el nombre y el horario.
+3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Turno eliminado correctamente.»** El turno desaparece de la tabla.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.3-C]** Ventana de confirmación *¿Eliminar turno?* con el nombre y el horario del turno.
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales). En este catálogo, cuando el servidor rechaza una operación, el mensaje es **general y no indica la causa**; use esta tabla para identificarla.
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre del turno. |
+| *La hora de inicio es obligatoria.* / *La hora de fin es obligatoria.* | La hora está vacía o incompleta. | Complete la hora; si su dispositivo usa 12 horas, indique también a. m. o p. m. |
+| *La hora de fin debe ser posterior a la de inicio.* | El turno termina antes de empezar, a la misma hora o cruza la medianoche. | Corrija las horas; revise a. m. y p. m. |
+| *El turno debe durar 4, 6, 8 horas.* | La duración no es de 4, 6 u 8 horas exactas. | Ajuste la hora de inicio o de fin. |
+| *No se pudo registrar el turno.* | Las causas habituales son que el nombre o el horario ya existen, o que el nombre tiene más de 50 caracteres. | Busque en la tabla un turno con ese nombre u horario, y revise la longitud del nombre. |
+| *No se pudo actualizar el turno.* | Las mismas causas, comparando con los demás turnos, o el turno ya no existe. | Revise el nombre y el horario. Si no encuentra la causa, recargue la página. |
+| *No se pudo eliminar el turno.* | Es el único turno, tiene personal asignado (activo, dado de baja o de otra sucursal) o ya no existe. | Siga los pasos de *Para liberar un turno*. Si en sus sucursales nadie lo usa, consulte a los demás gerentes. |
+| *No se pudieron cargar los turnos. Intenta de nuevo.* | La lista no se pudo consultar. | Verifique su conexión y presione **Reintentar**. |
+| Dejaron de aparecer horarios de un barbero al agendar. | Cambió su turno, la cita no cabe completa en él o sus horas ya están ocupadas. | Revise su turno en **Personal**, la duración de los servicios y sus citas del día. |
+
+**Recomendaciones de uso**
+
+- **Use nombres que identifiquen el horario**, como *Matutino*, *Intermedio* o *Sábado corto*. El nombre es solo una etiqueta: un turno llamado *Sábado corto* también aplicaría de lunes a sábado.
+- **Registre un turno nuevo** cuando solo parte del personal vaya a tener otro horario, en lugar de modificar uno compartido.
+- **Revise las citas pendientes** antes de cambiar un horario, porque el sistema no las protege ni las ajusta.
+- **Avise a los demás gerentes** antes de editar o eliminar un turno.
+- **No use cambios de turno para una ausencia de un día**: afectarían todas las fechas y a todo el personal asignado.
+
+#### 5.2.4 Categorías de servicios
+
+**Disponible para:** Gerente/Asistente (administración) · Recepcionista (solo consulta)
+
+Este apartado describe lo propio del catálogo de categorías de servicios. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+**Para qué sirve**
+
+Una **categoría de servicios** agrupa servicios relacionados, como los cortes de cabello o los servicios de barba. **Cada servicio pertenece a una sola categoría** y una categoría puede tener varios servicios.
+
+Las categorías permiten:
+
+- **Organizar el catálogo** de servicios.
+- **Filtrar por categoría** en la pantalla *Servicios ofrecidos* (ver [5.2.5](#525-servicios)).
+- **Desactivar de una vez** todos los servicios de un grupo.
+
+Al **agendar una cita** se eligen directamente los servicios; no se pide una categoría. Debe existir al menos una categoría activa para poder registrar un servicio.
+
+**Quién accede**
+
+| Perfil | Ruta en el menú | Qué puede hacer |
+|---|---|---|
+| **Gerente / Asistente** | **Gestión › Categorías de servicios** | Consultar, crear, editar, desactivar y reactivar categorías. |
+| **Recepcionista** | **Servicios › Categorías de servicios** | Consultar, buscar y filtrar. |
+
+> **Importante:** las categorías son **compartidas por todas las sucursales**. Desactivar una categoría retira sus servicios en **toda la barbería**.
+
+**Campos y reglas**
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre** | Sí | Hasta 100 caracteres. No puede coincidir con el de otra categoría, aunque esté inactiva; no se distinguen mayúsculas de minúsculas. | Cortes de cabello |
+| **Descripción** | No | Texto que explica qué servicios agrupa la categoría. | Cortes y arreglo del cabello |
+| **Estado** | Sí | **Activo** o **Inactivo**. En una categoría nueva aparece seleccionado **Activo**. | Activo |
+
+**Consultar categorías (gerente y recepcionista)**
+
+1. Abra la pantalla desde la ruta que corresponde a su perfil.
+2. Revise la tabla. Las categorías aparecen en **orden alfabético** por nombre.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Nombre** | Nombre de la categoría. |
+   | **Descripción** | Descripción capturada. Si es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. Un guion (—) indica que no tiene descripción. |
+   | **Servicios** | Servicios activos respecto del total de la categoría. Por ejemplo, **3 / 4 activos** significa que 3 de sus 4 servicios están activos. |
+   | **Estado** | **Activo** o **Inactivo**. |
+   | **Acciones** | Solo para el gerente o asistente: editar y, en las categorías activas, eliminar. |
+
+3. Para localizar una categoría, escriba en la barra de búsqueda parte de su **nombre** o **descripción**.
+4. Para ver solo las categorías activas o inactivas, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambas.
+
+Para saber **qué servicios** tiene una categoría, abra **Servicios ofrecidos**, presione el filtro **Categoría** y elíjala (ver [5.2.5](#525-servicios)).
+
+El **recepcionista** ve el aviso **«Modo consulta: solo el gerente puede registrar, editar o eliminar categorías.»** Su pantalla no tiene el botón **Nueva Categoría** ni la columna **Acciones**.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.4-A]** Pantalla *Categorías de servicios* del gerente, con la columna *Servicios* y una categoría activa y otra inactiva.
+>
+> 📷 **[Apoyo visual pendiente — Figura 5.2.4-B]** La misma pantalla en *Modo consulta* del recepcionista.
+
+**Registrar una categoría (gerente)**
+
+1. Busque el nombre, también entre las categorías inactivas, para confirmar que no exista.
+2. Presione **Nueva Categoría**.
+3. En la ventana **Registrar nueva categoría**, capture el **Nombre**.
+4. Si lo desea, capture la **Descripción**.
+5. En **Estado**, deje **Activo** para poder asignarle servicios. Una categoría inactiva no se ofrece al registrar un servicio.
+6. Presione **Guardar Categoría**. Mientras se procesa, el botón muestra *Guardando...*
+7. Compruebe el aviso **«Categoría registrada correctamente.»** La categoría aparece al principio de la lista, con **0 / 0 activos**; al volver a cargar la pantalla ocupa su lugar en el orden alfabético.
+
+La categoría todavía no ofrece nada para agendar. El siguiente paso es registrar o mover servicios a ella desde **Servicios ofrecidos** (ver [5.2.5](#525-servicios)).
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.4-C]** Ventana *Registrar nueva categoría* con los campos completos.
+
+**Editar una categoría (gerente)**
+
+1. Localice la categoría y presione el icono de **lápiz**.
+2. En la ventana **Editar categoría**, modifique el nombre o la descripción. Para quitar la descripción, deje el campo vacío.
+3. Revise el campo **Estado**. Cambiarlo a **Inactivo** desactiva la categoría y sus servicios (ver *Desactivar una categoría*).
+4. Presione **Actualizar Categoría**.
+5. Compruebe el aviso **«Categoría actualizada correctamente.»**
+
+Al cambiar el nombre o la descripción de una categoría activa, sus servicios continúan asignados a ella y conservan su estado.
+
+> **Importante:** cada vez que guarda una categoría con estado **Inactivo**, se desactivan los servicios de ella que estén activos, aunque solo haya corregido el nombre o la descripción.
+
+**Desactivar una categoría (gerente)**
+
+En este catálogo, **eliminar no borra la categoría**: la deja **Inactiva** y conserva su información.
+
+> ⚠️ Al desactivar una categoría **también se desactivan todos sus servicios**. Reactivar después la categoría **no** los reactiva.
+
+*Antes de desactivarla:*
+
+1. En **Servicios ofrecidos**, filtre por la categoría y por **Estado › Activos**.
+2. **Anote los servicios activos.** Esa lista le servirá si después reactiva la categoría, porque el sistema no distingue cuáles ya estaban inactivos.
+3. Si algún servicio debe seguir disponible, **muévalo antes a otra categoría activa**: edítelo, cambie su **Categoría** y guarde (ver [5.2.5](#525-servicios)).
+4. Confirme que quedará al menos un servicio activo en el catálogo. Sin servicios activos no se pueden agendar citas nuevas.
+
+*Para desactivarla:*
+
+1. Localice la categoría y presione el icono de **bote de basura**.
+2. En la ventana **¿Eliminar categoría?**, verifique el nombre y la cantidad de servicios activos que se desactivarán.
+3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Categoría eliminada correctamente.»** La categoría cambia a **Inactivo** y su contador de servicios activos queda en **0**.
+
+También puede desactivarla al editarla, cambiando **Estado** a **Inactivo**. En lugar de la ventana de confirmación, el formulario muestra una **advertencia** con la cantidad de servicios activos que se desactivarán. El cambio se aplica al presionar **Actualizar Categoría**.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.4-D]** Ventana de confirmación *¿Eliminar categoría?* y advertencia de desactivación en el formulario de edición.
+
+**Qué cambia al desactivar una categoría**
+
+| Área | Efecto |
+|---|---|
+| **Sus servicios** | Quedan **inactivos** y se conservan asignados a la categoría. |
+| **Citas nuevas** | Esos servicios dejan de ofrecerse. |
+| **Citas ya agendadas** | No se cancelan. Conservan sus servicios, con la duración y el precio que tenían al agregarse a la cita. |
+| **Registro de servicios** | La categoría no se ofrece para servicios nuevos. |
+| **Filtros y consultas** | La categoría sigue disponible en las consultas del personal. |
+
+**Reactivar una categoría (gerente)**
+
+Reactive **primero la categoría y después sus servicios**.
+
+1. En *Categorías de servicios*, presione **Estado** y elija **Inactivos**.
+2. Presione el icono de **lápiz** de la categoría.
+3. Cambie **Estado** a **Activo** y presione **Actualizar Categoría**.
+4. Entre a **Servicios ofrecidos** y filtre por la categoría y por **Estado › Inactivos**.
+5. Edite **cada servicio** que deba volver a ofrecerse, cambie su **Estado** a **Activo** y guarde (ver [5.2.5](#525-servicios)). Revise también su precio y duración.
+6. Regrese a *Categorías de servicios* y compruebe el contador de la columna **Servicios**.
+
+> ⚠️ El sistema permite activar un servicio aunque su categoría siga inactiva, y ese servicio **sí se ofrece al agendar**. Para evitar inconsistencias, active siempre primero la categoría.
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales).
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre de la categoría. |
+| *Máximo 100 caracteres.* | El nombre excede el límite. | Abrevie el nombre y use la descripción para el detalle. |
+| *Ya existe una categoría con ese nombre.* | Otra categoría usa el nombre; puede estar inactiva. | Búsquela con el filtro **Inactivos** y reactívela, o use otro nombre. |
+| *La categoría ya no existe. Actualiza la lista.* | El registro ya no está disponible. | Recargue la página. |
+| *No tienes permiso para administrar las categorías.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
+| *No se pudieron cargar las categorías. Intenta de nuevo.* | No se pudo consultar la información de las categorías o de sus servicios. | Verifique su conexión y presione **Reintentar**. |
+| *No se pudo registrar la categoría.* / *No se pudo actualizar la categoría.* / *No se pudo eliminar la categoría.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
+| La categoría no aparece al registrar un servicio. | Está inactiva. | Reactívela. Si la acaba de crear en otra pestaña o equipo, recargue la página. |
+| Reactivó la categoría y sus servicios siguen sin ofrecerse. | La reactivación no incluye a los servicios. | Reactive cada servicio desde **Servicios ofrecidos**. |
+| Desaparecieron varios servicios al agendar. | Es posible que se haya desactivado su categoría. | El gerente o asistente puede revisar el estado de la categoría y de sus servicios. |
+| No aparece el botón para crear ni la columna *Acciones*. | Su perfil tiene acceso de solo consulta. | Solicite el cambio al gerente o asistente. |
+
+**Recomendaciones de uso**
+
+- **Use pocas categorías y bien diferenciadas**, de modo que cada servicio tenga una ubicación evidente.
+- **No incluya precios, promociones ni nombres de sucursales** en el nombre de la categoría. El catálogo se comparte entre todas las sucursales.
+- **Renombre para corregir o aclarar**, no para convertir una categoría en otra distinta. Si cambia el tipo de servicios que agrupa, registre una categoría nueva.
+- **No desactive una categoría para retirar un solo servicio**; desactive únicamente ese servicio.
+- **Anote los servicios activos** antes de desactivar una categoría, sobre todo si es un cambio temporal.
+- **Realice los cambios masivos cuando haya poca actividad** y avise al personal, ya que afectan de inmediato a las citas nuevas de todas las sucursales.
+
+#### 5.2.5 Servicios
+
+**Disponible para:** Gerente/Asistente (administración) · Recepcionista (solo consulta)
+
+Este apartado describe lo propio del catálogo de servicios. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+**Para qué sirve**
+
+Un **servicio** es cada trabajo que la barbería ofrece al cliente, como un corte de cabello o un arreglo de barba. Es lo que se elige al **agendar una cita** (ver [5.3](#53-citas)) y define dos datos que afectan directamente a la operación:
+
+- Su **duración**, con la que el sistema calcula los horarios disponibles.
+- Su **precio**, con el que calcula el total de la cita.
+
+En la lista de servicios de la pantalla para agendar, cada opción muestra el **nombre**, la **duración** y el **precio**. Debe existir al menos un servicio activo para poder agendar citas.
+
+**Quién accede**
+
+| Perfil | Ruta en el menú | Qué puede hacer |
+|---|---|---|
+| **Gerente / Asistente** | **Gestión › Servicios ofrecidos** | Consultar, crear, editar, desactivar y reactivar servicios. |
+| **Recepcionista** | **Servicios › Servicios ofrecidos** | Consultar, buscar y filtrar. |
+
+> **Importante:** los servicios son **compartidos por todas las sucursales**. Cada servicio tiene **un solo precio y una sola duración** para toda la barbería, y cualquier cambio se aplica a todas las sucursales.
+
+**Campos y reglas**
+
+Antes de registrar un servicio debe existir una **categoría activa** (ver [5.2.4](#524-categorías-de-servicios)).
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre** | Sí | Hasta 150 caracteres. No puede coincidir con el de otro servicio, aunque esté inactivo o pertenezca a otra categoría. No se distinguen mayúsculas de minúsculas, pero sí los acentos. | Corte clásico |
+| **Categoría** | Sí | Se elige de la lista, que muestra las categorías activas. Al editar un servicio de una categoría inactiva, esta aparece también, marcada como **(inactiva)**. | Cortes de cabello |
+| **Estado** | Sí | **Activo** o **Inactivo**. En un servicio nuevo aparece seleccionado **Activo**. | Activo |
+| **Duración (minutos)** | Sí | Número entero mayor que 0, expresado en minutos. Una hora y media se captura como 90. | 30 |
+| **Precio (MXN)** | Sí | Número igual o mayor que 0, con máximo 2 decimales. Use punto decimal, sin signo de pesos ni separadores de miles. | 250.00 |
+| **Descripción** | No | Detalle del servicio. | Corte con tijera y máquina |
+
+**Sobre la duración**
+
+Una cita ocupa la **suma de las duraciones** de todos sus servicios, y ese tiempo debe caber **sin interrupciones** en un espacio libre del turno del barbero (ver [5.2.3](#523-turnos)). Si un servicio, o la combinación elegida, dura más que ese espacio, no aparecen horarios. Capture el tiempo real que el servicio ocupa al barbero.
+
+> **Sugerencia:** escriba la duración con el teclado. Las flechas del campo pueden proponer valores como 31 o 36 en lugar de múltiplos de 5.
+
+**Consultar servicios (gerente y recepcionista)**
+
+1. Abra la pantalla *Servicios ofrecidos* desde la ruta que corresponde a su perfil.
+2. Revise la tabla. Los servicios aparecen en **orden alfabético** por nombre.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Nombre** | Nombre del servicio y, debajo, su descripción. Si es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. |
+   | **Categoría** | Categoría a la que pertenece. |
+   | **Duración** | Tiempo del servicio, por ejemplo **30 min**, **1 h** o **1 h 30 min**. |
+   | **Precio** | Precio en pesos mexicanos. |
+   | **Estado** | **Activo** o **Inactivo**. |
+   | **Acciones** | Solo para el gerente o asistente: editar y, en los servicios activos, eliminar. |
+
+3. Para localizar un servicio, escriba en la barra de búsqueda parte de su **nombre**, **descripción** o **categoría**.
+4. Para ver los servicios de un grupo, presione **Categoría** y elíjalo. Con **Todas** se muestran los de cualquier categoría.
+5. Para filtrar por disponibilidad, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambos.
+
+Puede combinar la búsqueda con los dos filtros. Si ningún servicio cumple las condiciones, aparece **«No se encontraron servicios con esos criterios.»**
+
+El **recepcionista** ve el aviso **«Modo consulta: solo el gerente puede registrar, editar o eliminar servicios.»** Su pantalla no tiene el botón **Nuevo Servicio** ni la columna **Acciones**.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.5-A]** Pantalla *Servicios ofrecidos* del gerente, con los filtros *Categoría* y *Estado*, un servicio activo y otro inactivo.
+>
+> 📷 **[Apoyo visual pendiente — Figura 5.2.5-B]** La misma pantalla en *Modo consulta* del recepcionista.
+
+**Registrar un servicio (gerente)**
+
+1. Busque el nombre, sin filtros activos, para confirmar que el servicio no exista, ni siquiera como inactivo. Revise también las variantes con y sin acentos.
+2. Presione **Nuevo Servicio**.
+3. En la ventana **Registrar nuevo servicio**, capture el **Nombre**.
+4. Elija la **Categoría**.
+5. En **Estado**, deje **Activo** para que se pueda agendar, o elija **Inactivo** si todavía no debe ofrecerse.
+6. Capture la **Duración (minutos)** y el **Precio (MXN)**.
+7. Si lo desea, capture la **Descripción**.
+8. Revise los datos y presione **Guardar Servicio**. Mientras se procesa, el botón muestra *Guardando...*
+9. Compruebe el aviso **«Servicio registrado correctamente.»** El servicio aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden alfabético.
+
+Si el servicio quedó activo, estará disponible para las citas nuevas de todas las sucursales. Quien ya tenga abierta la pantalla para agendar debe recargarla para verlo.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.5-C]** Ventana *Registrar nuevo servicio* con los campos completos.
+
+**Editar un servicio (gerente)**
+
+1. Localice el servicio y presione el icono de **lápiz**.
+2. En la ventana **Editar servicio**, modifique los datos necesarios. Para quitar la descripción, deje el campo vacío.
+3. Revise especialmente el **Precio**, la **Duración** y el **Estado**.
+4. Presione **Actualizar Servicio**. Mientras se procesa, el botón muestra *Actualizando...*
+5. Compruebe el aviso **«Servicio actualizado correctamente.»**
+
+**Qué cambia al editar un servicio**
+
+| Dato modificado | Citas nuevas | Citas ya registradas |
+|---|---|---|
+| **Precio** | Usan el precio nuevo. | **Conservan** el precio que tenían. |
+| **Duración** | Los horarios se calculan con la duración nueva. | **Conservan** su duración y su horario. |
+| **Nombre** | Muestran el nombre nuevo. | **También muestran el nombre nuevo**, incluso las anteriores. |
+| **Categoría** | El servicio se agrupa en la categoría nueva. | No cambian su precio, duración ni horario. |
+
+El precio y la duración se conservan también al **editar o reprogramar** una cita, mientras el servicio permanezca en ella. En cambio, un servicio que se **agrega** a una cita toma los valores vigentes en ese momento. Esto incluye el caso de quitarlo, guardar y volver a agregarlo después.
+
+Al agendar, la cita se registra con el precio y la duración **vigentes al confirmarla**. Si cambia estos datos mientras alguien está agendando, esa persona debe recargar la pantalla para ver los valores actualizados.
+
+**Desactivar un servicio (gerente)**
+
+En este catálogo, **eliminar no borra el servicio**: lo deja **Inactivo** y conserva su información.
+
+*Antes de desactivarlo:*
+
+1. Confirme que quedará al menos un servicio activo en el catálogo. Sin servicios activos no se pueden agendar citas nuevas.
+2. Si la barbería ya no podrá realizar el servicio, revise las citas pendientes que lo incluyen y avise a los clientes. El sistema **no cancela ni modifica** esas citas.
+
+*Para desactivarlo:*
+
+1. Localice el servicio y presione el icono de **bote de basura**.
+2. En la ventana **¿Eliminar servicio?**, verifique el nombre.
+3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Servicio eliminado correctamente.»** El servicio permanece en la lista con estado **Inactivo**.
+
+También puede desactivarlo al editarlo, cambiando **Estado** a **Inactivo** y presionando **Actualizar Servicio**. En este caso no aparece una ventana de confirmación.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.5-D]** Ventana de confirmación *¿Eliminar servicio?*
+
+**Qué cambia al desactivar un servicio**
+
+| Área | Efecto |
+|---|---|
+| **Citas nuevas** | El servicio deja de ofrecerse. |
+| **Citas pendientes que lo incluyen** | No se cancelan. Conservan el servicio, con su precio y duración, aunque se editen o reprogramen. |
+| **Edición de citas** | No se puede agregar el servicio a una cita que no lo tenga. Si lo quita y guarda, no podrá volver a agregarlo mientras esté inactivo. |
+| **Nombre en las citas** | El personal sigue viendo el nombre. En las citas que consulta el cliente aparece como **«Servicio»**, sin su nombre. |
+| **Catálogo** | Permanece visible para el personal como **Inactivo** y su nombre sigue ocupado. |
+| **Su categoría** | Disminuye la cantidad de servicios activos. La categoría no cambia de estado. |
+
+**Reactivar un servicio (gerente)**
+
+1. Presione **Estado** y elija **Inactivos**.
+2. Presione el icono de **lápiz** del servicio.
+3. Revise la **Categoría**. Si aparece marcada como **(inactiva)**, elija una categoría activa o cierre la ventana y reactive primero la categoría (ver [5.2.4](#524-categorías-de-servicios)).
+4. Compruebe que el **Precio** y la **Duración** sigan vigentes.
+5. Cambie **Estado** a **Activo** y presione **Actualizar Servicio**.
+
+> ⚠️ El sistema no impide activar un servicio de una categoría inactiva, y ese servicio **sí se ofrece al agendar**. Antes de guardar, verifique que la categoría no esté marcada como **(inactiva)**.
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales).
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre del servicio. |
+| *Máximo 150 caracteres.* | El nombre excede el límite. | Abrevie el nombre y use la descripción para el detalle. |
+| *Ya existe un servicio con ese nombre.* | Otro servicio usa el nombre; puede estar inactivo o en otra categoría. | Búsquelo sin filtros. Si está inactivo y es el mismo servicio, reactívelo; de lo contrario, use otro nombre. |
+| *Selecciona una categoría.* | No se eligió una categoría. | Elija una de la lista. |
+| La lista de categorías está vacía o falta una. | No hay categorías activas, o la que busca está inactiva. | Registre o reactive la categoría (ver [5.2.4](#524-categorías-de-servicios)). Si el cambio se hizo en otra pestaña o equipo, recargue la página. |
+| *La duración es obligatoria.* | El campo está vacío o no contiene un número válido. | Capture los minutos usando solo números. |
+| *Debe ser un número entero de minutos.* | La duración tiene decimales. | Convierta el tiempo a minutos completos. |
+| *Debe ser mayor a 0.* | La duración es cero o negativa. | Capture una duración positiva. |
+| *El precio es obligatorio.* | El campo está vacío o no contiene un número válido. | Capture el precio sin signos ni comas. |
+| *Ingresa un precio válido.* | El valor no se reconoce como un número. | Capture solo números y, si hay centavos, un punto decimal. |
+| *No puede ser negativo.* | El precio es menor que 0. | Capture un precio igual o mayor que 0. |
+| *Máximo 2 decimales.* | El precio no tiene un formato de pesos y centavos. | Use como máximo 2 decimales, por ejemplo *250.50*. |
+| *La categoría seleccionada ya no existe. Actualiza la lista.* | La categoría elegida ya no está disponible. | Recargue la página y elija otra. |
+| *El servicio ya no existe. Actualiza la lista.* | El registro ya no está disponible. | Recargue la página. |
+| *No tienes permiso para administrar los servicios.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
+| *No se pudieron cargar los servicios. Intenta de nuevo.* | No se pudo consultar la información de los servicios o de sus categorías. | Verifique su conexión y presione **Reintentar**. |
+| *No se pudo registrar el servicio.* / *No se pudo actualizar el servicio.* / *No se pudo eliminar el servicio.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
+| No aparecen horarios al agendar. | Entre otras causas, la duración total puede no caber en el tiempo libre de los barberos. | Pruebe otra fecha. El gerente o asistente puede confirmar que las duraciones estén bien capturadas. |
+| Un servicio no aparece al agendar. | Está inactivo, o la pantalla se abrió antes de registrarlo o reactivarlo. | Recargue la página. Si continúa sin aparecer, revise su estado en el catálogo. |
+| No aparece el botón para crear ni la columna *Acciones*. | Su perfil tiene acceso de solo consulta. | Solicite el cambio al gerente o asistente. |
+
+**Recomendaciones de uso**
+
+- **Use nombres claros que el cliente entienda.** Escriba los acentos de forma consistente para evitar registros casi iguales.
+- **Registre variantes como servicios distintos** cuando cambien el precio o la duración, y diferéncielas en el nombre.
+- **No incluya el precio ni la duración en el nombre**: el sistema ya los muestra y el texto podría quedar desactualizado.
+- **Renombre para corregir o aclarar**, no para convertir un servicio en otro: las citas anteriores mostrarían el nombre nuevo. Para un servicio diferente, registre uno nuevo y desactive el anterior si ya no se ofrece.
+- **Evite registrar como servicios separados opciones que no puedan combinarse**, porque al agendar se pueden elegir varios en una misma cita.
+- **Tenga cuidado con los servicios de $0.00.** En una cita con recompensa de fidelidad, el servicio gratuito es **el más barato**, por lo que la recompensa se aplicaría al de $0.00 y no habría descuento en el total (ver [4.7](#47-programa-de-fidelidad)).
+- **Comunique los cambios de precio.** Las citas ya registradas conservan el precio anterior, así que podrán cobrarse importes distintos por el mismo servicio.
+- **Desactive el servicio si la suspensión es temporal** y reactívelo después, en lugar de registrarlo de nuevo.
+
+#### 5.2.6 Personal
+
+**Disponible para:** Gerente/Asistente
+
+Este apartado describe lo propio del catálogo de personal, que incluye a **barberos y recepcionistas**. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+**Para qué sirve**
+
+En la pantalla **Personal** se registra a quienes trabajan en cada sucursal y se define **dónde** y en qué **turno** lo hacen. Los dos roles se comportan de forma distinta:
+
+| Aspecto | Barbero | Recepcionista |
+|---|---|---|
+| **¿Inicia sesión en la plataforma?** | No. No tiene cuenta ni contraseña. | Sí, con su correo y contraseña. |
+| **Para qué se registra** | Atender citas. Al agendar, se ofrecen los barberos de la sucursal elegida, con horarios según su turno. | Operar las funciones de recepción de su sucursal. |
+| **Condiciones para darlo de baja** | No debe tener citas pendientes o en curso. | No depende de las citas. |
+
+**Quién accede**
+
+| Perfil | Ruta en el menú | Qué puede hacer |
+|---|---|---|
+| **Gerente / Asistente** | **Personal** | Consultar, registrar, editar, dar de baja y reactivar al personal de las sucursales a su cargo. |
+| **Recepcionista** | Sin acceso. | — |
+
+**Campos y reglas**
+
+Antes de registrar a una persona debe existir una **sucursal activa** a su cargo (ver [5.2.2](#522-sucursales)) y un **turno** (ver [5.2.3](#523-turnos)).
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre Completo** | Sí | Al menos un nombre y un apellido. El nombre y los apellidos deben tener cada uno 2 caracteres o más, hasta 100. | Carlos Mendoza |
+| **Teléfono** | Sí | 10 dígitos. Puede separarlos con espacios o guiones. | 667 123 4567 |
+| **Correo Electrónico** | Sí | Formato válido, hasta 255 caracteres. Se distinguen mayúsculas de minúsculas. | nombre@ejemplo.com |
+| **Fecha de Nacimiento** | Sí | Formato **dd/mm/aaaa**. Puede escribirla o elegirla con el icono de calendario. No puede ser futura ni anterior a 1900. | 05/03/1995 |
+| **Género** | Sí | **Femenino**, **Masculino** u **Otro**. | Masculino |
+| **Rol en el sistema** | Sí | **Barbero** o **Recepcionista**. En un registro nuevo aparece seleccionado **Barbero**. **No se puede cambiar al editar.** | Barbero |
+| **Sucursal** | Sí | Sucursales activas a su cargo. Al editar a alguien de una sucursal inactiva, esta aparece marcada como **(inactiva)**. | Sucursal Centro |
+| **Turno** | Sí | Cualquiera de los turnos registrados. | Matutino |
+| **Contraseña** | Solo para un recepcionista nuevo | Mínimo 6 caracteres. El campo no aparece para barberos ni al editar. | — |
+
+**Reglas sobre nombres, correos y teléfonos**
+
+- **Nombre y apellidos:** con **dos palabras**, el sistema toma la primera como nombre y la segunda como apellido. Con **tres o más**, guarda las **dos últimas como apellidos** y el resto como nombre.
+- **Sin duplicados:** dos barberos no pueden compartir correo ni teléfono. Un recepcionista tampoco puede usar los de otra cuenta de usuario, como la de un cliente, otro recepcionista o un gerente.
+- **Personal dado de baja:** su correo y teléfono continúan ocupados dentro de las mismas reglas.
+- **Correo:** captúrelo **en minúsculas**. Como el sistema distingue mayúsculas, una variante del mismo correo podría aceptarse como si fuera otro, y un recepcionista debe iniciar sesión escribiéndolo tal como se registró.
+
+**Consultar el personal**
+
+1. En el menú, presione **Personal**.
+2. Revise la tabla. Al entrar se muestra solo el personal **activo**.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Nombre completo** | Nombre y apellidos. |
+   | **Teléfono** y **Correo electrónico** | Datos de contacto. |
+   | **Género** | Género registrado. |
+   | **Sucursal** | Sucursal asignada. |
+   | **Turno** | Turno asignado y su horario. |
+   | **Rol** | **Barbero** o **Recepcionista**. |
+   | **Estado** | **Activo** o **Inactivo** (dado de baja). |
+   | **Acciones** | En el personal activo: editar y dar de baja. |
+
+   La lista agrupa al personal por sucursal. Dentro de cada una aparecen primero los barberos y después los recepcionistas, cada grupo en orden alfabético por nombre.
+
+3. Para localizar a alguien, escriba en la barra de búsqueda parte de su **nombre, teléfono, correo, género, sucursal o turno**.
+4. Para ver un solo rol, presione **Rol** y elija **Barberos** o **Recepcionistas**. Con **Todos** se muestran ambos.
+5. Para consultar las bajas, presione **Estado** y elija **Inactivos**. En este catálogo no existe una opción para ver activos e inactivos juntos.
+
+Puede combinar la búsqueda con los filtros. Para saber **quiénes trabajan en una sucursal o turno**, escriba su nombre en la búsqueda y revise la columna correspondiente; consulte tanto los activos como los inactivos si necesita la lista completa.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.6-A]** Pantalla *Personal* con los filtros *Rol* y *Estado*, un barbero y un recepcionista.
+
+**Registrar a una persona**
+
+1. Busque a la persona entre los **activos** y los **inactivos**. Si está dada de baja con el mismo rol, no la registre de nuevo: siga el procedimiento *Reactivar a una persona*.
+2. Presione **Nuevo Personal**.
+3. En la ventana **Registrar nuevo personal**, capture el **Nombre Completo**, el **Teléfono** y el **Correo Electrónico**.
+4. Capture la **Fecha de Nacimiento** y elija el **Género**.
+5. Elija el **Rol en el sistema**. Revíselo con cuidado, porque después no podrá cambiarlo.
+6. Elija la **Sucursal** y el **Turno**.
+7. Si registra a un **recepcionista**, capture su **Contraseña**. Puede usar el icono del ojo para revisarla.
+8. Presione **Guardar Personal**. Mientras se procesa, el botón muestra *Guardando...*
+9. Compruebe el aviso **«Personal registrado correctamente.»** El registro aparece al principio de la lista. Si no lo ve, revise la búsqueda y los filtros.
+
+**Después del registro:**
+
+- Un **barbero** queda disponible para citas nuevas en su sucursal, siempre que esta esté activa. Los horarios dependen de su turno y de las citas que tenga.
+- A un **recepcionista**, entréguele de forma segura su correo y contraseña. El sistema no permite consultar la contraseña después.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.6-B]** Ventana *Registrar nuevo personal* con el rol *Recepcionista* y el campo *Contraseña*.
+
+**Editar los datos de una persona**
+
+Solo se puede editar al personal **activo**.
+
+1. Localice a la persona y presione el icono de **lápiz**.
+2. En la ventana **Editar personal**, modifique sus datos. El **Rol** aparece bloqueado y la contraseña no se muestra.
+3. Presione **Actualizar Personal**.
+4. Compruebe el aviso **«Personal actualizado correctamente.»** Si no hizo cambios, la ventana se cierra sin mostrar el aviso.
+
+Si corrige el nombre de un barbero, sus citas, incluidas las anteriores, muestran el nombre nuevo. Si cambia el correo de un recepcionista, deberá iniciar sesión con el nuevo.
+
+**Cambiar la sucursal o el turno**
+
+La reasignación se realiza desde la misma ventana de edición.
+
+| Cambio | Barbero | Recepcionista |
+|---|---|---|
+| **Sucursal o turno** | No se permite si tiene citas pendientes o en curso. | Se permite sin revisar citas. |
+
+1. Si es un **barbero**, revise y resuelva primero sus citas (ver *Resolver las citas pendientes de un barbero*).
+2. Presione el icono de **lápiz**.
+3. Elija la nueva **Sucursal**, el nuevo **Turno** o ambos. Solo puede asignar sucursales a su cargo.
+4. Presione **Actualizar Personal** y compruebe las columnas **Sucursal** y **Turno**.
+
+> **Importante:** si en una misma edición cambia datos personales y la asignación, el sistema los guarda en dos pasos: **primero los datos personales**. Si la reasignación falla, esos datos **quedan guardados** aunque la ventana siga abierta con un error; presionar **Cancelar** no los revierte.
+
+**Qué cambia al reasignar**
+
+| Persona | Efecto |
+|---|---|
+| **Barbero que cambia de sucursal** | Se ofrece para citas nuevas en la sucursal nueva y deja de ofrecerse en la anterior. Sus citas anteriores permanecen en la sucursal donde se registraron. |
+| **Barbero que cambia de turno** | Los horarios disponibles se calculan con el turno nuevo. |
+| **Recepcionista que cambia de sucursal** | Pasa a operar con la información de la sucursal nueva. Si tiene la plataforma abierta, debe recargar la página. |
+| **Recepcionista que cambia de turno** | Se actualiza el turno asignado en su registro. |
+
+**Resolver las citas pendientes de un barbero**
+
+Para dar de baja a un barbero o cambiar su sucursal o turno, no debe tener citas **Agendadas, Reagendadas o Iniciadas**.
+
+1. Abra **Citas** (ver [5.3.3](#533-consultar-y-filtrar-citas)). Sin filtros de fecha, la lista muestra de hoy a los próximos 30 días.
+2. Revise la columna **Barbero**. La pantalla no permite buscar ni filtrar por barbero, así que recorra todas las páginas. Puede usar los filtros **Sucursal** y **Estado**; revise los tres estados pendientes.
+3. Atienda cada cita según su situación:
+
+   | Situación | Qué hacer |
+   |---|---|
+   | **Cita futura** que debe conservarse | Edítela y elija otro **Barbero** de la misma sucursal. Si no está libre, elija otro horario (ver [5.3.4](#534-editar-o-reprogramar-una-cita)). |
+   | **Cita futura** que no se realizará | Cancélela (ver [5.3.5](#535-cancelar-una-cita)). |
+   | Cita **Iniciada** | Espere a su hora de término; pasará automáticamente a **Completada**. |
+
+4. Avise a los clientes de los cambios.
+5. Regrese a **Personal** y realice la baja o la reasignación sin demora.
+
+> ⚠️ La pantalla *Personal* **no permite pausar las citas nuevas** de un barbero. Mientras resuelve las pendientes, pueden agendarse otras. Haga el cambio cuando haya poca actividad y, si la operación se rechaza, vuelva a revisar la lista de citas.
+
+**Dar de baja a una persona**
+
+La baja **no borra el registro**: la persona queda como **Inactiva** y puede reactivarse.
+
+*Antes de la baja:*
+
+- **Barbero:** resuelva sus citas pendientes.
+- **Recepcionista:** confirme que otra persona podrá atender las funciones de recepción de la sucursal. El sistema no revisa si quedan recepcionistas activos.
+
+*Para darla de baja:*
+
+1. Localice a la persona y presione el icono de **bote de basura**.
+2. En la ventana **¿Dar de baja al personal?**, verifique el nombre.
+3. Presione **Sí, dar de baja**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Personal dado de baja correctamente.»** El registro deja la lista de activos y aparece con el filtro **Inactivos**, sin acciones disponibles.
+
+**Qué cambia al dar de baja**
+
+| Área | Efecto |
+|---|---|
+| **Barbero en citas nuevas** | Deja de ofrecerse al agendar. |
+| **Citas anteriores del barbero** | Se conservan y siguen mostrando su nombre. |
+| **Reportes** | La baja no borra las citas ni los servicios que ya tenía registrados (ver [4.8](#48-generación-de-reportes-administrativos)). |
+| **Acceso del recepcionista** | No puede iniciar sesión y el sistema rechaza sus operaciones, aunque ya tuviera una sesión abierta. |
+| **Sucursal y turno** | El registro conserva ambos. Un turno asignado a personal dado de baja no puede eliminarse (ver [5.2.3](#523-turnos)). |
+| **Correo y teléfono** | Continúan ocupados. |
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.6-C]** Ventana *¿Dar de baja al personal?* y mensaje de rechazo de un barbero con citas pendientes.
+
+**Reactivar a una persona**
+
+La reactivación se inicia desde el botón **Nuevo Personal**, no desde la fila inactiva. El método recomendado **conserva los datos anteriores, incluidas la sucursal y el turno**.
+
+1. Presione **Estado**, elija **Inactivos** y localice a la persona. Anote su **correo** exacto y su **rol**.
+2. Presione **Nuevo Personal**.
+3. Elija el mismo **Rol en el sistema** y escriba el **Correo Electrónico**.
+4. Aparecerá un aviso indicando que el correo está registrado a nombre de esa persona, que está inactiva. Verifique el nombre. No necesita llenar los demás campos.
+5. Según el rol:
+   - **Barbero:** presione **Sí, reactivar** en el aviso.
+   - **Recepcionista:** capture en el aviso una **contraseña nueva** de al menos 6 caracteres y presione **Sí, reactivar**.
+6. Mientras se procesa, el botón muestra *Reactivando...* Compruebe el aviso **«*Nombre* fue reactivado correctamente.»**
+7. Cambie el filtro a **Activos** y revise la **Sucursal** y el **Turno**. Si deben cambiar, o si la sucursal anterior está inactiva, edite el registro.
+
+> **Importante:** use el botón **Sí, reactivar** que está **dentro del aviso**. Si en su lugar completa el formulario y presiona **Guardar Personal** con ese correo y rol, el sistema también reactiva a la persona, pero **reemplaza sus datos** por los que capturó. En ese caso aparece *Personal registrado correctamente.*; recargue la página para actualizar la lista.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.6-D]** Aviso de reactivación de un barbero y aviso de reactivación de un recepcionista con el campo de contraseña nueva.
+
+**Restablecer la contraseña de un recepcionista**
+
+La plataforma no tiene un campo para cambiar la contraseña de un recepcionista activo. Si la olvidó, el gerente o asistente puede asignarle una nueva así:
+
+1. Confirme la identidad de la persona.
+2. **Dé de baja** su registro.
+3. **Reactívelo** de inmediato desde **Nuevo Personal** y asigne la contraseña nueva.
+4. Verifique su sucursal y turno, y entréguele la contraseña de forma segura.
+
+La persona no podrá usar su cuenta entre la baja y la reactivación.
+
+**Cambiar el rol de una persona**
+
+El rol no se edita. Si una persona pasa de barbero a recepcionista, o al revés:
+
+1. Dé de baja el registro actual. Si es barbero, resuelva primero sus citas.
+2. Use **Nuevo Personal** con el otro rol. Si ya tuvo ese rol y está dada de baja, reactive aquel registro; de lo contrario, regístrela.
+
+El registro del rol anterior se conserva como inactivo, y sus citas anteriores no pasan al otro. Recuerde que un recepcionista no puede usar el correo ni el teléfono de otra cuenta de usuario; por ejemplo, de una cuenta de cliente.
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales).
+
+*Al capturar datos:*
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* / *Ingresa nombre y apellido.* | Falta el nombre o el apellido, o alguna parte es demasiado corta. | Capture el nombre completo, respetando las reglas de nombres. |
+| *El teléfono es obligatorio.* / *Debe tener 10 dígitos.* | El campo está vacío o tiene un formato incorrecto. | Capture 10 dígitos, sin prefijo de país, paréntesis ni signos como `+`. |
+| *El correo es obligatorio.* / *El correo no es válido.* | El campo está vacío o el correo está incompleto. | Use el formato `usuario@dominio.com`. |
+| *La fecha de nacimiento es obligatoria.* / *Usa el formato dd/mm/aaaa.* | La fecha falta, está incompleta o no existe. | Capture una fecha real en el formato indicado. |
+| *La fecha de nacimiento no puede ser en el futuro.* / *La fecha de nacimiento no es válida.* | La fecha es futura o anterior a 1900. | Corrija el año, mes o día. |
+| *Selecciona un género.* / *Selecciona una sucursal.* / *Selecciona un turno.* | Falta elegir una opción. | Selecciónela en la lista correspondiente. |
+| *La contraseña es obligatoria.* / *Debe tener al menos 6 caracteres.* | Falta la contraseña del recepcionista o es muy corta. | Capture 6 caracteres o más. |
+| *Ingresa una nueva contraseña para reactivar al recepcionista.* / *La contraseña debe tener al menos 6 caracteres.* | La contraseña del aviso de reactivación falta o es muy corta. | Capture una contraseña válida dentro del aviso. |
+| *Este correo electrónico ya está registrado.* / *Este teléfono ya está registrado.* | Otro registro usa el dato; puede estar inactivo, en otra sucursal o, para recepcionistas, pertenecer a un cliente. | Compruebe el dato. Si es la misma persona dada de baja, reactívela; de lo contrario, use un dato que no esté ocupado. Si no localiza el registro, solicite apoyo. |
+
+*Al guardar, dar de baja o consultar:*
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *No se puede dar de baja al barbero porque tiene citas pendientes o en curso.* | Tiene citas Agendadas, Reagendadas o Iniciadas. | Resuelva esas citas y vuelva a intentar. |
+| *No se puede reasignar al barbero porque tiene citas pendientes o en curso.* | Intentó cambiar su sucursal o turno con citas pendientes. | Resuelva las citas. Revise qué datos personales sí quedaron guardados. |
+| *No se pudo actualizar el personal.* al editar un barbero | Entre otras causas, el correo o teléfono puede pertenecer a otro barbero, incluso dado de baja. | Revise ambos datos y la conexión. |
+| *No se pudo registrar el personal.* / *No se pudo actualizar el personal.* / *No se pudo eliminar al personal.* / *No se pudo reactivar al personal.* | La operación falló. | Revise los datos y la conexión. Antes de repetir un alta, recargue la página para comprobar si se guardó. |
+| *Este integrante está dado de baja…* | El registro se dio de baja mientras se editaba. | Cierre la ventana, recargue la página y, si corresponde, reactívelo. |
+| *No encontramos al integrante del personal.* | El registro ya no está disponible. | Recargue la página. |
+| *La sucursal seleccionada no existe.* / *El turno seleccionado no existe.* | El dato elegido ya no está disponible. | Recargue la página y elija otro. |
+| *No tienes permiso para realizar esta acción.* | La cuenta o la sucursal no permiten la operación. | Verifique que la sucursal esté a su cargo o solicite apoyo. |
+| *No se pudo cargar el personal. Intenta de nuevo.* | No se pudo consultar la información. | Verifique su conexión y presione **Reintentar**. |
+| Falta todo el personal de una sucursal. | Puede haber fallado la consulta de esa sucursal, o esta no está a su cargo. | Recargue la página y revise la sucursal en **Gestión › Sucursales**. |
+| No aparece el aviso de reactivación. | El rol o el correo no coinciden, o la persona no figura entre las bajas de sus sucursales. | Compare el rol y el correo con el registro inactivo. Si no lo encuentra, solicite apoyo antes de registrarlo. |
+| No aparece el lápiz ni el bote de basura. | La persona está dada de baja. | Reactívela desde **Nuevo Personal**. |
+| Un barbero no aparece al agendar. | Entre otras causas, está dado de baja, pertenece a otra sucursal o no tiene horarios libres. | Revise su estado, sucursal, turno y citas. Recuerde que los domingos no hay atención. |
+| Un recepcionista no puede iniciar sesión. | Está dado de baja o escribe mal su correo o contraseña. | Revise su estado y la forma exacta del correo. Si olvidó la contraseña, restablézcala. |
+
+**Recomendaciones de uso**
+
+- **Revise el rol antes de guardar**, porque corregirlo requiere dar de baja y registrar de nuevo.
+- **Use un correo y teléfono distintos para cada persona**; no registre datos genéricos ni compartidos.
+- **Dé de baja con oportunidad** a los recepcionistas que ya no trabajen en la barbería, para retirar su acceso.
+- **No dé de baja a un barbero por una ausencia temporal sin revisar sus citas** y el impacto en la agenda.
+- **Planifique las reasignaciones de barberos** para tener tiempo de resolver sus citas y avisar a los clientes.
+- **Cambie la sucursal y el turno por separado de los datos personales** cuando sea posible; así es más fácil saber qué se guardó si ocurre un error.
+- **Reactive en lugar de registrar de nuevo** a quien regresa con el mismo rol.
+- **Comparta las contraseñas solo con su titular** y por un medio seguro.
+
+#### 5.2.7 Clientes
+
+**Disponible para:** Gerente/Asistente · Recepcionista (crear, consultar, actualizar y eliminar)
+
+Este apartado describe lo propio del catálogo de clientes. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+**Para qué sirve**
+
+El catálogo reúne a los **clientes registrados**, es decir, quienes tienen una cuenta en la plataforma, ya sea porque se registraron por su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)) o porque los registró el personal. Una cuenta permite al cliente:
+
+- Iniciar sesión y consultar sus citas.
+- Acumular avance en el **programa de fidelidad** (ver [4.7](#47-programa-de-fidelidad)).
+- Obtener **recomendaciones de corte** (ver [4.6](#46-recomendación-personalizada-de-cortes)).
+- Recibir **recordatorios**, si vincula Telegram (ver [4.4](#44-recordatorios-automáticos)).
+
+Los **visitantes**, atendidos sin cuenta, **no aparecen** en este catálogo. No es obligatorio registrar a alguien para agendarle una cita (ver [5.3.2](#532-agendar-una-cita-personal)).
+
+**Quién accede**
+
+| Perfil | Ruta en el menú | Qué puede hacer |
+|---|---|---|
+| **Gerente / Asistente** | **Clientes** | Consultar, registrar, editar y eliminar clientes. |
+| **Recepcionista** | **Clientes** | Consultar, registrar, editar y eliminar clientes. |
+
+> **Importante:** el catálogo es **único para toda la barbería**. Ambos perfiles ven a todos los clientes y pueden editarlos o eliminarlos, sin importar en qué sucursal se atiendan. Los cambios se reflejan en todas las sucursales.
+
+**Campos y reglas**
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre Completo** | Sí | Al menos un nombre y un apellido. El nombre y los apellidos deben tener cada uno 2 caracteres o más, hasta 100. | Carlos Mendoza |
+| **Teléfono** | Sí | 10 dígitos. Puede separarlos con espacios o guiones. | 667 123 4567 |
+| **Correo Electrónico** | Sí | Formato válido, hasta 255 caracteres. Se distinguen mayúsculas de minúsculas. | nombre@ejemplo.com |
+| **Fecha de Nacimiento** | Sí | Formato **dd/mm/aaaa**. Puede escribirla o elegirla con el icono de calendario. No puede ser futura ni anterior a 1900. | 05/03/1995 |
+| **Género** | Sí | **Femenino**, **Masculino** u **Otro**. | Masculino |
+| **Contraseña** | Solo al registrar | Mínimo 6 caracteres. El campo no aparece al editar. | — |
+
+**Reglas sobre los datos de la cuenta**
+
+- **Nombre y apellidos:** al capturar un nombre de **dos palabras**, el sistema toma la primera como nombre y la segunda como apellido. Con **tres o más**, guarda las **dos últimas como apellidos**. Al editar, si no modifica el nombre, la separación anterior se conserva.
+- **Sin duplicados:** el correo y el teléfono no pueden pertenecer a otra cuenta de usuario, ya sea de un cliente, un recepcionista o un gerente. Los barberos no tienen cuenta y se controlan por separado.
+- **Correo:** captúrelo **en minúsculas**. El cliente debe iniciar sesión escribiéndolo tal como quedó registrado.
+- **Registro del propio cliente:** en ese formulario el teléfono es opcional y **no se pregunta el género**; la cuenta se crea con **Masculino**. El cliente o el personal pueden corregirlo después.
+
+**Consultar clientes**
+
+1. En el menú, presione **Clientes**.
+2. Revise la tabla. Los clientes registrados **más recientemente** aparecen primero.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Nombre completo** | Nombre y apellidos. |
+   | **Teléfono** | Teléfono de contacto. Un guion (—) indica que no tiene. |
+   | **Correo electrónico** | Correo de la cuenta. |
+   | **Género** | Género registrado. |
+   | **Servicios** | Avance en el programa de fidelidad. Aunque la columna se llama *Servicios*, cuenta **citas completadas**. |
+   | **Acciones** | Editar y eliminar. |
+
+3. Para localizar a alguien, escriba en la barra de búsqueda parte de su **nombre, teléfono, correo o género**.
+
+En este catálogo no hay filtros ni estado *Inactivo*.
+
+**Cómo leer la columna Servicios**
+
+| Lo que muestra | Significado |
+|---|---|
+| Un avance, como **4/6**, con una barra | El cliente lleva 4 citas completadas de las 6 necesarias para la recompensa. El primer número puede ser mayor que 6 si acumuló avance adicional. |
+| **Próxima cita con servicio gratis** | La siguiente cita que se agende incluirá la recompensa. |
+| **Recompensa agendada** | Ya tiene una cita pendiente o en curso con servicio gratis. |
+| Solo un número | No está disponible el detalle del avance. Recargue la página. |
+
+El avance se actualiza automáticamente según el resultado de las citas. **No se puede modificar** desde esta pantalla. La información que se muestra al agendar es la que permite saber si esa cita incluirá un servicio gratis.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.7-A]** Pantalla *Clientes* con la barra de búsqueda y la columna *Servicios* con distintos estados de avance.
+
+**Registrar un cliente**
+
+1. **Busque primero** al cliente por correo, teléfono y nombre. Si ya existe, no cree otra cuenta.
+2. Presione **Nuevo Cliente**.
+3. En la ventana **Registrar nuevo cliente**, capture el **Nombre Completo**, el **Teléfono** y el **Correo Electrónico**. Confirme el correo con el cliente.
+4. Capture la **Fecha de Nacimiento** y elija el **Género**.
+5. Capture una **Contraseña**. Puede usar el icono del ojo para revisarla.
+6. Presione **Guardar Cliente**. Mientras se procesa, el botón muestra *Guardando...*
+7. Compruebe el aviso **«Cliente registrado correctamente.»** El cliente aparece al principio de la lista.
+8. Entregue sus datos de acceso de forma segura y recomiéndele **cambiar la contraseña** en **Mi perfil** (ver [5.6](#56-mi-perfil)).
+
+El cliente ya puede iniciar sesión y puede ser seleccionado como **cliente registrado** al agendar.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.7-B]** Ventana *Registrar nuevo cliente* con los campos completos y la contraseña oculta.
+
+**Buscar al cliente al agendar**
+
+La búsqueda de la pantalla para agendar funciona de forma distinta a la del catálogo:
+
+| Aspecto | Catálogo *Clientes* | Pantalla para agendar |
+|---|---|---|
+| **Datos que busca** | Nombre, teléfono, correo o género. | Nombre, apellido o correo. |
+| **Acentos** | No importan. | Sí importan: escríbalos como se registraron. |
+| **Resultados** | Todas las coincidencias, en páginas. | Hasta 20; si no aparece el cliente, escriba más datos. |
+
+**Editar un cliente**
+
+1. Localice al cliente y presione el icono de **lápiz**.
+2. En la ventana **Editar cliente**, modifique solo los datos necesarios.
+3. Si el cliente no tenía teléfono, el campo muestra un guion (—). **Bórrelo y capture un teléfono de 10 dígitos.**
+4. Presione **Actualizar Cliente**.
+5. Compruebe el aviso **«Cliente actualizado correctamente.»**
+
+Para guardar **cualquier cambio**, el formulario exige un teléfono de 10 dígitos, aunque el cliente se haya registrado sin él o con un número incompleto. Solicite el dato; no capture un número inventado.
+
+| Dato modificado | Qué debe considerar |
+|---|---|
+| **Correo electrónico** | El cliente deberá iniciar sesión con el correo nuevo. Verifique que esté bien escrito. |
+| **Nombre** | El personal ve el nombre actualizado en las citas ligadas a la cuenta. |
+| **Fecha de nacimiento o género** | Las siguientes recomendaciones de corte consideran los datos actualizados (ver [5.4](#54-obtener-una-recomendación-de-corte)). |
+
+**Contraseña olvidada:** el personal **no puede cambiar la contraseña** desde esta pantalla. Canalice al cliente según el apartado [3.6](#36-recuperación-de-contraseña). **No elimine la cuenta para registrarla de nuevo**, porque se perderían de forma definitiva su avance de fidelidad y los demás datos que se indican en *Qué cambia al eliminar un cliente*.
+
+**Eliminar un cliente**
+
+> ⚠️ En este catálogo la eliminación es **definitiva**. **No se puede deshacer** y no existe la reactivación.
+
+**Qué requiere**
+
+El cliente no debe tener citas **Agendadas, Reagendadas o Iniciadas** en **ninguna sucursal**.
+
+*Antes de eliminar:*
+
+1. Confirme la identidad del cliente y que realmente solicita o corresponde eliminar la cuenta. Si el problema es un dato incorrecto, **edítelo**.
+2. En **Citas**, busque por su nombre o correo (ver [5.3.3](#533-consultar-y-filtrar-citas)). Sin filtros de fecha, la lista muestra de hoy a los próximos 30 días.
+3. Revise si tiene citas pendientes o en curso. Cancele las citas futuras que no se realizarán, de acuerdo con el cliente; si está en curso, espere a que concluya.
+4. Recuerde que el recepcionista solo ve las citas de su sucursal, y el gerente o asistente, las de las sucursales a su cargo. Puede haber citas en una sucursal que usted no consulta.
+5. Informe al cliente lo que perderá.
+
+*Para eliminar:*
+
+1. En **Clientes**, localice la cuenta y presione el icono de **bote de basura**.
+2. En la ventana **¿Eliminar cliente permanentemente?**, verifique el nombre. Antes de abrirla, confirme también el correo en la tabla.
+3. Presione **Sí, eliminar cuenta**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Cliente eliminado correctamente.»** El registro desaparece de la lista.
+
+La ventana del personal **no pide escribir una palabra de confirmación**: al presionar el botón se solicita la eliminación.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.7-C]** Ventana *¿Eliminar cliente permanentemente?* del personal.
+
+**Qué cambia al eliminar un cliente**
+
+| Área | Efecto |
+|---|---|
+| **Acceso** | Se eliminan su cuenta y datos de perfil. Ya no puede iniciar sesión ni operar con esa cuenta. |
+| **Programa de fidelidad** | Pierde su avance y las recompensas que no haya utilizado. |
+| **Recomendaciones de corte** | Se eliminan su foto de perfil y el historial de recomendaciones. |
+| **Recordatorios** | Se pierde la vinculación con Telegram. |
+| **Citas anteriores** | La barbería conserva sus registros. En las pantallas de citas, el personal los ve como **«Cliente»** con la etiqueta **Visitante**, sin el nombre ni el correo anteriores. |
+| **Correo y teléfono** | Pueden utilizarse para una cuenta nueva. La cuenta nueva no recupera lo anterior. |
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales).
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* / *Ingresa nombre y apellido.* | Falta el nombre o el apellido, o alguna parte es demasiado corta. | Capture el nombre completo respetando las reglas. |
+| *El teléfono es obligatorio.* / *Debe tener 10 dígitos.* | El campo está vacío, incompleto o todavía contiene un guion de relleno. | Borre el contenido y capture 10 dígitos, sin prefijo de país ni paréntesis. |
+| *El correo es obligatorio.* / *El correo no es válido.* | Falta el correo o está incompleto. | Use el formato `usuario@dominio.com`. |
+| *La fecha de nacimiento es obligatoria.* / *Usa el formato dd/mm/aaaa.* | La fecha falta, está incompleta o no existe. | Capture una fecha real en el formato indicado. |
+| *La fecha de nacimiento no puede ser en el futuro.* / *La fecha de nacimiento no es válida.* | La fecha es futura o anterior a 1900. | Corrija la fecha. |
+| *Selecciona un género.* | No se eligió una opción. | Elija el género. |
+| *La contraseña es obligatoria.* / *Debe tener al menos 6 caracteres.* | Falta la contraseña o es muy corta. | Capture 6 caracteres o más. |
+| *Este correo electrónico ya está registrado.* / *Este teléfono ya está registrado.* | Otra cuenta usa el dato. Si no aparece en *Clientes*, puede ser una cuenta de personal. | Compruebe el dato y busque la cuenta. No elimine otra cuenta para liberarlo; si no la identifica, solicite apoyo. |
+| *No encontramos al cliente.* | La cuenta ya no está disponible. | Recargue la página. |
+| *No tienes permiso para realizar esta acción.* | La cuenta con la que inició sesión no permite la operación. | Revise la sesión y solicite apoyo. |
+| *No se pudo conectar con el servidor. Intenta de nuevo.* | No hay respuesta del servidor. | Revise su conexión. Antes de repetir un alta, recargue y compruebe que no se haya creado. |
+| *No se pudieron cargar los clientes. Intenta de nuevo.* | No se pudo consultar la lista. | Presione **Reintentar**. |
+| *No se pudo registrar el cliente.* / *No se pudo actualizar el cliente.* | La operación falló. | Revise los datos y la conexión, y vuelva a intentar. |
+| *No se pudo eliminar al cliente.* | La causa más común es una cita pendiente o en curso, posiblemente en otra sucursal. | Revise sus citas y consulte a las demás sucursales. Si no tiene ninguna, intente más tarde o solicite apoyo. |
+| *Aún no hay clientes registrados.* | El catálogo no contiene cuentas de cliente. | Registre al primer cliente. |
+| *No se encontraron clientes con esa búsqueda.* | Ningún registro coincide. | Pruebe con otro dato. Puede tratarse de un visitante sin cuenta. |
+
+**Recomendaciones de uso**
+
+- **Una persona, una cuenta:** busque antes de registrar. Dos cuentas separan el historial y el avance de fidelidad.
+- **Confirme el correo y el teléfono** con el cliente antes de guardar.
+- **Elija "cliente registrado" al agendar** para quien tenga cuenta; una cita como visitante no suma avance ni aparece en su historial.
+- **Verifique la identidad** antes de cambiar el correo, porque es un dato de acceso.
+- **Elimine solo cuando sea necesario**; confirme antes las consecuencias con el cliente.
+- **Proteja los datos personales:** no los comparta ni los deje visibles para otros clientes en la recepción.
+- **No comparta contraseñas** en lugares visibles y pida al cliente que cambie la que le proporcionó el personal.
+
+#### 5.2.8 Categorías de insumos
+
+**Disponible para:** Gerente/Asistente · Recepcionista (crear, consultar, actualizar y eliminar)
+
+Este apartado describe lo propio del catálogo de categorías de insumos. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+> **Nota:** en la plataforma, este catálogo se llama **Categorías de suministros**. No lo confunda con *Categorías de servicios* (ver [5.2.4](#524-categorías-de-servicios)), que clasifica los servicios que se ofrecen a los clientes.
+
+**Para qué sirve**
+
+Una **categoría de insumos** agrupa productos o materiales de trabajo relacionados, como las herramientas, los productos para el cabello o los desechables. **Cada insumo pertenece a una sola categoría** y una categoría puede tener varios insumos.
+
+Las categorías permiten:
+
+- **Organizar el catálogo** de insumos.
+- **Filtrar por categoría** en la pantalla *Suministros* (ver [5.2.9](#529-insumos)).
+- **Localizar insumos** al escribir el nombre de la categoría en la búsqueda de esa pantalla.
+
+Debe existir al menos una categoría para poder registrar un insumo.
+
+**Quién accede**
+
+| Perfil | Ruta en el menú | Qué puede hacer |
+|---|---|---|
+| **Gerente / Asistente** | **Inventario › Categorías de suministros** | Consultar, crear, editar y eliminar categorías. |
+| **Recepcionista** | **Inventario › Categorías de suministros** | Consultar, crear, editar y eliminar categorías. |
+
+Los dos perfiles usan la misma pantalla y tienen las mismas opciones.
+
+> **Importante:** las categorías son **compartidas por todas las sucursales**. Los cambios que haga, incluso si es recepcionista, afectan a **toda la barbería**.
+
+**Campos y reglas**
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre** | Sí | Hasta 100 caracteres. No puede coincidir con el de otra categoría. No se distinguen mayúsculas de minúsculas, pero **los acentos sí**. | Herramientas |
+| **Descripción** | No | Texto que explica qué insumos agrupa la categoría. | Equipo reutilizable de corte |
+
+Las categorías de insumos **no tienen estado**: no existen categorías activas o inactivas.
+
+> **Importante:** para el sistema, *Químicos* y *Quimicos* son nombres distintos y permite registrar ambos. La barra de búsqueda, en cambio, no distingue acentos; úsela antes de crear una categoría para detectar nombres parecidos.
+
+**Consultar categorías**
+
+1. Abra **Inventario** y presione **Categorías de suministros**.
+2. Revise la tabla. Al cargar la pantalla, las categorías aparecen ordenadas por **nombre**.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Nombre** | Nombre de la categoría. |
+   | **Descripción** | Descripción capturada. Si es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. Un guion (—) indica que no tiene descripción. |
+   | **Acciones** | Iconos para editar y eliminar. |
+
+3. Para localizar una categoría, escriba en la barra de búsqueda parte de su **nombre** o **descripción**. Esta pantalla no tiene filtros.
+
+La tabla **no indica cuántos insumos tiene cada categoría**. Para saber cuáles son, abra **Suministros**, presione el filtro **Categoría** y elíjala (ver [5.2.9](#529-insumos)). La lista muestra **solo los insumos de sus sucursales**: la sucursal donde trabaja, si es recepcionista, o las sucursales a su cargo, si es gerente o asistente.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.8-A]** Pantalla *Categorías de suministros* con la búsqueda, el botón *Nueva Categoría* y la columna *Acciones*.
+
+**Registrar una categoría**
+
+1. Busque el nombre para confirmar que no exista, también escrito de otra forma (por ejemplo, sin acentos, en singular o en plural).
+2. Presione **Nueva Categoría**.
+3. En la ventana **Registrar nueva categoría**, capture el **Nombre**.
+4. Si lo desea, capture la **Descripción**.
+5. Presione **Guardar Categoría**. Mientras se procesa, el botón muestra *Guardando...*
+6. Compruebe el aviso **«Categoría registrada correctamente.»** La categoría aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden por nombre.
+
+La categoría ya puede asignarse a los insumos desde **Suministros** (ver [5.2.9](#529-insumos)). Si tenía esa pantalla abierta en otra pestaña o equipo, recárguela para que aparezca.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.8-B]** Ventana *Registrar nueva categoría* con los campos completos.
+
+**Editar una categoría**
+
+1. Localice la categoría y presione el icono de **lápiz**.
+2. En la ventana **Editar categoría**, modifique el nombre o la descripción. Para quitar la descripción, deje el campo vacío.
+3. Presione **Actualizar Categoría**.
+4. Compruebe el aviso **«Categoría actualizada correctamente.»**
+
+Los insumos **siguen asignados a la categoría** y, al cargar de nuevo *Suministros*, se muestran con el nombre nuevo. El cambio aplica a los insumos de **todas las sucursales**.
+
+**Eliminar una categoría**
+
+> ⚠️ La eliminación de una categoría es **definitiva**: no queda como inactiva ni puede reactivarse. Para recuperarla, tendrá que registrarla de nuevo.
+
+Una categoría **solo puede eliminarse si no tiene ningún insumo asignado, en ninguna sucursal**.
+
+*Para liberar una categoría:*
+
+1. En **Suministros**, filtre por la categoría. Compruebe que la búsqueda esté vacía y que el filtro **Sucursal** esté en **Todas**.
+2. Revise la columna **Sucursal** de cada insumo. Si muestra un guion (—), consulte la nota que aparece después de estos pasos antes de editarlo.
+3. Para conservar un insumo, presione el icono de **lápiz**, cambie **solo** la **Categoría** y presione **Actualizar Suministro**. Si todavía no existe la categoría de destino, regístrela primero.
+4. Elimine un insumo únicamente si ya no debe estar en el catálogo. **No lo elimine solo para borrar la categoría**: la eliminación es definitiva (ver [5.2.9](#529-insumos)).
+5. Si ya no ve insumos en la categoría, pero el sistema aún impide eliminarla, quedan insumos en **sucursales que usted no consulta**. Pida al personal de esas sucursales o a sus gerentes que los revisen.
+
+> **Nota sobre sucursales inactivas:** un guion en la columna **Sucursal** puede indicar que la sucursal del insumo está inactiva. En ese caso, no se puede editar el insumo sin trasladarlo a otra sucursal. **No elija otra sucursal solo para poder guardar**. Siga las indicaciones de *Insumos de una sucursal inactiva* en el apartado [5.2.9](#529-insumos).
+
+*Para eliminarla:*
+
+1. En **Categorías de suministros**, localice la categoría y presione el icono de **bote de basura**.
+2. En la ventana **¿Eliminar categoría permanentemente?**, verifique el nombre.
+3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Categoría eliminada correctamente.»** La categoría desaparece de la tabla.
+
+La ventana de confirmación se abre aunque la categoría tenga insumos. En ese caso, al confirmar, **permanece abierta**, muestra el motivo del rechazo y **no se elimina nada**. Presione **Cancelar** y siga los pasos de *Para liberar una categoría*.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.8-C]** Ventana *¿Eliminar categoría permanentemente?* con el mensaje que indica que la categoría tiene suministros asignados.
+
+**Qué cambia al eliminar una categoría**
+
+| Área | Efecto |
+|---|---|
+| **Catálogo de categorías** | El registro se borra de forma definitiva para todas las sucursales. |
+| **Insumos** | No se modifican, porque solo se puede eliminar una categoría que no tenga ninguno. |
+| **Filtros y formularios de Suministros** | La categoría deja de ofrecerse. En las pantallas que ya estaban abiertas, desaparece al recargarlas. |
+| **Nombre** | Queda disponible para una categoría nueva. |
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales).
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre de la categoría. |
+| *Máximo 100 caracteres.* | El nombre excede el límite. | Abrevie el nombre y use la descripción para el detalle. |
+| *Ya existe una categoría con ese nombre.* | Otra categoría usa el nombre, quizá registrada por personal de otra sucursal. | Búsquela y úsela, o capture un nombre distinto. Si no la ve en la lista, recargue la página. |
+| *No se puede eliminar la categoría porque tiene suministros asignados. Reasígnalos o elimínalos primero.* | Al menos un insumo, de cualquier sucursal, usa la categoría. | Siga los pasos de *Para liberar una categoría*. |
+| *Suministros* no muestra insumos de la categoría, pero no se puede eliminar. | Los insumos pertenecen a sucursales que usted no consulta. | Coordínese con el personal o los gerentes de las demás sucursales. Si nadie los localiza, solicite apoyo. |
+| *La categoría ya no existe. Actualiza la lista.* | El registro ya no está disponible; es posible que otra persona lo haya eliminado. | Recargue la página. |
+| *No tienes permiso para administrar las categorías.* | La cuenta no permite la operación. | Verifique la sesión y solicite apoyo. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hay respuesta del servidor. | Revise su conexión. Antes de repetir un alta, recargue y compruebe que no se haya creado. |
+| *No se pudieron cargar las categorías. Intenta de nuevo.* | No se pudo consultar la lista. | Presione **Reintentar**. |
+| *No se pudo registrar la categoría.* / *No se pudo actualizar la categoría.* / *No se pudo eliminar la categoría.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
+| *Aún no hay categorías registradas.* | El catálogo está vacío. | Registre la primera categoría. |
+| *No se encontraron categorías con esos criterios.* | Ningún registro coincide con la búsqueda. | Pruebe con otra palabra o borre la búsqueda. |
+| La categoría no aparece en *Suministros*. | Esa pantalla se cargó antes de que se registrara la categoría. | Recargue la página. |
+
+**Recomendaciones de uso**
+
+- **Acuerde una lista común** de categorías entre las sucursales, porque todas la comparten.
+- **Use pocas categorías y bien diferenciadas**, de modo que cada insumo tenga una ubicación evidente.
+- **Mantenga un mismo estilo en los nombres** (acentos, singular o plural) para evitar categorías casi iguales.
+- **No incluya marcas, cantidades ni nombres de sucursales** en el nombre; la categoría debe servir para varios insumos de cualquier sucursal.
+- **Renombre para corregir o aclarar**, no para convertir una categoría en otra distinta: todos sus insumos conservarían la asignación.
+- **Avise a las demás sucursales** antes de renombrar o eliminar una categoría.
+- **Reasigne los insumos en lugar de eliminarlos** cuando quiera retirar una categoría.
+
+#### 5.2.9 Insumos
+
+**Disponible para:** Gerente/Asistente · Recepcionista (crear, consultar, actualizar y eliminar)
+
+Este apartado describe lo propio del catálogo de insumos. El funcionamiento general de las pantallas (búsqueda, filtros, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+> **Nota:** en la plataforma, este catálogo se llama **Suministros** y cada insumo aparece como un **suministro**.
+
+**Para qué sirve**
+
+Un **insumo** es un producto o material que la barbería usa para prestar sus servicios, como tijeras, shampoo o navajas desechables. No se vende a los clientes ni se agrega a sus citas.
+
+El catálogo registra **qué insumos maneja cada sucursal**, con su categoría, unidad de medida y datos de identificación.
+
+> **Importante:** el catálogo **no registra cuántas unidades hay** de cada insumo.
+
+**Quién accede**
+
+| Perfil | Ruta en el menú | Insumos que puede consultar y administrar |
+|---|---|---|
+| **Gerente / Asistente** | **Inventario › Suministros** | Los de **las sucursales a su cargo**. |
+| **Recepcionista** | **Inventario › Suministros** | Los de **la sucursal donde trabaja**. |
+
+Dentro de ese alcance, los dos perfiles pueden consultar, crear, editar y eliminar insumos.
+
+Cada insumo **pertenece a una sola sucursal**. Si un mismo producto se usa en varias, se registra una vez en cada una. Las [categorías](#528-categorías-de-insumos), en cambio, son compartidas por todas.
+
+**Antes de registrar un insumo**
+
+Compruebe que:
+
+- La **sucursal** esté activa y sea una de las que le corresponden (ver [5.2.2](#522-sucursales)).
+- La **categoría** ya exista (ver [5.2.8](#528-categorías-de-insumos)).
+
+**Campos y reglas**
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre** | Sí | Hasta 150 caracteres. No puede repetirse **en la misma sucursal**. No se distinguen mayúsculas de minúsculas, pero los acentos sí. | Shampoo para barba 500 ml |
+| **Sucursal** | Sí | Sucursal a la que pertenece el insumo. | Sucursal Centro |
+| **Categoría** | Sí | Una categoría registrada. | Productos para el cabello |
+| **Unidad de medida** | Sí | Texto libre de hasta 30 caracteres que indica en qué unidad se maneja el insumo. | botella |
+| **SKU** | No | Clave para identificar el producto. Hasta 50 caracteres. Si la captura, no puede repetirse **en la misma sucursal**. Aquí **sí** se distinguen mayúsculas de minúsculas. | SHM-500 |
+| **Descripción** | No | Texto con detalles del insumo, como la presentación o el uso. | Para uso en lavado de barba |
+
+- Distintas sucursales **pueden repetir** el mismo nombre y el mismo SKU.
+- Los insumos **no tienen estado**: no existen insumos activos o inactivos.
+
+> **Importante:** el sistema permite registrar *Alcohol isopropilico* y *Alcohol isopropílico* como insumos distintos, y también los SKU *shm-500* y *SHM-500*. Busque antes de crear y escriba las claves siempre de la misma forma.
+
+**Consultar insumos**
+
+1. Abra **Inventario** y presione **Suministros**.
+2. Revise la tabla. Al cargar la pantalla, los insumos aparecen ordenados por **nombre**.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Nombre** | Nombre del insumo y, debajo, su descripción, si tiene. Si la descripción es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. |
+   | **SKU** | Clave capturada. Un guion (—) indica que no tiene. |
+   | **Categoría** | Categoría del insumo. |
+   | **Sucursal** | Sucursal a la que pertenece. Un guion (—) puede indicar que está inactiva (ver *Insumos de una sucursal inactiva*). |
+   | **Unidad** | Unidad de medida. |
+   | **Acciones** | Iconos para editar y eliminar. |
+
+3. Para localizar un insumo, escriba en la barra de búsqueda parte de su **nombre**, **SKU**, **descripción**, **categoría** o **sucursal**.
+4. Para limitar la lista, use los filtros **Sucursal** y **Categoría**. Puede combinarlos entre sí y con la búsqueda. Para quitar un filtro, elija **Todas**.
+
+El filtro **Sucursal** ofrece las sucursales activas de la barbería, **incluidas las que no le corresponden**. Si elige una de ellas, la tabla muestra *No se encontraron suministros con esos criterios.* Esto no significa que esa sucursal no tenga insumos, sino que usted no puede consultarlos.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.9-A]** Pantalla *Suministros* con la búsqueda, los filtros *Sucursal* y *Categoría*, el botón *Nuevo Suministro* y la tabla.
+
+**Registrar un insumo**
+
+1. Busque el nombre y el SKU para confirmar que el insumo no esté registrado en la sucursal.
+2. Presione **Nuevo Suministro**.
+3. En la ventana **Registrar nuevo suministro**, capture el **Nombre**.
+4. Elija la **Sucursal**. No se selecciona automáticamente, aunque tenga un filtro activo. Si es recepcionista, elija la sucursal donde trabaja.
+5. Elija la **Categoría**.
+6. Capture la **Unidad de medida**.
+7. Si lo desea, capture el **SKU** y la **Descripción**.
+8. Presione **Guardar Suministro**. Mientras se procesa, el botón muestra *Guardando...*
+9. Compruebe el aviso **«Suministro registrado correctamente.»** El insumo aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden por nombre.
+
+La lista **Sucursal** del formulario también muestra sucursales que no le corresponden. Si elige una, el sistema rechaza el registro y no guarda nada.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.9-B]** Ventana *Registrar nuevo suministro* con los campos completos.
+
+**Editar un insumo**
+
+1. Localice el insumo y verifique su **sucursal**.
+2. Presione el icono de **lápiz**.
+3. En la ventana **Editar suministro**, modifique solo lo necesario. Para quitar el SKU o la descripción, deje el campo vacío.
+4. Presione **Actualizar Suministro**.
+5. Compruebe el aviso **«Suministro actualizado correctamente.»**
+
+**Cambiar la sucursal de un insumo**
+
+Si cambia el campo **Sucursal**, el registro **se traslada**: deja de pertenecer a la sucursal anterior. No se crea una copia.
+
+- El gerente o asistente puede trasladar un insumo **solo entre sucursales a su cargo**. El recepcionista no puede enviarlo a otra sucursal.
+- El nombre y el SKU no deben estar en uso en la sucursal de destino.
+- Para que **ambas** sucursales tengan el producto, no cambie la sucursal: registre un insumo nuevo en la que falta.
+
+**Insumos de una sucursal inactiva**
+
+Las listas **Sucursal** del filtro y del formulario no incluyen sucursales inactivas. Los insumos de esas sucursales se conservan, pero:
+
+- En la columna **Sucursal** muestran un guion (—), y no es posible filtrarlos ni buscarlos por el nombre de la sucursal.
+- No se pueden registrar insumos nuevos en esa sucursal.
+- Al editarlos, el campo **Sucursal** aparece **sin selección**. Si intenta guardar así, se muestra *Selecciona una sucursal.* Por lo tanto, **no se pueden editar sin trasladarlos** a otra sucursal.
+
+> ⚠️ **No elija otra sucursal solo para poder guardar**, porque el insumo se trasladaría a ella.
+
+Para corregir uno de estos insumos y mantenerlo en su sucursal:
+
+1. Consulte con el gerente o asistente a cargo si la sucursal puede **reactivarse temporalmente**. Mientras esté activa, vuelve a estar disponible en la plataforma y podría recibir citas.
+2. Si procede, el gerente o asistente la reactiva (ver [5.2.2](#522-sucursales)).
+3. Recargue la pantalla *Suministros* y edite el insumo.
+4. El gerente o asistente vuelve a desactivar la sucursal y revisa que no se le hayan agendado citas mientras estuvo activa.
+
+Si el insumo ya no debe conservarse, puede eliminarlo sin reactivar la sucursal.
+
+**Eliminar un insumo**
+
+> ⚠️ La eliminación de un insumo es **definitiva**: no queda como inactivo, no puede reactivarse y **no se puede deshacer**.
+
+Elimine un insumo cuando se haya registrado por error o la sucursal ya no deba tenerlo en su catálogo. Que se haya agotado **no es motivo para eliminarlo**.
+
+1. Localice el insumo. En la tabla, verifique su **nombre**, **sucursal** y **SKU**.
+2. Presione el icono de **bote de basura**.
+3. En la ventana **¿Eliminar suministro permanentemente?**, verifique el nombre. La ventana **no muestra la sucursal ni el SKU**; si hay nombres repetidos y tiene dudas, presione **Cancelar** y revise la tabla.
+4. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
+5. Compruebe el aviso **«Suministro eliminado correctamente.»** El registro desaparece de la tabla.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.9-C]** Ventana de confirmación *¿Eliminar suministro permanentemente?*.
+
+**Qué cambia al eliminar un insumo**
+
+| Área | Efecto |
+|---|---|
+| **Catálogo de la sucursal** | El registro se borra de forma definitiva. |
+| **Otras sucursales** | Sus insumos no cambian, aunque tengan el mismo nombre o SKU. |
+| **Categoría** | Se conserva. Si era el único insumo que la usaba, en cualquier sucursal, la categoría ya puede eliminarse (ver [5.2.8](#528-categorías-de-insumos)). |
+| **Citas y servicios** | No cambian, porque los insumos no se asocian a ellos. |
+| **Nombre y SKU** | Quedan disponibles en esa sucursal. |
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales).
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* / *La unidad es obligatoria.* | El campo está vacío o solo tiene espacios. | Capture el dato. |
+| *Selecciona una sucursal.* / *Selecciona una categoría.* | No se eligió una opción. Al editar, la sucursal del insumo puede estar inactiva. | Elija la opción que corresponda. Si la sucursal está inactiva, consulte *Insumos de una sucursal inactiva*. |
+| *Máximo 150 caracteres.* / *Máximo 30 caracteres.* / *Máximo 50 caracteres.* | El nombre, la unidad o el SKU, respectivamente, exceden el límite. | Abrevie el dato que muestra el mensaje. |
+| *Ya existe un suministro con ese nombre en esta sucursal.* | Otro insumo de la sucursal usa el nombre. | Búsquelo y edítelo si es el mismo producto. Si es distinto, indique la diferencia en el nombre, como la presentación. |
+| *Ya existe un suministro con ese SKU en esta sucursal.* | Otro insumo de la sucursal usa la clave. | Búsquela y verifique a qué producto corresponde. |
+| *No tienes permiso para administrar los suministros de la sucursal seleccionada.* | Eligió una sucursal que no le corresponde. Si aparece al cargar la pantalla, es posible que su cuenta de recepcionista no tenga sucursal asignada. | Elija una sucursal que le corresponda. Si el problema continúa, solicite apoyo al gerente o asistente. |
+| *El suministro, la sucursal o la categoría ya no existe. Actualiza la lista.* | Alguno de esos registros ya no está disponible; por ejemplo, otra persona eliminó la categoría. | Recargue la página y vuelva a intentarlo. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hay respuesta del servidor. | Revise su conexión. Antes de repetir un alta, recargue y compruebe que no se haya creado. |
+| *No se pudieron cargar los suministros. Intenta de nuevo.* | No se pudieron consultar los insumos, las sucursales o las categorías. | Presione **Reintentar**. |
+| *No se pudo registrar el suministro.* / *No se pudo actualizar el suministro.* / *No se pudo eliminar el suministro.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
+| *Aún no hay suministros registrados.* | No hay insumos en las sucursales que usted consulta. | Registre el primero. |
+| *No se encontraron suministros con esos criterios.* | Ningún insumo coincide con la búsqueda y los filtros, o filtró por una sucursal que no le corresponde. | Borre la búsqueda y elija **Todas** en los filtros. |
+| No aparece la categoría o la sucursal en el formulario. | Se registró o reactivó después de cargar la pantalla, o la sucursal está inactiva. | Recargue la página. Si falta la sucursal, revise su estado con el gerente o asistente. |
+
+**Recomendaciones de uso**
+
+- **Use un mismo formato de nombre**, por ejemplo: producto, marca y presentación. Facilita la búsqueda y evita duplicados.
+- **Registre el mismo producto con el mismo nombre, SKU y unidad** en todas las sucursales, para identificarlo con facilidad.
+- **Estandarice las unidades de medida** (*pieza*, *botella*, *caja*), porque el campo admite cualquier texto.
+- **No anote cantidades disponibles** en el nombre ni en la descripción: la plataforma no las actualiza. El contenido de una presentación, como *500 ml*, sí puede formar parte del nombre.
+- **Edite para corregir** un error; no elimine el insumo para volver a registrarlo.
+- **No elimine un insumo solo porque se agotó.**
+- **Revise la sucursal antes de guardar o eliminar**, sobre todo si administra varias.
+- **Antes de desactivar una sucursal**, revise que los datos de sus insumos estén correctos.
+
+#### 5.2.10 Estilos y cortes
+
+**Disponible para:** Gerente/Asistente (página dedicada de administración). El recepcionista y el cliente no tienen acceso a esta página.
+
+Este apartado describe lo propio del catálogo de estilos de corte. El funcionamiento general de las pantallas (búsqueda, filtros, paginación, formularios y confirmaciones) se explica en el apartado [5.2.1](#521-conceptos-generales).
+
+> **Nota:** en la plataforma, este catálogo se llama **Estilos de corte**.
+
+**Para qué sirve**
+
+El catálogo reúne los **cortes que el sistema puede recomendar** a los clientes (ver [4.6](#46-recomendación-personalizada-de-cortes)). Para cada uno se registran su nombre, una descripción, las formas de rostro a las que favorece y una foto de referencia.
+
+Un estilo de corte **no es un servicio**: no tiene precio ni duración, no se elige al agendar y no se vincula con las citas. Los servicios que se reservan se administran en [5.2.5](#525-servicios). El cliente no puede explorar el catálogo; conoce los estilos a través de sus recomendaciones.
+
+**Quién accede**
+
+| Perfil | Ruta en el menú | Qué puede hacer |
+|---|---|---|
+| **Gerente / Asistente** | **Gestión › Estilos de corte** | Consultar, crear, editar, dar de baja y reactivar estilos. |
+| **Recepcionista** y **Cliente** | Sin acceso | — |
+
+> **Importante:** el catálogo es **compartido por todas las sucursales**. Cualquier cambio afecta las recomendaciones de **toda la barbería**.
+
+**Cómo se usa el catálogo en las recomendaciones**
+
+Conviene conocer este proceso antes de capturar un estilo:
+
+1. El sistema identifica la **estructura facial** del cliente a partir de su foto.
+2. Selecciona los estilos **activos** marcados para esa estructura.
+3. Si **no hay ningún estilo activo** para ella, considera **todos los estilos activos**, aunque estén marcados para otras estructuras.
+4. Entre los estilos seleccionados, la recomendación toma en cuenta, entre otros datos, la foto y las preferencias del cliente. De cada estilo recibe el **nombre** y la **descripción**.
+
+La **foto de referencia** del catálogo no se usa para decidir qué recomendar; sirve para que el cliente vea cómo es el corte.
+
+> ⚠️ El análisis de la foto solo identifica cinco estructuras: **Ovalado, Redondo, Cuadrado, Rectangular y Corazón**. El formulario también ofrece **Triangular** y **Diamante**, pero el análisis **no las asigna**. Un estilo marcado **solo** con ellas se considera únicamente cuando no hay estilos activos para la estructura del cliente. Marque también las otras estructuras a las que favorezca el corte.
+
+**Campos y reglas**
+
+| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
+|---|---|---|---|
+| **Nombre** | Sí | Hasta 150 caracteres. No puede coincidir con el de otro estilo, aunque esté inactivo (ver *Nombres repetidos*). | Wolf Cut |
+| **Descripción** | No, pero se recomienda | Texto que describe el corte. Participa en las recomendaciones. | Corte en capas de largo medio, con volumen arriba. Requiere peinado diario. |
+| **Estructuras faciales** | Sí | Marque **al menos una**: Ovalado, Triangular, Corazón, Redondo, Diamante, Cuadrado o Rectangular. Puede marcar varias. | Ovalado y Cuadrado |
+| **Fotografía** | No | Una foto en formato **JPG, PNG o WEBP**, de **máximo 5 MB**. Cada estilo tiene una sola. | — |
+| **Estado** | Sí, al editar | **Activo** o **Inactivo**. No aparece al registrar: los estilos nuevos quedan **activos**. | Activo |
+
+**Nombres repetidos**
+
+Para comparar nombres, el sistema **no distingue mayúsculas, acentos ni signos**. Además, un guion u otro signo equivale a un espacio. Por ejemplo, *Wolf Cut*, *wolf cut* y *Wolf-Cut* se consideran el mismo nombre. La letra *ñ* se compara como *n*. En cambio, *WolfCut*, escrito sin espacio, se considera distinto; evite esas variantes para no duplicar estilos.
+
+**Consultar estilos**
+
+1. Abra **Gestión** y presione **Estilos de corte**.
+2. Revise la tabla. Al cargar la pantalla, los estilos aparecen ordenados por **nombre**.
+
+   | Columna | Qué muestra |
+   |---|---|
+   | **ID** | Posición del registro en la lista (ver [5.2.1](#521-conceptos-generales)). |
+   | **Foto** | Miniatura de la foto de referencia. El icono **Sin foto** indica que no tiene, que aún se está cargando o que no pudo cargarse. |
+   | **Nombre** | Nombre del estilo. |
+   | **Descripción** | Descripción capturada. Si es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. Un guion (—) indica que no tiene descripción. |
+   | **Estructuras faciales** | Etiquetas con las estructuras marcadas. |
+   | **Estado** | **Activo** o **Inactivo**. |
+   | **Acciones** | Editar y, en los estilos activos, dar de baja. |
+
+3. Para localizar un estilo, escriba en la barra de búsqueda parte de su **nombre**, **descripción** o **estructura facial** (por ejemplo, *redondo*).
+4. Para limitar la lista, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambos.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.10-A]** Pantalla *Estilos de corte* con el filtro *Estado*, el botón *Nuevo Estilo* y la tabla con fotos y estructuras faciales.
+
+**Registrar un estilo**
+
+1. Busque el nombre, también entre los estilos inactivos, para confirmar que no exista.
+2. Presione **Nuevo Estilo**.
+3. En la ventana **Registrar nuevo estilo**, capture el **Nombre**.
+4. Capture la **Descripción**. Incluya características que ayuden a compararla con las preferencias de un cliente, como el largo, el acabado y el mantenimiento.
+5. En **Estructuras faciales**, marque las que correspondan.
+6. Si tiene la foto, presione **Elegir foto** y seleccione el archivo. Revise la vista previa. Para elegir otra, presione **Cambiar foto**; para quitar la que acaba de elegir, presione **Descartar foto nueva**.
+7. Presione **Guardar Estilo**. Mientras se procesan los datos y la foto, el botón muestra *Guardando...*
+8. Compruebe el aviso **«Estilo registrado correctamente.»** El estilo aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden por nombre.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.10-B]** Ventana *Registrar nuevo estilo* con las estructuras faciales marcadas y la vista previa de una foto.
+
+**Si la foto no se pudo subir**
+
+El sistema guarda primero los datos y después la foto. Si falla la segunda parte, la ventana se cierra y aparece un aviso como **«Estilo registrado correctamente, pero no se pudo subir la foto. Intenta de nuevo.»** (o *actualizado*, al editar).
+
+En ese caso, **el estilo sí quedó guardado**: no vuelva a registrarlo.
+
+1. Recargue la página y localice el estilo.
+2. Si estaba reemplazando una foto, compruebe cuál se muestra, porque es posible que la anterior **ya no esté disponible**.
+3. Edite el estilo, elija de nuevo la foto y guarde.
+
+**Editar un estilo**
+
+1. Localice el estilo y presione el icono de **lápiz**.
+2. En la ventana **Editar estilo de corte**, modifique solo lo necesario. Para quitar la descripción, deje el campo vacío.
+3. Revise las **Estructuras faciales**. Debe quedar marcada al menos una.
+4. Para agregar o reemplazar la foto, presione **Elegir foto** o **Cambiar foto**. Si no elige otra, se conserva la actual.
+5. Revise el campo **Estado**.
+6. Presione **Actualizar Estilo**.
+7. Compruebe el aviso **«Estilo actualizado correctamente.»**
+
+Tenga presente lo siguiente:
+
+- **No es posible quitar una foto** sin reemplazarla. El enlace **Descartar foto nueva** solo cancela la que eligió y todavía no ha guardado.
+- **Al cambiar el nombre**, el sistema conserva la foto y la asocia con el nombre nuevo. Para ello necesita acceder al almacenamiento de fotos; si no puede, el cambio no se guarda.
+- Los cambios en la descripción, las estructuras o el estado se aplican a las **recomendaciones que se soliciten después**.
+- El **historial de recomendaciones** muestra el **nombre y la foto actuales** del estilo. Los textos de las recomendaciones anteriores no se reescriben y podrían mencionar el nombre anterior.
+
+**Dar de baja un estilo**
+
+En este catálogo, **dar de baja no borra el estilo**: lo deja **Inactivo** y conserva su descripción, sus estructuras faciales y su foto.
+
+*Antes de darlo de baja:* compruebe que, para cada estructura que tiene marcada y que el análisis puede identificar, quede **otro estilo activo**. Puede escribir el nombre de la estructura en la búsqueda y filtrar por **Activos**. Si una estructura se queda sin estilos, el sistema considera todos los estilos activos para esos clientes. Revise también las etiquetas de cada resultado, porque la búsqueda incluye el nombre y la descripción.
+
+> ⚠️ **No deje el catálogo sin estilos activos.** En ese caso, no se pueden generar recomendaciones nuevas.
+
+*Para darlo de baja:*
+
+1. Localice el estilo y presione el icono de **bote de basura**.
+2. En la ventana **¿Dar de baja el estilo?**, verifique el nombre y las estructuras faciales.
+3. Presione **Sí, dar de baja**, o **Cancelar** para no hacer cambios.
+4. Compruebe el aviso **«Estilo dado de baja correctamente.»** El estilo cambia a **Inactivo** y deja de mostrar el bote de basura. Si está viendo solo los **Activos**, desaparece de la lista.
+
+También puede darlo de baja al editarlo, cambiando **Estado** a **Inactivo**. En ese caso no se abre la ventana de confirmación; el cambio se aplica al presionar **Actualizar Estilo**.
+
+> 📷 **[Apoyo visual pendiente — Figura 5.2.10-C]** Ventana de confirmación *¿Dar de baja el estilo?* con el nombre y las estructuras faciales.
+
+**Qué cambia al dar de baja un estilo**
+
+| Área | Efecto |
+|---|---|
+| **Recomendaciones nuevas** | El estilo deja de tomarse en cuenta. |
+| **Recomendaciones anteriores** | El estilo **sigue apareciendo** en el historial de los clientes a quienes se les recomendó. |
+| **Catálogo** | Se conserva como **Inactivo**, con sus datos y su foto. |
+| **Nombre** | Sigue reservado; no puede usarse en un estilo nuevo. |
+| **Citas y servicios** | No cambian. |
+
+**Reactivar un estilo**
+
+1. Presione **Estado** y elija **Inactivos**.
+2. Presione el icono de **lápiz** del estilo.
+3. Revise la descripción, las estructuras faciales y la foto.
+4. Cambie **Estado** a **Activo** y presione **Actualizar Estilo**.
+5. Compruebe el aviso **«Estilo actualizado correctamente.»** El estilo vuelve a tomarse en cuenta en las recomendaciones nuevas.
+
+**Errores frecuentes y cómo resolverlos**
+
+Consulte también los errores comunes del apartado [5.2.1](#521-conceptos-generales).
+
+| Situación o mensaje | Causa | Qué hacer |
+|---|---|---|
+| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre del estilo. |
+| *Máximo 150 caracteres.* | El nombre excede el límite. | Abrevie el nombre y use la descripción para el detalle. |
+| *Selecciona al menos una estructura facial.* | No hay ninguna casilla marcada. | Marque al menos una. |
+| *La foto debe ser JPG, PNG o WEBP.* | El archivo tiene otro formato. No sustituye a la foto que ya hubiera elegido. | Convierta la imagen o elija otra; cambiar solo la extensión del nombre no convierte el formato. |
+| *La foto no puede superar los 5 MB.* | El archivo es demasiado grande. | Reduzca su tamaño o resolución, o elija otro. |
+| Aviso de que el estilo se guardó, *pero no se pudo subir la foto*. | Los datos se guardaron, pero falló la carga de la foto. | Siga los pasos de *Si la foto no se pudo subir*. |
+| *Ya existe un estilo de corte con ese nombre.* | El nombre equivale al de otro estilo, quizá inactivo. | Búsquelo con el filtro **Inactivos** y reactívelo, o use un nombre distinto. |
+| *El estilo de corte ya no existe. Actualiza la lista.* | El registro ya no está disponible. | Recargue la página. |
+| *No tienes permiso para administrar los estilos de corte.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
+| *No se pudo acceder al almacenamiento de fotos. Intenta más tarde.* | El sistema no pudo comunicarse con el almacenamiento de fotos, por ejemplo, al cambiar un nombre. | Intente más tarde. Si persiste, solicite apoyo. |
+| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hay respuesta del servidor. | Revise su conexión. Antes de repetir un alta, recargue y compruebe que no se haya creado. |
+| *No se pudieron cargar los estilos. Intenta de nuevo.* | No se pudieron consultar los estilos o las estructuras faciales. | Presione **Reintentar**. |
+| *No se pudo registrar el estilo.* / *No se pudo actualizar el estilo.* / *No se pudo dar de baja el estilo.* | La operación falló. Al cambiar un nombre, también puede deberse al almacenamiento de fotos. | Revise los datos y su conexión, y vuelva a intentar. Si persiste, solicite apoyo. |
+| *El catálogo de estilos está vacío. Registra el primero con "Nuevo Estilo".* | Todavía no hay estilos. | Registre el primero. |
+| *No se encontraron estilos con esos criterios.* | Ningún registro coincide con la búsqueda y el filtro. | Borre la búsqueda y elija **Todos**. |
+| La tabla muestra **Sin foto** en un estilo que tiene una. | La imagen aún se está cargando o no pudo cargarse. | Espere unos momentos o recargue la página. |
+| Un estilo nunca aparece en las recomendaciones. | Está inactivo, solo tiene marcadas *Triangular* o *Diamante*, o no resulta adecuado para quienes lo han solicitado. | Revise su estado, sus estructuras y su descripción. Estar en el catálogo no garantiza que se recomiende. |
+
+**Recomendaciones de uso**
+
+- **Mantenga al menos un estilo activo para cada estructura** que el análisis identifica: Ovalado, Redondo, Cuadrado, Rectangular y Corazón. Es preferible tener varios, para ofrecer opciones según las preferencias.
+- **Marque solo las estructuras a las que el corte realmente favorece.** Marcar todas reduce la utilidad de la selección.
+- **Escriba descripciones concretas y comparables:** largo, laterales, parte superior, mantenimiento, tipo de cabello y ocasión.
+- **Incluya variedad** de largos y niveles de mantenimiento, para atender distintas preferencias.
+- **Use fotos claras y representativas**, en las que el corte se aprecie bien, y solo si tiene autorización para utilizarlas, sobre todo si aparece una persona.
+- **No incluya precios, promociones ni nombres de sucursales** en el nombre o la descripción.
+- **Edite para corregir o mejorar**, no para convertir un estilo en otro: el historial mostraría el nombre y la foto nuevos. Para un corte distinto, registre un estilo nuevo.
+- **Dé de baja los estilos que ya no se ofrezcan**, después de comprobar que cada estructura conserve alternativas.
+- **Confirme con los barberos** que pueden realizar los cortes activos.
+
+### 5.3 Citas
+
+#### 5.3.1 Agendar una cita (cliente)
 
 **Perfil:** Cliente. Para conocer las reglas que rigen la programación (disponibilidad, anticipación, duración), consulte el apartado [4.3.1](#431-programación-de-citas).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.1-A]** Pantalla *Agendar Cita* del cliente al ingresar: formulario con los campos *Sucursal* y *Servicio*, y el mensaje *«Selecciona una sucursal y al menos un servicio para ver la disponibilidad»*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.1-A]** Pantalla *Agendar Cita* del cliente al ingresar: formulario con los campos *Sucursal* y *Servicio*, y el mensaje *«Selecciona una sucursal y al menos un servicio para ver la disponibilidad»*.
 
 **Procedimiento**
 
@@ -1342,13 +3163,13 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
     - **Cita sin recompensa:** el sistema muestra el aviso **«Cita agendada correctamente»** y lo lleva a **Mis Citas**.
     - **Cita con recompensa:** se abre la ventana **Cita agendada**, con el servicio gratuito, el total a pagar y los datos de la cita. Presione **Ver mis citas** para ir al listado, o **Agendar otra** para volver al formulario vacío. Cerrar la ventana tiene el mismo efecto que **Agendar otra**; la cita ya quedó registrada.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.1-B]** Calendario de disponibilidad con la leyenda de colores y el día seleccionado.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.1-B]** Calendario de disponibilidad con la leyenda de colores y el día seleccionado.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.1-C]** Ventana *Horarios disponibles* con un barbero desplegado y un horario seleccionado.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.1-C]** Ventana *Horarios disponibles* con un barbero desplegado y un horario seleccionado.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.1-D]** Panel *Información de la cita* completo y botón *Agendar Cita*; aviso de confirmación en *Mis Citas*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.1-D]** Panel *Información de la cita* completo y botón *Agendar Cita*; aviso de confirmación en *Mis Citas*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.1-E]** Ventana *Cita agendada* de una cita con recompensa, con el servicio gratuito y el total a pagar.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.1-E]** Ventana *Cita agendada* de una cita con recompensa, con el servicio gratuito y el total a pagar.
 
 **Cómo hacer cambios antes de confirmar**
 
@@ -1371,7 +3192,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 | *Tu estado de lealtad cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó agendada**, sin descuento. Consulte su avance en **Mi Perfil** y sus citas en **Mis Citas** (ver [4.7](#47-programa-de-fidelidad)). |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y repita el procedimiento. |
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
 
 **Recomendaciones de uso**
 
@@ -1379,14 +3200,14 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Revise la duración total** en el panel de resumen para planear su tiempo en la barbería.
 - **Reserve con anticipación**: los horarios libres de un día disminuyen conforme otros clientes reservan. Puede agendar hasta con 30 días de anticipación.
 - **Confirme en Mis Citas** que su cita aparece con estado *Agendada* antes de cerrar la sesión.
-- Si no puede asistir, **cancele o reprograme con al menos 8 horas de anticipación**: después de ese plazo el cliente ya no puede modificar la cita por sí mismo (ver [5.2.4](#524-editar-o-reprogramar-una-cita) y [5.2.5](#525-cancelar-una-cita)).
+- Si no puede asistir, **cancele o reprograme con al menos 8 horas de anticipación**: después de ese plazo el cliente ya no puede modificar la cita por sí mismo (ver [5.3.4](#534-editar-o-reprogramar-una-cita) y [5.3.5](#535-cancelar-una-cita)).
 - Recuerde que el **pago se realiza en la barbería**; el sistema no cobra al agendar.
 
-#### 5.2.2 Agendar una cita (personal)
+#### 5.3.2 Agendar una cita (personal)
 
-**Perfil:** Recepcionista · Gerente/Asistente. Para conocer las reglas que rigen la programación, consulte el apartado [4.3.1](#431-programación-de-citas). Este procedimiento es el mismo que el del cliente ([5.2.1](#521-agendar-una-cita-cliente)), con un paso adicional: **indicar a nombre de quién se agenda la cita**.
+**Perfil:** Recepcionista · Gerente/Asistente. Para conocer las reglas que rigen la programación, consulte el apartado [4.3.1](#431-programación-de-citas). Este procedimiento es el mismo que el del cliente ([5.3.1](#531-agendar-una-cita-cliente)), con un paso adicional: **indicar a nombre de quién se agenda la cita**.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.2-A]** Pantalla *Agendar Cita* del personal, con los botones *Cliente registrado* y *Visitante* bajo la sección *Cliente*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.2-A]** Pantalla *Agendar Cita* del personal, con los botones *Cliente registrado* y *Visitante* bajo la sección *Cliente*.
 
 **Procedimiento**
 
@@ -1420,19 +3241,19 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
    - **Cita sin recompensa:** el sistema muestra **«Cita agendada correctamente»** y lo lleva al listado **Citas**.
    - **Cita con recompensa:** se abre la ventana **Cita agendada**, con el cliente, el servicio gratuito y el total a pagar. Presione **Ver citas** para ir al listado, o **Agendar otra** para volver al formulario vacío. Cerrar la ventana tiene el mismo efecto que **Agendar otra**; la cita ya quedó registrada.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.2-B]** Búsqueda de un cliente registrado: campo *Buscar cliente*, lista de resultados y cliente seleccionado.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.2-B]** Búsqueda de un cliente registrado: campo *Buscar cliente*, lista de resultados y cliente seleccionado.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.2-C]** Opción *Visitante* con el campo *Nombre del visitante*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.2-C]** Opción *Visitante* con el campo *Nombre del visitante*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.2-D]** Panel *Información de la cita* con el cliente indicado y aviso de confirmación en *Citas*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.2-D]** Panel *Información de la cita* con el cliente indicado y aviso de confirmación en *Citas*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.2-E]** Ventana *Cita agendada* del personal para una cita con recompensa.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.2-E]** Ventana *Cita agendada* del personal para una cita con recompensa.
 
 **Cómo hacer cambios antes de confirmar**
 
 - Si cambia la **sucursal** o los **servicios**, se descartan la fecha y el horario elegidos; el cliente indicado se conserva.
 - El botón **Cancelar** limpia todo el formulario, incluido el cliente. No cancela ninguna cita ya agendada.
-- Una vez creada la cita, **no se puede cambiar el cliente ni la sucursal**. Si se equivocó, cancele la cita (ver [5.2.5](#525-cancelar-una-cita)) y agende una nueva.
+- Una vez creada la cita, **no se puede cambiar el cliente ni la sucursal**. Si se equivocó, cancele la cita (ver [5.3.5](#535-cancelar-una-cita)) y agende una nueva.
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -1441,7 +3262,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 | El botón **Agendar Cita** aparece deshabilitado. | Falta indicar el cliente (o no se eligió un tipo de cliente), la sucursal, el servicio o el horario. | Elija *Cliente registrado* o *Visitante* y complete los datos que falten. Recuerde presionar **Seleccionar horario**. |
 | *No se encontraron clientes.* | Ningún cliente coincide con lo escrito. | Revise la ortografía, pruebe solo con el apellido o con el correo. Si el cliente no tiene cuenta, use la opción **Visitante**. |
 | *No se pudo buscar clientes. Intenta de nuevo.* | Falla de conexión o del servidor al buscar. | Verifique la conexión y vuelva a escribir la búsqueda. |
-| No aparece la sucursal que se busca. | El recepcionista solo ve su propia sucursal; el gerente, solo las que tiene a su cargo. | Si la sucursal es correcta y no aparece, contacte al gerente o a soporte (sección [7](#7-soporte-técnico)). |
+| No aparece la sucursal que se busca. | El recepcionista solo ve su propia sucursal; el gerente, solo las que tiene a su cargo. | Si la sucursal es correcta y no aparece, contacte al gerente o a soporte (sección [6](#6-soporte-técnico)). |
 | *El horario seleccionado ya no está disponible. Elige otro.* | Otra persona reservó ese horario durante la captura. | La ventana de horarios se reabre actualizada; elija otro horario y confirme de nuevo. |
 | *No hay horarios disponibles para esta fecha. Prueba con otro día.* | El día se llenó. | Elija otro día o ajuste los servicios solicitados. |
 | *No se pudieron cargar los horarios disponibles. Intenta de nuevo.* | Falla de conexión o del servidor. | Verifique la conexión, cierre la ventana y vuelva a presionar el día. |
@@ -1457,10 +3278,10 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Verifique al cliente correcto** antes de confirmar: dos personas pueden compartir nombre, así que apóyese en el correo que se muestra en la lista.
 - **Confirme los servicios con el cliente** antes de elegir el horario: agregar o quitar servicios después descarta el horario ya seleccionado.
 - **Revise la duración total** en el resumen y comuníquela al cliente.
-- Si el cliente llega **sin cita**, no utilice este procedimiento; presione **Registrar servicio sin cita**, en la parte superior de esta misma pantalla, y siga el procedimiento del apartado [5.2.7](#527-registrar-un-servicio-sin-cita).
+- Si el cliente llega **sin cita**, no utilice este procedimiento; presione **Registrar servicio sin cita**, en la parte superior de esta misma pantalla, y siga el procedimiento del apartado [5.3.7](#537-registrar-un-servicio-sin-cita).
 - Recuerde al cliente que el **pago se realiza en la barbería**.
 
-#### 5.2.3 Consultar y filtrar citas
+#### 5.3.3 Consultar y filtrar citas
 
 **Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer qué citas ve cada perfil y las reglas de consulta, consulte los apartados [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) y [4.5](#45-historial-del-cliente). El procedimiento del **cliente** (*Mis Citas*) y el del **personal** (*Citas*) son distintos, por lo que se explican por separado.
 
@@ -1468,7 +3289,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 **A. Cliente: consultar mis citas**
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.3-A]** Pantalla *Mis citas* con las pestañas *Próximas citas*, *Citas pasadas* y *Citas canceladas*, el botón *Filtros* y la tabla de citas.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.3-A]** Pantalla *Mis citas* con las pestañas *Próximas citas*, *Citas pasadas* y *Citas canceladas*, el botón *Filtros* y la tabla de citas.
 
 **Procedimiento**
 
@@ -1494,15 +3315,15 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 3. Los filtros se aplican **de inmediato**, sin botón de confirmación. El número en el botón **Filtros** indica cuántos filtros están activos, y los contadores de las pestañas se actualizan.
 4. Para quitar todos los filtros, presione **Restablecer filtros**.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.3-B]** Panel *Filtros* del cliente con los campos *Fecha de creación* y *Servicio*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.3-B]** Panel *Filtros* del cliente con los campos *Fecha de creación* y *Servicio*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.3-C]** Página *Detalle de la cita* del cliente, con el seguimiento de la cita.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.3-C]** Página *Detalle de la cita* del cliente, con el seguimiento de la cita.
 
 ---
 
 **B. Personal: consultar y filtrar las citas**
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.3-D]** Pantalla *Citas* del personal con la barra de búsqueda, el botón *Filtros* y la tabla de citas.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.3-D]** Pantalla *Citas* del personal con la barra de búsqueda, el botón *Filtros* y la tabla de citas.
 
 **Procedimiento**
 
@@ -1514,7 +3335,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 4. Para ubicar a un cliente, escriba su **nombre o correo electrónico** en la barra **Buscar por nombre o correo del cliente…**. La búsqueda se aplica de inmediato y no distingue mayúsculas ni acentos (escribir «jose» encuentra «José»).
 5. Para ordenar el listado, presione el encabezado **Fecha de servicio**. Por defecto aparece primero la cita más cercana.
 6. El listado se divide en páginas de **10 citas**. Use **Página anterior**, los números de página y **Página siguiente**. El texto *«Mostrando 1 - 10 de N citas.»* indica qué parte está viendo.
-7. Para ver el detalle de una cita, **presione su fila**. Se abre la ventana **Detalle de la cita** con la fecha, el horario y la duración, la sucursal, el barbero, el cliente, el total (en citas con recompensa, el **total a pagar**, con el servicio gratuito marcado), los servicios con su precio y duración, el **seguimiento** y las notas. Desde ahí, según el estado y la hora de la cita, el personal puede usar las acciones **Check-in**, **Marcar inasistencia** (solo la recepción), **Editar cita** y **Cancelar cita** (ver [5.2.4](#524-editar-o-reprogramar-una-cita), [5.2.5](#525-cancelar-una-cita) y [5.2.6](#526-registrar-la-llegada-del-cliente-check-in)). Para cerrar la ventana, presione la **X**, haga clic fuera de ella o presione la tecla **Esc**.
+7. Para ver el detalle de una cita, **presione su fila**. Se abre la ventana **Detalle de la cita** con la fecha, el horario y la duración, la sucursal, el barbero, el cliente, el total (en citas con recompensa, el **total a pagar**, con el servicio gratuito marcado), los servicios con su precio y duración, el **seguimiento** y las notas. Desde ahí, según el estado y la hora de la cita, el personal puede usar las acciones **Check-in**, **Marcar inasistencia** (solo la recepción), **Editar cita** y **Cancelar cita** (ver [5.3.4](#534-editar-o-reprogramar-una-cita), [5.3.5](#535-cancelar-una-cita) y [5.3.6](#536-registrar-la-llegada-del-cliente-check-in)). Para cerrar la ventana, presione la **X**, haga clic fuera de ella o presione la tecla **Esc**.
 8. En la columna **Acciones** del listado aparece el botón **Check-in** de las citas que están dentro de su ventana de registro (de 15 minutos antes a 10 minutos después de la hora de inicio), sin necesidad de abrir el detalle. Los servicios sin cita muestran **Automático**, porque pasan solos al estado *Iniciada* al llegar su hora; las demás citas muestran un guion (—).
 
 **Actualización automática del listado**
@@ -1545,11 +3366,11 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 **Cómo consultar el historial de un cliente**
 
-El personal no cuenta con una página dedicada al historial de un cliente (ver [4.5](#45-historial-del-cliente)). Para consultarlo: escriba el nombre o correo del cliente en la búsqueda y defina en **Fecha de servicio** un periodo amplio (por ejemplo, desde hace un año hasta hoy). Después, ordene por fecha o filtre por estado.
+Para que el personal consulte el historial de un cliente (ver [4.5](#45-historial-del-cliente)): escriba el nombre o correo del cliente en la búsqueda y defina en **Fecha de servicio** un periodo amplio (por ejemplo, desde hace un año hasta hoy). Después, ordene por fecha o filtre por estado.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.3-E]** Panel *Filtros* del personal con todos los campos.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.3-E]** Panel *Filtros* del personal con todos los campos.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.3-F]** Ventana *Detalle de la cita* del personal con las acciones disponibles.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.3-F]** Ventana *Detalle de la cita* del personal con las acciones disponibles.
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -1578,7 +3399,7 @@ El personal no cuenta con una página dedicada al historial de un cliente (ver [
 - **Cliente:** use la pestaña **Citas pasadas** para recordar qué servicios recibió y con qué barbero, y **Citas canceladas** para confirmar una cancelación.
 - Si el listado no muestra lo esperado, revise los **filtros activos** (el número del botón *Filtros*) y presione **Restablecer filtros**.
 
-#### 5.2.4 Editar o reprogramar una cita
+#### 5.3.4 Editar o reprogramar una cita
 
 **Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer qué datos pueden modificarse y las reglas que rigen la edición, consulte el apartado [4.3.2](#432-consulta-edición-reprogramación-y-cancelación). La forma de **abrir** la edición cambia según el perfil; la ventana **Editar cita** funciona igual para todos.
 
@@ -1587,8 +3408,8 @@ El personal no cuenta con una página dedicada al historial de un cliente (ver [
 - Su estado es **Agendada** o **Reagendada**.
 - Su hora de inicio **aún no ha llegado**.
 - **Solo clientes:** faltan **8 horas o más** para la hora de inicio.
-- La **sucursal** y el **cliente** no se pueden cambiar. Si necesita modificar alguno, cancele la cita (ver [5.2.5](#525-cancelar-una-cita)) y agende una nueva.
-- En los **servicios sin cita** (etiqueta **Walk-in**), tampoco se pueden cambiar la **fecha ni la hora** (ver [5.2.7](#527-registrar-un-servicio-sin-cita)).
+- La **sucursal** y el **cliente** no se pueden cambiar. Si necesita modificar alguno, cancele la cita (ver [5.3.5](#535-cancelar-una-cita)) y agende una nueva.
+- En los **servicios sin cita** (etiqueta **Walk-in**), tampoco se pueden cambiar la **fecha ni la hora** (ver [5.3.7](#537-registrar-un-servicio-sin-cita)).
 
 ---
 
@@ -1600,18 +3421,18 @@ El personal no cuenta con una página dedicada al historial de un cliente (ver [
 
 > El botón **Editar cita** solo aparece en citas Agendadas o Reagendadas que aún no empiezan. Si faltan menos de 8 horas, el botón sigue visible, pero la ventana se abre con los campos bloqueados y el mensaje *«No puedes modificar la cita con menos de 8 horas de anticipación.»*
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.4-A]** Página *Detalle de la cita* del cliente con los botones *Editar cita* y *Cancelar cita*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.4-A]** Página *Detalle de la cita* del cliente con los botones *Editar cita* y *Cancelar cita*.
 
 **B. Cómo abrir la edición (personal)**
 
 1. En el menú de navegación, presione **Citas**.
-2. Ubique la cita con la búsqueda o los filtros (ver [5.2.3](#523-consultar-y-filtrar-citas)). Recuerde que, sin fechas indicadas, el listado muestra de hoy a los próximos 30 días.
+2. Ubique la cita con la búsqueda o los filtros (ver [5.3.3](#533-consultar-y-filtrar-citas)). Recuerde que, sin fechas indicadas, el listado muestra de hoy a los próximos 30 días.
 3. Presione la fila de la cita. Se abre la ventana **Detalle de la cita**.
 4. Presione **Editar cita**. La ventana de detalle se cierra y se abre la ventana **Editar cita**.
 
 > El personal no tiene el límite de 8 horas. Si el botón **Editar cita** no aparece, la cita ya comenzó o su estado no permite cambios.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.4-B]** Ventana *Detalle de la cita* del personal con el botón *Editar cita*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.4-B]** Ventana *Detalle de la cita* del personal con el botón *Editar cita*.
 
 ---
 
@@ -1631,7 +3452,7 @@ La ventana se abre con los datos actuales de la cita. En la parte superior muest
 
 Modifique **solo los datos que necesite**; los demás se conservan. Los procedimientos siguientes pueden combinarse y guardarse en una sola operación.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.4-C]** Ventana *Editar cita* con los datos actuales y la lista de horarios plegada.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.4-C]** Ventana *Editar cita* con los datos actuales y la lista de horarios plegada.
 
 **D. Reprogramar la cita (cambiar fecha, hora o barbero)**
 
@@ -1647,7 +3468,7 @@ Modifique **solo los datos que necesite**; los demás se conservan. Los procedim
 5. Verifique que aparezca el aviso **«Al guardar, la cita pasará a Reagendada.»**
 6. Continúe con otros cambios o presione **Guardar cambios** (ver apartado G).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.4-D]** Lista de horarios desplegada con la hora actual, un nuevo horario seleccionado y el aviso de reagendado.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.4-D]** Lista de horarios desplegada con la hora actual, un nuevo horario seleccionado y el aviso de reagendado.
 
 **E. Cambiar los servicios**
 
@@ -1661,7 +3482,7 @@ Modifique **solo los datos que necesite**; los demás se conservan. Los procedim
 
 Los servicios que ya estaban en la cita conservan el **precio y la duración con que se agendaron**; los servicios nuevos usan los del catálogo vigente. Si solo cambia los servicios, sin mover el horario ni el barbero, la cita **conserva su estado**.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.4-E]** Sección *Servicios* con la lista de *Añadir otro servicio* desplegada y el total actualizado.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.4-E]** Sección *Servicios* con la lista de *Añadir otro servicio* desplegada y el total actualizado.
 
 **F. Agregar o modificar las notas**
 
@@ -1681,9 +3502,9 @@ Si solo modifica las notas, la cita conserva su horario y su estado.
 
 Para **salir sin guardar**, presione **Cancelar** o la **X** de la ventana. También se cierra al hacer clic fuera de ella o al presionar la tecla **Esc**. Los cambios se descartan **sin pedir confirmación**.
 
-> El botón **Cancelar** de esta ventana **no cancela la cita**; solo cierra la edición. Para cancelar la cita, consulte [5.2.5](#525-cancelar-una-cita).
+> El botón **Cancelar** de esta ventana **no cancela la cita**; solo cierra la edición. Para cancelar la cita, consulte [5.3.5](#535-cancelar-una-cita).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.4-F]** Detalle de una cita *Reagendada* con el evento *Cita reagendada* en el seguimiento.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.4-F]** Detalle de una cita *Reagendada* con el evento *Cita reagendada* en el seguimiento.
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -1693,7 +3514,7 @@ Para **salir sin guardar**, presione **Cancelar** o la **X** de la ventana. Tamb
 |---|---|---|
 | No aparece el botón **Editar cita**. | La cita ya comenzó o su estado es *Iniciada*, *Completada*, *Cancelada* o *Ausencia*. | Esa cita ya no puede editarse. Si necesita otro horario, agende una cita nueva. |
 | *No puedes modificar la cita con menos de 8 horas de anticipación.* | El cliente intenta editar fuera del plazo permitido. | Comuníquese con la barbería: el personal puede hacer el cambio mientras la cita no haya comenzado. |
-| *Esta cita ya comenzó, no se puede editar.* / *Solo se pueden editar citas agendadas o reagendadas.* | La cita dejó de cumplir las condiciones de edición. | Cierre la ventana para revisar su estado actual. El listado del personal se actualiza solo (ver [5.2.3](#523-consultar-y-filtrar-citas)); el cliente debe actualizar la página. |
+| *Esta cita ya comenzó, no se puede editar.* / *Solo se pueden editar citas agendadas o reagendadas.* | La cita dejó de cumplir las condiciones de edición. | Cierre la ventana para revisar su estado actual. El listado del personal se actualiza solo (ver [5.3.3](#533-consultar-y-filtrar-citas)); el cliente debe actualizar la página. |
 | *Elige un horario disponible.* | Se presionó *Guardar cambios* sin una hora válida; suele ocurrir al cambiar de fecha, barbero o servicios. La lista de horarios se despliega automáticamente. | Elija una hora. Si la lista está vacía, cambie la fecha, el barbero o los servicios. |
 | *No hay cambios que guardar.* | Los datos son iguales a los de la cita. | Modifique algún dato o cierre la ventana. |
 | *Elige al menos un servicio.* | La cita no tiene servicios seleccionados. | Agregue al menos uno. |
@@ -1716,7 +3537,7 @@ Para **salir sin guardar**, presione **Cancelar** o la **X** de la ventana. Tamb
 | *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir el cambio, actualice la página y compruebe si se guardó. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)), compruebe los datos de la cita y repita los cambios. |
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
 
 **Recomendaciones de uso**
 
@@ -1730,11 +3551,11 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Recompensa de fidelidad:** si la cita incluye un servicio gratis, la edición no quita la recompensa (tampoco la agrega a una cita que no la tiene). Al cambiar los servicios, el gratuito pasa a ser el más barato de la nueva selección; la ventana lo muestra junto con el **Total a pagar** antes de guardar (ver [4.7](#47-programa-de-fidelidad)).
 - Utilice las **notas** para indicaciones sobre el servicio y evite incluir en ellas información personal delicada.
 
-#### 5.2.5 Cancelar una cita
+#### 5.3.5 Cancelar una cita
 
 **Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer las reglas que rigen la cancelación, consulte el apartado [4.3.2](#432-consulta-edición-reprogramación-y-cancelación). La forma de **abrir** la cancelación cambia según el perfil; la ventana **Cancelar cita** es prácticamente igual para todos.
 
-> **Importante:** la cancelación **no se puede deshacer**. Si solo necesita cambiar la fecha, la hora, el barbero, los servicios o las notas, **edite la cita** (ver [5.2.4](#524-editar-o-reprogramar-una-cita)).
+> **Importante:** la cancelación **no se puede deshacer**. Si solo necesita cambiar la fecha, la hora, el barbero, los servicios o las notas, **edite la cita** (ver [5.3.4](#534-editar-o-reprogramar-una-cita)).
 
 **Antes de comenzar**, verifique que la cita cumpla con lo siguiente:
 
@@ -1752,18 +3573,18 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 > El botón **Cancelar cita** solo aparece en citas Agendadas o Reagendadas que aún no empiezan. Si faltan menos de 8 horas, el botón sigue visible, pero la ventana muestra el mensaje *«No puedes cancelar la cita con menos de 8 horas de anticipación.»* y solo permite cerrarla.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.5-A]** Página *Detalle de la cita* del cliente con el botón *Cancelar cita*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.5-A]** Página *Detalle de la cita* del cliente con el botón *Cancelar cita*.
 
 **B. Cómo abrir la cancelación (personal)**
 
 1. En el menú de navegación, presione **Citas**.
-2. Ubique la cita con la búsqueda o los filtros (ver [5.2.3](#523-consultar-y-filtrar-citas)). Recuerde que, sin fechas indicadas, el listado muestra de hoy a los próximos 30 días.
+2. Ubique la cita con la búsqueda o los filtros (ver [5.3.3](#533-consultar-y-filtrar-citas)). Recuerde que, sin fechas indicadas, el listado muestra de hoy a los próximos 30 días.
 3. Presione la fila de la cita. Se abre la ventana **Detalle de la cita**.
 4. Presione **Cancelar cita**. La ventana de detalle se cierra y se abre la ventana **Cancelar cita**.
 
 > El **recepcionista** puede cancelar citas de su sucursal; el **gerente o asistente**, las de las sucursales a su cargo. El personal no tiene el límite de 8 horas. Si el botón **Cancelar cita** no aparece, la cita ya comenzó o su estado no permite cancelarla.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.5-B]** Ventana *Detalle de la cita* del personal con el botón *Cancelar cita*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.5-B]** Ventana *Detalle de la cita* del personal con el botón *Cancelar cita*.
 
 ---
 
@@ -1776,9 +3597,9 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
    - Personal: *«El cliente conserva su servicio gratis: se aplicará a la próxima cita que agende.»*
 4. Presione **Cancelar cita**. **Este botón ejecuta la cancelación de inmediato**, sin otra confirmación. Mientras se procesa, muestra **Cancelando...**; espere sin cerrar la página.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.5-C]** Ventana *Cancelar cita* con el resumen, el campo de motivo y los botones *Volver* y *Cancelar cita*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.5-C]** Ventana *Cancelar cita* con el resumen, el campo de motivo y los botones *Volver* y *Cancelar cita*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.5-D]** Ventana *Cancelar cita* con el aviso de conservación de la recompensa.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.5-D]** Ventana *Cancelar cita* con el aviso de conservación de la recompensa.
 
 **Cómo salir sin cancelar la cita**
 
@@ -1793,9 +3614,9 @@ Si la operación es correcta, la ventana se cierra **sin mostrar un mensaje de c
 
 El seguimiento de la cita muestra el evento **Cita cancelada** con su fecha y hora y, si se capturó, el **motivo de la cancelación**. Tanto el cliente como el personal pueden verlo. El horario del barbero **queda disponible** para nuevas citas.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.5-E]** Detalle de una cita *Cancelada* con el evento *Cita cancelada* y su motivo en el seguimiento.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.5-E]** Detalle de una cita *Cancelada* con el evento *Cita cancelada* y su motivo en el seguimiento.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.5-F]** Pestaña *Citas canceladas* del cliente.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.5-F]** Pestaña *Citas canceladas* del cliente.
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -1821,7 +3642,7 @@ El seguimiento de la cita muestra el evento **Cita cancelada** con su fecha y ho
 | *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Cancelada*. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y compruebe el estado de la cita antes de repetir la cancelación. |
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
 
 **Recomendaciones de uso**
 
@@ -1836,7 +3657,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - Como el sistema **no procesa pagos**, cancelar no genera cargos ni reembolsos.
 - Si escribe un motivo, sea breve y evite incluir información personal delicada. El motivo se muestra en el seguimiento de la cita, por lo que **el cliente también puede ver el que escriba el personal**.
 
-#### 5.2.6 Registrar la llegada del cliente (check-in)
+#### 5.3.6 Registrar la llegada del cliente (check-in)
 
 **Perfil:** Recepcionista · Gerente/Asistente. El cliente no registra su propia llegada. Para conocer las reglas que rigen el check-in, consulte el apartado [4.3.3](#433-estado-y-progreso-de-la-cita). El check-in cambia el estado de la cita a **Iniciada** y puede registrarse desde el **listado** de citas o desde el **detalle** de una cita.
 
@@ -1864,7 +3685,7 @@ Por ejemplo, para una cita que inicia a las **12:00**:
 
 1. En el menú de navegación, presione **Citas**. En teléfonos y tabletas, abra primero el menú ☰.
 2. Ubique la cita del cliente. Sin fechas indicadas, el listado muestra de hoy a los próximos 30 días, ordenado de la fecha más próxima a la más lejana.
-3. Si hay muchas citas, escriba el **nombre o correo del cliente** en el buscador o use los filtros (ver [5.2.3](#523-consultar-y-filtrar-citas)). Los **visitantes** no tienen correo; búsquelos por nombre.
+3. Si hay muchas citas, escriba el **nombre o correo del cliente** en el buscador o use los filtros (ver [5.3.3](#533-consultar-y-filtrar-citas)). Los **visitantes** no tienen correo; búsquelos por nombre.
 4. Compruebe con el cliente la **hora**, el **barbero** y los **servicios**.
 
 Una vez ubicada la cita, registre la llegada con el método **B** o el **C**.
@@ -1886,9 +3707,9 @@ La columna **Acciones** puede mostrar lo siguiente:
 | **Automático** | Es un servicio sin cita pendiente de iniciar; no requiere ninguna acción. |
 | **—** | El check-in no está disponible en este momento o para el estado de la cita. |
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.6-A]** Listado *Citas* del personal con el botón *Check-in* en la columna *Acciones*, junto con filas que muestren *Automático* y *—*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.6-A]** Listado *Citas* del personal con el botón *Check-in* en la columna *Acciones*, junto con filas que muestren *Automático* y *—*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.6-B]** Botón de la columna *Acciones* con el indicador *Registrando...*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.6-B]** Botón de la columna *Acciones* con el indicador *Registrando...*.
 
 ---
 
@@ -1903,7 +3724,7 @@ Use este método si desea revisar todos los datos antes de registrar la llegada.
 
 > El botón **Check-in** del detalle solo aparece cuando la cita está dentro de la ventana de check-in.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.6-C]** Ventana *Detalle de la cita* del personal con el botón *Check-in*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.6-C]** Ventana *Detalle de la cita* del personal con el botón *Check-in*.
 
 ---
 
@@ -1917,15 +3738,15 @@ Si la operación es correcta:
 
 El check-in **no cambia el horario** de la cita: la hora de inicio y la de término se conservan, aunque el cliente haya llegado antes o después. La cita pasa a **Completada** automáticamente al llegar su hora de término.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.6-D]** Aviso *Check-in registrado* y cita con estado *Iniciada* en el listado.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.6-D]** Aviso *Check-in registrado* y cita con estado *Iniciada* en el listado.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.6-E]** Detalle de una cita *Iniciada* con el evento *Check-in registrado* en el seguimiento.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.6-E]** Detalle de una cita *Iniciada* con el evento *Check-in registrado* en el seguimiento.
 
 **Servicios sin cita (Walk-in)**
 
-Los servicios sin cita **no requieren check-in manual**: el sistema lo registra automáticamente al llegar su hora de inicio. Mientras estén pendientes, el detalle muestra un aviso que lo indica. Consulte el apartado [5.2.7](#527-registrar-un-servicio-sin-cita).
+Los servicios sin cita **no requieren check-in manual**: el sistema lo registra automáticamente al llegar su hora de inicio. Mientras estén pendientes, el detalle muestra un aviso que lo indica. Consulte el apartado [5.3.7](#537-registrar-un-servicio-sin-cita).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.6-F]** Detalle de un servicio sin cita pendiente con el aviso de check-in automático.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.6-F]** Detalle de un servicio sin cita pendiente con el aviso de check-in automático.
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -1938,7 +3759,7 @@ Los servicios sin cita **no requieren check-in manual**: el sistema lo registra 
 | No aparece el botón y ya pasaron 10 minutos o más desde la hora de inicio. | La ventana de check-in venció. | No es posible registrar la llegada en esa cita (vea la nota *Si el cliente llega después de la ventana*, más adelante). |
 | No aparece el botón en una cita con etiqueta **Walk-in**. | El check-in de los servicios sin cita es automático. | No se requiere ninguna acción. |
 | No aparece el botón y la cita está *Iniciada*, *Completada*, *Cancelada* o *Ausencia*. | El estado de la cita no admite check-in. | Abra el detalle y revise el seguimiento para saber qué ocurrió. |
-| No se encuentra la cita del cliente. | Hay filtros activos, la cita es de otra fecha o sucursal, o no fue agendada. | Presione **Restablecer filtros** y busque de nuevo. Confirme la fecha y la sucursal con el cliente. Si no tiene cita, puede registrar un servicio sin cita (ver [5.2.7](#527-registrar-un-servicio-sin-cita)). |
+| No se encuentra la cita del cliente. | Hay filtros activos, la cita es de otra fecha o sucursal, o no fue agendada. | Presione **Restablecer filtros** y busque de nuevo. Confirme la fecha y la sucursal con el cliente. Si no tiene cita, puede registrar un servicio sin cita (ver [5.3.7](#537-registrar-un-servicio-sin-cita)). |
 
 *Mensajes que pueden aparecer al registrar el check-in.* Si usó el listado, el mensaje aparece **arriba de la tabla** y puede cerrarse con la **X**; si usó el detalle, aparece **dentro de la ventana**. Después del error, el sistema **vuelve a consultar el listado**, por lo que, si hay conexión, la fila y el detalle muestran el estado actual sin actualizar la página. Si la cita deja de cumplir los filtros activos, desaparece del listado.
 
@@ -1954,20 +3775,20 @@ Los servicios sin cita **no requieren check-in manual**: el sistema lo registra 
 | *No se pudo conectar con el servidor. Verifica tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Iniciada*. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y compruebe el estado de la cita antes de repetir el registro. |
 
-> **Si el cliente llega después de la ventana:** la cita pasa a **Ausencia** y no puede reactivarse. Si desea atenderlo, puede registrar un **servicio sin cita**, siempre que quede disponibilidad ese día (ver [5.2.7](#527-registrar-un-servicio-sin-cita)). Si la cita incluía una recompensa del programa de fidelidad, la *Ausencia* hace que el cliente la pierda (ver [4.7](#47-programa-de-fidelidad)).
+> **Si el cliente llega después de la ventana:** la cita pasa a **Ausencia** y no puede reactivarse. Si desea atenderlo, puede registrar un **servicio sin cita**, siempre que quede disponibilidad ese día (ver [5.3.7](#537-registrar-un-servicio-sin-cita)). Si la cita incluía una recompensa del programa de fidelidad, la *Ausencia* hace que el cliente la pierda (ver [4.7](#47-programa-de-fidelidad)).
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
 
 **Recomendaciones de uso**
 
 - **Registre la llegada en cuanto el cliente se presente.** Si pasan 10 minutos desde la hora de inicio sin check-in, la cita se marca como *Ausencia*, aunque el cliente esté en la barbería.
 - **Confirme que sea la cita correcta antes de presionar el botón**, sobre todo si hay clientes con nombres parecidos o un cliente con varias citas. No hay confirmación previa ni forma de revertir el registro.
 - **No registre llegadas por adelantado** para clientes que aún no están presentes: la cita pasaría a *Completada* y contaría como servicio atendido en el programa de fidelidad.
-- **Haga los cambios necesarios antes del check-in.** Los servicios, el barbero y las notas solo pueden modificarse antes de la hora de inicio y mientras la cita no esté *Iniciada* (ver [5.2.4](#524-editar-o-reprogramar-una-cita)).
-- **Mantenga visible la pestaña** del listado para que se actualice cada minuto (ver [5.2.3](#523-consultar-y-filtrar-citas)). Si necesita la información más reciente de inmediato, actualice la página.
-- Para registrar que un cliente **no se presentó**, consulte el apartado [5.2.8](#528-seguimiento-de-estados).
+- **Haga los cambios necesarios antes del check-in.** Los servicios, el barbero y las notas solo pueden modificarse antes de la hora de inicio y mientras la cita no esté *Iniciada* (ver [5.3.4](#534-editar-o-reprogramar-una-cita)).
+- **Mantenga visible la pestaña** del listado para que se actualice cada minuto (ver [5.3.3](#533-consultar-y-filtrar-citas)). Si necesita la información más reciente de inmediato, actualice la página.
+- Para registrar que un cliente **no se presentó**, consulte el apartado [5.3.8](#538-seguimiento-de-estados).
 
-#### 5.2.7 Registrar un servicio sin cita
+#### 5.3.7 Registrar un servicio sin cita
 
 **Perfil:** Recepcionista · Gerente/Asistente. Los clientes no pueden registrar servicios sin cita. Para conocer las reglas que los rigen, consulte *Servicios sin cita* en el apartado [4.3.3](#433-estado-y-progreso-de-la-cita). Use este procedimiento cuando una persona **llega a la barbería sin haber agendado** y desea atenderse **ese mismo día**. En los listados, estos servicios se identifican con la etiqueta **Walk-in**.
 
@@ -1977,7 +3798,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 - Pregunte al cliente qué **servicios** desea.
 - Pregunte si **tiene una cuenta** en la plataforma. Si no la tiene, se registra como **visitante**.
-- Considere que solo pueden usarse **horarios del día en curso**. Si no queda disponibilidad hoy, deberá ofrecerle agendar otro día (ver [5.2.2](#522-agendar-una-cita-personal)).
+- Considere que solo pueden usarse **horarios del día en curso**. Si no queda disponibilidad hoy, deberá ofrecerle agendar otro día (ver [5.3.2](#532-agendar-una-cita-personal)).
 - El horario que ofrece el sistema **no necesariamente es inmediato**: depende del turno y de las citas de cada barbero, así como de la duración de los servicios.
 
 ---
@@ -1989,7 +3810,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 > Para volver al agendado normal, presione **Agendar cita con fecha**. Al cambiar entre ambos modos, el formulario se vacía.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.7-A]** Página *Agendar cita* del personal con el botón *Registrar servicio sin cita*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.7-A]** Página *Agendar cita* del personal con el botón *Registrar servicio sin cita*.
 
 ---
 
@@ -1997,11 +3818,11 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 1. En **Sucursal**, seleccione el local. Si solo tiene una sucursal disponible, como en el caso del **recepcionista**, aparece ya seleccionada. El **gerente o asistente** puede elegir cualquiera de las sucursales a su cargo.
 2. En **Servicio**, seleccione el servicio solicitado. Si requiere más de uno, use **Añadir otro servicio** (y la **X** para quitar uno).
-3. En la sección **Cliente**, indique a nombre de quién se registra el servicio, igual que en el paso 4 del apartado [5.2.2](#522-agendar-una-cita-personal):
+3. En la sección **Cliente**, indique a nombre de quién se registra el servicio, igual que en el paso 4 del apartado [5.3.2](#532-agendar-una-cita-personal):
    - **Cliente registrado:** búsquelo por nombre, apellido o correo y presione el resultado correcto.
    - **Visitante:** escriba su nombre completo (máximo 100 caracteres).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.7-B]** Formulario en modo *Registrar servicio sin cita* con la sucursal, los servicios y el cliente capturados.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.7-B]** Formulario en modo *Registrar servicio sin cita* con la sucursal, los servicios y el cliente capturados.
 
 ---
 
@@ -2013,9 +3834,9 @@ En este modo **no hay calendario**. Cuando la sucursal y al menos un servicio es
 2. El sistema **preselecciona la primera opción** de la lista. Cuando hay horarios distintos, el más temprano se identifica como **Más próximo**.
 3. Informe al cliente las opciones (barbero y hora) y presione **la que prefiera**. La opción elegida queda resaltada.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.7-C]** Panel *Próximo horario de hoy* con varios barberos, la etiqueta *Más próximo* y una opción seleccionada.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.7-C]** Panel *Próximo horario de hoy* con varios barberos, la etiqueta *Más próximo* y una opción seleccionada.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.7-D]** Panel con el mensaje *No queda disponibilidad hoy para estos servicios*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.7-D]** Panel con el mensaje *No queda disponibilidad hoy para estos servicios*.
 
 ---
 
@@ -2027,7 +3848,7 @@ En este modo **no hay calendario**. Cuando la sucursal y al menos un servicio es
 
 Debajo del botón, el sistema indica a qué hora la cita *pasará sola a "en curso"*. Ese momento corresponde al cambio al estado **Iniciada**.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.7-E]** Panel *Información de la cita* con la etiqueta *Walk-in* y el botón *Registrar servicio*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.7-E]** Panel *Información de la cita* con la etiqueta *Walk-in* y el botón *Registrar servicio*.
 
 **Cómo hacer cambios antes de registrar**
 
@@ -2053,19 +3874,19 @@ El servicio avanza así:
 | A partir de la hora de inicio (la actualización puede tardar cerca de un minuto) | **Iniciada** | El seguimiento agrega **Check-in registrado**, con la indicación *Check-in automático (Walk-in)* y la hora de inicio programada. |
 | A partir de la hora de término | **Completada** | El seguimiento agrega **Cita completada**. |
 
-El personal **no necesita registrar el check-in** y un servicio sin cita **nunca pasa a *Ausencia***. Los cambios de estado aparecen en el listado del personal con su actualización automática (ver [5.2.3](#523-consultar-y-filtrar-citas)).
+El personal **no necesita registrar el check-in** y un servicio sin cita **nunca pasa a *Ausencia***. Los cambios de estado aparecen en el listado del personal con su actualización automática (ver [5.3.3](#533-consultar-y-filtrar-citas)).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.7-F]** Listado *Citas* con un servicio sin cita recién registrado: aviso de confirmación, etiqueta *Walk-in* y leyenda *Automático*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.7-F]** Listado *Citas* con un servicio sin cita recién registrado: aviso de confirmación, etiqueta *Walk-in* y leyenda *Automático*.
 
 **Si algo cambia antes de la hora de inicio**
 
 Mientras no llegue la hora de inicio, el servicio puede cancelarse y editarse, pero su **fecha y hora no pueden modificarse**.
 
-- **El cliente se retira o ya no desea el servicio:** cancélelo **antes de la hora de inicio** (ver [5.2.5](#525-cancelar-una-cita)). Si no lo hace, el sistema lo registrará como atendido.
-- **Cambian los servicios o el barbero:** edite la cita (ver [5.2.4](#524-editar-o-reprogramar-una-cita)). El cambio solo es posible si hay disponibilidad **en el mismo horario**. Si no la hay, cancele el servicio y regístrelo de nuevo.
+- **El cliente se retira o ya no desea el servicio:** cancélelo **antes de la hora de inicio** (ver [5.3.5](#535-cancelar-una-cita)). Si no lo hace, el sistema lo registrará como atendido.
+- **Cambian los servicios o el barbero:** edite la cita (ver [5.3.4](#534-editar-o-reprogramar-una-cita)). El cambio solo es posible si hay disponibilidad **en el mismo horario**. Si no la hay, cancele el servicio y regístrelo de nuevo.
 - **Desea agregar notas:** el formulario de registro no tiene campo de notas. Puede agregarlas editando la cita antes de la hora de inicio.
 - **El cliente prefiere otra hora de hoy:** cancele el servicio sin cita y regístrelo de nuevo, eligiendo entre los horarios que ofrezca el sistema.
-- **El cliente prefiere atenderse otro día:** cancele el servicio sin cita y agende una **cita normal** (ver [5.2.2](#522-agendar-una-cita-personal)).
+- **El cliente prefiere atenderse otro día:** cancele el servicio sin cita y agende una **cita normal** (ver [5.3.2](#532-agendar-una-cita-personal)).
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -2076,7 +3897,7 @@ Mientras no llegue la hora de inicio, el servicio puede cancelarse y editarse, p
 | No aparece el botón **Registrar servicio sin cita**. | No se encuentra en la página *Agendar Cita* o su cuenta no es de personal. | Presione **Agendar Cita** en el menú y verifique la cuenta con la que inició sesión. |
 | Las listas de **Sucursal** o **Servicio** aparecen vacías. | No se pudieron cargar los datos o no hay sucursales o servicios activos disponibles para su cuenta. | Actualice la página. Si continúan vacías, contacte al gerente o a soporte. |
 | *Selecciona una sucursal y al menos un servicio para ver la disponibilidad.* | Falta elegir la sucursal o el servicio. | Complete ambos datos. |
-| *No queda disponibilidad hoy para estos servicios. No es posible registrar el servicio sin cita. Ofrece al cliente agendar otro día.* | Ningún barbero tiene hoy un espacio suficiente: las agendas están llenas, los turnos terminan antes de que concluya el servicio o la sucursal no abre ese día (domingo). | Ofrezca agendar otro día (ver [5.2.2](#522-agendar-una-cita-personal)). Si el cliente acepta un servicio más corto o menos servicios, ajuste la selección y revise si hay horarios. |
+| *No queda disponibilidad hoy para estos servicios. No es posible registrar el servicio sin cita. Ofrece al cliente agendar otro día.* | Ningún barbero tiene hoy un espacio suficiente: las agendas están llenas, los turnos terminan antes de que concluya el servicio o la sucursal no abre ese día (domingo). | Ofrezca agendar otro día (ver [5.3.2](#532-agendar-una-cita-personal)). Si el cliente acepta un servicio más corto o menos servicios, ajuste la selección y revise si hay horarios. |
 | No aparece un barbero en las opciones. | No le queda un horario suficiente hoy, está fuera de turno o no está aceptando citas. | Ofrezca otra de las opciones. Si cree que es un error, pida al gerente que revise la configuración del barbero. |
 | El panel muestra *No se pudo consultar el próximo horario disponible. Intenta de nuevo.*, *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* u otro mensaje de error. | Falló la consulta de horarios. | Revise la conexión y actualice la página. Deberá capturar de nuevo los datos. |
 | El botón **Registrar servicio** aparece deshabilitado. | Falta el cliente, la sucursal, el servicio o el horario, o los horarios todavía se están consultando. | Complete los datos y presione una de las opciones de horario, aunque la lista ya esté visible. |
@@ -2096,7 +3917,7 @@ Mientras no llegue la hora de inicio, el servicio puede cancelarse y editarse, p
 | *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. **Antes de repetir**, consulte **Citas** para comprobar que el servicio no se haya registrado y así evitar un duplicado. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)), compruebe en **Citas** si el servicio se registró y, si no, repita el procedimiento. |
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
 
 **Recomendaciones de uso**
 
@@ -2107,10 +3928,10 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Prefiera «Cliente registrado»** si el cliente tiene cuenta: así el servicio queda en su historial y, al completarse, cuenta para el programa de fidelidad (ver [4.7](#47-programa-de-fidelidad)). Los servicios de **visitantes** no suman a ningún conteo.
 - **Cancele a tiempo los servicios que no se realizarán**, para liberar el horario y evitar que se registren como atendidos.
 - Los servicios sin cita **no generan recordatorios** (ver [4.4](#44-recordatorios-automáticos)).
-- **No use este procedimiento para un cliente que ya tiene una cita de hoy.** Si llegó dentro de la ventana permitida, registre su check-in (ver [5.2.6](#526-registrar-la-llegada-del-cliente-check-in)).
+- **No use este procedimiento para un cliente que ya tiene una cita de hoy.** Si llegó dentro de la ventana permitida, registre su check-in (ver [5.3.6](#536-registrar-la-llegada-del-cliente-check-in)).
 - Recuerde al cliente que el **pago se realiza en la barbería**.
 
-#### 5.2.8 Seguimiento de estados
+#### 5.3.8 Seguimiento de estados
 
 **Perfil:** Cliente (solo consulta) · Recepcionista · Gerente/Asistente. La opción **Marcar inasistencia** es exclusiva del **recepcionista**. Para conocer el significado de cada estado, el ciclo de vida de la cita y las transiciones automáticas, consulte el apartado [4.3.3](#433-estado-y-progreso-de-la-cita).
 
@@ -2121,7 +3942,7 @@ El seguimiento permite saber **en qué punto se encuentra una cita** y **qué ha
 
 No existe una opción para elegir o cambiar libremente el estado de una cita: este cambia como resultado de una acción (reprogramar, registrar la llegada, cancelar o marcar la inasistencia) o de forma **automática** según la hora.
 
-> **Importante:** la pantalla **Citas** del **personal** se actualiza sola cada minuto mientras la pestaña está visible, incluida la ventana **Detalle de la cita** (ver [5.2.3](#523-consultar-y-filtrar-citas)). La vista del **cliente** **no se actualiza sola**: si mantiene abierto un listado o un detalle, **actualice la página** para ver los cambios automáticos y los que hayan hecho otras personas.
+> **Importante:** la pantalla **Citas** del **personal** se actualiza sola cada minuto mientras la pestaña está visible, incluida la ventana **Detalle de la cita** (ver [5.3.3](#533-consultar-y-filtrar-citas)). La vista del **cliente** **no se actualiza sola**: si mantiene abierto un listado o un detalle, **actualice la página** para ver los cambios automáticos y los que hayan hecho otras personas.
 
 **Cómo identificar el estado**
 
@@ -2151,18 +3972,18 @@ Además de su estado, una cita puede mostrar el distintivo **Walk-in** (servicio
 
    Una cita cuyo horario ya terminó aparece en **Citas pasadas**, aunque su estado todavía no se haya actualizado.
 
-3. Consulte la columna **Estado**. El cliente no cuenta con un filtro por estado; para buscar una cita, use las pestañas y los filtros descritos en el apartado [5.2.3](#523-consultar-y-filtrar-citas).
+3. Consulte la columna **Estado**. El cliente no cuenta con un filtro por estado; para buscar una cita, use las pestañas y los filtros descritos en el apartado [5.3.3](#533-consultar-y-filtrar-citas).
 4. Presione la fila de la cita. Se abre la página **Detalle de la cita**, con la etiqueta de estado en la parte superior.
 5. Revise la sección **Seguimiento** (ver *Cómo interpretar el seguimiento*, más adelante).
 6. Para volver al listado, presione **Volver a mis citas**.
 
-Los botones **Editar cita** y **Cancelar cita** solo aparecen en citas **Agendadas** o **Reagendadas** que aún no han comenzado. Que aparezcan no significa que el cambio todavía esté permitido: si faltan menos de 8 horas, el sistema le indica que ya no puede hacerlo (ver [5.2.4](#524-editar-o-reprogramar-una-cita) y [5.2.5](#525-cancelar-una-cita)).
+Los botones **Editar cita** y **Cancelar cita** solo aparecen en citas **Agendadas** o **Reagendadas** que aún no han comenzado. Que aparezcan no significa que el cambio todavía esté permitido: si faltan menos de 8 horas, el sistema le indica que ya no puede hacerlo (ver [5.3.4](#534-editar-o-reprogramar-una-cita) y [5.3.5](#535-cancelar-una-cita)).
 
 El cliente **no puede cambiar el estado** de su cita registrando su llegada o una inasistencia. Solo puede reprogramarla o cancelarla dentro del plazo permitido.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.8-A]** Pantalla *Mis citas* del cliente con las etiquetas de estado en la columna *Estado*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.8-A]** Pantalla *Mis citas* del cliente con las etiquetas de estado en la columna *Estado*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.8-B]** Página *Detalle de la cita* del cliente con la etiqueta de estado y la sección *Seguimiento*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.8-B]** Página *Detalle de la cita* del cliente con la etiqueta de estado y la sección *Seguimiento*.
 
 ---
 
@@ -2172,7 +3993,7 @@ El **recepcionista** consulta las citas de su sucursal; el **gerente o asistente
 
 1. En el menú de navegación, presione **Citas**.
 2. Revise la columna **Estado**. Sin fechas indicadas, el listado muestra de hoy a los próximos 30 días. Para revisar citas de días anteriores, defina el periodo en **Fecha de servicio (desde) / (hasta)**.
-3. Para ver solo las citas de un estado, presione **Filtros** y elíjalo en **Estado**. Para volver a verlas todas, seleccione **Todos los estados**. La opción **Restablecer filtros** limpia además la búsqueda y los demás filtros (ver [5.2.3](#523-consultar-y-filtrar-citas)).
+3. Para ver solo las citas de un estado, presione **Filtros** y elíjalo en **Estado**. Para volver a verlas todas, seleccione **Todos los estados**. La opción **Restablecer filtros** limpia además la búsqueda y los demás filtros (ver [5.3.3](#533-consultar-y-filtrar-citas)).
 4. Presione la fila de la cita. Se abre la ventana **Detalle de la cita**.
 5. Revise la etiqueta de estado, en la parte superior, y la sección **Seguimiento**.
 
@@ -2188,11 +4009,11 @@ Las acciones disponibles en el detalle dependen del estado y de la hora de la ci
 
 El recepcionista ve el botón de inasistencia en **todas** las citas, pero **deshabilitado** cuando no corresponde usarlo. El gerente o asistente no ve este botón.
 
-Para realizar cada acción, consulte los apartados [5.2.4](#524-editar-o-reprogramar-una-cita) (editar o reprogramar), [5.2.5](#525-cancelar-una-cita) (cancelar) y [5.2.6](#526-registrar-la-llegada-del-cliente-check-in) (check-in).
+Para realizar cada acción, consulte los apartados [5.3.4](#534-editar-o-reprogramar-una-cita) (editar o reprogramar), [5.3.5](#535-cancelar-una-cita) (cancelar) y [5.3.6](#536-registrar-la-llegada-del-cliente-check-in) (check-in).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.8-C]** Listado *Citas* del personal con el filtro *Estado* desplegado y citas con distintas etiquetas.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.8-C]** Listado *Citas* del personal con el filtro *Estado* desplegado y citas con distintas etiquetas.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.8-D]** Ventana *Detalle de la cita* del personal con la etiqueta de estado y la sección *Seguimiento*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.8-D]** Ventana *Detalle de la cita* del personal con la etiqueta de estado y la sección *Seguimiento*.
 
 ---
 
@@ -2218,7 +4039,7 @@ Tenga en cuenta lo siguiente:
 - La línea de tiempo **no es un registro de todos los cambios**: si una cita se reprograma varias veces, muestra un solo evento **Cita reagendada**, correspondiente al último cambio. Tampoco indica quién hizo cada acción.
 - En una **Ausencia**, el seguimiento no distingue si la marcó la recepción o el sistema.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.8-E]** Ejemplos de la sección *Seguimiento*: una cita *Reagendada*, una cita *Completada* que conserva el evento *Cita reagendada* y una con *Ausencia*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.8-E]** Ejemplos de la sección *Seguimiento*: una cita *Reagendada*, una cita *Completada* que conserva el evento *Cita reagendada* y una con *Ausencia*.
 
 **Cambios automáticos de estado**
 
@@ -2267,11 +4088,11 @@ Si la operación es correcta:
 2. El listado se actualiza y la cita aparece como **Ausencia**. Si tenía un filtro de **Estado** distinto de *Ausencia*, dejará de verse.
 3. Al abrir el detalle, el seguimiento muestra **Cliente ausente** y el botón aparece deshabilitado con el texto **Inasistencia registrada**.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.2.8-F]** Ventana *Detalle de la cita* de la recepción con los botones *Check-in* y *Marcar inasistencia*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.8-F]** Ventana *Detalle de la cita* de la recepción con los botones *Check-in* y *Marcar inasistencia*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.8-G]** Ventana *Confirmar inasistencia*, incluido el aviso de pérdida de recompensa.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.8-G]** Ventana *Confirmar inasistencia*, incluido el aviso de pérdida de recompensa.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.2.8-H]** Aviso de confirmación y detalle de la cita con *Inasistencia registrada* y el evento *Cliente ausente*.
+> 📷 **[Apoyo visual pendiente — Figura 5.3.8-H]** Aviso de confirmación y detalle de la cita con *Inasistencia registrada* y el evento *Cliente ausente*.
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -2279,8 +4100,8 @@ Si la operación es correcta:
 
 | Situación | Causa | Qué hacer |
 |---|---|---|
-| El estado no cambió aunque ya pasó la hora. | El sistema aún no ha revisado la cita o la pantalla todavía no se ha actualizado. | **Personal:** con la pestaña visible, espere cerca de dos minutos. **Cliente:** espere cerca de un minuto y actualice la página. Si continúa igual, actualice la página y, si el estado no cambia, informe a la gerencia o a soporte (sección [7](#7-soporte-técnico)). |
-| La cita aparece como **Ausencia**, pero el cliente sí asistió. | No se registró el check-in antes de cumplirse los 10 minutos, o la recepción marcó la inasistencia. | El estado es final y no puede corregirse. Para evitarlo, registre la llegada a tiempo (ver [5.2.6](#526-registrar-la-llegada-del-cliente-check-in)). |
+| El estado no cambió aunque ya pasó la hora. | El sistema aún no ha revisado la cita o la pantalla todavía no se ha actualizado. | **Personal:** con la pestaña visible, espere cerca de dos minutos. **Cliente:** espere cerca de un minuto y actualice la página. Si continúa igual, actualice la página y, si el estado no cambia, informe a la gerencia o a soporte (sección [6](#6-soporte-técnico)). |
+| La cita aparece como **Ausencia**, pero el cliente sí asistió. | No se registró el check-in antes de cumplirse los 10 minutos, o la recepción marcó la inasistencia. | El estado es final y no puede corregirse. Para evitarlo, registre la llegada a tiempo (ver [5.3.6](#536-registrar-la-llegada-del-cliente-check-in)). |
 | La cita aparece como **Completada**, pero el servicio no se realizó. | Se había registrado el check-in, o era un servicio sin cita que no se canceló antes de su hora de inicio. | El estado es final y no puede corregirse. Informe a la gerencia. |
 | La cita está en **Citas pasadas**, pero su estado aún es *Agendada*, *Reagendada* o *Iniciada* (cliente). | Su horario ya terminó y la pantalla no muestra todavía el estado actualizado. | Espere cerca de un minuto y actualice la página. |
 | No se encuentra una cita *Completada*, *Cancelada* o *Ausencia* de días anteriores (personal). | Sin fechas, el listado solo muestra de hoy a los próximos 30 días. | Defina el periodo en **Fecha de servicio**. |
@@ -2292,9 +4113,9 @@ Si la operación es correcta:
 | Situación o mensaje | Causa | Qué hacer |
 |---|---|---|
 | El botón no aparece. | Solo se muestra al **recepcionista**. | El gerente o asistente no puede marcar inasistencias. Solicítelo a la recepción de la sucursal o espere el cambio automático. |
-| *Se habilita a partir de la hora programada de inicio.* | La cita aún no comienza. | Espere a la hora de inicio. Si el cliente avisó que no asistirá, puede cancelar la cita antes de esa hora (ver [5.2.5](#525-cancelar-una-cita)). |
+| *Se habilita a partir de la hora programada de inicio.* | La cita aún no comienza. | Espere a la hora de inicio. Si el cliente avisó que no asistirá, puede cancelar la cita antes de esa hora (ver [5.3.5](#535-cancelar-una-cita)). |
 | Ya es la hora, pero el botón sigue deshabilitado. | La hora del dispositivo puede ser incorrecta. | Compruebe la fecha y la hora del dispositivo, actualice la página y abra de nuevo la cita. |
-| *Los walk-ins no se marcan como inasistencia.* | Es un servicio sin cita. | Si no se realizará y aún no llega su hora de inicio, cancélelo (ver [5.2.7](#527-registrar-un-servicio-sin-cita)). |
+| *Los walk-ins no se marcan como inasistencia.* | Es un servicio sin cita. | Si no se realizará y aún no llega su hora de inicio, cancélelo (ver [5.3.7](#537-registrar-un-servicio-sin-cita)). |
 | *Solo se pueden marcar citas agendadas o reagendadas.* | La cita está *Iniciada*, *Completada* o *Cancelada*. | Revise el seguimiento para saber qué ocurrió. |
 | *Esta cita ya está marcada como inasistencia.* | La *Ausencia* ya fue registrada. | No se requiere ninguna acción. |
 
@@ -2312,7 +4133,7 @@ Si la operación es correcta:
 | *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Ausencia*. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y compruebe el estado de la cita antes de repetir la acción. |
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
 
 **Recomendaciones de uso**
 
@@ -2321,11 +4142,11 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Personal:** antes de cerrar la jornada, revise las citas del día y confirme que sus estados correspondan con lo ocurrido. Comunique las diferencias a la gerencia.
 - **Recepción:** antes de marcar una inasistencia, confirme que el cliente **no esté en la barbería** y que no haya avisado que viene en camino dentro de la tolerancia.
 - **Recepción:** si no tiene certeza, **no marque la inasistencia**; el sistema lo hará al terminar el plazo si no se registra el check-in.
-- **Recepción:** si el cliente llega después de que la cita quedó en *Ausencia* y desea atenderse, puede registrar un **servicio sin cita**, siempre que quede disponibilidad ese día (ver [5.2.7](#527-registrar-un-servicio-sin-cita)).
+- **Recepción:** si el cliente llega después de que la cita quedó en *Ausencia* y desea atenderse, puede registrar un **servicio sin cita**, siempre que quede disponibilidad ese día (ver [5.3.7](#537-registrar-un-servicio-sin-cita)).
 - **Cliente:** si no podrá asistir, **cancele o reprograme su cita con al menos 8 horas de anticipación**, para no dejarla pasar como *Ausencia*.
 - **Cliente:** si el estado de una cita no corresponde con lo ocurrido, comuníquese con la barbería.
 
-### 5.3 Obtener una recomendación de corte
+### 5.4 Obtener una recomendación de corte
 
 **Perfil:** Cliente. El personal no cuenta con esta función. Para conocer cómo funciona la recomendación y qué reglas la rigen, consulte el apartado [4.6](#46-recomendación-personalizada-de-cortes). La recomendación es una **guía de apoyo**: no agenda una cita ni limita los servicios que puede reservar.
 
@@ -2346,7 +4167,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 2. La pantalla contiene dos secciones: **Nueva recomendación** y **Recomendaciones anteriores**. En pantallas amplias aparecen lado a lado; en pantallas más pequeñas, el historial se encuentra debajo del formulario.
 3. En **Nueva recomendación**, agregue la foto con **una** de las siguientes opciones.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.3-A]** Pantalla *Recomendación de corte* con el formulario *Nueva recomendación* vacío y la sección *Recomendaciones anteriores*.
+> 📷 **[Apoyo visual pendiente — Figura 5.4-A]** Pantalla *Recomendación de corte* con el formulario *Nueva recomendación* vacío y la sección *Recomendaciones anteriores*.
 
 **Opción 1 — Subir una foto del dispositivo**
 
@@ -2368,9 +4189,9 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 La casilla solo aparece si ya tiene al menos una recomendación en su historial. Esta opción **no muestra una vista previa** de la foto guardada. Corresponde a la última que se subió, **aunque la solicitud en la que la usó haya fallado**. Si no está seguro de cuál es, suba una foto nueva.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.3-B]** Zona de la foto con los botones *Subir foto* y *Usar cámara*, y la vista de la cámara con los botones *Tomar foto* y *Cancelar*.
+> 📷 **[Apoyo visual pendiente — Figura 5.4-B]** Zona de la foto con los botones *Subir foto* y *Usar cámara*, y la vista de la cámara con los botones *Tomar foto* y *Cancelar*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.3-C]** Vista previa de la foto con el botón *Cambiar foto*, y formulario con la casilla *Usar la última foto subida* marcada.
+> 📷 **[Apoyo visual pendiente — Figura 5.4-C]** Vista previa de la foto con el botón *Cambiar foto*, y formulario con la casilla *Usar la última foto subida* marcada.
 
 ---
 
@@ -2383,7 +4204,7 @@ La casilla solo aparece si ya tiene al menos una recomendación en su historial.
 
 El sistema trata sus preferencias como un **requisito**: si ningún corte disponible es compatible con ellas, no le propone el más parecido, sino que le informa que no encontró uno adecuado.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.3-D]** Formulario con la foto y las preferencias capturadas, y botón con el texto *Generando recomendación...*.
+> 📷 **[Apoyo visual pendiente — Figura 5.4-D]** Formulario con la foto y las preferencias capturadas, y botón con el texto *Generando recomendación...*.
 
 ---
 
@@ -2424,9 +4245,9 @@ La ventana muestra el mensaje **«Ninguno de los cortes existentes parece ajusta
 - Para probar **otras preferencias con la misma foto**, marque **Usar la última foto subida**, modifique el texto y presione **Obtener recomendación**. Así evita volver a subirla y que el sistema identifique de nuevo la forma de su rostro. Si no marca la casilla y la foto sigue en la vista previa, se vuelve a subir.
 - Cada solicitud genera un resultado nuevo, que puede ser distinto del anterior aunque use los mismos datos.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.3-E]** Ventana *Tu recomendación* con los cortes sugeridos, la foto de referencia de un corte, la explicación y la confianza.
+> 📷 **[Apoyo visual pendiente — Figura 5.4-E]** Ventana *Tu recomendación* con los cortes sugeridos, la foto de referencia de un corte, la explicación y la confianza.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.3-F]** Ventana *Tu recomendación* con el resultado de ningún corte adecuado y su *Motivo*.
+> 📷 **[Apoyo visual pendiente — Figura 5.4-F]** Ventana *Tu recomendación* con el resultado de ningún corte adecuado y su *Motivo*.
 
 ---
 
@@ -2444,9 +4265,9 @@ La ventana muestra el mensaje **«Ninguno de los cortes existentes parece ajusta
 
 El historial no muestra la **foto** ni las **preferencias** que usó en cada solicitud. Tampoco permite eliminar recomendaciones. Las solicitudes que terminaron en error no aparecen.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.3-G]** Sección *Recomendaciones anteriores* con una recomendación desplegada y otra con *Sin corte adecuado*.
+> 📷 **[Apoyo visual pendiente — Figura 5.4-G]** Sección *Recomendaciones anteriores* con una recomendación desplegada y otra con *Sin corte adecuado*.
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.3-H]** Foto ampliada de un corte, abierta desde el historial.
+> 📷 **[Apoyo visual pendiente — Figura 5.4-H]** Foto ampliada de un corte, abierta desde el historial.
 
 ---
 
@@ -2486,7 +4307,7 @@ El historial no muestra la **foto** ni las **preferencias** que usó en cada sol
 | Una recomendación recién generada no aparece. | No se pudo guardar o el historial no se actualizó. | Recargue la página. Si no aparece, informe a soporte. |
 | Un corte no muestra el ícono de ojo. | No tiene foto de referencia o la imagen no pudo cargarse. | Espere unos momentos o recargue la página. Puede consultar el corte con su barbero. |
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico). Si va a reportarlo, indique el mensaje exacto que apareció.
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico). Si va a reportarlo, indique el mensaje exacto que apareció.
 
 **Recomendaciones de uso**
 
@@ -2496,9 +4317,9 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - Use **Usar la última foto subida** para comparar distintas preferencias. **Suba una foto nueva** si cambió su apariencia, si la anterior no era clara o si la última que subió no era de usted.
 - Antes de agendar, revise las fotos de referencia y **confirme el corte con su barbero**, quien puede valorar aspectos que una fotografía no muestra.
 - Para mostrar el corte en la barbería, abra **Recomendaciones anteriores** desde su teléfono.
-- La recomendación **no queda vinculada a ninguna cita**. Si desea atenderse, agende el servicio correspondiente (ver [5.2.1](#521-agendar-una-cita-cliente)) y mencione el corte a su barbero.
+- La recomendación **no queda vinculada a ninguna cita**. Si desea atenderse, agende el servicio correspondiente (ver [5.3.1](#531-agendar-una-cita-cliente)) y mencione el corte a su barbero.
 
-### 5.4 Recordatorios
+### 5.5 Recordatorios
 
 **Perfil:** Cliente. El personal no cuenta con esta función. Para conocer cuándo se envían los avisos y qué citas los generan, consulte el apartado [4.4](#44-recordatorios-automáticos).
 
@@ -2529,9 +4350,9 @@ La vinculación se realiza una sola vez.
 
 La pantalla no ofrece un enlace que pueda presionar; la vinculación se hace a través del código QR. Si solo dispone de su teléfono, puede tomar una captura de pantalla y abrirla con un lector que reconozca códigos QR en imágenes, si su teléfono cuenta con esa función. Elimine la captura al terminar.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.4-A]** Menú del cliente con la opción *Recordatorios* y pantalla *Vincula tu cuenta* con el código QR (cubra u oculte el código en la captura).
+> 📷 **[Apoyo visual pendiente — Figura 5.5-A]** Menú del cliente con la opción *Recordatorios* y pantalla *Vincula tu cuenta* con el código QR (cubra u oculte el código en la captura).
 >
-> 📷 **[Apoyo visual pendiente — Figura 5.4-B]** Conversación con el bot de Mr. Barber: botón *Iniciar* y mensaje de confirmación de la vinculación.
+> 📷 **[Apoyo visual pendiente — Figura 5.5-B]** Conversación con el bot de Mr. Barber: botón *Iniciar* y mensaje de confirmación de la vinculación.
 
 ---
 
@@ -2545,9 +4366,9 @@ Si la pantalla no cambia, no se muestra ningún mensaje de error: consulte la ta
 
 La etiqueta **Notificaciones Activas** indica que la cuenta tiene un Telegram vinculado, pero no comprueba que los mensajes puedan entregarse. Por ejemplo, la etiqueta se conserva aunque usted bloquee el bot.
 
-> **Nota:** una vez vinculada la cuenta, la plataforma ya no muestra el código QR y no ofrece opciones para **desvincular** Telegram ni para **cambiar** la cuenta vinculada. Si cambió de cuenta de Telegram o vinculó una equivocada, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
+> **Nota:** una vez vinculada la cuenta, la plataforma ya no muestra el código QR y no ofrece opciones para **desvincular** Telegram ni para **cambiar** la cuenta vinculada. Si cambió de cuenta de Telegram o vinculó una equivocada, consulte la sección [6. Soporte técnico](#6-soporte-técnico).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.4-C]** Pantalla *Recordatorios* con la etiqueta *Notificaciones Activas* y el mensaje *Telegram vinculado*.
+> 📷 **[Apoyo visual pendiente — Figura 5.5-C]** Pantalla *Recordatorios* con la etiqueta *Notificaciones Activas* y el mensaje *Telegram vinculado*.
 
 ---
 
@@ -2558,13 +4379,13 @@ La etiqueta **Notificaciones Activas** indica que la cuenta tiene un Telegram vi
    - su nombre;
    - el tiempo de anticipación del aviso (**24 horas** o **4 horas**), y
    - el **día y la hora** de la cita.
-3. El mensaje **no indica la sucursal, el barbero ni los servicios**. Para consultarlos, ingrese a **Mis Citas** y abra el detalle de la cita (ver [5.2.3](#523-consultar-y-filtrar-citas)).
+3. El mensaje **no indica la sucursal, el barbero ni los servicios**. Para consultarlos, ingrese a **Mis Citas** y abra el detalle de la cita (ver [5.3.3](#533-consultar-y-filtrar-citas)).
 4. Actúe según su situación:
 
 | Situación | Qué hacer |
 |---|---|
 | **Asistirá** a la cita | No necesita responder ni confirmar. Preséntese a la hora programada y registre su llegada con el personal. |
-| Necesita **reprogramar o cancelar** y faltan **8 horas o más** | Hágalo desde **Mis Citas** (ver [5.2.4](#524-editar-o-reprogramar-una-cita) y [5.2.5](#525-cancelar-una-cita)). |
+| Necesita **reprogramar o cancelar** y faltan **8 horas o más** | Hágalo desde **Mis Citas** (ver [5.3.4](#534-editar-o-reprogramar-una-cita) y [5.3.5](#535-cancelar-una-cita)). |
 | Necesita **reprogramar o cancelar** y faltan **menos de 8 horas** | Ya no puede hacerlo desde su cuenta. Comuníquese con la barbería para que el personal le ayude. |
 
 > **Importante:** el aviso de **24 horas** es el que le permite hacer cambios por su cuenta. Cuando llega el aviso de **4 horas**, el plazo de 8 horas ya terminó, aunque el mensaje invite a reprogramar o cancelar desde la plataforma.
@@ -2583,7 +4404,7 @@ Responder al mensaje en Telegram **no confirma, cambia ni cancela** la cita.
 - Si faltan **menos de 3 horas y 30 minutos**, no recibirá ningún aviso.
 - Durante los **15 minutos por encima de cada límite**, el aviso **no está garantizado**: que llegue o no depende del momento en que el sistema realice su siguiente revisión. Esto ocurre con el aviso de 24 horas si faltan entre **23 horas y 30 minutos** y **23 horas y 45 minutos**, y con el de 4 horas si faltan entre **3 horas y 30 minutos** y **3 horas y 45 minutos**.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.4-D]** Ejemplo de recordatorio de cita recibido en Telegram (sin datos personales reales).
+> 📷 **[Apoyo visual pendiente — Figura 5.5-D]** Ejemplo de recordatorio de cita recibido en Telegram (sin datos personales reales).
 
 ---
 
@@ -2613,7 +4434,7 @@ Responder al mensaje en Telegram **no confirma, cambia ni cancela** la cita.
 | Los mensajes llegan a otra cuenta de Telegram. | La cuenta se vinculó desde ese Telegram. | Contacte a soporte; la pantalla no permite cambiar la vinculación. |
 | El horario del mensaje no coincide con **Mis Citas**. | La cita cambió después de que se envió el mensaje. | Tome como referencia **Mis Citas**. Si tiene dudas, comuníquese con la barbería. |
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico). Si va a reportarlo, indique el mensaje exacto que apareció y la fecha y hora de la cita afectada.
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico). Si va a reportarlo, indique el mensaje exacto que apareció y la fecha y hora de la cita afectada.
 
 **Recomendaciones de uso**
 
@@ -2628,7 +4449,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 - Al atender o agendar a un cliente registrado, **invítelo a activar sus recordatorios**. La vinculación debe hacerla el cliente desde su cuenta.
 
-### 5.5 Mi perfil
+### 5.6 Mi perfil
 
 **Perfil:** Cliente. El personal no cuenta con esta pantalla. En **Mi perfil**, el cliente puede consultar y actualizar sus datos personales, cambiar su contraseña, cerrar sesión y eliminar su cuenta.
 
@@ -2659,7 +4480,7 @@ Debajo de sus datos se encuentran los botones **Cambiar Contraseña** y **Actual
 
 Esta pantalla no muestra el historial de citas.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.5-A]** Pantalla *Mi perfil* completa, con datos ficticios.
+> 📷 **[Apoyo visual pendiente — Figura 5.6-A]** Pantalla *Mi perfil* completa, con datos ficticios.
 
 ---
 
@@ -2687,10 +4508,10 @@ Para salir **sin guardar**, presione **Cancelar** o la **X**, haga clic fuera de
 **Efectos de los cambios**
 
 - **Correo electrónico:** en los siguientes inicios de sesión, use el correo **nuevo**.
-- **Fecha de nacimiento y género:** las siguientes recomendaciones de corte consideran los datos actualizados (ver [5.3](#53-obtener-una-recomendación-de-corte)).
+- **Fecha de nacimiento y género:** las siguientes recomendaciones de corte consideran los datos actualizados (ver [5.4](#54-obtener-una-recomendación-de-corte)).
 - **Fecha de nacimiento:** no es posible dejarla sin valor. Si borra el campo y guarda, se conserva la fecha anterior.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.5-B]** Ventana *Editar usuario* y mensaje *Usuario actualizado correctamente.*
+> 📷 **[Apoyo visual pendiente — Figura 5.6-B]** Ventana *Editar usuario* y mensaje *Usuario actualizado correctamente.*
 
 ---
 
@@ -2712,7 +4533,7 @@ La ventana **no solicita la contraseña actual**. Al cambiarla, la sesión en la
 
 Si olvidó su contraseña y no tiene una sesión abierta, consulte [3.6](#36-recuperación-de-contraseña).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.5-C]** Ventana *Cambiar contraseña* con los campos ocultos.
+> 📷 **[Apoyo visual pendiente — Figura 5.6-C]** Ventana *Cambiar contraseña* con los campos ocultos.
 
 ---
 
@@ -2723,7 +4544,7 @@ Si olvidó su contraseña y no tiene una sesión abierta, consulte [3.6](#36-rec
 
 También puede cerrar sesión desde el menú de navegación (ver [3.5](#35-cierre-de-sesión)).
 
-> 📷 **[Apoyo visual pendiente — Figura 5.5-D]** Ventana *¿Cerrar sesión?* abierta desde el perfil.
+> 📷 **[Apoyo visual pendiente — Figura 5.6-D]** Ventana *¿Cerrar sesión?* abierta desde el perfil.
 
 ---
 
@@ -2747,7 +4568,7 @@ La barbería **conserva registros de las citas**, incluido el correo que tenía 
 
 1. Ingrese a **Mis Citas** y revise la pestaña **Próximas citas**.
 2. Compruebe que no tenga citas **Agendadas**, **Reagendadas** o **Iniciadas**. Mientras tenga alguna, la plataforma **no le permitirá eliminar la cuenta**.
-3. Si no va a asistir a una cita pendiente, **cancélela** (ver [5.2.5](#525-cancelar-una-cita)). La plataforma **no cancela sus citas automáticamente**. Si va a asistir, elimine la cuenta después de que la cita haya concluido.
+3. Si no va a asistir a una cita pendiente, **cancélela** (ver [5.3.5](#535-cancelar-una-cita)). La plataforma **no cancela sus citas automáticamente**. Si va a asistir, elimine la cuenta después de que la cita haya concluido.
 4. Si necesita cancelar una cita, pero faltan menos de 8 horas, comuníquese con la barbería. Si tiene una cita **en curso**, espere a que concluya.
 5. Anote o guarde la información que quiera conservar, por ejemplo, los cortes que le recomendaron.
 
@@ -2764,13 +4585,13 @@ Para conservar la cuenta, presione **Cancelar** antes de confirmar. También pue
 
 Después puede registrarse de nuevo, incluso con el mismo correo (ver [3.2](#32-registro-de-un-cliente-nuevo)). La cuenta nueva **no recupera** las citas, recompensas ni recomendaciones de la anterior.
 
-> 📷 **[Apoyo visual pendiente — Figura 5.5-E]** Ventana *¿Eliminar cuenta permanentemente?* con el campo de confirmación vacío y el botón deshabilitado.
+> 📷 **[Apoyo visual pendiente — Figura 5.6-E]** Ventana *¿Eliminar cuenta permanentemente?* con el campo de confirmación vacío y el botón deshabilitado.
 
 ---
 
 **Errores frecuentes y cómo resolverlos**
 
-Al **actualizar los datos** y al **eliminar la cuenta**, algunos mensajes del servidor todavía se muestran en **inglés**; en las tablas se citan tal como aparecen en pantalla.
+Al **actualizar los datos** y al **eliminar la cuenta**, algunos mensajes del servidor se muestran en **inglés**; en las tablas se citan tal como aparecen en pantalla.
 
 *Al actualizar los datos.*
 
@@ -2808,7 +4629,7 @@ Al **actualizar los datos** y al **eliminar la cuenta**, algunos mensajes del se
 
 *En general.* Si aparece **Tu sesión expiró** o el sistema lo envía a la pantalla de inicio de sesión, ingrese de nuevo (ver [3.4](#34-expiración-de-la-sesión)) y revise en **Mi perfil** si el cambio se guardó.
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico). Si va a reportarlo, indique el mensaje exacto, pero **nunca comparta su contraseña**.
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico). Si va a reportarlo, indique el mensaje exacto, pero **nunca comparta su contraseña**.
 
 **Recomendaciones de uso**
 
@@ -2817,10 +4638,6 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - Use una **contraseña distinta** de las que utiliza en otros servicios y no la comparta.
 - **Cierre sesión** al terminar en equipos compartidos o públicos.
 - Si solo quiere dejar de usar la cuenta temporalmente, **cierre sesión en lugar de eliminarla**.
-
-### 5.6 Historial del cliente
-
-*(por desarrollar)*
 
 ### 5.7 Programa de fidelidad
 
@@ -2866,7 +4683,7 @@ El avance se actualiza al entrar a la página y al volver a la ventana del naveg
 **B. Cliente: agendar su cita con recompensa**
 
 1. En la tarjeta **Programa de lealtad**, presione **Agendar cita**, o elija **Agendar Cita** en el menú de navegación.
-2. Elija la sucursal, los servicios, el día y el horario como en cualquier cita (ver [5.2.1](#521-agendar-una-cita-cliente)). Puede elegir cualquier sucursal y barbero.
+2. Elija la sucursal, los servicios, el día y el horario como en cualquier cita (ver [5.3.1](#531-agendar-una-cita-cliente)). Puede elegir cualquier sucursal y barbero.
 3. Antes de confirmar, revise el panel **Información de la cita**:
    - el aviso **«Esta cita incluye un servicio gratis»**, con el nombre del servicio y el importe que se descuenta;
    - el servicio gratuito con su precio tachado y la palabra **Gratis**, y
@@ -2876,7 +4693,7 @@ El avance se actualiza al entrar a la página y al volver a la ventana del naveg
 6. Presione **Ver mis citas** para ir al listado, o **Agendar otra** para volver al formulario. La siguiente cita que agende en ese momento será normal.
 7. El día de la cita, asista y pague en la barbería el **total a pagar**. Si el servicio gratuito era el único de la cita, el total es de cero.
 
-> **Importante:** si no podrá asistir, **cancele la cita con 8 horas o más de anticipación** (ver [5.2.5](#525-cancelar-una-cita)): conservará la recompensa. Si no se presenta, **la perderá junto con todo su avance**.
+> **Importante:** si no podrá asistir, **cancele la cita con 8 horas o más de anticipación** (ver [5.3.5](#535-cancelar-una-cita)): conservará la recompensa. Si no se presenta, **la perderá junto con todo su avance**.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.7-D]** Panel *Información de la cita* con el aviso del servicio gratuito y el total a pagar.
 
@@ -2901,7 +4718,7 @@ El recepcionista y el gerente o asistente siguen el mismo procedimiento. El avan
 
 5. Para ver cambios recientes, **actualice la página**.
 
-Si necesita ubicar la cita con recompensa que el cliente tiene pendiente, presione **Citas** en el menú, busque por su nombre o correo y localice la que tiene una **estrella** (ver [5.2.3](#523-consultar-y-filtrar-citas)). El recepcionista solo ve las citas de su sucursal y el gerente o asistente, las de las sucursales a su cargo, por lo que la cita puede estar en una sucursal que no le corresponde.
+Si necesita ubicar la cita con recompensa que el cliente tiene pendiente, presione **Citas** en el menú, busque por su nombre o correo y localice la que tiene una **estrella** (ver [5.3.3](#533-consultar-y-filtrar-citas)). El recepcionista solo ve las citas de su sucursal y el gerente o asistente, las de las sucursales a su cargo, por lo que la cita puede estar en una sucursal que no le corresponde.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.7-E]** Listado *Clientes* con la columna *Servicios* y ejemplos de avance incompleto, *Próxima cita con servicio gratis* y *Recompensa agendada* (con datos ficticios).
 
@@ -2911,14 +4728,14 @@ Si necesita ubicar la cita con recompensa que el cliente tiene pendiente, presio
 
 Aplica tanto a una cita con fecha como a un servicio sin cita.
 
-1. Abra **Agendar Cita** y capture la cita como se describe en [5.2.2](#522-agendar-una-cita-personal) o, si el cliente está en la barbería sin haber agendado, en [5.2.7](#527-registrar-un-servicio-sin-cita).
+1. Abra **Agendar Cita** y capture la cita como se describe en [5.3.2](#532-agendar-una-cita-personal) o, si el cliente está en la barbería sin haber agendado, en [5.3.7](#537-registrar-un-servicio-sin-cita).
 2. En la sección **Cliente**, elija **Cliente registrado** y seleccione a la persona correcta. Con la opción **Visitante** no se aplica ninguna recompensa.
 3. Antes de confirmar, compruebe en el panel **Información de la cita** el aviso **«Esta cita incluye un servicio gratis»** y el **Total a pagar**, e infórmeselos al cliente.
 4. Presione **Agendar Cita** o, en un servicio sin cita, **Registrar servicio**.
 5. En la ventana de confirmación (**Cita agendada** o **Servicio sin cita registrado**), verifique la etiqueta **Incluye un servicio gratis**, el servicio gratuito y el total a pagar.
 6. Al cobrar en la barbería, considere el **Total a pagar** que muestre el detalle de la cita en ese momento, ya que cambia si se modifican los servicios.
 
-> **Importante:** la recompensa se aplica a la **primera cita que se agende**, sin importar quién la capture ni para qué fecha sea. Antes de agendar, confirme los datos con el cliente. Si la cita quedó mal capturada, edítela (ver [5.2.4](#524-editar-o-reprogramar-una-cita)) o, si no es posible, cancélela y agende otra: al cancelar, el cliente conserva la recompensa.
+> **Importante:** la recompensa se aplica a la **primera cita que se agende**, sin importar quién la capture ni para qué fecha sea. Antes de agendar, confirme los datos con el cliente. Si la cita quedó mal capturada, edítela (ver [5.3.4](#534-editar-o-reprogramar-una-cita)) o, si no es posible, cancélela y agende otra: al cancelar, el cliente conserva la recompensa.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.7-F]** Ventana de confirmación del personal con la etiqueta *Incluye un servicio gratis* y el total a pagar.
 
@@ -2934,11 +4751,11 @@ Aplica tanto a una cita con fecha como a un servicio sin cita.
 
 | Situación | Qué ocurre con la recompensa | Procedimiento |
 |---|---|---|
-| **Reprogramar** la cita o cambiar el barbero | Se mantiene en la misma cita. | [5.2.4](#524-editar-o-reprogramar-una-cita) |
-| **Cambiar los servicios** | Se mantiene; el servicio gratuito pasa a ser el más barato de la nueva selección. Revise el total a pagar antes de guardar. | [5.2.4](#524-editar-o-reprogramar-una-cita) |
-| **Cancelar** la cita | El cliente la conserva y se aplica a la siguiente cita que se agende. | [5.2.5](#525-cancelar-una-cita) |
-| **Asistir** a la cita | Se usa al quedar **Completada** y se restan 6 al conteo. | [5.2.6](#526-registrar-la-llegada-del-cliente-check-in) |
-| El cliente **no se presenta** | La cita pasa a **Ausencia**; se pierde la recompensa y el conteo vuelve a cero. | [5.2.8](#528-seguimiento-de-estados) |
+| **Reprogramar** la cita o cambiar el barbero | Se mantiene en la misma cita. | [5.3.4](#534-editar-o-reprogramar-una-cita) |
+| **Cambiar los servicios** | Se mantiene; el servicio gratuito pasa a ser el más barato de la nueva selección. Revise el total a pagar antes de guardar. | [5.3.4](#534-editar-o-reprogramar-una-cita) |
+| **Cancelar** la cita | El cliente la conserva y se aplica a la siguiente cita que se agende. | [5.3.5](#535-cancelar-una-cita) |
+| **Asistir** a la cita | Se usa al quedar **Completada** y se restan 6 al conteo. | [5.3.6](#536-registrar-la-llegada-del-cliente-check-in) |
+| El cliente **no se presenta** | La cita pasa a **Ausencia**; se pierde la recompensa y el conteo vuelve a cero. | [5.3.8](#538-seguimiento-de-estados) |
 
 La recompensa **no se puede pasar a otra cita que ya esté agendada**. Si el cliente la cancela, las citas que ya tenía agendadas siguen siendo normales; la recompensa se aplicará a la siguiente que se agende.
 
@@ -2973,9 +4790,9 @@ La recompensa **no se puede pasar a otra cita que ya esté agendada**. Si el cli
 | Esperaba la recompensa y el panel no muestra el servicio gratuito. | No se ha seleccionado un cliente registrado; el cliente no ha alcanzado la meta o ya tiene una cita con recompensa pendiente; o no se pudo consultar su avance. | **Antes de confirmar**, revise el avance (procedimiento A o C). Si indica una recompensa disponible, recargue la página y capture de nuevo la cita. |
 | *Tu estado de lealtad cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* (personal: *El estado de lealtad del cliente cambió…*) | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó registrada**, sin descuento. No la agende de nuevo; revise las citas pendientes para ubicar cuál tiene la recompensa. |
 
-Los demás mensajes al agendar se describen en [5.2.1](#521-agendar-una-cita-cliente), [5.2.2](#522-agendar-una-cita-personal) y [5.2.7](#527-registrar-un-servicio-sin-cita). Si aparece **Tu sesión expiró** o el sistema lo envía a la pantalla de inicio de sesión, ingrese de nuevo (ver [3.4](#34-expiración-de-la-sesión)).
+Los demás mensajes al agendar se describen en [5.3.1](#531-agendar-una-cita-cliente), [5.3.2](#532-agendar-una-cita-personal) y [5.3.7](#537-registrar-un-servicio-sin-cita). Si aparece **Tu sesión expiró** o el sistema lo envía a la pantalla de inicio de sesión, ingrese de nuevo (ver [3.4](#34-expiración-de-la-sesión)).
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico). Si va a reportarlo, indique la fecha y hora de las citas afectadas y el avance que muestra la pantalla.
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico). Si va a reportarlo, indique la fecha y hora de las citas afectadas y el avance que muestra la pantalla.
 
 **Recomendaciones de uso**
 
@@ -3134,11 +4951,11 @@ Si necesita conservar o comparar cifras, regístrelas antes de generar otro repo
 | Un barbero no aparece en el reporte. | Está dado de baja o fue reasignado y no tuvo citas de la sucursal en el periodo, ahora pertenece a una sucursal que no está a su cargo, o no coincide con el nombre buscado. | Revise las fechas, deje vacíos los campos de nombre y consulte las reglas en [4.8](#48-generación-de-reportes-administrativos). |
 | No aparece la lista para elegir un barbero en la gráfica. | Está en la vista **Tabla** o menos de dos barberos tienen servicios agendados. | Presione **Gráfica**. Para revisar a todos los evaluados, use la vista **Tabla**. |
 | Un barbero está en la tabla, pero no en la lista de la gráfica. | No tuvo servicios agendados en el periodo. | No es un error. |
-| Las cifras difieren de un reporte anterior del mismo periodo. | Las citas cambiaron entre una consulta y otra (por ejemplo, se completaron o cancelaron citas pendientes), o cambió la asignación de algún barbero. | Compare las fechas en que generó cada reporte y revise las citas del periodo (ver [5.2.3](#523-consultar-y-filtrar-citas)). |
+| Las cifras difieren de un reporte anterior del mismo periodo. | Las citas cambiaron entre una consulta y otra (por ejemplo, se completaron o cancelaron citas pendientes), o cambió la asignación de algún barbero. | Compare las fechas en que generó cada reporte y revise las citas del periodo (ver [5.3.3](#533-consultar-y-filtrar-citas)). |
 
 Si aparece **Tu sesión expiró** o el sistema lo envía a la pantalla de inicio de sesión, ingrese de nuevo (ver [3.4](#34-expiración-de-la-sesión)) y genere otra vez el reporte.
 
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico). Si va a reportarlo, indique la sucursal, el periodo, los datos de búsqueda y el mensaje que aparece.
+Si el problema persiste, consulte la sección [6. Soporte técnico](#6-soporte-técnico). Si va a reportarlo, indique la sucursal, el periodo, los datos de búsqueda y el mensaje que aparece.
 
 **Recomendaciones de uso**
 
@@ -3150,1863 +4967,13 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 ---
 
-## 6. Administración de catálogos
-
-<!--
-Plantilla de cada catálogo (6.2 a 6.10):
-  - Para qué sirve
-  - Quién accede
-  - Campos y reglas
-  - Procedimientos (consultar, crear, editar, eliminar), con capturas de pantalla
-  - Errores frecuentes y cómo resolverlos
-  - Recomendaciones de uso
--->
-
-### 6.1 Conceptos generales
-
-**Disponible para:** Gerente/Asistente · Recepcionista (según el catálogo). El cliente no tiene acceso a los catálogos.
-
-Un **catálogo** es una lista de información base que la barbería registra y mantiene para que el sistema funcione: las sucursales, el personal, los servicios que se ofrecen o los insumos, por ejemplo. En cada catálogo se pueden realizar las cuatro operaciones básicas, según los permisos de cada perfil: **crear** (dar de alta), **consultar**, **actualizar** (editar) y **eliminar** o dar de baja. A estas operaciones también se les conoce como **CRUD**.
-
-Este apartado explica las reglas e instrucciones **comunes a todos los catálogos**. Los apartados 6.2 a 6.10 describen los campos, procedimientos y casos particulares de cada uno.
-
-**Catálogos, ubicación y permisos**
-
-| Catálogo (apartado) | Gerente / Asistente: ruta en el menú | Recepcionista: ruta en el menú |
-|---|---|---|
-| Sucursales ([6.2](#62-sucursales)) | **Gestión › Sucursales**. Administra. | Sin pantalla; solo ve el dato en las citas. |
-| Turnos ([6.3](#63-turnos)) | **Gestión › Turnos**. Administra. | Sin acceso. |
-| Categorías de servicios ([6.4](#64-categorías-de-servicios)) | **Gestión › Categorías de servicios**. Administra. | **Servicios › Categorías de servicios**. Solo consulta. |
-| Servicios ([6.5](#65-servicios)) | **Gestión › Servicios ofrecidos**. Administra. | **Servicios › Servicios ofrecidos**. Solo consulta. |
-| Personal: barberos y recepcionistas ([6.6](#66-personal)) | **Personal**. Administra. | Sin acceso. |
-| Clientes ([6.7](#67-clientes)) | **Clientes**. Administra. | **Clientes**. Administra. |
-| Categorías de insumos ([6.8](#68-categorías-de-insumos)) | **Inventario › Categorías de suministros**. Administra. | **Inventario › Categorías de suministros**. Administra. |
-| Insumos ([6.9](#69-insumos)) | **Inventario › Suministros**. Administra. | **Inventario › Suministros**. Administra. |
-| Estilos y cortes ([6.10](#610-estilos-y-cortes)) | **Gestión › Estilos de corte**. Administra. | Sin acceso. |
-
-En esta tabla, *Administra* significa que el perfil puede crear, consultar, editar y eliminar o dar de baja registros.
-
-> **Nota:** en las pantallas de la plataforma, los *insumos* aparecen con el nombre de **suministros**. Ambos términos se refieren a lo mismo.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.1-A]** Menú *Gestión* del gerente con sus cinco accesos: *Sucursales*, *Turnos*, *Servicios ofrecidos*, *Categorías de servicios* y *Estilos de corte*.
->
-> 📷 **[Apoyo visual pendiente — Figura 6.1-B]** Menús *Inventario* y *Servicios* del recepcionista.
-
-**A quién afectan los cambios**
-
-Antes de modificar un catálogo, tenga presente si la información es **compartida** por toda la barbería o pertenece a una **sucursal**.
-
-| Catálogo | Alcance |
-|---|---|
-| Categorías de servicios, servicios, turnos, categorías de insumos y estilos de corte | **Compartidos por todas las sucursales.** Un cambio afecta a toda la barbería, aunque lo realice una persona que solo atiende una sucursal. |
-| Clientes | **Compartido.** El personal consulta y administra a todos los clientes registrados, sin importar en qué sucursal se atiendan. |
-| Sucursales | El gerente o asistente ve y administra **las sucursales a su cargo**. Una sucursal nueva queda asignada a quien la registra. |
-| Personal (barberos y recepcionistas) | El gerente o asistente administra al personal de **las sucursales a su cargo**. |
-| Insumos | **Por sucursal.** El recepcionista administra los de su sucursal; el gerente o asistente, los de las sucursales a su cargo. |
-
-> **Importante:** en *Suministros*, las listas **Sucursal** del filtro y del formulario pueden mostrar sucursales que no le corresponden. Aunque aparezcan, el sistema no permite guardar insumos en ellas.
-
-**Orden recomendado de configuración inicial**
-
-Algunos registros dependen de otros: por ejemplo, no puede registrar un servicio si todavía no existe su categoría. Al poner en marcha el sistema o abrir una sucursal, siga este orden. Los catálogos compartidos que ya tengan registros no necesitan capturarse de nuevo.
-
-| Paso | Registre | Requisito previo | Para qué se necesita |
-|---|---|---|---|
-| 1 | Sucursales | — | Asignar personal e insumos y recibir citas. |
-| 2 | Turnos | — | Asignar el horario de trabajo del personal. |
-| 3 | Categorías de servicios | — | Clasificar los servicios. |
-| 4 | Servicios | Una categoría de servicios activa. | Ofrecerlos al agendar citas. |
-| 5 | Barberos y recepcionistas | Una sucursal activa y un turno. | Ofrecer horarios de atención (barberos) y operar la sucursal (recepcionistas). |
-| 6 | Categorías de insumos | — | Clasificar los insumos. |
-| 7 | Insumos | Una sucursal y una categoría de insumos. | Llevar el registro de los insumos de cada sucursal. |
-
-- Para que una sucursal **pueda recibir citas**, debe estar activa, tener al menos un barbero activo con turno asignado y debe existir al menos un servicio activo.
-- Los **estilos de corte** no dependen de otros catálogos; se necesitan para las recomendaciones de corte (ver [4.6](#46-recomendación-personalizada-de-cortes)).
-- Los **clientes** pueden registrarse en cualquier momento, ya sea por su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)) o por el personal.
-
-**Cómo está organizada una pantalla de catálogo**
-
-Las pantallas de catálogo comparten la misma estructura. Cuando aprende a usar una, puede usar las demás.
-
-| Elemento | Función |
-|---|---|
-| **Título y subtítulo** | Indican el catálogo en el que se encuentra. |
-| **Enlace «Volver a…»** | Regresa al menú de *Gestión*, *Inventario* o *Servicios*. No aparece en *Personal* ni en *Clientes*, que se abren directamente desde el menú principal. |
-| **Botón para crear** | Está arriba a la derecha, con el signo **+** y un nombre según el catálogo, por ejemplo **Nueva Sucursal**, **Nuevo Servicio** o **Nuevo Cliente**. |
-| **Botones de filtro** | Limitan la lista según un criterio. Solo existen en algunos catálogos. |
-| **Barra de búsqueda** | Localiza registros por texto. El mensaje dentro de la barra indica por qué datos puede buscar. |
-| **Tabla de registros** | Muestra un registro por fila, con sus datos principales. |
-| **Columna Acciones** | Contiene el icono de **lápiz** (editar) y el de **bote de basura** (eliminar o dar de baja). |
-| **Paginación** | Al pie de la tabla. Muestra cuántos registros se están viendo y permite cambiar de página. |
-
-> 📷 **[Apoyo visual pendiente — Figura 6.1-C]** Pantalla de catálogo (por ejemplo, *Servicios ofrecidos*) con cada elemento de la tabla anterior señalado.
-
-**Consultar, buscar y filtrar**
-
-1. Abra el catálogo desde el menú de navegación, siguiendo la ruta indicada en la tabla *Catálogos, ubicación y permisos*. En teléfonos y tabletas, abra primero el menú ☰.
-2. Espere a que cargue la tabla. Se muestran **10 registros por página**; use las flechas o los números de página para recorrerla.
-3. Para buscar, escriba en la **barra de búsqueda**. La lista se actualiza mientras escribe. Puede escribir solo una parte del dato, y no importan las mayúsculas ni los acentos: *jose* también encuentra *José*.
-4. Si el catálogo tiene filtros, presione el botón del filtro y elija una opción. El filtro se aplica de inmediato y el botón muestra un **punto** mientras esté activo. La búsqueda y los filtros se combinan.
-5. Para volver a ver todo, borre el texto de búsqueda y regrese cada filtro a su opción inicial (**Todos** o **Todas**).
-
-| Pantalla | Filtros disponibles |
-|---|---|
-| Sucursales, Categorías de servicios y Estilos de corte | **Estado** (*Todos*, *Activos*, *Inactivos*). |
-| Servicios ofrecidos | **Categoría** y **Estado**. |
-| Personal | **Rol** (*Todos*, *Barberos*, *Recepcionistas*) y **Estado** (*Activos* o *Inactivos*). Al entrar muestra solo al personal **activo**. |
-| Suministros | **Sucursal** y **Categoría**. |
-| Turnos, Clientes y Categorías de suministros | Solo búsqueda, sin filtros. |
-
-> **Nota:** la columna **ID** (#1, #2, #3…) indica la **posición del registro en la lista**, no un número fijo. Puede cambiar al buscar, filtrar, crear o eliminar. Para referirse a un registro, use su nombre u otro dato propio, como el correo.
-
-**Crear un registro**
-
-1. Abra el catálogo y presione el botón para crear.
-2. Complete el formulario que se abre en una ventana. Los campos marcados con asterisco (`*`) son **obligatorios**.
-3. Presione el botón para guardar, en la parte inferior de la ventana (su nombre cambia según la pantalla, por ejemplo **Guardar Sucursal**). Espere a que termine sin presionarlo de nuevo.
-4. Si los datos son correctos, la ventana se cierra y aparece durante unos segundos un **aviso de confirmación** en la esquina superior derecha. El registro nuevo se muestra al **principio de la lista**. Si no lo ve, puede que la búsqueda o un filtro lo estén ocultando.
-5. Si hay un error, la ventana permanece abierta con lo que capturó. El mensaje aparece **debajo del campo** que debe corregir o **arriba de los botones**, en rojo. Corrija el dato y vuelva a guardar.
-
-**Editar un registro**
-
-1. Localice el registro con la búsqueda o los filtros.
-2. En la columna **Acciones**, presione el icono de **lápiz**.
-3. El formulario se abre con los datos actuales. Modifique solo lo necesario.
-4. Presione el botón para guardar los cambios (por ejemplo, **Actualizar Sucursal**).
-5. Verifique el aviso de confirmación y los datos en la tabla. Si el registro dejó de cumplir con el filtro activo (por ejemplo, lo cambió a *Inactivo* mientras veía solo los activos), dejará de mostrarse.
-
-> ⚠️ **Los cambios sin guardar se pierden sin pedir confirmación** si presiona **Cancelar** o la **X**, si oprime la tecla **Esc** o si **hace clic fuera de la ventana**. Si eso ocurre, abra de nuevo el formulario y capture los datos.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.1-D]** Formulario de alta con campos obligatorios, un mensaje de validación debajo de un campo y los botones de la parte inferior.
-
-**Reglas de captura comunes**
-
-- **No se permiten duplicados.** En general, no distinguen entre mayúsculas y minúsculas:
-
-  | Dato | No puede repetirse |
-  |---|---|
-  | Nombre de sucursal, turno, categoría de servicios, servicio o categoría de insumos | Dentro de su propio catálogo. |
-  | Nombre de estilo de corte | Dentro del catálogo; tampoco cuentan como diferencia los acentos ni los signos. |
-  | Nombre y SKU de un insumo | Dentro de la misma sucursal. Distintas sucursales sí pueden repetirlos. En el SKU, las mayúsculas y minúsculas sí se distinguen. |
-  | Horario de un turno | No puede haber dos turnos con la misma hora de inicio y de fin. |
-  | Correo electrónico y teléfono | No pueden pertenecer a otra persona registrada del mismo tipo. Además, clientes y recepcionistas son cuentas de usuario y no pueden compartirlos entre sí. En el correo **sí** se distinguen mayúsculas y minúsculas; captúrelo en minúsculas. |
-
-- **Los registros inactivos siguen ocupando su nombre o correo.** Si el sistema indica que un dato ya existe y no lo ve en la lista, búsquelo entre los **inactivos** y reactívelo en lugar de crearlo de nuevo.
-- Las listas desplegables de un formulario no siempre incluyen registros inactivos. Por ejemplo, al registrar un servicio solo se ofrecen **categorías activas**, y al registrar personal, solo **sucursales activas**.
-- Los límites de longitud y formato de cada campo se indican en el apartado de cada catálogo.
-
-**Eliminar, dar de baja y reactivar**
-
-El icono de **bote de basura** no funciona igual en todos los catálogos. Según el caso, el resultado es uno de estos:
-
-- **Desactivación o baja:** el registro **se conserva** como *Inactivo*, junto con su historial, y puede **reactivarse**. Mientras está inactivo, deja de estar disponible para operaciones nuevas.
-- **Eliminación definitiva:** el registro **se borra** y la acción **no se puede deshacer**.
-
-| Catálogo | Qué ocurre al usar el bote de basura | Condiciones y efectos | Cómo reactivar |
-|---|---|---|---|
-| Sucursales | Desactivación. | Deja de estar disponible para agendar. No cancela las citas ya agendadas ni da de baja a su personal; revise ambos antes de desactivarla. | **Editar** y cambiar *Estado* a **Activo**. |
-| Turnos | **Eliminación definitiva.** | No se permite si es el único turno o si tiene barberos o recepcionistas asignados, **incluso dados de baja**. | No es posible; registre el turno de nuevo. |
-| Categorías de servicios | Desactivación. | **También desactiva todos sus servicios.** Ocurre lo mismo si cambia su estado a *Inactivo* al editarla. | **Editar** la categoría y cambiar *Estado* a **Activo**. Después reactive **cada servicio** por separado. |
-| Servicios | Desactivación. | Deja de ofrecerse al agendar. Las citas ya agendadas lo conservan, con la duración y el precio que tenían. | **Editar** y cambiar *Estado* a **Activo**. |
-| Barberos | Baja. | No se permite si tiene citas **Agendadas, Reagendadas o Iniciadas**; antes cancélelas, reasígnelas a otro barbero o espere a que concluyan. | Desde **Nuevo Personal**, con el rol *Barbero* y su correo (ver [6.6](#66-personal)). |
-| Recepcionistas | Baja. | Se administra en la misma pantalla *Personal*. | Desde **Nuevo Personal**, con el rol *Recepcionista* y su correo; se pide una contraseña nueva. |
-| Clientes | **Eliminación definitiva** de la cuenta. | No se permite si tiene citas pendientes o en curso en cualquier sucursal. Se eliminan sus datos de acceso y su avance de fidelidad. | No es posible. |
-| Categorías de insumos | **Eliminación definitiva.** | No se permite si tiene insumos asignados, de cualquier sucursal. | No es posible; registre la categoría de nuevo. |
-| Insumos | **Eliminación definitiva.** | También se eliminan sus existencias y movimientos registrados. | No es posible. |
-| Estilos de corte | Desactivación. | Deja de usarse en las recomendaciones. | **Editar** y cambiar *Estado* a **Activo**. |
-
-**Procedimiento**
-
-1. Localice el registro. Verifique su nombre y, si aplica, su sucursal o correo.
-2. En la columna **Acciones**, presione el icono de **bote de basura**.
-3. Lea la ventana de confirmación: identifica el registro y describe la consecuencia.
-4. Presione el botón rojo para confirmar (por ejemplo, **Sí, eliminar** o **Sí, dar de baja**), o **Cancelar** para no hacer cambios.
-5. Compruebe el aviso de confirmación. En una desactivación, el registro cambia a **Inactivo** (o deja de verse, según el filtro); en una eliminación definitiva, desaparece de la tabla.
-
-Los registros inactivos de *Sucursales*, *Categorías de servicios*, *Servicios ofrecidos* y *Estilos de corte* ya no muestran el bote de basura, pero sí el lápiz para reactivarlos. En *Personal*, quienes están dados de baja no muestran ninguna de las dos acciones.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.1-E]** Ventana de confirmación de una desactivación y ventana de confirmación de una eliminación definitiva.
-
-**Modo consulta (recepcionista)**
-
-En **Categorías de servicios** y **Servicios ofrecidos**, el recepcionista puede ver, buscar y filtrar los registros, incluidos los inactivos. La pantalla muestra un aviso de **Modo consulta** y no incluye el botón para crear ni la columna *Acciones*. Si detecta un dato incorrecto, repórtelo al gerente o asistente.
-
-**Errores frecuentes y cómo resolverlos**
-
-La siguiente tabla reúne las situaciones comunes a todos los catálogos. Los mensajes propios de cada uno se explican en su apartado.
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| La tabla muestra un mensaje en rojo y el botón **Reintentar**. | No se pudo cargar la lista. | Verifique su conexión y presione **Reintentar**. |
-| *No se pudo conectar con el servidor…* | Falta de conexión o el servidor no responde. | Revise su conexión e intente de nuevo. Antes de repetir un alta, actualice la página y compruebe que el registro no se haya creado. |
-| El botón para crear aparece deshabilitado. | La pantalla todavía está cargando o la carga falló. | Espere un momento o presione **Reintentar**. |
-| *No se encontraron … con esos criterios.* (o *con esa búsqueda*) | Ningún registro coincide con la búsqueda y los filtros. | Borre la búsqueda y restablezca los filtros. |
-| *Aún no hay … registrados.* | El catálogo no tiene registros disponibles para usted. | Registre el primero, si su perfil lo permite. En catálogos por sucursal, confirme que tenga una sucursal asignada. |
-| Mensaje de que un nombre, correo, teléfono o SKU **ya existe** o está registrado. | El dato lo usa otro registro, que puede estar inactivo. | Búsquelo, también entre los inactivos. Reactívelo o capture un dato distinto. |
-| *No tienes permiso…* | La operación no corresponde a su perfil o a sus sucursales. | Verifique la sucursal seleccionada o solicite apoyo al gerente o asistente. |
-| *… ya no existe. Actualiza la lista.* o *No encontramos…* | Otra persona cambió o eliminó el registro, o un dato relacionado. | Recargue la página y vuelva a intentarlo. |
-| *No se pudo eliminar el turno.* | Es el único turno o tiene personal asignado, incluso dado de baja. | Revise las condiciones en la tabla de eliminación y en [6.3](#63-turnos). |
-| *No se pudo eliminar al cliente.* | La causa más común es que tenga citas pendientes o en curso. | Revise sus citas (ver [5.2.3](#523-consultar-y-filtrar-citas)); cancélelas o espere a que concluyan. |
-| No aparece el icono de lápiz o de bote de basura. | Está en modo consulta o el registro ya está inactivo. | Consulte las reglas de eliminación y de modo consulta de este apartado. |
-| Aparece **Tu sesión expiró**. | La sesión dejó de ser válida. | Inicie sesión de nuevo (ver [3.4](#34-expiración-de-la-sesión)) y repita la operación. |
-
-Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
-
-**Recomendaciones de uso**
-
-- **Busque antes de crear** un registro, también entre los inactivos, para evitar duplicados.
-- **Piense en el alcance del cambio:** en los catálogos compartidos, renombrar o desactivar un registro afecta a todas las sucursales.
-- **Edite para corregir** un error de captura; no elimine el registro para volver a crearlo.
-- **Revise las citas pendientes** antes de desactivar una sucursal o un servicio, porque el sistema no las cancela. Avise a los clientes si es necesario hacer cambios.
-- **Confirme el registro** antes de una eliminación definitiva, ya que no hay forma de recuperarlo.
-- **Recargue la página** si varias personas están haciendo cambios al mismo tiempo, para consultar la información más reciente.
-- **Proteja los datos personales** de clientes y personal: consúltelos y compártalos solo cuando su trabajo lo requiera.
-
-### 6.2 Sucursales
-
-**Disponible para:** Gerente/Asistente (página dedicada de administración). El recepcionista no cuenta con esta página; solo ve la sucursal de forma informativa en los registros de citas.
-
-Este apartado describe lo propio del catálogo de sucursales. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-**Para qué sirve**
-
-El catálogo de **Sucursales** es el directorio de los locales de la barbería. Cada sucursal registrada es la base para:
-
-- **Agendar citas:** el cliente o el personal eligen primero la sucursal.
-- **Asignar personal:** cada barbero y cada recepcionista trabaja en una sucursal.
-- **Controlar insumos:** cada insumo pertenece a una sucursal.
-- **Generar reportes:** los reportes de desempeño se consultan por sucursal (ver [4.8](#48-generación-de-reportes-administrativos)).
-
-**Quién accede**
-
-Solo el **gerente o asistente**, desde **Gestión › Sucursales**. En esa pantalla ve y administra **las sucursales a su cargo**.
-
-- Cada sucursal tiene **un solo gerente**. Un gerente puede tener varias sucursales.
-- Al registrar una sucursal, queda asignada automáticamente a **quien la registra**.
-- La pantalla **no permite cambiar al gerente** de una sucursal. Si necesita hacerlo, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
-
-**Campos y reglas**
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre de la Sucursal** | Sí | Hasta 50 caracteres. No puede coincidir con el de otra sucursal, aunque esté inactiva o la administre otro gerente; no se distinguen mayúsculas de minúsculas. | Mr. Barber Centro |
-| **Calle** | No | Hasta 50 caracteres. | Av. Revolución |
-| **Número** | No | Hasta 4 caracteres: letras sin acento, dígitos, guion (`-`) o diagonal (`/`). No admite espacios. | 1250, 12A, 5-B, S/N |
-| **Código Postal** | No | Exactamente 5 dígitos. | 82000 |
-| **Teléfono** | No | Exactamente 10 dígitos. Puede separarlos con espacios o guiones. | 669 123 4567 |
-| **Estado** | Sí | **Activo** o **Inactivo**. En una sucursal nueva aparece seleccionado **Activo**. | Activo |
-
-En este catálogo no se configuran **días ni horarios de atención**. La barbería agenda citas de lunes a sábado, y los horarios disponibles de cada sucursal dependen de los turnos de sus barberos (ver [6.3](#63-turnos) y [6.6](#66-personal)).
-
-> **Nota:** la sección de sucursales de la **página principal** del sitio **no se actualiza** con este catálogo. Registrar, editar o desactivar una sucursal aquí no cambia la información que se muestra en esa página.
-
-**Consultar sucursales**
-
-1. En el menú de navegación, presione **Gestión** y después **Sucursales**.
-2. Revise la tabla. Las sucursales aparecen en **orden alfabético** por nombre.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Sucursal** | Nombre de la sucursal. |
-   | **Dirección** | Calle, número y código postal capturados. |
-   | **Teléfono** | Teléfono de la sucursal. |
-   | **Gerente** | Nombre del gerente a cargo. |
-   | **Estado** | **Activo** o **Inactivo**. |
-   | **Acciones** | Editar y, solo en las sucursales activas, eliminar. |
-
-   Un guion largo (—) indica que no se capturó el dato.
-
-3. Para localizar una sucursal, escriba en la barra de búsqueda el **nombre**, la **calle**, el **código postal**, el **teléfono** o el nombre del **gerente**. Escriba **un solo dato a la vez**: una búsqueda como *calle y número* juntos no encuentra resultados, y el número exterior no se puede buscar.
-4. Para ver solo las sucursales activas o inactivas, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambas.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.2-A]** Pantalla *Sucursales* con el botón de filtro *Estado*, el botón *Nueva Sucursal*, la barra de búsqueda y la tabla con una sucursal activa y otra inactiva.
-
-**Registrar una sucursal**
-
-1. En la pantalla *Sucursales*, presione **Nueva Sucursal**.
-2. En la ventana **Registrar nueva sucursal**, capture el **Nombre de la Sucursal**.
-3. Complete la **Calle**, el **Número**, el **Código Postal** y el **Teléfono**. Son opcionales, pero conviene capturarlos.
-4. En **Estado**, deje **Activo** para que la sucursal esté disponible. Si todavía no abre, elija **Inactivo** y actívela cuando corresponda.
-5. Presione **Guardar Sucursal**. Mientras se procesa, el botón muestra *Guardando...*
-6. Compruebe el aviso **«Sucursal registrada correctamente.»** La sucursal aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden alfabético.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.2-B]** Ventana *Registrar nueva sucursal* con los campos completos.
-
-**Qué hacer después de registrarla**
-
-Una sucursal nueva todavía no puede ofrecer horarios. Para que reciba citas:
-
-1. Confirme que su estado sea **Activo**.
-2. Verifique que exista el **turno** que necesita (ver [6.3](#63-turnos)).
-3. Registre o reasigne al menos un **barbero** a la sucursal y asígnele un turno (ver [6.6](#66-personal)).
-4. Verifique que el catálogo tenga al menos un **servicio activo** (ver [6.5](#65-servicios)). Los servicios son compartidos, por lo que no es necesario registrarlos otra vez para cada sucursal.
-5. Entre a **Agendar Cita**, elija la sucursal y un servicio, y compruebe que el calendario muestre días disponibles (sin completar la reserva).
-
-Si lo requiere, registre también a sus recepcionistas ([6.6](#66-personal)) y sus insumos ([6.9](#69-insumos)).
-
-**Editar una sucursal**
-
-1. Localice la sucursal y presione el icono de **lápiz**.
-2. En la ventana **Editar sucursal**, modifique los datos necesarios. Para quitar un dato opcional, deje su campo vacío.
-3. Presione **Actualizar Sucursal**.
-4. Compruebe el aviso **«Sucursal actualizada correctamente.»**
-
-Al cambiar el **nombre**, la sucursal sigue siendo la misma: conserva sus citas, su personal y sus insumos.
-
-**Desactivar una sucursal**
-
-En este catálogo, **eliminar no borra la sucursal**: la deja **Inactiva** y conserva su información e historial. Úselo, por ejemplo, ante un cierre temporal o definitivo.
-
-*Antes de desactivarla:*
-
-1. En **Citas**, filtre por la sucursal y revise las citas pendientes (ver [5.2.3](#523-consultar-y-filtrar-citas)). Recuerde ajustar las fechas: sin ellas, el listado muestra de hoy a los próximos 30 días.
-2. Decida si esas citas se atenderán, se cancelarán o se agendarán en otra sucursal. Para cambiar de sucursal una cita, hay que **cancelarla y programar una nueva**. Avise a los clientes, ya que el sistema no les notifica la desactivación.
-3. En **Personal**, identifique a los barberos y recepcionistas de la sucursal y reasigne a quienes seguirán trabajando en otra (ver [6.6](#66-personal)).
-4. En **Suministros**, identifique los insumos de la sucursal (ver [6.9](#69-insumos)).
-
-*Para desactivarla:*
-
-1. Localice la sucursal y presione el icono de **bote de basura**.
-2. En la ventana **¿Eliminar sucursal?**, verifique el nombre.
-3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
-4. Compruebe el aviso **«Sucursal desactivada correctamente.»** La sucursal cambia a **Inactivo**.
-
-También puede desactivarla al editarla, cambiando **Estado** a **Inactivo**. El efecto es el mismo, pero no aparece la ventana de confirmación.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.2-C]** Ventana de confirmación *¿Eliminar sucursal?* y la fila de la sucursal con estado *Inactivo*.
-
-**Qué cambia cuando una sucursal está inactiva**
-
-| Área | Efecto |
-|---|---|
-| **Citas nuevas** | La sucursal no se ofrece al agendar y no se pueden registrar citas ni servicios sin cita en ella. |
-| **Citas ya agendadas** | **No se cancelan** y siguen sus cambios automáticos de estado (ver [4.3.3](#433-estado-y-progreso-de-la-cita)). Se pueden cancelar, con las reglas habituales, pero **no se puede cambiar su fecha, hora ni barbero**. |
-| **Listado y detalle de citas** | En lugar del nombre de la sucursal puede mostrarse el texto genérico *Sucursal*. |
-| **Personal** | No se da de baja. En los formularios de *Personal*, la sucursal no se ofrece para nuevas asignaciones; al editar a alguien que ya pertenece a ella, aparece marcada como *(inactiva)*. |
-| **Recepcionista de la sucursal** | Conserva su cuenta, pero no puede agendar citas, porque su sucursal no está disponible. |
-| **Insumos** | No se eliminan. En *Suministros*, su sucursal se muestra con un guion (—) y la sucursal no aparece en las listas. |
-| **Reportes** | Se pueden seguir generando; la sucursal aparece marcada como *(inactiva)*. |
-
-**Reactivar una sucursal**
-
-1. En la pantalla *Sucursales*, presione **Estado** y elija **Inactivos**.
-2. Presione el icono de **lápiz** de la sucursal.
-3. Cambie **Estado** a **Activo** y presione **Actualizar Sucursal**.
-4. Revise a su personal y compruebe en **Agendar Cita** que haya horarios disponibles, como se indica en *Qué hacer después de registrarla*.
-
-No vuelva a registrar una sucursal que está inactiva: el sistema no permite repetir su nombre y, con un nombre distinto, el registro nuevo no tendría su historial.
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre de la sucursal. |
-| *Máximo 50 caracteres.* | El nombre o la calle exceden el límite. | Abrevie el dato. |
-| *Máximo 4 caracteres (ej. 123, 12A o S/N).* | El número es demasiado largo o tiene espacios u otros caracteres no admitidos. | Capture solo el número exterior. Si no hay, escriba `S/N` o deje el campo vacío. |
-| *Debe tener 5 dígitos.* | El código postal está incompleto o incluye otros caracteres. | Capture los 5 dígitos. |
-| *Debe tener 10 dígitos.* | El teléfono está incompleto, es demasiado largo o incluye signos como `+` o paréntesis. | Capture 10 dígitos, sin el código de país. |
-| *Ya existe una sucursal con ese nombre.* | Otra sucursal usa el nombre. Puede estar inactiva o a cargo de otro gerente. | Búsquela entre las inactivas y reactívela, o use otro nombre. Si no aparece en su lista, consulte a soporte. |
-| *No encontramos la sucursal.* | El registro ya no está disponible. | Recargue la página. |
-| *No tienes permiso para administrar sucursales.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
-| *No se pudieron cargar las sucursales. Intenta de nuevo.* | La lista no se pudo consultar. | Verifique su conexión y presione **Reintentar**. |
-| *No se pudo registrar la sucursal.* / *No se pudo actualizar la sucursal.* / *No se pudo eliminar la sucursal.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
-| La sucursal no aparece en **Agendar Cita**. | Está inactiva, o no está a su cargo. | Revise su estado en este catálogo. |
-| La sucursal aparece al agendar, pero no hay horarios. | No tiene barberos disponibles, o su agenda no tiene espacios para los servicios elegidos. | Revise los pasos de *Qué hacer después de registrarla* y pruebe con otro día. |
-
-**Recomendaciones de uso**
-
-- **Use nombres que distingan cada local**, como el nombre de la plaza o la zona, para que los clientes elijan la sucursal correcta.
-- **Capture la dirección y el teléfono completos** para identificar mejor cada sucursal.
-- **Registre como inactiva** una sucursal que todavía no abre y actívela cuando esté lista para recibir citas.
-- **Atienda primero las citas, el personal y los insumos** antes de desactivar una sucursal.
-- **No reutilice una sucursal para otro local** cambiando su nombre y dirección: su historial de citas y reportes quedaría asociado al local nuevo. Registre una sucursal distinta.
-
-### 6.3 Turnos
-
-**Disponible para:** Gerente/Asistente (página dedicada de administración). El recepcionista no tiene acceso a esta página.
-
-Este apartado describe lo propio del catálogo de turnos. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-**Para qué sirve**
-
-Un **turno** es un horario de trabajo con hora de inicio y hora de fin. Cada barbero y cada recepcionista tiene asignado **un turno**.
-
-- En los **barberos**, el turno define las horas en las que se les pueden agendar citas. Solo se ofrecen horarios en los que **la cita completa** cabe dentro del turno y no se empalma con otra cita.
-- En los **recepcionistas**, el turno registra su horario de trabajo; no limita su acceso a la plataforma.
-
-La plataforma incluye inicialmente estos dos turnos, que se pueden modificar:
-
-| Turno | Horario | Duración |
-|---|---|---|
-| **Matutino** | 08:00 - 16:00 | 8 h |
-| **Vespertino** | 12:00 - 20:00 | 8 h |
-
-**Quién accede**
-
-Solo el **gerente o asistente**, desde **Gestión › Turnos**.
-
-> **Importante:** los turnos son **compartidos por todas las sucursales**. Al editar un turno cambia el horario de todo el personal que lo tiene asignado, incluido el de sucursales a cargo de otros gerentes. Pónganse de acuerdo antes de modificarlo.
-
-**Campos y reglas**
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre del Turno** | Sí | Hasta 50 caracteres. No puede repetirse; no se distinguen mayúsculas de minúsculas. | Intermedio |
-| **Hora de inicio** | Sí | Hora válida. | 10:00 |
-| **Hora de fin** | Sí | Posterior a la hora de inicio. | 18:00 |
-
-Reglas del horario:
-
-- La duración debe ser de **exactamente 4, 6 u 8 horas**. Por ejemplo, de 10:00 a 18:00 es válido, pero de 10:00 a 17:30 no.
-- El turno debe comenzar y terminar **el mismo día**: no puede cruzar la medianoche.
-- **No puede haber dos turnos con el mismo horario**, aunque tengan nombres distintos.
-- Los turnos **sí pueden traslaparse**, como ocurre con el Matutino y el Vespertino iniciales.
-- El sistema **no comprueba que el turno coincida con el horario de apertura de la barbería**. Verifique las horas antes de guardar.
-- El campo de hora usa el formato configurado en su dispositivo, que puede ser de 12 horas (a. m. / p. m.). La tabla muestra las horas en formato de **24 horas**.
-
-Los turnos **no definen días de la semana ni descansos**. El horario se aplica a todos los días en que se agendan citas, de lunes a sábado, y no es posible registrar en él una hora de comida.
-
-> **Sugerencia:** los horarios de cita se calculan en intervalos de 15 minutos a partir del inicio del turno o del fin de una cita. Para que resulten fáciles de comunicar, haga que el turno comience en la hora en punto o a los 15, 30 o 45 minutos.
-
-**Consultar turnos**
-
-1. En el menú de navegación, presione **Gestión** y después **Turnos**.
-2. Revise la tabla. Los turnos aparecen ordenados por **hora de inicio**.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Turno** | Nombre del turno. |
-   | **Horario** | Hora de inicio y de fin. |
-   | **Duración** | Horas que dura el turno. |
-   | **Acciones** | Editar y eliminar. |
-
-3. Para localizar un turno, escriba en la barra de búsqueda su **nombre** o una **hora** (por ejemplo, `12:00`). Este catálogo no tiene filtros ni estados.
-
-**Saber quién tiene asignado un turno**
-
-La pantalla *Turnos* no indica quién usa cada uno. Para saberlo:
-
-1. Entre a **Personal**.
-2. Escriba el nombre del turno en la barra de búsqueda.
-3. Revise la lista con el filtro **Estado** en **Activos** y después en **Inactivos**.
-4. Compruebe la información del turno en cada resultado, ya que la búsqueda también puede coincidir con otros datos.
-
-En *Personal* solo aparece la gente de **las sucursales a su cargo**. Si el turno también se usa en otras, consulte a sus gerentes.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.3-A]** Pantalla *Turnos* con el botón *Nuevo Turno*, la barra de búsqueda y la tabla con los turnos Matutino y Vespertino.
-
-**Registrar un turno**
-
-1. En la pantalla *Turnos*, revise que no exista uno con el mismo nombre u horario.
-2. Presione **Nuevo Turno**.
-3. En la ventana **Registrar nuevo turno**, capture el **Nombre del Turno**.
-4. Indique la **Hora de inicio** y la **Hora de fin**. Cuando el horario es válido, la ventana muestra la **Duración del turno**.
-5. Presione **Guardar Turno**. Mientras se procesa, el botón muestra *Guardando...*
-6. Compruebe el aviso **«Turno registrado correctamente.»** El turno aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar según la hora de inicio.
-
-Registrar un turno no lo asigna a nadie. Para usarlo, selecciónelo al registrar o editar a un integrante en **Personal** (ver [6.6](#66-personal)).
-
-> 📷 **[Apoyo visual pendiente — Figura 6.3-B]** Ventana *Registrar nuevo turno* con un horario válido y el recuadro *Duración del turno*.
-
-**Editar un turno**
-
-Antes de cambiar el **horario**, tenga presente que:
-
-- La disponibilidad de **todos los barberos** con ese turno cambia al guardar.
-- Las citas ya agendadas **no se mueven ni se cancelan**, aunque queden fuera del horario nuevo.
-- El sistema **no le advierte** si hay citas afectadas y no notifica a los clientes.
-- Una cita que quede fuera del horario solo puede reprogramarse a un horario disponible según el turno nuevo. Si se cambian sus servicios sin cambiar fecha, hora ni barbero, se rechaza si la nueva duración termina después del fin del turno.
-
-*Antes de cambiar el horario:*
-
-1. Identifique a los barberos con ese turno, como se indica en *Saber quién tiene asignado un turno*.
-2. En **Citas**, revise las citas pendientes de esos barberos. La columna del barbero permite identificarlas; sin indicar fechas, el listado muestra de hoy a los próximos 30 días (ver [5.2.3](#523-consultar-y-filtrar-citas)).
-3. Reprograme, reasigne o cancele las citas que no podrán atenderse y avise a los clientes (ver [5.2.4](#524-editar-o-reprogramar-una-cita) y [5.2.5](#525-cancelar-una-cita)). Como el horario nuevo todavía no está disponible, las citas que deban moverse a horas que solo existen en él tendrán que reprogramarse después de guardar.
-
-*Para editarlo:*
-
-1. Localice el turno y presione el icono de **lápiz**.
-2. En la ventana **Editar turno**, modifique el nombre o las horas.
-3. Presione **Actualizar Turno**.
-4. Compruebe el aviso **«Turno actualizado correctamente.»**
-5. Si cambió el horario, entre a **Agendar Cita** y compruebe las horas disponibles, sin completar la reserva. Revise nuevamente las citas pendientes.
-
-> **¿Cambiar el turno o cambiar de turno a una persona?** Si el cambio es para **una sola persona**, no edite el turno: asígnele otro desde **Personal**. A un **barbero** con citas Agendadas, Reagendadas o Iniciadas no se le puede cambiar el turno hasta atender esa condición (ver [6.6](#66-personal)).
-
-**Eliminar un turno**
-
-> ⚠️ La eliminación de un turno es **definitiva**: no queda como inactivo ni puede reactivarse.
-
-Un turno **solo puede eliminarse** si cumple las dos condiciones:
-
-- **No es el único turno** registrado.
-- **No tiene ningún barbero ni recepcionista asignado**, en ninguna sucursal. El personal **dado de baja también cuenta**.
-
-*Para liberar un turno:*
-
-1. Si es el único turno, registre otro.
-2. Identifique al personal que lo tiene asignado, como se indica en *Saber quién tiene asignado un turno*.
-3. En **Personal**, edite a cada integrante **activo** y asígnele otro turno. En el caso de los barberos, atienda primero sus citas pendientes.
-4. Si hay personal **dado de baja** con ese turno, no se puede editar directamente. Para cambiarlo:
-   1. Reactívelo desde **Nuevo Personal**, con su rol y correo (ver [6.6](#66-personal)). La reactivación conserva el turno anterior.
-   2. Edítelo y asígnele otro turno.
-   3. Vuelva a darlo de baja.
-
-   Mientras está reactivado, esa persona vuelve a estar activa: un barbero puede recibir citas y un recepcionista puede ingresar con la contraseña nueva. Complete los tres pasos de inmediato y no comparta esa contraseña. Si no necesita eliminar el turno, es preferible conservarlo.
-
-*Para eliminarlo:*
-
-1. Localice el turno y presione el icono de **bote de basura**.
-2. En la ventana **¿Eliminar turno?**, verifique el nombre y el horario.
-3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
-4. Compruebe el aviso **«Turno eliminado correctamente.»** El turno desaparece de la tabla.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.3-C]** Ventana de confirmación *¿Eliminar turno?* con el nombre y el horario del turno.
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales). En este catálogo, cuando el servidor rechaza una operación, el mensaje es **general y no indica la causa**; use esta tabla para identificarla.
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre del turno. |
-| *La hora de inicio es obligatoria.* / *La hora de fin es obligatoria.* | La hora está vacía o incompleta. | Complete la hora; si su dispositivo usa 12 horas, indique también a. m. o p. m. |
-| *La hora de fin debe ser posterior a la de inicio.* | El turno termina antes de empezar, a la misma hora o cruza la medianoche. | Corrija las horas; revise a. m. y p. m. |
-| *El turno debe durar 4, 6, 8 horas.* | La duración no es de 4, 6 u 8 horas exactas. | Ajuste la hora de inicio o de fin. |
-| *No se pudo registrar el turno.* | Las causas habituales son que el nombre o el horario ya existen, o que el nombre tiene más de 50 caracteres. | Busque en la tabla un turno con ese nombre u horario, y revise la longitud del nombre. |
-| *No se pudo actualizar el turno.* | Las mismas causas, comparando con los demás turnos, o el turno ya no existe. | Revise el nombre y el horario. Si no encuentra la causa, recargue la página. |
-| *No se pudo eliminar el turno.* | Es el único turno, tiene personal asignado (activo, dado de baja o de otra sucursal) o ya no existe. | Siga los pasos de *Para liberar un turno*. Si en sus sucursales nadie lo usa, consulte a los demás gerentes. |
-| *No se pudieron cargar los turnos. Intenta de nuevo.* | La lista no se pudo consultar. | Verifique su conexión y presione **Reintentar**. |
-| Dejaron de aparecer horarios de un barbero al agendar. | Cambió su turno, la cita no cabe completa en él o sus horas ya están ocupadas. | Revise su turno en **Personal**, la duración de los servicios y sus citas del día. |
-
-**Recomendaciones de uso**
-
-- **Use nombres que identifiquen el horario**, como *Matutino*, *Intermedio* o *Sábado corto*. El nombre es solo una etiqueta: un turno llamado *Sábado corto* también aplicaría de lunes a sábado.
-- **Registre un turno nuevo** cuando solo parte del personal vaya a tener otro horario, en lugar de modificar uno compartido.
-- **Revise las citas pendientes** antes de cambiar un horario, porque el sistema no las protege ni las ajusta.
-- **Avise a los demás gerentes** antes de editar o eliminar un turno.
-- **No use cambios de turno para una ausencia de un día**: afectarían todas las fechas y a todo el personal asignado.
-
-### 6.4 Categorías de servicios
-
-**Disponible para:** Gerente/Asistente (administración) · Recepcionista (solo consulta)
-
-Este apartado describe lo propio del catálogo de categorías de servicios. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-**Para qué sirve**
-
-Una **categoría de servicios** agrupa servicios relacionados, como los cortes de cabello o los servicios de barba. **Cada servicio pertenece a una sola categoría** y una categoría puede tener varios servicios.
-
-Las categorías permiten:
-
-- **Organizar el catálogo** de servicios.
-- **Filtrar por categoría** en la pantalla *Servicios ofrecidos* (ver [6.5](#65-servicios)).
-- **Desactivar de una vez** todos los servicios de un grupo.
-
-Al **agendar una cita** se eligen directamente los servicios; no se pide una categoría. Debe existir al menos una categoría activa para poder registrar un servicio.
-
-**Quién accede**
-
-| Perfil | Ruta en el menú | Qué puede hacer |
-|---|---|---|
-| **Gerente / Asistente** | **Gestión › Categorías de servicios** | Consultar, crear, editar, desactivar y reactivar categorías. |
-| **Recepcionista** | **Servicios › Categorías de servicios** | Consultar, buscar y filtrar. |
-
-> **Importante:** las categorías son **compartidas por todas las sucursales**. Desactivar una categoría retira sus servicios en **toda la barbería**.
-
-**Campos y reglas**
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre** | Sí | Hasta 100 caracteres. No puede coincidir con el de otra categoría, aunque esté inactiva; no se distinguen mayúsculas de minúsculas. | Cortes de cabello |
-| **Descripción** | No | Texto que explica qué servicios agrupa la categoría. | Cortes y arreglo del cabello |
-| **Estado** | Sí | **Activo** o **Inactivo**. En una categoría nueva aparece seleccionado **Activo**. | Activo |
-
-**Consultar categorías (gerente y recepcionista)**
-
-1. Abra la pantalla desde la ruta que corresponde a su perfil.
-2. Revise la tabla. Las categorías aparecen en **orden alfabético** por nombre.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Nombre** | Nombre de la categoría. |
-   | **Descripción** | Descripción capturada. Si es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. Un guion (—) indica que no tiene descripción. |
-   | **Servicios** | Servicios activos respecto del total de la categoría. Por ejemplo, **3 / 4 activos** significa que 3 de sus 4 servicios están activos. |
-   | **Estado** | **Activo** o **Inactivo**. |
-   | **Acciones** | Solo para el gerente o asistente: editar y, en las categorías activas, eliminar. |
-
-3. Para localizar una categoría, escriba en la barra de búsqueda parte de su **nombre** o **descripción**.
-4. Para ver solo las categorías activas o inactivas, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambas.
-
-Para saber **qué servicios** tiene una categoría, abra **Servicios ofrecidos**, presione el filtro **Categoría** y elíjala (ver [6.5](#65-servicios)).
-
-El **recepcionista** ve el aviso **«Modo consulta: solo el gerente puede registrar, editar o eliminar categorías.»** Su pantalla no tiene el botón **Nueva Categoría** ni la columna **Acciones**.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.4-A]** Pantalla *Categorías de servicios* del gerente, con la columna *Servicios* y una categoría activa y otra inactiva.
->
-> 📷 **[Apoyo visual pendiente — Figura 6.4-B]** La misma pantalla en *Modo consulta* del recepcionista.
-
-**Registrar una categoría (gerente)**
-
-1. Busque el nombre, también entre las categorías inactivas, para confirmar que no exista.
-2. Presione **Nueva Categoría**.
-3. En la ventana **Registrar nueva categoría**, capture el **Nombre**.
-4. Si lo desea, capture la **Descripción**.
-5. En **Estado**, deje **Activo** para poder asignarle servicios. Una categoría inactiva no se ofrece al registrar un servicio.
-6. Presione **Guardar Categoría**. Mientras se procesa, el botón muestra *Guardando...*
-7. Compruebe el aviso **«Categoría registrada correctamente.»** La categoría aparece al principio de la lista, con **0 / 0 activos**; al volver a cargar la pantalla ocupa su lugar en el orden alfabético.
-
-La categoría todavía no ofrece nada para agendar. El siguiente paso es registrar o mover servicios a ella desde **Servicios ofrecidos** (ver [6.5](#65-servicios)).
-
-> 📷 **[Apoyo visual pendiente — Figura 6.4-C]** Ventana *Registrar nueva categoría* con los campos completos.
-
-**Editar una categoría (gerente)**
-
-1. Localice la categoría y presione el icono de **lápiz**.
-2. En la ventana **Editar categoría**, modifique el nombre o la descripción. Para quitar la descripción, deje el campo vacío.
-3. Revise el campo **Estado**. Cambiarlo a **Inactivo** desactiva la categoría y sus servicios (ver *Desactivar una categoría*).
-4. Presione **Actualizar Categoría**.
-5. Compruebe el aviso **«Categoría actualizada correctamente.»**
-
-Al cambiar el nombre o la descripción de una categoría activa, sus servicios continúan asignados a ella y conservan su estado.
-
-> **Importante:** cada vez que guarda una categoría con estado **Inactivo**, se desactivan los servicios de ella que estén activos, aunque solo haya corregido el nombre o la descripción.
-
-**Desactivar una categoría (gerente)**
-
-En este catálogo, **eliminar no borra la categoría**: la deja **Inactiva** y conserva su información.
-
-> ⚠️ Al desactivar una categoría **también se desactivan todos sus servicios**. Reactivar después la categoría **no** los reactiva.
-
-*Antes de desactivarla:*
-
-1. En **Servicios ofrecidos**, filtre por la categoría y por **Estado › Activos**.
-2. **Anote los servicios activos.** Esa lista le servirá si después reactiva la categoría, porque el sistema no distingue cuáles ya estaban inactivos.
-3. Si algún servicio debe seguir disponible, **muévalo antes a otra categoría activa**: edítelo, cambie su **Categoría** y guarde (ver [6.5](#65-servicios)).
-4. Confirme que quedará al menos un servicio activo en el catálogo. Sin servicios activos no se pueden agendar citas nuevas.
-
-*Para desactivarla:*
-
-1. Localice la categoría y presione el icono de **bote de basura**.
-2. En la ventana **¿Eliminar categoría?**, verifique el nombre y la cantidad de servicios activos que se desactivarán.
-3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
-4. Compruebe el aviso **«Categoría eliminada correctamente.»** La categoría cambia a **Inactivo** y su contador de servicios activos queda en **0**.
-
-También puede desactivarla al editarla, cambiando **Estado** a **Inactivo**. En lugar de la ventana de confirmación, el formulario muestra una **advertencia** con la cantidad de servicios activos que se desactivarán. El cambio se aplica al presionar **Actualizar Categoría**.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.4-D]** Ventana de confirmación *¿Eliminar categoría?* y advertencia de desactivación en el formulario de edición.
-
-**Qué cambia al desactivar una categoría**
-
-| Área | Efecto |
-|---|---|
-| **Sus servicios** | Quedan **inactivos** y se conservan asignados a la categoría. |
-| **Citas nuevas** | Esos servicios dejan de ofrecerse. |
-| **Citas ya agendadas** | No se cancelan. Conservan sus servicios, con la duración y el precio que tenían al agregarse a la cita. |
-| **Registro de servicios** | La categoría no se ofrece para servicios nuevos. |
-| **Filtros y consultas** | La categoría sigue disponible en las consultas del personal. |
-
-**Reactivar una categoría (gerente)**
-
-Reactive **primero la categoría y después sus servicios**.
-
-1. En *Categorías de servicios*, presione **Estado** y elija **Inactivos**.
-2. Presione el icono de **lápiz** de la categoría.
-3. Cambie **Estado** a **Activo** y presione **Actualizar Categoría**.
-4. Entre a **Servicios ofrecidos** y filtre por la categoría y por **Estado › Inactivos**.
-5. Edite **cada servicio** que deba volver a ofrecerse, cambie su **Estado** a **Activo** y guarde (ver [6.5](#65-servicios)). Revise también su precio y duración.
-6. Regrese a *Categorías de servicios* y compruebe el contador de la columna **Servicios**.
-
-> ⚠️ El sistema permite activar un servicio aunque su categoría siga inactiva, y ese servicio **sí se ofrece al agendar**. Para evitar inconsistencias, active siempre primero la categoría.
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre de la categoría. |
-| *Máximo 100 caracteres.* | El nombre excede el límite. | Abrevie el nombre y use la descripción para el detalle. |
-| *Ya existe una categoría con ese nombre.* | Otra categoría usa el nombre; puede estar inactiva. | Búsquela con el filtro **Inactivos** y reactívela, o use otro nombre. |
-| *La categoría ya no existe. Actualiza la lista.* | El registro ya no está disponible. | Recargue la página. |
-| *No tienes permiso para administrar las categorías.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
-| *No se pudieron cargar las categorías. Intenta de nuevo.* | No se pudo consultar la información de las categorías o de sus servicios. | Verifique su conexión y presione **Reintentar**. |
-| *No se pudo registrar la categoría.* / *No se pudo actualizar la categoría.* / *No se pudo eliminar la categoría.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
-| La categoría no aparece al registrar un servicio. | Está inactiva. | Reactívela. Si la acaba de crear en otra pestaña o equipo, recargue la página. |
-| Reactivó la categoría y sus servicios siguen sin ofrecerse. | La reactivación no incluye a los servicios. | Reactive cada servicio desde **Servicios ofrecidos**. |
-| Desaparecieron varios servicios al agendar. | Es posible que se haya desactivado su categoría. | El gerente o asistente puede revisar el estado de la categoría y de sus servicios. |
-| No aparece el botón para crear ni la columna *Acciones*. | Su perfil tiene acceso de solo consulta. | Solicite el cambio al gerente o asistente. |
-
-**Recomendaciones de uso**
-
-- **Use pocas categorías y bien diferenciadas**, de modo que cada servicio tenga una ubicación evidente.
-- **No incluya precios, promociones ni nombres de sucursales** en el nombre de la categoría. El catálogo se comparte entre todas las sucursales.
-- **Renombre para corregir o aclarar**, no para convertir una categoría en otra distinta. Si cambia el tipo de servicios que agrupa, registre una categoría nueva.
-- **No desactive una categoría para retirar un solo servicio**; desactive únicamente ese servicio.
-- **Anote los servicios activos** antes de desactivar una categoría, sobre todo si es un cambio temporal.
-- **Realice los cambios masivos cuando haya poca actividad** y avise al personal, ya que afectan de inmediato a las citas nuevas de todas las sucursales.
-
-### 6.5 Servicios
-
-**Disponible para:** Gerente/Asistente (administración) · Recepcionista (solo consulta)
-
-Este apartado describe lo propio del catálogo de servicios. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-**Para qué sirve**
-
-Un **servicio** es cada trabajo que la barbería ofrece al cliente, como un corte de cabello o un arreglo de barba. Es lo que se elige al **agendar una cita** (ver [5.2](#52-citas)) y define dos datos que afectan directamente a la operación:
-
-- Su **duración**, con la que el sistema calcula los horarios disponibles.
-- Su **precio**, con el que calcula el total de la cita.
-
-En la lista de servicios de la pantalla para agendar, cada opción muestra el **nombre**, la **duración** y el **precio**. Debe existir al menos un servicio activo para poder agendar citas.
-
-**Quién accede**
-
-| Perfil | Ruta en el menú | Qué puede hacer |
-|---|---|---|
-| **Gerente / Asistente** | **Gestión › Servicios ofrecidos** | Consultar, crear, editar, desactivar y reactivar servicios. |
-| **Recepcionista** | **Servicios › Servicios ofrecidos** | Consultar, buscar y filtrar. |
-
-> **Importante:** los servicios son **compartidos por todas las sucursales**. Cada servicio tiene **un solo precio y una sola duración** para toda la barbería, y cualquier cambio se aplica a todas las sucursales.
-
-**Campos y reglas**
-
-Antes de registrar un servicio debe existir una **categoría activa** (ver [6.4](#64-categorías-de-servicios)).
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre** | Sí | Hasta 150 caracteres. No puede coincidir con el de otro servicio, aunque esté inactivo o pertenezca a otra categoría. No se distinguen mayúsculas de minúsculas, pero sí los acentos. | Corte clásico |
-| **Categoría** | Sí | Se elige de la lista, que muestra las categorías activas. Al editar un servicio de una categoría inactiva, esta aparece también, marcada como **(inactiva)**. | Cortes de cabello |
-| **Estado** | Sí | **Activo** o **Inactivo**. En un servicio nuevo aparece seleccionado **Activo**. | Activo |
-| **Duración (minutos)** | Sí | Número entero mayor que 0, expresado en minutos. Una hora y media se captura como 90. | 30 |
-| **Precio (MXN)** | Sí | Número igual o mayor que 0, con máximo 2 decimales. Use punto decimal, sin signo de pesos ni separadores de miles. | 250.00 |
-| **Descripción** | No | Detalle del servicio. | Corte con tijera y máquina |
-
-**Sobre la duración**
-
-Una cita ocupa la **suma de las duraciones** de todos sus servicios, y ese tiempo debe caber **sin interrupciones** en un espacio libre del turno del barbero (ver [6.3](#63-turnos)). Si un servicio, o la combinación elegida, dura más que ese espacio, no aparecen horarios. Capture el tiempo real que el servicio ocupa al barbero.
-
-> **Sugerencia:** escriba la duración con el teclado. Las flechas del campo pueden proponer valores como 31 o 36 en lugar de múltiplos de 5.
-
-**Consultar servicios (gerente y recepcionista)**
-
-1. Abra la pantalla *Servicios ofrecidos* desde la ruta que corresponde a su perfil.
-2. Revise la tabla. Los servicios aparecen en **orden alfabético** por nombre.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Nombre** | Nombre del servicio y, debajo, su descripción. Si es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. |
-   | **Categoría** | Categoría a la que pertenece. |
-   | **Duración** | Tiempo del servicio, por ejemplo **30 min**, **1 h** o **1 h 30 min**. |
-   | **Precio** | Precio en pesos mexicanos. |
-   | **Estado** | **Activo** o **Inactivo**. |
-   | **Acciones** | Solo para el gerente o asistente: editar y, en los servicios activos, eliminar. |
-
-3. Para localizar un servicio, escriba en la barra de búsqueda parte de su **nombre**, **descripción** o **categoría**.
-4. Para ver los servicios de un grupo, presione **Categoría** y elíjalo. Con **Todas** se muestran los de cualquier categoría.
-5. Para filtrar por disponibilidad, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambos.
-
-Puede combinar la búsqueda con los dos filtros. Si ningún servicio cumple las condiciones, aparece **«No se encontraron servicios con esos criterios.»**
-
-El **recepcionista** ve el aviso **«Modo consulta: solo el gerente puede registrar, editar o eliminar servicios.»** Su pantalla no tiene el botón **Nuevo Servicio** ni la columna **Acciones**.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.5-A]** Pantalla *Servicios ofrecidos* del gerente, con los filtros *Categoría* y *Estado*, un servicio activo y otro inactivo.
->
-> 📷 **[Apoyo visual pendiente — Figura 6.5-B]** La misma pantalla en *Modo consulta* del recepcionista.
-
-**Registrar un servicio (gerente)**
-
-1. Busque el nombre, sin filtros activos, para confirmar que el servicio no exista, ni siquiera como inactivo. Revise también las variantes con y sin acentos.
-2. Presione **Nuevo Servicio**.
-3. En la ventana **Registrar nuevo servicio**, capture el **Nombre**.
-4. Elija la **Categoría**.
-5. En **Estado**, deje **Activo** para que se pueda agendar, o elija **Inactivo** si todavía no debe ofrecerse.
-6. Capture la **Duración (minutos)** y el **Precio (MXN)**.
-7. Si lo desea, capture la **Descripción**.
-8. Revise los datos y presione **Guardar Servicio**. Mientras se procesa, el botón muestra *Guardando...*
-9. Compruebe el aviso **«Servicio registrado correctamente.»** El servicio aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden alfabético.
-
-Si el servicio quedó activo, estará disponible para las citas nuevas de todas las sucursales. Quien ya tenga abierta la pantalla para agendar debe recargarla para verlo.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.5-C]** Ventana *Registrar nuevo servicio* con los campos completos.
-
-**Editar un servicio (gerente)**
-
-1. Localice el servicio y presione el icono de **lápiz**.
-2. En la ventana **Editar servicio**, modifique los datos necesarios. Para quitar la descripción, deje el campo vacío.
-3. Revise especialmente el **Precio**, la **Duración** y el **Estado**.
-4. Presione **Actualizar Servicio**. Mientras se procesa, el botón muestra *Actualizando...*
-5. Compruebe el aviso **«Servicio actualizado correctamente.»**
-
-**Qué cambia al editar un servicio**
-
-| Dato modificado | Citas nuevas | Citas ya registradas |
-|---|---|---|
-| **Precio** | Usan el precio nuevo. | **Conservan** el precio que tenían. |
-| **Duración** | Los horarios se calculan con la duración nueva. | **Conservan** su duración y su horario. |
-| **Nombre** | Muestran el nombre nuevo. | **También muestran el nombre nuevo**, incluso las anteriores. |
-| **Categoría** | El servicio se agrupa en la categoría nueva. | No cambian su precio, duración ni horario. |
-
-El precio y la duración se conservan también al **editar o reprogramar** una cita, mientras el servicio permanezca en ella. En cambio, un servicio que se **agrega** a una cita toma los valores vigentes en ese momento. Esto incluye el caso de quitarlo, guardar y volver a agregarlo después.
-
-Al agendar, la cita se registra con el precio y la duración **vigentes al confirmarla**. Si cambia estos datos mientras alguien está agendando, esa persona debe recargar la pantalla para ver los valores actualizados.
-
-**Desactivar un servicio (gerente)**
-
-En este catálogo, **eliminar no borra el servicio**: lo deja **Inactivo** y conserva su información.
-
-*Antes de desactivarlo:*
-
-1. Confirme que quedará al menos un servicio activo en el catálogo. Sin servicios activos no se pueden agendar citas nuevas.
-2. Si la barbería ya no podrá realizar el servicio, revise las citas pendientes que lo incluyen y avise a los clientes. El sistema **no cancela ni modifica** esas citas.
-
-*Para desactivarlo:*
-
-1. Localice el servicio y presione el icono de **bote de basura**.
-2. En la ventana **¿Eliminar servicio?**, verifique el nombre.
-3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
-4. Compruebe el aviso **«Servicio eliminado correctamente.»** El servicio permanece en la lista con estado **Inactivo**.
-
-También puede desactivarlo al editarlo, cambiando **Estado** a **Inactivo** y presionando **Actualizar Servicio**. En este caso no aparece una ventana de confirmación.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.5-D]** Ventana de confirmación *¿Eliminar servicio?*
-
-**Qué cambia al desactivar un servicio**
-
-| Área | Efecto |
-|---|---|
-| **Citas nuevas** | El servicio deja de ofrecerse. |
-| **Citas pendientes que lo incluyen** | No se cancelan. Conservan el servicio, con su precio y duración, aunque se editen o reprogramen. |
-| **Edición de citas** | No se puede agregar el servicio a una cita que no lo tenga. Si lo quita y guarda, no podrá volver a agregarlo mientras esté inactivo. |
-| **Nombre en las citas** | El personal sigue viendo el nombre. En las citas que consulta el cliente aparece como **«Servicio»**, sin su nombre. |
-| **Catálogo** | Permanece visible para el personal como **Inactivo** y su nombre sigue ocupado. |
-| **Su categoría** | Disminuye la cantidad de servicios activos. La categoría no cambia de estado. |
-
-**Reactivar un servicio (gerente)**
-
-1. Presione **Estado** y elija **Inactivos**.
-2. Presione el icono de **lápiz** del servicio.
-3. Revise la **Categoría**. Si aparece marcada como **(inactiva)**, elija una categoría activa o cierre la ventana y reactive primero la categoría (ver [6.4](#64-categorías-de-servicios)).
-4. Compruebe que el **Precio** y la **Duración** sigan vigentes.
-5. Cambie **Estado** a **Activo** y presione **Actualizar Servicio**.
-
-> ⚠️ El sistema no impide activar un servicio de una categoría inactiva, y ese servicio **sí se ofrece al agendar**. Antes de guardar, verifique que la categoría no esté marcada como **(inactiva)**.
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre del servicio. |
-| *Máximo 150 caracteres.* | El nombre excede el límite. | Abrevie el nombre y use la descripción para el detalle. |
-| *Ya existe un servicio con ese nombre.* | Otro servicio usa el nombre; puede estar inactivo o en otra categoría. | Búsquelo sin filtros. Si está inactivo y es el mismo servicio, reactívelo; de lo contrario, use otro nombre. |
-| *Selecciona una categoría.* | No se eligió una categoría. | Elija una de la lista. |
-| La lista de categorías está vacía o falta una. | No hay categorías activas, o la que busca está inactiva. | Registre o reactive la categoría (ver [6.4](#64-categorías-de-servicios)). Si el cambio se hizo en otra pestaña o equipo, recargue la página. |
-| *La duración es obligatoria.* | El campo está vacío o no contiene un número válido. | Capture los minutos usando solo números. |
-| *Debe ser un número entero de minutos.* | La duración tiene decimales. | Convierta el tiempo a minutos completos. |
-| *Debe ser mayor a 0.* | La duración es cero o negativa. | Capture una duración positiva. |
-| *El precio es obligatorio.* | El campo está vacío o no contiene un número válido. | Capture el precio sin signos ni comas. |
-| *Ingresa un precio válido.* | El valor no se reconoce como un número. | Capture solo números y, si hay centavos, un punto decimal. |
-| *No puede ser negativo.* | El precio es menor que 0. | Capture un precio igual o mayor que 0. |
-| *Máximo 2 decimales.* | El precio no tiene un formato de pesos y centavos. | Use como máximo 2 decimales, por ejemplo *250.50*. |
-| *La categoría seleccionada ya no existe. Actualiza la lista.* | La categoría elegida ya no está disponible. | Recargue la página y elija otra. |
-| *El servicio ya no existe. Actualiza la lista.* | El registro ya no está disponible. | Recargue la página. |
-| *No tienes permiso para administrar los servicios.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
-| *No se pudieron cargar los servicios. Intenta de nuevo.* | No se pudo consultar la información de los servicios o de sus categorías. | Verifique su conexión y presione **Reintentar**. |
-| *No se pudo registrar el servicio.* / *No se pudo actualizar el servicio.* / *No se pudo eliminar el servicio.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
-| No aparecen horarios al agendar. | Entre otras causas, la duración total puede no caber en el tiempo libre de los barberos. | Pruebe otra fecha. El gerente o asistente puede confirmar que las duraciones estén bien capturadas. |
-| Un servicio no aparece al agendar. | Está inactivo, o la pantalla se abrió antes de registrarlo o reactivarlo. | Recargue la página. Si continúa sin aparecer, revise su estado en el catálogo. |
-| No aparece el botón para crear ni la columna *Acciones*. | Su perfil tiene acceso de solo consulta. | Solicite el cambio al gerente o asistente. |
-
-**Recomendaciones de uso**
-
-- **Use nombres claros que el cliente entienda.** Escriba los acentos de forma consistente para evitar registros casi iguales.
-- **Registre variantes como servicios distintos** cuando cambien el precio o la duración, y diferéncielas en el nombre.
-- **No incluya el precio ni la duración en el nombre**: el sistema ya los muestra y el texto podría quedar desactualizado.
-- **Renombre para corregir o aclarar**, no para convertir un servicio en otro: las citas anteriores mostrarían el nombre nuevo. Para un servicio diferente, registre uno nuevo y desactive el anterior si ya no se ofrece.
-- **Evite registrar como servicios separados opciones que no puedan combinarse**, porque al agendar se pueden elegir varios en una misma cita.
-- **Tenga cuidado con los servicios de $0.00.** En una cita con recompensa de fidelidad, el servicio gratuito es **el más barato**, por lo que la recompensa se aplicaría al de $0.00 y no habría descuento en el total (ver [4.7](#47-programa-de-fidelidad)).
-- **Comunique los cambios de precio.** Las citas ya registradas conservan el precio anterior, así que podrán cobrarse importes distintos por el mismo servicio.
-- **Desactive el servicio si la suspensión es temporal** y reactívelo después, en lugar de registrarlo de nuevo.
-
-### 6.6 Personal
-
-**Disponible para:** Gerente/Asistente
-
-Este apartado describe lo propio del catálogo de personal, que incluye a **barberos y recepcionistas**. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-**Para qué sirve**
-
-En la pantalla **Personal** se registra a quienes trabajan en cada sucursal y se define **dónde** y en qué **turno** lo hacen. Los dos roles se comportan de forma distinta:
-
-| Aspecto | Barbero | Recepcionista |
-|---|---|---|
-| **¿Inicia sesión en la plataforma?** | No. No tiene cuenta ni contraseña. | Sí, con su correo y contraseña. |
-| **Para qué se registra** | Atender citas. Al agendar, se ofrecen los barberos de la sucursal elegida, con horarios según su turno. | Operar las funciones de recepción de su sucursal. |
-| **Condiciones para darlo de baja** | No debe tener citas pendientes o en curso. | No depende de las citas. |
-
-**Quién accede**
-
-| Perfil | Ruta en el menú | Qué puede hacer |
-|---|---|---|
-| **Gerente / Asistente** | **Personal** | Consultar, registrar, editar, dar de baja y reactivar al personal de las sucursales a su cargo. |
-| **Recepcionista** | Sin acceso. | — |
-
-**Campos y reglas**
-
-Antes de registrar a una persona debe existir una **sucursal activa** a su cargo (ver [6.2](#62-sucursales)) y un **turno** (ver [6.3](#63-turnos)).
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre Completo** | Sí | Al menos un nombre y un apellido. El nombre y los apellidos deben tener cada uno 2 caracteres o más, hasta 100. | Carlos Mendoza |
-| **Teléfono** | Sí | 10 dígitos. Puede separarlos con espacios o guiones. | 667 123 4567 |
-| **Correo Electrónico** | Sí | Formato válido, hasta 255 caracteres. Se distinguen mayúsculas de minúsculas. | nombre@ejemplo.com |
-| **Fecha de Nacimiento** | Sí | Formato **dd/mm/aaaa**. Puede escribirla o elegirla con el icono de calendario. No puede ser futura ni anterior a 1900. | 05/03/1995 |
-| **Género** | Sí | **Femenino**, **Masculino** u **Otro**. | Masculino |
-| **Rol en el sistema** | Sí | **Barbero** o **Recepcionista**. En un registro nuevo aparece seleccionado **Barbero**. **No se puede cambiar al editar.** | Barbero |
-| **Sucursal** | Sí | Sucursales activas a su cargo. Al editar a alguien de una sucursal inactiva, esta aparece marcada como **(inactiva)**. | Sucursal Centro |
-| **Turno** | Sí | Cualquiera de los turnos registrados. | Matutino |
-| **Contraseña** | Solo para un recepcionista nuevo | Mínimo 6 caracteres. El campo no aparece para barberos ni al editar. | — |
-
-**Reglas sobre nombres, correos y teléfonos**
-
-- **Nombre y apellidos:** con **dos palabras**, el sistema toma la primera como nombre y la segunda como apellido. Con **tres o más**, guarda las **dos últimas como apellidos** y el resto como nombre.
-- **Sin duplicados:** dos barberos no pueden compartir correo ni teléfono. Un recepcionista tampoco puede usar los de otra cuenta de usuario, como la de un cliente, otro recepcionista o un gerente.
-- **Personal dado de baja:** su correo y teléfono continúan ocupados dentro de las mismas reglas.
-- **Correo:** captúrelo **en minúsculas**. Como el sistema distingue mayúsculas, una variante del mismo correo podría aceptarse como si fuera otro, y un recepcionista debe iniciar sesión escribiéndolo tal como se registró.
-
-**Consultar el personal**
-
-1. En el menú, presione **Personal**.
-2. Revise la tabla. Al entrar se muestra solo el personal **activo**.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Nombre completo** | Nombre y apellidos. |
-   | **Teléfono** y **Correo electrónico** | Datos de contacto. |
-   | **Género** | Género registrado. |
-   | **Sucursal** | Sucursal asignada. |
-   | **Turno** | Turno asignado y su horario. |
-   | **Rol** | **Barbero** o **Recepcionista**. |
-   | **Estado** | **Activo** o **Inactivo** (dado de baja). |
-   | **Acciones** | En el personal activo: editar y dar de baja. |
-
-   La lista agrupa al personal por sucursal. Dentro de cada una aparecen primero los barberos y después los recepcionistas, cada grupo en orden alfabético por nombre.
-
-3. Para localizar a alguien, escriba en la barra de búsqueda parte de su **nombre, teléfono, correo, género, sucursal o turno**.
-4. Para ver un solo rol, presione **Rol** y elija **Barberos** o **Recepcionistas**. Con **Todos** se muestran ambos.
-5. Para consultar las bajas, presione **Estado** y elija **Inactivos**. En este catálogo no existe una opción para ver activos e inactivos juntos.
-
-Puede combinar la búsqueda con los filtros. Para saber **quiénes trabajan en una sucursal o turno**, escriba su nombre en la búsqueda y revise la columna correspondiente; consulte tanto los activos como los inactivos si necesita la lista completa.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.6-A]** Pantalla *Personal* con los filtros *Rol* y *Estado*, un barbero y un recepcionista.
-
-**Registrar a una persona**
-
-1. Busque a la persona entre los **activos** y los **inactivos**. Si está dada de baja con el mismo rol, no la registre de nuevo: siga el procedimiento *Reactivar a una persona*.
-2. Presione **Nuevo Personal**.
-3. En la ventana **Registrar nuevo personal**, capture el **Nombre Completo**, el **Teléfono** y el **Correo Electrónico**.
-4. Capture la **Fecha de Nacimiento** y elija el **Género**.
-5. Elija el **Rol en el sistema**. Revíselo con cuidado, porque después no podrá cambiarlo.
-6. Elija la **Sucursal** y el **Turno**.
-7. Si registra a un **recepcionista**, capture su **Contraseña**. Puede usar el icono del ojo para revisarla.
-8. Presione **Guardar Personal**. Mientras se procesa, el botón muestra *Guardando...*
-9. Compruebe el aviso **«Personal registrado correctamente.»** El registro aparece al principio de la lista. Si no lo ve, revise la búsqueda y los filtros.
-
-**Después del registro:**
-
-- Un **barbero** queda disponible para citas nuevas en su sucursal, siempre que esta esté activa. Los horarios dependen de su turno y de las citas que tenga.
-- A un **recepcionista**, entréguele de forma segura su correo y contraseña. El sistema no permite consultar la contraseña después.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.6-B]** Ventana *Registrar nuevo personal* con el rol *Recepcionista* y el campo *Contraseña*.
-
-**Editar los datos de una persona**
-
-Solo se puede editar al personal **activo**.
-
-1. Localice a la persona y presione el icono de **lápiz**.
-2. En la ventana **Editar personal**, modifique sus datos. El **Rol** aparece bloqueado y la contraseña no se muestra.
-3. Presione **Actualizar Personal**.
-4. Compruebe el aviso **«Personal actualizado correctamente.»** Si no hizo cambios, la ventana se cierra sin mostrar el aviso.
-
-Si corrige el nombre de un barbero, sus citas, incluidas las anteriores, muestran el nombre nuevo. Si cambia el correo de un recepcionista, deberá iniciar sesión con el nuevo.
-
-**Cambiar la sucursal o el turno**
-
-La reasignación se realiza desde la misma ventana de edición.
-
-| Cambio | Barbero | Recepcionista |
-|---|---|---|
-| **Sucursal o turno** | No se permite si tiene citas pendientes o en curso. | Se permite sin revisar citas. |
-
-1. Si es un **barbero**, revise y resuelva primero sus citas (ver *Resolver las citas pendientes de un barbero*).
-2. Presione el icono de **lápiz**.
-3. Elija la nueva **Sucursal**, el nuevo **Turno** o ambos. Solo puede asignar sucursales a su cargo.
-4. Presione **Actualizar Personal** y compruebe las columnas **Sucursal** y **Turno**.
-
-> **Importante:** si en una misma edición cambia datos personales y la asignación, el sistema los guarda en dos pasos: **primero los datos personales**. Si la reasignación falla, esos datos **quedan guardados** aunque la ventana siga abierta con un error; presionar **Cancelar** no los revierte.
-
-**Qué cambia al reasignar**
-
-| Persona | Efecto |
-|---|---|
-| **Barbero que cambia de sucursal** | Se ofrece para citas nuevas en la sucursal nueva y deja de ofrecerse en la anterior. Sus citas anteriores permanecen en la sucursal donde se registraron. |
-| **Barbero que cambia de turno** | Los horarios disponibles se calculan con el turno nuevo. |
-| **Recepcionista que cambia de sucursal** | Pasa a operar con la información de la sucursal nueva. Si tiene la plataforma abierta, debe recargar la página. |
-| **Recepcionista que cambia de turno** | Se actualiza el turno asignado en su registro. |
-
-**Resolver las citas pendientes de un barbero**
-
-Para dar de baja a un barbero o cambiar su sucursal o turno, no debe tener citas **Agendadas, Reagendadas o Iniciadas**.
-
-1. Abra **Citas** (ver [5.2.3](#523-consultar-y-filtrar-citas)). Sin filtros de fecha, la lista muestra de hoy a los próximos 30 días.
-2. Revise la columna **Barbero**. La pantalla no permite buscar ni filtrar por barbero, así que recorra todas las páginas. Puede usar los filtros **Sucursal** y **Estado**; revise los tres estados pendientes.
-3. Atienda cada cita según su situación:
-
-   | Situación | Qué hacer |
-   |---|---|
-   | **Cita futura** que debe conservarse | Edítela y elija otro **Barbero** de la misma sucursal. Si no está libre, elija otro horario (ver [5.2.4](#524-editar-o-reprogramar-una-cita)). |
-   | **Cita futura** que no se realizará | Cancélela (ver [5.2.5](#525-cancelar-una-cita)). |
-   | Cita **Iniciada** | Espere a su hora de término; pasará automáticamente a **Completada**. |
-
-4. Avise a los clientes de los cambios.
-5. Regrese a **Personal** y realice la baja o la reasignación sin demora.
-
-> ⚠️ La pantalla *Personal* **no permite pausar las citas nuevas** de un barbero. Mientras resuelve las pendientes, pueden agendarse otras. Haga el cambio cuando haya poca actividad y, si la operación se rechaza, vuelva a revisar la lista de citas.
-
-**Dar de baja a una persona**
-
-La baja **no borra el registro**: la persona queda como **Inactiva** y puede reactivarse.
-
-*Antes de la baja:*
-
-- **Barbero:** resuelva sus citas pendientes.
-- **Recepcionista:** confirme que otra persona podrá atender las funciones de recepción de la sucursal. El sistema no revisa si quedan recepcionistas activos.
-
-*Para darla de baja:*
-
-1. Localice a la persona y presione el icono de **bote de basura**.
-2. En la ventana **¿Dar de baja al personal?**, verifique el nombre.
-3. Presione **Sí, dar de baja**, o **Cancelar** para no hacer cambios.
-4. Compruebe el aviso **«Personal dado de baja correctamente.»** El registro deja la lista de activos y aparece con el filtro **Inactivos**, sin acciones disponibles.
-
-**Qué cambia al dar de baja**
-
-| Área | Efecto |
-|---|---|
-| **Barbero en citas nuevas** | Deja de ofrecerse al agendar. |
-| **Citas anteriores del barbero** | Se conservan y siguen mostrando su nombre. |
-| **Reportes** | La baja no borra las citas ni los servicios que ya tenía registrados (ver [4.8](#48-generación-de-reportes-administrativos)). |
-| **Acceso del recepcionista** | No puede iniciar sesión y el sistema rechaza sus operaciones, aunque ya tuviera una sesión abierta. |
-| **Sucursal y turno** | El registro conserva ambos. Un turno asignado a personal dado de baja no puede eliminarse (ver [6.3](#63-turnos)). |
-| **Correo y teléfono** | Continúan ocupados. |
-
-> 📷 **[Apoyo visual pendiente — Figura 6.6-C]** Ventana *¿Dar de baja al personal?* y mensaje de rechazo de un barbero con citas pendientes.
-
-**Reactivar a una persona**
-
-La reactivación se inicia desde el botón **Nuevo Personal**, no desde la fila inactiva. El método recomendado **conserva los datos anteriores, incluidas la sucursal y el turno**.
-
-1. Presione **Estado**, elija **Inactivos** y localice a la persona. Anote su **correo** exacto y su **rol**.
-2. Presione **Nuevo Personal**.
-3. Elija el mismo **Rol en el sistema** y escriba el **Correo Electrónico**.
-4. Aparecerá un aviso indicando que el correo está registrado a nombre de esa persona, que está inactiva. Verifique el nombre. No necesita llenar los demás campos.
-5. Según el rol:
-   - **Barbero:** presione **Sí, reactivar** en el aviso.
-   - **Recepcionista:** capture en el aviso una **contraseña nueva** de al menos 6 caracteres y presione **Sí, reactivar**.
-6. Mientras se procesa, el botón muestra *Reactivando...* Compruebe el aviso **«*Nombre* fue reactivado correctamente.»**
-7. Cambie el filtro a **Activos** y revise la **Sucursal** y el **Turno**. Si deben cambiar, o si la sucursal anterior está inactiva, edite el registro.
-
-> **Importante:** use el botón **Sí, reactivar** que está **dentro del aviso**. Si en su lugar completa el formulario y presiona **Guardar Personal** con ese correo y rol, el sistema también reactiva a la persona, pero **reemplaza sus datos** por los que capturó. En ese caso aparece *Personal registrado correctamente.*; recargue la página para actualizar la lista.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.6-D]** Aviso de reactivación de un barbero y aviso de reactivación de un recepcionista con el campo de contraseña nueva.
-
-**Restablecer la contraseña de un recepcionista**
-
-La plataforma no tiene un campo para cambiar la contraseña de un recepcionista activo. Si la olvidó, el gerente o asistente puede asignarle una nueva así:
-
-1. Confirme la identidad de la persona.
-2. **Dé de baja** su registro.
-3. **Reactívelo** de inmediato desde **Nuevo Personal** y asigne la contraseña nueva.
-4. Verifique su sucursal y turno, y entréguele la contraseña de forma segura.
-
-La persona no podrá usar su cuenta entre la baja y la reactivación.
-
-**Cambiar el rol de una persona**
-
-El rol no se edita. Si una persona pasa de barbero a recepcionista, o al revés:
-
-1. Dé de baja el registro actual. Si es barbero, resuelva primero sus citas.
-2. Use **Nuevo Personal** con el otro rol. Si ya tuvo ese rol y está dada de baja, reactive aquel registro; de lo contrario, regístrela.
-
-El registro del rol anterior se conserva como inactivo, y sus citas anteriores no pasan al otro. Recuerde que un recepcionista no puede usar el correo ni el teléfono de otra cuenta de usuario; por ejemplo, de una cuenta de cliente.
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
-
-*Al capturar datos:*
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* / *Ingresa nombre y apellido.* | Falta el nombre o el apellido, o alguna parte es demasiado corta. | Capture el nombre completo, respetando las reglas de nombres. |
-| *El teléfono es obligatorio.* / *Debe tener 10 dígitos.* | El campo está vacío o tiene un formato incorrecto. | Capture 10 dígitos, sin prefijo de país, paréntesis ni signos como `+`. |
-| *El correo es obligatorio.* / *El correo no es válido.* | El campo está vacío o el correo está incompleto. | Use el formato `usuario@dominio.com`. |
-| *La fecha de nacimiento es obligatoria.* / *Usa el formato dd/mm/aaaa.* | La fecha falta, está incompleta o no existe. | Capture una fecha real en el formato indicado. |
-| *La fecha de nacimiento no puede ser en el futuro.* / *La fecha de nacimiento no es válida.* | La fecha es futura o anterior a 1900. | Corrija el año, mes o día. |
-| *Selecciona un género.* / *Selecciona una sucursal.* / *Selecciona un turno.* | Falta elegir una opción. | Selecciónela en la lista correspondiente. |
-| *La contraseña es obligatoria.* / *Debe tener al menos 6 caracteres.* | Falta la contraseña del recepcionista o es muy corta. | Capture 6 caracteres o más. |
-| *Ingresa una nueva contraseña para reactivar al recepcionista.* / *La contraseña debe tener al menos 6 caracteres.* | La contraseña del aviso de reactivación falta o es muy corta. | Capture una contraseña válida dentro del aviso. |
-| *Este correo electrónico ya está registrado.* / *Este teléfono ya está registrado.* | Otro registro usa el dato; puede estar inactivo, en otra sucursal o, para recepcionistas, pertenecer a un cliente. | Compruebe el dato. Si es la misma persona dada de baja, reactívela; de lo contrario, use un dato que no esté ocupado. Si no localiza el registro, solicite apoyo. |
-
-*Al guardar, dar de baja o consultar:*
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *No se puede dar de baja al barbero porque tiene citas pendientes o en curso.* | Tiene citas Agendadas, Reagendadas o Iniciadas. | Resuelva esas citas y vuelva a intentar. |
-| *No se puede reasignar al barbero porque tiene citas pendientes o en curso.* | Intentó cambiar su sucursal o turno con citas pendientes. | Resuelva las citas. Revise qué datos personales sí quedaron guardados. |
-| *No se pudo actualizar el personal.* al editar un barbero | Entre otras causas, el correo o teléfono puede pertenecer a otro barbero, incluso dado de baja. | Revise ambos datos y la conexión. |
-| *No se pudo registrar el personal.* / *No se pudo actualizar el personal.* / *No se pudo eliminar al personal.* / *No se pudo reactivar al personal.* | La operación falló. | Revise los datos y la conexión. Antes de repetir un alta, recargue la página para comprobar si se guardó. |
-| *Este integrante está dado de baja…* | El registro se dio de baja mientras se editaba. | Cierre la ventana, recargue la página y, si corresponde, reactívelo. |
-| *No encontramos al integrante del personal.* | El registro ya no está disponible. | Recargue la página. |
-| *La sucursal seleccionada no existe.* / *El turno seleccionado no existe.* | El dato elegido ya no está disponible. | Recargue la página y elija otro. |
-| *No tienes permiso para realizar esta acción.* | La cuenta o la sucursal no permiten la operación. | Verifique que la sucursal esté a su cargo o solicite apoyo. |
-| *No se pudo cargar el personal. Intenta de nuevo.* | No se pudo consultar la información. | Verifique su conexión y presione **Reintentar**. |
-| Falta todo el personal de una sucursal. | Puede haber fallado la consulta de esa sucursal, o esta no está a su cargo. | Recargue la página y revise la sucursal en **Gestión › Sucursales**. |
-| No aparece el aviso de reactivación. | El rol o el correo no coinciden, o la persona no figura entre las bajas de sus sucursales. | Compare el rol y el correo con el registro inactivo. Si no lo encuentra, solicite apoyo antes de registrarlo. |
-| No aparece el lápiz ni el bote de basura. | La persona está dada de baja. | Reactívela desde **Nuevo Personal**. |
-| Un barbero no aparece al agendar. | Entre otras causas, está dado de baja, pertenece a otra sucursal o no tiene horarios libres. | Revise su estado, sucursal, turno y citas. Recuerde que los domingos no hay atención. |
-| Un recepcionista no puede iniciar sesión. | Está dado de baja o escribe mal su correo o contraseña. | Revise su estado y la forma exacta del correo. Si olvidó la contraseña, restablézcala. |
-
-**Recomendaciones de uso**
-
-- **Revise el rol antes de guardar**, porque corregirlo requiere dar de baja y registrar de nuevo.
-- **Use un correo y teléfono distintos para cada persona**; no registre datos genéricos ni compartidos.
-- **Dé de baja con oportunidad** a los recepcionistas que ya no trabajen en la barbería, para retirar su acceso.
-- **No dé de baja a un barbero por una ausencia temporal sin revisar sus citas** y el impacto en la agenda.
-- **Planifique las reasignaciones de barberos** para tener tiempo de resolver sus citas y avisar a los clientes.
-- **Cambie la sucursal y el turno por separado de los datos personales** cuando sea posible; así es más fácil saber qué se guardó si ocurre un error.
-- **Reactive en lugar de registrar de nuevo** a quien regresa con el mismo rol.
-- **Comparta las contraseñas solo con su titular** y por un medio seguro.
-
-### 6.7 Clientes
-
-**Disponible para:** Gerente/Asistente · Recepcionista (crear, consultar, actualizar y eliminar)
-
-Este apartado describe lo propio del catálogo de clientes. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-**Para qué sirve**
-
-El catálogo reúne a los **clientes registrados**, es decir, quienes tienen una cuenta en la plataforma, ya sea porque se registraron por su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)) o porque los registró el personal. Una cuenta permite al cliente:
-
-- Iniciar sesión y consultar sus citas.
-- Acumular avance en el **programa de fidelidad** (ver [4.7](#47-programa-de-fidelidad)).
-- Obtener **recomendaciones de corte** (ver [4.6](#46-recomendación-personalizada-de-cortes)).
-- Recibir **recordatorios**, si vincula Telegram (ver [4.4](#44-recordatorios-automáticos)).
-
-Los **visitantes**, atendidos sin cuenta, **no aparecen** en este catálogo. No es obligatorio registrar a alguien para agendarle una cita (ver [5.2.2](#522-agendar-una-cita-personal)).
-
-**Quién accede**
-
-| Perfil | Ruta en el menú | Qué puede hacer |
-|---|---|---|
-| **Gerente / Asistente** | **Clientes** | Consultar, registrar, editar y eliminar clientes. |
-| **Recepcionista** | **Clientes** | Consultar, registrar, editar y eliminar clientes. |
-
-> **Importante:** el catálogo es **único para toda la barbería**. Ambos perfiles ven a todos los clientes y pueden editarlos o eliminarlos, sin importar en qué sucursal se atiendan. Los cambios se reflejan en todas las sucursales.
-
-**Campos y reglas**
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre Completo** | Sí | Al menos un nombre y un apellido. El nombre y los apellidos deben tener cada uno 2 caracteres o más, hasta 100. | Carlos Mendoza |
-| **Teléfono** | Sí | 10 dígitos. Puede separarlos con espacios o guiones. | 667 123 4567 |
-| **Correo Electrónico** | Sí | Formato válido, hasta 255 caracteres. Se distinguen mayúsculas de minúsculas. | nombre@ejemplo.com |
-| **Fecha de Nacimiento** | Sí | Formato **dd/mm/aaaa**. Puede escribirla o elegirla con el icono de calendario. No puede ser futura ni anterior a 1900. | 05/03/1995 |
-| **Género** | Sí | **Femenino**, **Masculino** u **Otro**. | Masculino |
-| **Contraseña** | Solo al registrar | Mínimo 6 caracteres. El campo no aparece al editar. | — |
-
-**Reglas sobre los datos de la cuenta**
-
-- **Nombre y apellidos:** al capturar un nombre de **dos palabras**, el sistema toma la primera como nombre y la segunda como apellido. Con **tres o más**, guarda las **dos últimas como apellidos**. Al editar, si no modifica el nombre, la separación anterior se conserva.
-- **Sin duplicados:** el correo y el teléfono no pueden pertenecer a otra cuenta de usuario, ya sea de un cliente, un recepcionista o un gerente. Los barberos no tienen cuenta y se controlan por separado.
-- **Correo:** captúrelo **en minúsculas**. El cliente debe iniciar sesión escribiéndolo tal como quedó registrado.
-- **Registro del propio cliente:** en ese formulario el teléfono es opcional y **no se pregunta el género**; la cuenta se crea con **Masculino**. El cliente o el personal pueden corregirlo después.
-
-**Consultar clientes**
-
-1. En el menú, presione **Clientes**.
-2. Revise la tabla. Los clientes registrados **más recientemente** aparecen primero.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Nombre completo** | Nombre y apellidos. |
-   | **Teléfono** | Teléfono de contacto. Un guion (—) indica que no tiene. |
-   | **Correo electrónico** | Correo de la cuenta. |
-   | **Género** | Género registrado. |
-   | **Servicios** | Avance en el programa de fidelidad. Aunque la columna se llama *Servicios*, cuenta **citas completadas**. |
-   | **Acciones** | Editar y eliminar. |
-
-3. Para localizar a alguien, escriba en la barra de búsqueda parte de su **nombre, teléfono, correo o género**.
-
-En este catálogo no hay filtros ni estado *Inactivo*.
-
-**Cómo leer la columna Servicios**
-
-| Lo que muestra | Significado |
-|---|---|
-| Un avance, como **4/6**, con una barra | El cliente lleva 4 citas completadas de las 6 necesarias para la recompensa. El primer número puede ser mayor que 6 si acumuló avance adicional. |
-| **Próxima cita con servicio gratis** | La siguiente cita que se agende incluirá la recompensa. |
-| **Recompensa agendada** | Ya tiene una cita pendiente o en curso con servicio gratis. |
-| Solo un número | No está disponible el detalle del avance. Recargue la página. |
-
-El avance se actualiza automáticamente según el resultado de las citas. **No se puede modificar** desde esta pantalla. La información que se muestra al agendar es la que permite saber si esa cita incluirá un servicio gratis.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.7-A]** Pantalla *Clientes* con la barra de búsqueda y la columna *Servicios* con distintos estados de avance.
-
-**Registrar un cliente**
-
-1. **Busque primero** al cliente por correo, teléfono y nombre. Si ya existe, no cree otra cuenta.
-2. Presione **Nuevo Cliente**.
-3. En la ventana **Registrar nuevo cliente**, capture el **Nombre Completo**, el **Teléfono** y el **Correo Electrónico**. Confirme el correo con el cliente.
-4. Capture la **Fecha de Nacimiento** y elija el **Género**.
-5. Capture una **Contraseña**. Puede usar el icono del ojo para revisarla.
-6. Presione **Guardar Cliente**. Mientras se procesa, el botón muestra *Guardando...*
-7. Compruebe el aviso **«Cliente registrado correctamente.»** El cliente aparece al principio de la lista.
-8. Entregue sus datos de acceso de forma segura y recomiéndele **cambiar la contraseña** en **Mi perfil** (ver [5.5](#55-mi-perfil)).
-
-El cliente ya puede iniciar sesión y puede ser seleccionado como **cliente registrado** al agendar.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.7-B]** Ventana *Registrar nuevo cliente* con los campos completos y la contraseña oculta.
-
-**Buscar al cliente al agendar**
-
-La búsqueda de la pantalla para agendar funciona de forma distinta a la del catálogo:
-
-| Aspecto | Catálogo *Clientes* | Pantalla para agendar |
-|---|---|---|
-| **Datos que busca** | Nombre, teléfono, correo o género. | Nombre, apellido o correo. |
-| **Acentos** | No importan. | Sí importan: escríbalos como se registraron. |
-| **Resultados** | Todas las coincidencias, en páginas. | Hasta 20; si no aparece el cliente, escriba más datos. |
-
-**Editar un cliente**
-
-1. Localice al cliente y presione el icono de **lápiz**.
-2. En la ventana **Editar cliente**, modifique solo los datos necesarios.
-3. Si el cliente no tenía teléfono, el campo muestra un guion (—). **Bórrelo y capture un teléfono de 10 dígitos.**
-4. Presione **Actualizar Cliente**.
-5. Compruebe el aviso **«Cliente actualizado correctamente.»**
-
-Para guardar **cualquier cambio**, el formulario exige un teléfono de 10 dígitos, aunque el cliente se haya registrado sin él o con un número incompleto. Solicite el dato; no capture un número inventado.
-
-| Dato modificado | Qué debe considerar |
-|---|---|
-| **Correo electrónico** | El cliente deberá iniciar sesión con el correo nuevo. Verifique que esté bien escrito. |
-| **Nombre** | El personal ve el nombre actualizado en las citas ligadas a la cuenta. |
-| **Fecha de nacimiento o género** | Las siguientes recomendaciones de corte consideran los datos actualizados (ver [5.3](#53-obtener-una-recomendación-de-corte)). |
-
-**Contraseña olvidada:** el personal **no puede cambiar la contraseña** desde esta pantalla. Canalice al cliente según el apartado [3.6](#36-recuperación-de-contraseña). **No elimine la cuenta para registrarla de nuevo**, porque se perderían de forma definitiva su avance de fidelidad y los demás datos que se indican en *Qué cambia al eliminar un cliente*.
-
-**Eliminar un cliente**
-
-> ⚠️ En este catálogo la eliminación es **definitiva**. **No se puede deshacer** y no existe la reactivación.
-
-**Qué requiere**
-
-El cliente no debe tener citas **Agendadas, Reagendadas o Iniciadas** en **ninguna sucursal**.
-
-*Antes de eliminar:*
-
-1. Confirme la identidad del cliente y que realmente solicita o corresponde eliminar la cuenta. Si el problema es un dato incorrecto, **edítelo**.
-2. En **Citas**, busque por su nombre o correo (ver [5.2.3](#523-consultar-y-filtrar-citas)). Sin filtros de fecha, la lista muestra de hoy a los próximos 30 días.
-3. Revise si tiene citas pendientes o en curso. Cancele las citas futuras que no se realizarán, de acuerdo con el cliente; si está en curso, espere a que concluya.
-4. Recuerde que el recepcionista solo ve las citas de su sucursal, y el gerente o asistente, las de las sucursales a su cargo. Puede haber citas en una sucursal que usted no consulta.
-5. Informe al cliente lo que perderá.
-
-*Para eliminar:*
-
-1. En **Clientes**, localice la cuenta y presione el icono de **bote de basura**.
-2. En la ventana **¿Eliminar cliente permanentemente?**, verifique el nombre. Antes de abrirla, confirme también el correo en la tabla.
-3. Presione **Sí, eliminar cuenta**, o **Cancelar** para no hacer cambios.
-4. Compruebe el aviso **«Cliente eliminado correctamente.»** El registro desaparece de la lista.
-
-La ventana del personal **no pide escribir una palabra de confirmación**: al presionar el botón se solicita la eliminación.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.7-C]** Ventana *¿Eliminar cliente permanentemente?* del personal.
-
-**Qué cambia al eliminar un cliente**
-
-| Área | Efecto |
-|---|---|
-| **Acceso** | Se eliminan su cuenta y datos de perfil. Ya no puede iniciar sesión ni operar con esa cuenta. |
-| **Programa de fidelidad** | Pierde su avance y las recompensas que no haya utilizado. |
-| **Recomendaciones de corte** | Se eliminan su foto de perfil y el historial de recomendaciones. |
-| **Recordatorios** | Se pierde la vinculación con Telegram. |
-| **Citas anteriores** | La barbería conserva sus registros. En las pantallas de citas, el personal los ve como **«Cliente»** con la etiqueta **Visitante**, sin el nombre ni el correo anteriores. |
-| **Correo y teléfono** | Pueden utilizarse para una cuenta nueva. La cuenta nueva no recupera lo anterior. |
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* / *Ingresa nombre y apellido.* | Falta el nombre o el apellido, o alguna parte es demasiado corta. | Capture el nombre completo respetando las reglas. |
-| *El teléfono es obligatorio.* / *Debe tener 10 dígitos.* | El campo está vacío, incompleto o todavía contiene un guion de relleno. | Borre el contenido y capture 10 dígitos, sin prefijo de país ni paréntesis. |
-| *El correo es obligatorio.* / *El correo no es válido.* | Falta el correo o está incompleto. | Use el formato `usuario@dominio.com`. |
-| *La fecha de nacimiento es obligatoria.* / *Usa el formato dd/mm/aaaa.* | La fecha falta, está incompleta o no existe. | Capture una fecha real en el formato indicado. |
-| *La fecha de nacimiento no puede ser en el futuro.* / *La fecha de nacimiento no es válida.* | La fecha es futura o anterior a 1900. | Corrija la fecha. |
-| *Selecciona un género.* | No se eligió una opción. | Elija el género. |
-| *La contraseña es obligatoria.* / *Debe tener al menos 6 caracteres.* | Falta la contraseña o es muy corta. | Capture 6 caracteres o más. |
-| *Este correo electrónico ya está registrado.* / *Este teléfono ya está registrado.* | Otra cuenta usa el dato. Si no aparece en *Clientes*, puede ser una cuenta de personal. | Compruebe el dato y busque la cuenta. No elimine otra cuenta para liberarlo; si no la identifica, solicite apoyo. |
-| *No encontramos al cliente.* | La cuenta ya no está disponible. | Recargue la página. |
-| *No tienes permiso para realizar esta acción.* | La cuenta con la que inició sesión no permite la operación. | Revise la sesión y solicite apoyo. |
-| *No se pudo conectar con el servidor. Intenta de nuevo.* | No hay respuesta del servidor. | Revise su conexión. Antes de repetir un alta, recargue y compruebe que no se haya creado. |
-| *No se pudieron cargar los clientes. Intenta de nuevo.* | No se pudo consultar la lista. | Presione **Reintentar**. |
-| *No se pudo registrar el cliente.* / *No se pudo actualizar el cliente.* | La operación falló. | Revise los datos y la conexión, y vuelva a intentar. |
-| *No se pudo eliminar al cliente.* | La causa más común es una cita pendiente o en curso, posiblemente en otra sucursal. | Revise sus citas y consulte a las demás sucursales. Si no tiene ninguna, intente más tarde o solicite apoyo. |
-| *Aún no hay clientes registrados.* | El catálogo no contiene cuentas de cliente. | Registre al primer cliente. |
-| *No se encontraron clientes con esa búsqueda.* | Ningún registro coincide. | Pruebe con otro dato. Puede tratarse de un visitante sin cuenta. |
-
-**Recomendaciones de uso**
-
-- **Una persona, una cuenta:** busque antes de registrar. Dos cuentas separan el historial y el avance de fidelidad.
-- **Confirme el correo y el teléfono** con el cliente antes de guardar.
-- **Elija "cliente registrado" al agendar** para quien tenga cuenta; una cita como visitante no suma avance ni aparece en su historial.
-- **Verifique la identidad** antes de cambiar el correo, porque es un dato de acceso.
-- **Elimine solo cuando sea necesario**; confirme antes las consecuencias con el cliente.
-- **Proteja los datos personales:** no los comparta ni los deje visibles para otros clientes en la recepción.
-- **No comparta contraseñas** en lugares visibles y pida al cliente que cambie la que le proporcionó el personal.
-
-### 6.8 Categorías de insumos
-
-**Disponible para:** Gerente/Asistente · Recepcionista (crear, consultar, actualizar y eliminar)
-
-Este apartado describe lo propio del catálogo de categorías de insumos. El funcionamiento general de las pantallas (búsqueda, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-> **Nota:** en la plataforma, este catálogo se llama **Categorías de suministros**. No lo confunda con *Categorías de servicios* (ver [6.4](#64-categorías-de-servicios)), que clasifica los servicios que se ofrecen a los clientes.
-
-**Para qué sirve**
-
-Una **categoría de insumos** agrupa productos o materiales de trabajo relacionados, como las herramientas, los productos para el cabello o los desechables. **Cada insumo pertenece a una sola categoría** y una categoría puede tener varios insumos.
-
-Las categorías permiten:
-
-- **Organizar el catálogo** de insumos.
-- **Filtrar por categoría** en la pantalla *Suministros* (ver [6.9](#69-insumos)).
-- **Localizar insumos** al escribir el nombre de la categoría en la búsqueda de esa pantalla.
-
-Debe existir al menos una categoría para poder registrar un insumo.
-
-**Quién accede**
-
-| Perfil | Ruta en el menú | Qué puede hacer |
-|---|---|---|
-| **Gerente / Asistente** | **Inventario › Categorías de suministros** | Consultar, crear, editar y eliminar categorías. |
-| **Recepcionista** | **Inventario › Categorías de suministros** | Consultar, crear, editar y eliminar categorías. |
-
-Los dos perfiles usan la misma pantalla y tienen las mismas opciones.
-
-> **Importante:** las categorías son **compartidas por todas las sucursales**. Los cambios que haga, incluso si es recepcionista, afectan a **toda la barbería**.
-
-**Campos y reglas**
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre** | Sí | Hasta 100 caracteres. No puede coincidir con el de otra categoría. No se distinguen mayúsculas de minúsculas, pero **los acentos sí**. | Herramientas |
-| **Descripción** | No | Texto que explica qué insumos agrupa la categoría. | Equipo reutilizable de corte |
-
-Las categorías de insumos **no tienen estado**: no existen categorías activas o inactivas.
-
-> **Importante:** para el sistema, *Químicos* y *Quimicos* son nombres distintos y permite registrar ambos. La barra de búsqueda, en cambio, no distingue acentos; úsela antes de crear una categoría para detectar nombres parecidos.
-
-**Consultar categorías**
-
-1. Abra **Inventario** y presione **Categorías de suministros**.
-2. Revise la tabla. Al cargar la pantalla, las categorías aparecen ordenadas por **nombre**.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Nombre** | Nombre de la categoría. |
-   | **Descripción** | Descripción capturada. Si es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. Un guion (—) indica que no tiene descripción. |
-   | **Acciones** | Iconos para editar y eliminar. |
-
-3. Para localizar una categoría, escriba en la barra de búsqueda parte de su **nombre** o **descripción**. Esta pantalla no tiene filtros.
-
-La tabla **no indica cuántos insumos tiene cada categoría**. Para saber cuáles son, abra **Suministros**, presione el filtro **Categoría** y elíjala (ver [6.9](#69-insumos)). La lista muestra **solo los insumos de sus sucursales**: la sucursal donde trabaja, si es recepcionista, o las sucursales a su cargo, si es gerente o asistente.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.8-A]** Pantalla *Categorías de suministros* con la búsqueda, el botón *Nueva Categoría* y la columna *Acciones*.
-
-**Registrar una categoría**
-
-1. Busque el nombre para confirmar que no exista, también escrito de otra forma (por ejemplo, sin acentos, en singular o en plural).
-2. Presione **Nueva Categoría**.
-3. En la ventana **Registrar nueva categoría**, capture el **Nombre**.
-4. Si lo desea, capture la **Descripción**.
-5. Presione **Guardar Categoría**. Mientras se procesa, el botón muestra *Guardando...*
-6. Compruebe el aviso **«Categoría registrada correctamente.»** La categoría aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden por nombre.
-
-La categoría ya puede asignarse a los insumos desde **Suministros** (ver [6.9](#69-insumos)). Si tenía esa pantalla abierta en otra pestaña o equipo, recárguela para que aparezca.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.8-B]** Ventana *Registrar nueva categoría* con los campos completos.
-
-**Editar una categoría**
-
-1. Localice la categoría y presione el icono de **lápiz**.
-2. En la ventana **Editar categoría**, modifique el nombre o la descripción. Para quitar la descripción, deje el campo vacío.
-3. Presione **Actualizar Categoría**.
-4. Compruebe el aviso **«Categoría actualizada correctamente.»**
-
-Los insumos **siguen asignados a la categoría** y, al cargar de nuevo *Suministros*, se muestran con el nombre nuevo. El cambio aplica a los insumos de **todas las sucursales**.
-
-**Eliminar una categoría**
-
-> ⚠️ La eliminación de una categoría es **definitiva**: no queda como inactiva ni puede reactivarse. Para recuperarla, tendrá que registrarla de nuevo.
-
-Una categoría **solo puede eliminarse si no tiene ningún insumo asignado, en ninguna sucursal**.
-
-*Para liberar una categoría:*
-
-1. En **Suministros**, filtre por la categoría. Compruebe que la búsqueda esté vacía y que el filtro **Sucursal** esté en **Todas**.
-2. Revise la columna **Sucursal** de cada insumo. Si muestra un guion (—), consulte la nota que aparece después de estos pasos antes de editarlo.
-3. Para conservar un insumo, presione el icono de **lápiz**, cambie **solo** la **Categoría** y presione **Actualizar Suministro**. Si todavía no existe la categoría de destino, regístrela primero.
-4. Elimine un insumo únicamente si ya no debe estar en el catálogo. **No lo elimine solo para borrar la categoría**: la eliminación es definitiva e incluye sus existencias y movimientos registrados (ver [6.9](#69-insumos)).
-5. Si ya no ve insumos en la categoría, pero el sistema aún impide eliminarla, quedan insumos en **sucursales que usted no consulta**. Pida al personal de esas sucursales o a sus gerentes que los revisen.
-
-> **Nota sobre sucursales inactivas:** un guion en la columna **Sucursal** puede indicar que la sucursal del insumo está inactiva. En ese caso, no se puede editar el insumo sin trasladarlo a otra sucursal. **No elija otra sucursal solo para poder guardar**. Siga las indicaciones de *Insumos de una sucursal inactiva* en el apartado [6.9](#69-insumos).
-
-*Para eliminarla:*
-
-1. En **Categorías de suministros**, localice la categoría y presione el icono de **bote de basura**.
-2. En la ventana **¿Eliminar categoría permanentemente?**, verifique el nombre.
-3. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
-4. Compruebe el aviso **«Categoría eliminada correctamente.»** La categoría desaparece de la tabla.
-
-La ventana de confirmación se abre aunque la categoría tenga insumos. En ese caso, al confirmar, **permanece abierta**, muestra el motivo del rechazo y **no se elimina nada**. Presione **Cancelar** y siga los pasos de *Para liberar una categoría*.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.8-C]** Ventana *¿Eliminar categoría permanentemente?* con el mensaje que indica que la categoría tiene suministros asignados.
-
-**Qué cambia al eliminar una categoría**
-
-| Área | Efecto |
-|---|---|
-| **Catálogo de categorías** | El registro se borra de forma definitiva para todas las sucursales. |
-| **Insumos** | No se modifican, porque solo se puede eliminar una categoría que no tenga ninguno. |
-| **Filtros y formularios de Suministros** | La categoría deja de ofrecerse. En las pantallas que ya estaban abiertas, desaparece al recargarlas. |
-| **Nombre** | Queda disponible para una categoría nueva. |
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre de la categoría. |
-| *Máximo 100 caracteres.* | El nombre excede el límite. | Abrevie el nombre y use la descripción para el detalle. |
-| *Ya existe una categoría con ese nombre.* | Otra categoría usa el nombre, quizá registrada por personal de otra sucursal. | Búsquela y úsela, o capture un nombre distinto. Si no la ve en la lista, recargue la página. |
-| *No se puede eliminar la categoría porque tiene suministros asignados. Reasígnalos o elimínalos primero.* | Al menos un insumo, de cualquier sucursal, usa la categoría. | Siga los pasos de *Para liberar una categoría*. |
-| *Suministros* no muestra insumos de la categoría, pero no se puede eliminar. | Los insumos pertenecen a sucursales que usted no consulta. | Coordínese con el personal o los gerentes de las demás sucursales. Si nadie los localiza, solicite apoyo. |
-| *La categoría ya no existe. Actualiza la lista.* | El registro ya no está disponible; es posible que otra persona lo haya eliminado. | Recargue la página. |
-| *No tienes permiso para administrar las categorías.* | La cuenta no permite la operación. | Verifique la sesión y solicite apoyo. |
-| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hay respuesta del servidor. | Revise su conexión. Antes de repetir un alta, recargue y compruebe que no se haya creado. |
-| *No se pudieron cargar las categorías. Intenta de nuevo.* | No se pudo consultar la lista. | Presione **Reintentar**. |
-| *No se pudo registrar la categoría.* / *No se pudo actualizar la categoría.* / *No se pudo eliminar la categoría.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
-| *Aún no hay categorías registradas.* | El catálogo está vacío. | Registre la primera categoría. |
-| *No se encontraron categorías con esos criterios.* | Ningún registro coincide con la búsqueda. | Pruebe con otra palabra o borre la búsqueda. |
-| La categoría no aparece en *Suministros*. | Esa pantalla se cargó antes de que se registrara la categoría. | Recargue la página. |
-
-**Recomendaciones de uso**
-
-- **Acuerde una lista común** de categorías entre las sucursales, porque todas la comparten.
-- **Use pocas categorías y bien diferenciadas**, de modo que cada insumo tenga una ubicación evidente.
-- **Mantenga un mismo estilo en los nombres** (acentos, singular o plural) para evitar categorías casi iguales.
-- **No incluya marcas, cantidades ni nombres de sucursales** en el nombre; la categoría debe servir para varios insumos de cualquier sucursal.
-- **Renombre para corregir o aclarar**, no para convertir una categoría en otra distinta: todos sus insumos conservarían la asignación.
-- **Avise a las demás sucursales** antes de renombrar o eliminar una categoría.
-- **Reasigne los insumos en lugar de eliminarlos** cuando quiera retirar una categoría.
-
-### 6.9 Insumos
-
-**Disponible para:** Gerente/Asistente · Recepcionista (crear, consultar, actualizar y eliminar)
-
-Este apartado describe lo propio del catálogo de insumos. El funcionamiento general de las pantallas (búsqueda, filtros, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-> **Nota:** en la plataforma, este catálogo se llama **Suministros** y cada insumo aparece como un **suministro**.
-
-**Para qué sirve**
-
-Un **insumo** es un producto o material que la barbería usa para prestar sus servicios, como tijeras, shampoo o navajas desechables. No se vende a los clientes ni se agrega a sus citas.
-
-El catálogo registra **qué insumos maneja cada sucursal**, con su categoría, unidad de medida y datos de identificación.
-
-> **Importante:** el catálogo **no registra cuántas unidades hay**. Actualmente la plataforma no permite capturar ni consultar existencias, niveles mínimos, costos, entradas o salidas (ver [4.9](#49-funcionalidades-en-desarrollo)).
-
-**Quién accede**
-
-| Perfil | Ruta en el menú | Insumos que puede consultar y administrar |
-|---|---|---|
-| **Gerente / Asistente** | **Inventario › Suministros** | Los de **las sucursales a su cargo**. |
-| **Recepcionista** | **Inventario › Suministros** | Los de **la sucursal donde trabaja**. |
-
-Dentro de ese alcance, los dos perfiles pueden consultar, crear, editar y eliminar insumos.
-
-Cada insumo **pertenece a una sola sucursal**. Si un mismo producto se usa en varias, se registra una vez en cada una. Las [categorías](#68-categorías-de-insumos), en cambio, son compartidas por todas.
-
-**Antes de registrar un insumo**
-
-Compruebe que:
-
-- La **sucursal** esté activa y sea una de las que le corresponden (ver [6.2](#62-sucursales)).
-- La **categoría** ya exista (ver [6.8](#68-categorías-de-insumos)).
-
-**Campos y reglas**
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre** | Sí | Hasta 150 caracteres. No puede repetirse **en la misma sucursal**. No se distinguen mayúsculas de minúsculas, pero los acentos sí. | Shampoo para barba 500 ml |
-| **Sucursal** | Sí | Sucursal a la que pertenece el insumo. | Sucursal Centro |
-| **Categoría** | Sí | Una categoría registrada. | Productos para el cabello |
-| **Unidad de medida** | Sí | Texto libre de hasta 30 caracteres que indica en qué unidad se maneja el insumo. | botella |
-| **SKU** | No | Clave para identificar el producto. Hasta 50 caracteres. Si la captura, no puede repetirse **en la misma sucursal**. Aquí **sí** se distinguen mayúsculas de minúsculas. | SHM-500 |
-| **Descripción** | No | Texto con detalles del insumo, como la presentación o el uso. | Para uso en lavado de barba |
-
-- Distintas sucursales **pueden repetir** el mismo nombre y el mismo SKU.
-- Los insumos **no tienen estado**: no existen insumos activos o inactivos.
-
-> **Importante:** el sistema permite registrar *Alcohol isopropilico* y *Alcohol isopropílico* como insumos distintos, y también los SKU *shm-500* y *SHM-500*. Busque antes de crear y escriba las claves siempre de la misma forma.
-
-**Consultar insumos**
-
-1. Abra **Inventario** y presione **Suministros**.
-2. Revise la tabla. Al cargar la pantalla, los insumos aparecen ordenados por **nombre**.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Nombre** | Nombre del insumo y, debajo, su descripción, si tiene. Si la descripción es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. |
-   | **SKU** | Clave capturada. Un guion (—) indica que no tiene. |
-   | **Categoría** | Categoría del insumo. |
-   | **Sucursal** | Sucursal a la que pertenece. Un guion (—) puede indicar que está inactiva (ver *Insumos de una sucursal inactiva*). |
-   | **Unidad** | Unidad de medida. |
-   | **Acciones** | Iconos para editar y eliminar. |
-
-3. Para localizar un insumo, escriba en la barra de búsqueda parte de su **nombre**, **SKU**, **descripción**, **categoría** o **sucursal**.
-4. Para limitar la lista, use los filtros **Sucursal** y **Categoría**. Puede combinarlos entre sí y con la búsqueda. Para quitar un filtro, elija **Todas**.
-
-El filtro **Sucursal** ofrece las sucursales activas de la barbería, **incluidas las que no le corresponden**. Si elige una de ellas, la tabla muestra *No se encontraron suministros con esos criterios.* Esto no significa que esa sucursal no tenga insumos, sino que usted no puede consultarlos.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.9-A]** Pantalla *Suministros* con la búsqueda, los filtros *Sucursal* y *Categoría*, el botón *Nuevo Suministro* y la tabla.
-
-**Registrar un insumo**
-
-1. Busque el nombre y el SKU para confirmar que el insumo no esté registrado en la sucursal.
-2. Presione **Nuevo Suministro**.
-3. En la ventana **Registrar nuevo suministro**, capture el **Nombre**.
-4. Elija la **Sucursal**. No se selecciona automáticamente, aunque tenga un filtro activo. Si es recepcionista, elija la sucursal donde trabaja.
-5. Elija la **Categoría**.
-6. Capture la **Unidad de medida**.
-7. Si lo desea, capture el **SKU** y la **Descripción**.
-8. Presione **Guardar Suministro**. Mientras se procesa, el botón muestra *Guardando...*
-9. Compruebe el aviso **«Suministro registrado correctamente.»** El insumo aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden por nombre.
-
-La lista **Sucursal** del formulario también muestra sucursales que no le corresponden. Si elige una, el sistema rechaza el registro y no guarda nada.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.9-B]** Ventana *Registrar nuevo suministro* con los campos completos.
-
-**Editar un insumo**
-
-1. Localice el insumo y verifique su **sucursal**.
-2. Presione el icono de **lápiz**.
-3. En la ventana **Editar suministro**, modifique solo lo necesario. Para quitar el SKU o la descripción, deje el campo vacío.
-4. Presione **Actualizar Suministro**.
-5. Compruebe el aviso **«Suministro actualizado correctamente.»**
-
-**Cambiar la sucursal de un insumo**
-
-Si cambia el campo **Sucursal**, el registro **se traslada**: deja de pertenecer a la sucursal anterior. No se crea una copia.
-
-- El gerente o asistente puede trasladar un insumo **solo entre sucursales a su cargo**. El recepcionista no puede enviarlo a otra sucursal.
-- El nombre y el SKU no deben estar en uso en la sucursal de destino.
-- Para que **ambas** sucursales tengan el producto, no cambie la sucursal: registre un insumo nuevo en la que falta.
-
-**Insumos de una sucursal inactiva**
-
-Las listas **Sucursal** del filtro y del formulario no incluyen sucursales inactivas. Los insumos de esas sucursales se conservan, pero:
-
-- En la columna **Sucursal** muestran un guion (—), y no es posible filtrarlos ni buscarlos por el nombre de la sucursal.
-- No se pueden registrar insumos nuevos en esa sucursal.
-- Al editarlos, el campo **Sucursal** aparece **sin selección**. Si intenta guardar así, se muestra *Selecciona una sucursal.* Por lo tanto, **no se pueden editar sin trasladarlos** a otra sucursal.
-
-> ⚠️ **No elija otra sucursal solo para poder guardar**, porque el insumo se trasladaría a ella.
-
-Para corregir uno de estos insumos y mantenerlo en su sucursal:
-
-1. Consulte con el gerente o asistente a cargo si la sucursal puede **reactivarse temporalmente**. Mientras esté activa, vuelve a estar disponible en la plataforma y podría recibir citas.
-2. Si procede, el gerente o asistente la reactiva (ver [6.2](#62-sucursales)).
-3. Recargue la pantalla *Suministros* y edite el insumo.
-4. El gerente o asistente vuelve a desactivar la sucursal y revisa que no se le hayan agendado citas mientras estuvo activa.
-
-Si el insumo ya no debe conservarse, puede eliminarlo sin reactivar la sucursal.
-
-**Eliminar un insumo**
-
-> ⚠️ La eliminación de un insumo es **definitiva**: no queda como inactivo, no puede reactivarse y **no se puede deshacer**. También se eliminan las existencias y los movimientos que el sistema tenga asociados a él.
-
-Elimine un insumo cuando se haya registrado por error o la sucursal ya no deba tenerlo en su catálogo. Que se haya agotado **no es motivo para eliminarlo**.
-
-1. Localice el insumo. En la tabla, verifique su **nombre**, **sucursal** y **SKU**.
-2. Presione el icono de **bote de basura**.
-3. En la ventana **¿Eliminar suministro permanentemente?**, verifique el nombre. La ventana **no muestra la sucursal ni el SKU**; si hay nombres repetidos y tiene dudas, presione **Cancelar** y revise la tabla.
-4. Presione **Sí, eliminar**, o **Cancelar** para no hacer cambios.
-5. Compruebe el aviso **«Suministro eliminado correctamente.»** El registro desaparece de la tabla.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.9-C]** Ventana de confirmación *¿Eliminar suministro permanentemente?*.
-
-**Qué cambia al eliminar un insumo**
-
-| Área | Efecto |
-|---|---|
-| **Catálogo de la sucursal** | El registro se borra de forma definitiva. |
-| **Existencias y movimientos** | Se eliminan los que estén asociados al insumo. |
-| **Otras sucursales** | Sus insumos no cambian, aunque tengan el mismo nombre o SKU. |
-| **Categoría** | Se conserva. Si era el único insumo que la usaba, en cualquier sucursal, la categoría ya puede eliminarse (ver [6.8](#68-categorías-de-insumos)). |
-| **Citas y servicios** | No cambian, porque los insumos no se asocian a ellos. |
-| **Nombre y SKU** | Quedan disponibles en esa sucursal. |
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* / *La unidad es obligatoria.* | El campo está vacío o solo tiene espacios. | Capture el dato. |
-| *Selecciona una sucursal.* / *Selecciona una categoría.* | No se eligió una opción. Al editar, la sucursal del insumo puede estar inactiva. | Elija la opción que corresponda. Si la sucursal está inactiva, consulte *Insumos de una sucursal inactiva*. |
-| *Máximo 150 caracteres.* / *Máximo 30 caracteres.* / *Máximo 50 caracteres.* | El nombre, la unidad o el SKU, respectivamente, exceden el límite. | Abrevie el dato que muestra el mensaje. |
-| *Ya existe un suministro con ese nombre en esta sucursal.* | Otro insumo de la sucursal usa el nombre. | Búsquelo y edítelo si es el mismo producto. Si es distinto, indique la diferencia en el nombre, como la presentación. |
-| *Ya existe un suministro con ese SKU en esta sucursal.* | Otro insumo de la sucursal usa la clave. | Búsquela y verifique a qué producto corresponde. |
-| *No tienes permiso para administrar los suministros de la sucursal seleccionada.* | Eligió una sucursal que no le corresponde. Si aparece al cargar la pantalla, es posible que su cuenta de recepcionista no tenga sucursal asignada. | Elija una sucursal que le corresponda. Si el problema continúa, solicite apoyo al gerente o asistente. |
-| *El suministro, la sucursal o la categoría ya no existe. Actualiza la lista.* | Alguno de esos registros ya no está disponible; por ejemplo, otra persona eliminó la categoría. | Recargue la página y vuelva a intentarlo. |
-| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hay respuesta del servidor. | Revise su conexión. Antes de repetir un alta, recargue y compruebe que no se haya creado. |
-| *No se pudieron cargar los suministros. Intenta de nuevo.* | No se pudieron consultar los insumos, las sucursales o las categorías. | Presione **Reintentar**. |
-| *No se pudo registrar el suministro.* / *No se pudo actualizar el suministro.* / *No se pudo eliminar el suministro.* | La operación falló. | Revise los datos y su conexión, y vuelva a intentar. |
-| *Aún no hay suministros registrados.* | No hay insumos en las sucursales que usted consulta. | Registre el primero. |
-| *No se encontraron suministros con esos criterios.* | Ningún insumo coincide con la búsqueda y los filtros, o filtró por una sucursal que no le corresponde. | Borre la búsqueda y elija **Todas** en los filtros. |
-| No aparece la categoría o la sucursal en el formulario. | Se registró o reactivó después de cargar la pantalla, o la sucursal está inactiva. | Recargue la página. Si falta la sucursal, revise su estado con el gerente o asistente. |
-
-**Recomendaciones de uso**
-
-- **Use un mismo formato de nombre**, por ejemplo: producto, marca y presentación. Facilita la búsqueda y evita duplicados.
-- **Registre el mismo producto con el mismo nombre, SKU y unidad** en todas las sucursales, para identificarlo con facilidad.
-- **Estandarice las unidades de medida** (*pieza*, *botella*, *caja*), porque el campo admite cualquier texto.
-- **No anote cantidades disponibles** en el nombre ni en la descripción: la plataforma no las actualiza. El contenido de una presentación, como *500 ml*, sí puede formar parte del nombre.
-- **Edite para corregir** un error; no elimine el insumo para volver a registrarlo.
-- **No elimine un insumo solo porque se agotó.**
-- **Revise la sucursal antes de guardar o eliminar**, sobre todo si administra varias.
-- **Antes de desactivar una sucursal**, revise que los datos de sus insumos estén correctos.
-
-### 6.10 Estilos y cortes
-
-**Disponible para:** Gerente/Asistente (página dedicada de administración). El recepcionista y el cliente no tienen acceso a esta página.
-
-Este apartado describe lo propio del catálogo de estilos de corte. El funcionamiento general de las pantallas (búsqueda, filtros, paginación, formularios y confirmaciones) se explica en el apartado [6.1](#61-conceptos-generales).
-
-> **Nota:** en la plataforma, este catálogo se llama **Estilos de corte**.
-
-**Para qué sirve**
-
-El catálogo reúne los **cortes que el sistema puede recomendar** a los clientes (ver [4.6](#46-recomendación-personalizada-de-cortes)). Para cada uno se registran su nombre, una descripción, las formas de rostro a las que favorece y una foto de referencia.
-
-Un estilo de corte **no es un servicio**: no tiene precio ni duración, no se elige al agendar y no se vincula con las citas. Los servicios que se reservan se administran en [6.5](#65-servicios). El cliente no puede explorar el catálogo; conoce los estilos a través de sus recomendaciones.
-
-**Quién accede**
-
-| Perfil | Ruta en el menú | Qué puede hacer |
-|---|---|---|
-| **Gerente / Asistente** | **Gestión › Estilos de corte** | Consultar, crear, editar, dar de baja y reactivar estilos. |
-| **Recepcionista** y **Cliente** | Sin acceso | — |
-
-> **Importante:** el catálogo es **compartido por todas las sucursales**. Cualquier cambio afecta las recomendaciones de **toda la barbería**.
-
-**Cómo se usa el catálogo en las recomendaciones**
-
-Conviene conocer este proceso antes de capturar un estilo:
-
-1. El sistema identifica la **estructura facial** del cliente a partir de su foto.
-2. Selecciona los estilos **activos** marcados para esa estructura.
-3. Si **no hay ningún estilo activo** para ella, considera **todos los estilos activos**, aunque estén marcados para otras estructuras.
-4. Entre los estilos seleccionados, la recomendación toma en cuenta, entre otros datos, la foto y las preferencias del cliente. De cada estilo recibe el **nombre** y la **descripción**.
-
-La **foto de referencia** del catálogo no se usa para decidir qué recomendar; sirve para que el cliente vea cómo es el corte.
-
-> ⚠️ Actualmente, el análisis de la foto solo identifica cinco estructuras: **Ovalado, Redondo, Cuadrado, Rectangular y Corazón**. El formulario también ofrece **Triangular** y **Diamante**, pero el análisis **no las asigna**. Un estilo marcado **solo** con ellas se considera únicamente cuando no hay estilos activos para la estructura del cliente. Marque también las otras estructuras a las que favorezca el corte.
-
-**Campos y reglas**
-
-| Campo en el formulario | ¿Obligatorio? | Reglas | Ejemplo |
-|---|---|---|---|
-| **Nombre** | Sí | Hasta 150 caracteres. No puede coincidir con el de otro estilo, aunque esté inactivo (ver *Nombres repetidos*). | Wolf Cut |
-| **Descripción** | No, pero se recomienda | Texto que describe el corte. Participa en las recomendaciones. | Corte en capas de largo medio, con volumen arriba. Requiere peinado diario. |
-| **Estructuras faciales** | Sí | Marque **al menos una**: Ovalado, Triangular, Corazón, Redondo, Diamante, Cuadrado o Rectangular. Puede marcar varias. | Ovalado y Cuadrado |
-| **Fotografía** | No | Una foto en formato **JPG, PNG o WEBP**, de **máximo 5 MB**. Cada estilo tiene una sola. | — |
-| **Estado** | Sí, al editar | **Activo** o **Inactivo**. No aparece al registrar: los estilos nuevos quedan **activos**. | Activo |
-
-**Nombres repetidos**
-
-Para comparar nombres, el sistema **no distingue mayúsculas, acentos ni signos**. Además, un guion u otro signo equivale a un espacio. Por ejemplo, *Wolf Cut*, *wolf cut* y *Wolf-Cut* se consideran el mismo nombre. La letra *ñ* se compara como *n*. En cambio, *WolfCut*, escrito sin espacio, se considera distinto; evite esas variantes para no duplicar estilos.
-
-**Consultar estilos**
-
-1. Abra **Gestión** y presione **Estilos de corte**.
-2. Revise la tabla. Al cargar la pantalla, los estilos aparecen ordenados por **nombre**.
-
-   | Columna | Qué muestra |
-   |---|---|
-   | **ID** | Posición del registro en la lista (ver [6.1](#61-conceptos-generales)). |
-   | **Foto** | Miniatura de la foto de referencia. El icono **Sin foto** indica que no tiene, que aún se está cargando o que no pudo cargarse. |
-   | **Nombre** | Nombre del estilo. |
-   | **Descripción** | Descripción capturada. Si es larga, aparece recortada; en una computadora, coloque el cursor sobre ella para verla completa. Un guion (—) indica que no tiene descripción. |
-   | **Estructuras faciales** | Etiquetas con las estructuras marcadas. |
-   | **Estado** | **Activo** o **Inactivo**. |
-   | **Acciones** | Editar y, en los estilos activos, dar de baja. |
-
-3. Para localizar un estilo, escriba en la barra de búsqueda parte de su **nombre**, **descripción** o **estructura facial** (por ejemplo, *redondo*).
-4. Para limitar la lista, presione **Estado** y elija **Activos** o **Inactivos**. Con **Todos** se muestran ambos.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.10-A]** Pantalla *Estilos de corte* con el filtro *Estado*, el botón *Nuevo Estilo* y la tabla con fotos y estructuras faciales.
-
-**Registrar un estilo**
-
-1. Busque el nombre, también entre los estilos inactivos, para confirmar que no exista.
-2. Presione **Nuevo Estilo**.
-3. En la ventana **Registrar nuevo estilo**, capture el **Nombre**.
-4. Capture la **Descripción**. Incluya características que ayuden a compararla con las preferencias de un cliente, como el largo, el acabado y el mantenimiento.
-5. En **Estructuras faciales**, marque las que correspondan.
-6. Si tiene la foto, presione **Elegir foto** y seleccione el archivo. Revise la vista previa. Para elegir otra, presione **Cambiar foto**; para quitar la que acaba de elegir, presione **Descartar foto nueva**.
-7. Presione **Guardar Estilo**. Mientras se procesan los datos y la foto, el botón muestra *Guardando...*
-8. Compruebe el aviso **«Estilo registrado correctamente.»** El estilo aparece al principio de la lista; al volver a cargar la pantalla ocupa su lugar en el orden por nombre.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.10-B]** Ventana *Registrar nuevo estilo* con las estructuras faciales marcadas y la vista previa de una foto.
-
-**Si la foto no se pudo subir**
-
-El sistema guarda primero los datos y después la foto. Si falla la segunda parte, la ventana se cierra y aparece un aviso como **«Estilo registrado correctamente, pero no se pudo subir la foto. Intenta de nuevo.»** (o *actualizado*, al editar).
-
-En ese caso, **el estilo sí quedó guardado**: no vuelva a registrarlo.
-
-1. Recargue la página y localice el estilo.
-2. Si estaba reemplazando una foto, compruebe cuál se muestra, porque es posible que la anterior **ya no esté disponible**.
-3. Edite el estilo, elija de nuevo la foto y guarde.
-
-**Editar un estilo**
-
-1. Localice el estilo y presione el icono de **lápiz**.
-2. En la ventana **Editar estilo de corte**, modifique solo lo necesario. Para quitar la descripción, deje el campo vacío.
-3. Revise las **Estructuras faciales**. Debe quedar marcada al menos una.
-4. Para agregar o reemplazar la foto, presione **Elegir foto** o **Cambiar foto**. Si no elige otra, se conserva la actual.
-5. Revise el campo **Estado**.
-6. Presione **Actualizar Estilo**.
-7. Compruebe el aviso **«Estilo actualizado correctamente.»**
-
-Tenga presente lo siguiente:
-
-- **No es posible quitar una foto** sin reemplazarla. El enlace **Descartar foto nueva** solo cancela la que eligió y todavía no ha guardado.
-- **Al cambiar el nombre**, el sistema conserva la foto y la asocia con el nombre nuevo. Para ello necesita acceder al almacenamiento de fotos; si no puede, el cambio no se guarda.
-- Los cambios en la descripción, las estructuras o el estado se aplican a las **recomendaciones que se soliciten después**.
-- El **historial de recomendaciones** muestra el **nombre y la foto actuales** del estilo. Los textos de las recomendaciones anteriores no se reescriben y podrían mencionar el nombre anterior.
-
-**Dar de baja un estilo**
-
-En este catálogo, **dar de baja no borra el estilo**: lo deja **Inactivo** y conserva su descripción, sus estructuras faciales y su foto.
-
-*Antes de darlo de baja:* compruebe que, para cada estructura que tiene marcada y que el análisis puede identificar, quede **otro estilo activo**. Puede escribir el nombre de la estructura en la búsqueda y filtrar por **Activos**. Si una estructura se queda sin estilos, el sistema considera todos los estilos activos para esos clientes. Revise también las etiquetas de cada resultado, porque la búsqueda incluye el nombre y la descripción.
-
-> ⚠️ **No deje el catálogo sin estilos activos.** En ese caso, no se pueden generar recomendaciones nuevas.
-
-*Para darlo de baja:*
-
-1. Localice el estilo y presione el icono de **bote de basura**.
-2. En la ventana **¿Dar de baja el estilo?**, verifique el nombre y las estructuras faciales.
-3. Presione **Sí, dar de baja**, o **Cancelar** para no hacer cambios.
-4. Compruebe el aviso **«Estilo dado de baja correctamente.»** El estilo cambia a **Inactivo** y deja de mostrar el bote de basura. Si está viendo solo los **Activos**, desaparece de la lista.
-
-También puede darlo de baja al editarlo, cambiando **Estado** a **Inactivo**. En ese caso no se abre la ventana de confirmación; el cambio se aplica al presionar **Actualizar Estilo**.
-
-> 📷 **[Apoyo visual pendiente — Figura 6.10-C]** Ventana de confirmación *¿Dar de baja el estilo?* con el nombre y las estructuras faciales.
-
-**Qué cambia al dar de baja un estilo**
-
-| Área | Efecto |
-|---|---|
-| **Recomendaciones nuevas** | El estilo deja de tomarse en cuenta. |
-| **Recomendaciones anteriores** | El estilo **sigue apareciendo** en el historial de los clientes a quienes se les recomendó. |
-| **Catálogo** | Se conserva como **Inactivo**, con sus datos y su foto. |
-| **Nombre** | Sigue reservado; no puede usarse en un estilo nuevo. |
-| **Citas y servicios** | No cambian. |
-
-**Reactivar un estilo**
-
-1. Presione **Estado** y elija **Inactivos**.
-2. Presione el icono de **lápiz** del estilo.
-3. Revise la descripción, las estructuras faciales y la foto.
-4. Cambie **Estado** a **Activo** y presione **Actualizar Estilo**.
-5. Compruebe el aviso **«Estilo actualizado correctamente.»** El estilo vuelve a tomarse en cuenta en las recomendaciones nuevas.
-
-**Errores frecuentes y cómo resolverlos**
-
-Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales).
-
-| Situación o mensaje | Causa | Qué hacer |
-|---|---|---|
-| *El nombre es obligatorio.* | El nombre está vacío o solo tiene espacios. | Capture el nombre del estilo. |
-| *Máximo 150 caracteres.* | El nombre excede el límite. | Abrevie el nombre y use la descripción para el detalle. |
-| *Selecciona al menos una estructura facial.* | No hay ninguna casilla marcada. | Marque al menos una. |
-| *La foto debe ser JPG, PNG o WEBP.* | El archivo tiene otro formato. No sustituye a la foto que ya hubiera elegido. | Convierta la imagen o elija otra; cambiar solo la extensión del nombre no convierte el formato. |
-| *La foto no puede superar los 5 MB.* | El archivo es demasiado grande. | Reduzca su tamaño o resolución, o elija otro. |
-| Aviso de que el estilo se guardó, *pero no se pudo subir la foto*. | Los datos se guardaron, pero falló la carga de la foto. | Siga los pasos de *Si la foto no se pudo subir*. |
-| *Ya existe un estilo de corte con ese nombre.* | El nombre equivale al de otro estilo, quizá inactivo. | Búsquelo con el filtro **Inactivos** y reactívelo, o use un nombre distinto. |
-| *El estilo de corte ya no existe. Actualiza la lista.* | El registro ya no está disponible. | Recargue la página. |
-| *No tienes permiso para administrar los estilos de corte.* | La cuenta no tiene el perfil de gerente o asistente. | Inicie sesión con la cuenta correcta o solicite apoyo. |
-| *No se pudo acceder al almacenamiento de fotos. Intenta más tarde.* | El sistema no pudo comunicarse con el almacenamiento de fotos, por ejemplo, al cambiar un nombre. | Intente más tarde. Si persiste, solicite apoyo. |
-| *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hay respuesta del servidor. | Revise su conexión. Antes de repetir un alta, recargue y compruebe que no se haya creado. |
-| *No se pudieron cargar los estilos. Intenta de nuevo.* | No se pudieron consultar los estilos o las estructuras faciales. | Presione **Reintentar**. |
-| *No se pudo registrar el estilo.* / *No se pudo actualizar el estilo.* / *No se pudo dar de baja el estilo.* | La operación falló. Al cambiar un nombre, también puede deberse al almacenamiento de fotos. | Revise los datos y su conexión, y vuelva a intentar. Si persiste, solicite apoyo. |
-| *El catálogo de estilos está vacío. Registra el primero con "Nuevo Estilo".* | Todavía no hay estilos. | Registre el primero. |
-| *No se encontraron estilos con esos criterios.* | Ningún registro coincide con la búsqueda y el filtro. | Borre la búsqueda y elija **Todos**. |
-| La tabla muestra **Sin foto** en un estilo que tiene una. | La imagen aún se está cargando o no pudo cargarse. | Espere unos momentos o recargue la página. |
-| Un estilo nunca aparece en las recomendaciones. | Está inactivo, solo tiene marcadas *Triangular* o *Diamante*, o no resulta adecuado para quienes lo han solicitado. | Revise su estado, sus estructuras y su descripción. Estar en el catálogo no garantiza que se recomiende. |
-
-**Recomendaciones de uso**
-
-- **Mantenga al menos un estilo activo para cada estructura** que el análisis identifica: Ovalado, Redondo, Cuadrado, Rectangular y Corazón. Es preferible tener varios, para ofrecer opciones según las preferencias.
-- **Marque solo las estructuras a las que el corte realmente favorece.** Marcar todas reduce la utilidad de la selección.
-- **Escriba descripciones concretas y comparables:** largo, laterales, parte superior, mantenimiento, tipo de cabello y ocasión.
-- **Incluya variedad** de largos y niveles de mantenimiento, para atender distintas preferencias.
-- **Use fotos claras y representativas**, en las que el corte se aprecie bien, y solo si tiene autorización para utilizarlas, sobre todo si aparece una persona.
-- **No incluya precios, promociones ni nombres de sucursales** en el nombre o la descripción.
-- **Edite para corregir o mejorar**, no para convertir un estilo en otro: el historial mostraría el nombre y la foto nuevos. Para un corte distinto, registre un estilo nuevo.
-- **Dé de baja los estilos que ya no se ofrezcan**, después de comprobar que cada estructura conserve alternativas.
-- **Confirme con los barberos** que pueden realizar los cortes activos.
-
----
-
-## 7. Soporte técnico
+## 6. Soporte técnico
 
 El soporte técnico de la plataforma está a cargo del **equipo de desarrollo**. Para solicitar ayuda, envíe un correo electrónico a:
 
 **[soporte@prsolutions.com](mailto:soporte@prsolutions.com)**
 
-### 7.1 Antes de contactar a soporte
+### 6.1 Antes de contactar a soporte
 
 Muchas situaciones pueden resolverse sin ayuda. Antes de escribir:
 
@@ -5018,41 +4985,41 @@ Muchas situaciones pueden resolverse sin ayuda. Antes de escribir:
 
 Si el problema continúa, envíe su reporte a soporte.
 
-### 7.2 Cuentas y contraseñas
+### 6.2 Cuentas y contraseñas
 
 **Contraseña olvidada**
 
-La plataforma aún no permite recuperar la contraseña desde la pantalla de inicio de sesión (ver [3.6](#36-recuperación-de-contraseña)). Proceda según su caso:
+Proceda según su caso (ver [3.6](#36-recuperación-de-contraseña)):
 
 | Situación | Qué hacer |
 |---|---|
-| **Cliente** con la sesión todavía abierta | Cambie la contraseña desde **Mi perfil**; no se solicita la contraseña actual (ver [5.5](#55-mi-perfil)). No necesita contactar a soporte. |
+| **Cliente** con la sesión todavía abierta | Cambie la contraseña desde **Mi perfil**; no se solicita la contraseña actual (ver [5.6](#56-mi-perfil)). No necesita contactar a soporte. |
 | **Cliente** sin una sesión abierta | Escriba a soporte e indique el correo con el que está registrado. |
-| **Recepcionista** | Solicite al gerente o asistente que le asigne una contraseña nueva (ver *Restablecer la contraseña de un recepcionista* en [6.6](#66-personal)). Si no es posible, escriba a soporte. |
+| **Recepcionista** | Solicite al gerente o asistente que le asigne una contraseña nueva (ver *Restablecer la contraseña de un recepcionista* en [5.2.6](#526-personal)). Si no es posible, escriba a soporte. |
 | **Gerente / Asistente** | Escriba a soporte e indique el correo con el que está registrado. |
 
-> **Importante:** si un cliente olvidó su contraseña, **no elimine su cuenta para registrarla de nuevo**. Se perderían de forma definitiva su avance en el programa de fidelidad y otros datos (ver [6.7](#67-clientes)).
+> **Importante:** si un cliente olvidó su contraseña, **no elimine su cuenta para registrarla de nuevo**. Se perderían de forma definitiva su avance en el programa de fidelidad y otros datos (ver [5.2.7](#527-clientes)).
 
 **Solicitud de cuentas**
 
 | Tipo de cuenta | Cómo obtenerla |
 |---|---|
-| **Cliente** | No requiere solicitud: cada persona puede crear su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)). El personal también puede registrar clientes (ver [6.7](#67-clientes)). |
-| **Recepcionista** | La crea el gerente o asistente de la sucursal desde la pantalla **Personal** (ver [6.6](#66-personal)). Quien vaya a usar la cuenta debe solicitarla a esa persona, no a soporte. |
+| **Cliente** | No requiere solicitud: cada persona puede crear su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)). El personal también puede registrar clientes (ver [5.2.7](#527-clientes)). |
+| **Recepcionista** | La crea el gerente o asistente de la sucursal desde la pantalla **Personal** (ver [5.2.6](#526-personal)). Quien vaya a usar la cuenta debe solicitarla a esa persona, no a soporte. |
 | **Gerente / Asistente** | Solicítela por correo a soporte. Incluya el nombre completo, el correo y el teléfono de la persona que usará la cuenta, así como las sucursales que tendrá a su cargo. |
 
-> Los **barberos** no necesitan cuenta, porque no ingresan a la plataforma. El gerente o asistente los registra desde la pantalla **Personal** (ver [6.6](#66-personal)).
+> Los **barberos** no necesitan cuenta, porque no ingresan a la plataforma. El gerente o asistente los registra desde la pantalla **Personal** (ver [5.2.6](#526-personal)).
 
-### 7.3 Otras situaciones que atiende soporte
+### 6.3 Otras situaciones que atiende soporte
 
 Además de los problemas que persistan después de las revisiones anteriores, escriba a soporte en los siguientes casos:
 
 - **Cambiar al gerente de una sucursal** o corregir las sucursales asignadas a una cuenta de gerente. La plataforma no permite hacerlo desde sus pantallas. Cuando este manual indique acudir al *administrador del sistema*, utilice el mismo correo de soporte.
-- **Cambiar o desvincular la cuenta de Telegram** que recibe los recordatorios (ver [5.4](#54-recordatorios)).
+- **Cambiar o desvincular la cuenta de Telegram** que recibe los recordatorios (ver [5.5](#55-recordatorios)).
 
 Las solicitudes relacionadas con la operación diaria de la barbería, como los cambios de turno o las modificaciones al catálogo de servicios, corresponden al gerente o asistente.
 
-### 7.4 Cómo reportar un problema
+### 6.4 Cómo reportar un problema
 
 Un reporte completo permite identificar la falla con mayor facilidad. Escriba un asunto breve y descriptivo, por ejemplo, *Error al reprogramar una cita*, e incluya:
 
@@ -5095,40 +5062,39 @@ Este glosario reúne, en orden alfabético, los términos que se utilizan en la 
 | **Almacenamiento local** | Espacio del navegador (`localStorage`) en el que el sistema guarda los datos necesarios para conservar la sesión iniciada. | [2.1](#21-navegador-web-compatible) |
 | **Asistente** | Véase **Gerente / Asistente**. | — |
 | **Ausencia** | Estado de una cita a la que el cliente no se presentó. Puede asignarse automáticamente o ser marcada por la recepción. En algunas pantallas se utiliza el término *inasistencia*. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
-| **Baja (dar de baja)** | Acción que deja un registro fuera de operación, pero lo conserva como **inactivo** junto con su historial. En algunos catálogos se le llama *desactivación*. No es lo mismo que una **eliminación definitiva**. | [6.1](#61-conceptos-generales) |
-| **Barbero** | Persona que atiende las citas. El gerente o asistente la registra como parte del personal, pero no tiene cuenta ni acceso a la plataforma. | [6.6](#66-personal) |
+| **Baja (dar de baja)** | Acción que deja un registro fuera de operación, pero lo conserva como **inactivo** junto con su historial. En algunos catálogos se le llama *desactivación*. No es lo mismo que una **eliminación definitiva**. | [5.2.1](#521-conceptos-generales) |
+| **Barbero** | Persona que atiende las citas. El gerente o asistente la registra como parte del personal, pero no tiene cuenta ni acceso a la plataforma. | [5.2.6](#526-personal) |
 | **Bot de Telegram** | Cuenta automatizada de Mr. Barber en Telegram. Confirma la vinculación de la cuenta del cliente y envía los recordatorios. | [4.4](#44-recordatorios-automáticos) |
 | **Cancelada** | Estado de una cita que se canceló antes de iniciar. Se conserva en el historial y deja libre el horario del barbero. | [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) |
-| **Catálogo** | Lista de información base que la barbería registra y mantiene para que el sistema funcione, como las sucursales, el personal, los servicios o los insumos. | [6.1](#61-conceptos-generales) |
-| **Categoría** | Grupo que sirve para clasificar los servicios o los insumos. Cada uno de estos dos catálogos tiene sus propias categorías. | [6.4](#64-categorías-de-servicios) y [6.8](#68-categorías-de-insumos) |
-| **Check-in** | Registro de la llegada del cliente. La cita pasa al estado **Iniciada**. Lo realiza el personal, salvo en los servicios sin cita, en los que el sistema lo registra automáticamente. | [5.2.6](#526-registrar-la-llegada-del-cliente-check-in) |
+| **Catálogo** | Lista de información base que la barbería registra y mantiene para que el sistema funcione, como las sucursales, el personal, los servicios o los insumos. | [5.2.1](#521-conceptos-generales) |
+| **Categoría** | Grupo que sirve para clasificar los servicios o los insumos. Cada uno de estos dos catálogos tiene sus propias categorías. | [5.2.4](#524-categorías-de-servicios) y [5.2.8](#528-categorías-de-insumos) |
+| **Check-in** | Registro de la llegada del cliente. La cita pasa al estado **Iniciada**. Lo realiza el personal, salvo en los servicios sin cita, en los que el sistema lo registra automáticamente. | [5.3.6](#536-registrar-la-llegada-del-cliente-check-in) |
 | **Cita** | Reservación de un horario con un barbero, en una sucursal, para recibir uno o más servicios. | [4.3](#43-gestión-de-citas) |
 | **Cita con recompensa** | Cita que incluye un servicio gratis del programa de fidelidad. El servicio gratuito es el más barato de la cita. | [4.7](#47-programa-de-fidelidad) |
 | **Cliente** | Perfil de la persona que recibe los servicios y que, con su cuenta, puede gestionar sus propias citas. | [1.3](#13-perfiles-de-usuario) |
 | **Cliente registrado** | Cliente que tiene una cuenta en la plataforma. Sus citas aparecen en su historial, suman al programa de fidelidad y pueden generar recordatorios. | [4.3.1](#431-programación-de-citas) |
-| **Código QR** | Imagen que el cliente escanea con su teléfono para vincular su cuenta de la plataforma con Telegram. | [5.4](#54-recordatorios) |
+| **Código QR** | Imagen que el cliente escanea con su teléfono para vincular su cuenta de la plataforma con Telegram. | [5.5](#55-recordatorios) |
 | **Completada** | Estado de una cita que ya se atendió y terminó. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
 | **Confianza** | Porcentaje orientativo que indica qué tan seguro está el sistema de una recomendación de corte. | [4.6](#46-recomendación-personalizada-de-cortes) |
 | **Credenciales** | Correo electrónico y contraseña con los que se inicia sesión. | [2.3](#23-credenciales-de-acceso) |
-| **CRUD** | Nombre que reciben las cuatro operaciones básicas sobre un registro: crear, consultar, actualizar y eliminar. | [6.1](#61-conceptos-generales) |
+| **CRUD** | Nombre que reciben las cuatro operaciones básicas sobre un registro: crear, consultar, actualizar y eliminar. | [5.2.1](#521-conceptos-generales) |
 | **Disponibilidad** | Horarios libres de un barbero en los que cabe la duración completa de una cita. El sistema la calcula según su turno, sus demás citas y los días de operación. | [4.3.1](#431-programación-de-citas) |
-| **Eliminación definitiva** | Acción que borra un registro. No se puede deshacer. | [6.1](#61-conceptos-generales) |
+| **Eliminación definitiva** | Acción que borra un registro. No se puede deshacer. | [5.2.1](#521-conceptos-generales) |
 | **Estado de una cita** | Indicador del punto en que se encuentra una cita: **Agendada**, **Reagendada**, **Iniciada**, **Completada**, **Cancelada** o **Ausencia**. Los tres últimos son estados finales. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
-| **Estilo de corte** | Corte de cabello registrado en el catálogo de la barbería, que el sistema puede sugerir en una recomendación. | [6.10](#610-estilos-y-cortes) |
+| **Estilo de corte** | Corte de cabello registrado en el catálogo de la barbería, que el sistema puede sugerir en una recomendación. | [5.2.10](#5210-estilos-y-cortes) |
 | **Estructura facial** | Forma del rostro que el sistema identifica a partir de una fotografía para sugerir cortes: ovalada, redonda, cuadrada, rectangular o de corazón. | [4.6](#46-recomendación-personalizada-de-cortes) |
-| **Existencias** | Cantidad disponible de un insumo. El control de existencias aún no está disponible. | [4.9](#49-funcionalidades-en-desarrollo) |
 | **Gerente / Asistente** | Perfil de usuario que administra las sucursales a su cargo: sus citas, personal e insumos, además de consultar reportes. También administra clientes y catálogos compartidos. | [1.3](#13-perfiles-de-usuario) |
-| **Inactivo** | Registro que se conserva en el sistema, pero que no está disponible para operaciones nuevas. | [6.1](#61-conceptos-generales) |
+| **Inactivo** | Registro que se conserva en el sistema, pero que no está disponible para operaciones nuevas. | [5.2.1](#521-conceptos-generales) |
 | **Inasistencia** | Véase **Ausencia**. | — |
 | **Iniciada** | Estado de una cita en curso, después de que se registra la llegada del cliente. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
-| **Insumo** | Producto o material de uso interno de una sucursal, como tijeras o shampoo. En las pantallas de la plataforma aparece como **suministro**. | [6.9](#69-insumos) |
-| **Modo consulta** | Forma de acceso a una pantalla en la que se pueden ver, buscar y filtrar los registros, pero no crearlos, modificarlos ni eliminarlos. | [6.1](#61-conceptos-generales) |
+| **Insumo** | Producto o material de uso interno de una sucursal, como tijeras o shampoo. En las pantallas de la plataforma aparece como **suministro**. | [5.2.9](#529-insumos) |
+| **Modo consulta** | Forma de acceso a una pantalla en la que se pueden ver, buscar y filtrar los registros, pero no crearlos, modificarlos ni eliminarlos. | [5.2.1](#521-conceptos-generales) |
 | **Perfil** | Tipo de usuario que determina las pantallas y las acciones disponibles: **Cliente**, **Recepcionista** o **Gerente / Asistente**. También se le llama *rol*. No debe confundirse con la pantalla **Mi Perfil**, donde el cliente administra sus datos. | [1.3](#13-perfiles-de-usuario) |
-| **Personal** | En general, los usuarios que trabajan en la barbería: recepcionistas y gerentes o asistentes. En la pantalla **Personal** se administran únicamente barberos y recepcionistas. | [6.6](#66-personal) |
-| **Preferencias** | Texto opcional con el que el cliente describe lo que busca al solicitar una recomendación de corte. | [5.3](#53-obtener-una-recomendación-de-corte) |
+| **Personal** | En general, los usuarios que trabajan en la barbería: recepcionistas y gerentes o asistentes. En la pantalla **Personal** se administran únicamente barberos y recepcionistas. | [5.2.6](#526-personal) |
+| **Preferencias** | Texto opcional con el que el cliente describe lo que busca al solicitar una recomendación de corte. | [5.4](#54-obtener-una-recomendación-de-corte) |
 | **Programa de fidelidad** | Beneficio para clientes registrados: al completar 6 citas, la siguiente que se agende incluye un servicio gratis. En las pantallas aparece como **Programa de lealtad**. | [4.7](#47-programa-de-fidelidad) |
 | **Reagendada** | Estado de una cita a la que se le cambió la fecha, la hora o el barbero. Se comporta igual que una cita **Agendada**. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
-| **Reactivar** | Volver a poner en operación un registro **inactivo**. | [6.1](#61-conceptos-generales) |
+| **Reactivar** | Volver a poner en operación un registro **inactivo**. | [5.2.1](#521-conceptos-generales) |
 | **Recepcionista** | Perfil del personal que atiende la operación de su sucursal: gestiona sus citas e insumos y también administra clientes. | [1.3](#13-perfiles-de-usuario) |
 | **Recomendación de corte** | Sugerencia de estilos del catálogo basada en la estructura facial del cliente y en sus preferencias. Es solo una guía de apoyo. | [4.6](#46-recomendación-personalizada-de-cortes) |
 | **Recompensa** | Servicio gratis que otorga el programa de fidelidad y que se aplica automáticamente al agendar una cita. | [4.7](#47-programa-de-fidelidad) |
@@ -5136,17 +5102,15 @@ Este glosario reúne, en orden alfabético, los términos que se utilizan en la 
 | **Reporte de desempeño** | Consulta de las citas y los servicios agendados y finalizados por los barberos de una sucursal durante un periodo. | [4.8](#48-generación-de-reportes-administrativos) |
 | **Reprogramar** | Cambiar la fecha, la hora o el barbero de una cita. La cita pasa al estado **Reagendada**. | [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) |
 | **Seguimiento** | Línea de tiempo del detalle de una cita que muestra sus hechos relevantes, con fecha y hora. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
-| **Servicio** | Trabajo que ofrece la barbería y que puede incluirse en una cita. Tiene una duración y un precio. | [6.5](#65-servicios) |
-| **Servicio sin cita (*walk-in*)** | Atención a un cliente que llega sin haber agendado. El personal la registra el mismo día y en los listados se identifica con la etiqueta **Walk-in**. | [5.2.7](#527-registrar-un-servicio-sin-cita) |
+| **Servicio** | Trabajo que ofrece la barbería y que puede incluirse en una cita. Tiene una duración y un precio. | [5.2.5](#525-servicios) |
+| **Servicio sin cita (*walk-in*)** | Atención a un cliente que llega sin haber agendado. El personal la registra el mismo día y en los listados se identifica con la etiqueta **Walk-in**. | [5.3.7](#537-registrar-un-servicio-sin-cita) |
 | **Servicios agendados y finalizados** | En los reportes, los *agendados* son todos los servicios de las citas del periodo, sin importar su estado; los *finalizados* son solo los de citas **Completadas**. | [4.8](#48-generación-de-reportes-administrativos) |
 | **Sesión** | Periodo durante el cual una persona permanece identificada en la plataforma después de ingresar sus credenciales. Dura hasta 24 horas. | [3.4](#34-expiración-de-la-sesión) |
-| **SKU** | Clave opcional que sirve para identificar un insumo. No puede repetirse dentro de la misma sucursal. | [6.9](#69-insumos) |
-| **Sucursal** | Cada uno de los locales de la barbería. | [6.2](#62-sucursales) |
+| **SKU** | Clave opcional que sirve para identificar un insumo. No puede repetirse dentro de la misma sucursal. | [5.2.9](#529-insumos) |
+| **Sucursal** | Cada uno de los locales de la barbería. | [5.2.2](#522-sucursales) |
 | **Suministro** | Véase **Insumo**. | — |
-| **Turno** | Horario de trabajo, con hora de inicio y de fin, que se asigna a barberos y recepcionistas. En el caso de los barberos, delimita los horarios en que pueden recibir citas. | [6.3](#63-turnos) |
-| **Unidad de medida** | Unidad en la que se maneja un insumo, por ejemplo, *botella*. | [6.9](#69-insumos) |
+| **Turno** | Horario de trabajo, con hora de inicio y de fin, que se asigna a barberos y recepcionistas. En el caso de los barberos, delimita los horarios en que pueden recibir citas. | [5.2.3](#523-turnos) |
+| **Unidad de medida** | Unidad en la que se maneja un insumo, por ejemplo, *botella*. | [5.2.9](#529-insumos) |
 | **Visitante** | Persona sin cuenta para quien el personal registra una cita, capturando solo su nombre. Su cita no suma al programa de fidelidad ni genera recordatorios. | [4.3.1](#431-programación-de-citas) |
 
 ---
-
-*Las secciones marcadas como «por desarrollar» se completarán en las siguientes entregas de este manual.*
