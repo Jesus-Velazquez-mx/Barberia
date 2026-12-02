@@ -2,6 +2,7 @@ package com.mrbarber.cliente.features.profile.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mrbarber.cliente.core.common.AppException
 import com.mrbarber.cliente.core.common.toUserMessage
 import com.mrbarber.cliente.features.profile.domain.model.Gender
 import com.mrbarber.cliente.features.profile.domain.model.Profile
@@ -92,7 +93,14 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             // Si se elimina, la sesión se borra y el colector de init marca isLoggedOut.
             deleteAccount().onFailure { e ->
-                _uiState.update { it.copy(isDeleting = false, error = e.toUserMessage()) }
+                // 409 solo significa "citas pendientes" en el borrado; en el PUT indica correo o teléfono en uso,
+                // por eso el mensaje se resuelve aquí y no en toUserMessage().
+                val message = if (e is AppException.Http && e.code == 409) {
+                    PENDING_APPOINTMENTS_MESSAGE
+                } else {
+                    e.toUserMessage()
+                }
+                _uiState.update { it.copy(isDeleting = false, error = message) }
             }
         }
     }
@@ -124,4 +132,10 @@ class ProfileViewModel @Inject constructor(
         birthDate = birthDate,
         gender = gender
     )
+
+    private companion object {
+        const val PENDING_APPOINTMENTS_MESSAGE =
+            "No puedes eliminar tu cuenta mientras tengas citas agendadas, reagendadas o en curso. " +
+                "Cancélalas o espera a que concluyan e inténtalo de nuevo."
+    }
 }

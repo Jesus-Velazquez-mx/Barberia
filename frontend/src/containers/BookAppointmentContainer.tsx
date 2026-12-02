@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useFieldArray, useForm } from 'react-hook-form';
-import { Plus, Star, X } from 'lucide-react';
+import { useFieldArray, useForm, type UseFormRegisterReturn } from 'react-hook-form';
+import { Check, ChevronDown, Plus, Star, X } from 'lucide-react';
 import { Button } from '../components/common/ButtonComponent';
 import { InputField } from '../components/common/InputFieldComponent';
 import { SelectField } from '../components/common/SelectFieldComponent';
@@ -48,6 +48,136 @@ function SummaryTile({ label, children, className = '' }: { label: string; child
     <div className={`rounded-lg border border-white/10 bg-black/20 px-3.5 py-2.5 ${className}`}>
       <span className="block text-[0.7rem] font-semibold uppercase tracking-wide text-(--text)">{label}</span>
       <div className="mt-0.5 text-sm font-semibold text-(--text-h)">{children}</div>
+    </div>
+  );
+}
+
+function ServiceSelect({
+  id,
+  label,
+  options,
+  value,
+  registerProps,
+  onChange
+}: {
+  id: string;
+  label: string;
+  options: OfferedService[];
+  value: string;
+  registerProps: UseFormRegisterReturn;
+  onChange: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const selected = options.find((option) => option.id === value);
+  const labelId = `${id}-label`;
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => document.removeEventListener('mousedown', handlePointerDown);
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="flex w-full flex-col gap-2">
+      <span id={labelId} className="w-full text-left text-[0.9rem] font-semibold text-(--labels)">
+        {label}
+      </span>
+      <div
+        className="relative"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && open) {
+            event.stopPropagation();
+            setOpen(false);
+          }
+        }}
+      >
+        <input type="hidden" {...registerProps} />
+        <button
+          id={id}
+          type="button"
+          aria-labelledby={`${labelId} ${id}-value`}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={`${id}-options`}
+          onClick={() => setOpen((isOpen) => !isOpen)}
+          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border bg-[#121212] px-3 py-2.5 text-left outline-none transition-colors ${
+            open ? 'border-(--accent)' : 'border-[#333333] hover:border-white/20'
+          }`}
+        >
+          <span className="min-w-0">
+            <span
+              id={`${id}-value`}
+              className={`block truncate text-[16px] font-semibold ${selected ? 'text-(--text-h)' : 'text-(--text)'}`}
+            >
+              {selected?.name ?? 'Selecciona un servicio'}
+            </span>
+          </span>
+          <span className="flex shrink-0 items-center gap-2">
+            {selected && (
+              <div className="flex justify-end items-center">
+                <span className="mt-0.5 block text-xs font-normal text-(--text) pr-2">
+                  {formatDuration(selected.durationMinutes)}
+                </span>
+                <span className="text-sm font-semibold text-(--accent)">{formatPrice(selected.price)}</span>
+              </div>
+            )}
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className={`text-(--text) transition-transform ${open ? 'rotate-180' : ''}`}
+            />
+          </span>
+        </button>
+
+        {open && (
+          <ul
+            id={`${id}-options`}
+            role="listbox"
+            aria-labelledby={labelId}
+            className="absolute inset-x-0 top-full z-30 m-0 mt-1.5 max-h-64 list-none overflow-y-auto rounded-lg border border-white/10 bg-[#1E1E1E] p-1 shadow-xl shadow-black/50"
+          >
+            {options.map((option) => {
+              const isSelected = option.id === value;
+              return (
+                <li key={option.id} role="option" aria-selected={isSelected}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(option.id);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md border-0 px-3 py-2.5 text-left transition-colors ${
+                      isSelected
+                        ? 'bg-(--accent)/15 text-(--text-h)'
+                        : 'bg-transparent text-(--text) hover:bg-white/5 hover:text-(--text-h)'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <span className="block truncate text-sm font-semibold text-white">{option.name}</span>
+                      {option.description && <span className="block truncate text-xs">{option.description}</span>}
+                    </div>
+                    <div className="flex shrink-0 justify-end">
+                      <div className="flex flex-col items-end">
+                        <span className="text-sm font-semibold text-(--accent)">{formatPrice(option.price)}</span>
+                        <span className="block text-xs font-normal text-(--text)">
+                          {formatDuration(option.durationMinutes)}
+                        </span>
+                      </div>
+                      {isSelected && (
+                        <Check size={14} aria-hidden="true" className="text-(--accent) self-center ml-4" />
+                      )}
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }
@@ -167,20 +297,10 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
 
   const SHOP_OPTIONS = useMemo(() => [{ value: '', label: 'Selecciona una sucursal' }, ...shopOptions], [shopOptions]);
 
-  /* Cada opción del dropdown muestra la duración y el precio del servicio. */
-  const serviceOptions = useMemo(
-    () =>
-      offeredServices.map((service) => ({
-        value: service.id,
-        label: `${service.name} · ${formatDuration(service.durationMinutes)} · ${formatPrice(service.price)}`
-      })),
-    [offeredServices]
-  );
-
   // Servicios ya elegidos (sin filas vacías)
   const selectedServiceIds = services.map((s) => s.serviceId).filter(Boolean);
   const serviceKey = selectedServiceIds.join(',');
-  const canAddService = services.length < serviceOptions.length && services.every((s) => s.serviceId);
+  const canAddService = services.length < offeredServices.length && services.every((s) => s.serviceId);
 
   /* Detalle de los servicios elegidos y totales de la cita. */
   const selectedServices = selectedServiceIds
@@ -469,10 +589,7 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
   /* Cada fila ofrece solo los servicios que no se eligieron en otra fila */
   const getServiceOptions = (index: number) => {
     const takenByOthers = services.filter((_, i) => i !== index).map((s) => s.serviceId);
-    return [
-      { value: '', label: 'Selecciona un servicio' },
-      ...serviceOptions.filter((option) => !takenByOthers.includes(option.value))
-    ];
+    return offeredServices.filter((option) => !takenByOthers.includes(option.id));
   };
 
   const resetSelection = () => {
@@ -656,11 +773,16 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
             {fields.map((field, index) => (
               <div key={field.id} className="flex items-end gap-3">
                 <div className="flex-1">
-                  <SelectField
+                  <ServiceSelect
                     id={`booking-service-${index}`}
                     label={fields.length > 1 ? `Servicio ${index + 1}` : 'Servicio'}
                     options={getServiceOptions(index)}
-                    registerProps={register(`services.${index}.serviceId`, { onChange: resetSelection })}
+                    value={services[index]?.serviceId ?? ''}
+                    registerProps={register(`services.${index}.serviceId`)}
+                    onChange={(value) => {
+                      setValue(`services.${index}.serviceId`, value, { shouldDirty: true, shouldTouch: true });
+                      resetSelection();
+                    }}
                   />
                 </div>
                 {index > 0 && (
@@ -679,7 +801,7 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
               </div>
             ))}
 
-            {services.length < serviceOptions.length && (
+            {services.length < offeredServices.length && (
               <button
                 type="button"
                 disabled={!canAddService}

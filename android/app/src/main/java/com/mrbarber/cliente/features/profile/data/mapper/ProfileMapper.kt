@@ -31,7 +31,6 @@ fun UserResponseDto.toSessionUser(): SessionUser = SessionUser(
 
 /** Solo se llama con un perfil ya validado, por eso birthDate y gender no son nulos. */
 fun Profile.toUpdateDto(): UpdateUserDto = UpdateUserDto(
-    id = id,
     email = email,
     phone = phone,
     firstName = firstName,

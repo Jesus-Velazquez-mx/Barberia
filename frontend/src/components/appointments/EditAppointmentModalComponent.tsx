@@ -2,7 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Calendar, Check, ChevronDown, Lock, Plus, X } from 'lucide-react';
 import type { AppointmentRecord } from '../../types/appointmentType';
-import { formatAppointmentTime, formatPrice, getRewardPreview, WALK_IN_UNAVAILABLE_MESSAGE } from '../../utils/appointmentUtils';
+import {
+  formatAppointmentTime,
+  formatPrice,
+  getRewardPreview,
+  WALK_IN_UNAVAILABLE_MESSAGE
+} from '../../utils/appointmentUtils';
 import { isoToDisplayDate } from '../../utils/dateFormat';
 import { getBusinessTimezone } from '../../services/timezoneService';
 import { Button } from '../common/ButtonComponent';
@@ -94,6 +99,36 @@ const formatDuration = (minutes: number): string => {
   const m = minutes % 60;
   if (h === 0) return `${m} min`;
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
+};
+
+/**
+ * Indica si [inicio actual, inicio actual + nueva duración) queda libre, usando lo único que se sabe:
+ * el tramo que ya ocupaba la cita (excluida de la consulta) y los tramos [s, s + nueva duración)
+ * de cada inicio que devolvió la disponibilidad, que el backend garantiza libres y dentro del turno.
+ */
+const originalFitsInFreeTime = (
+  originalStartIso: string,
+  originalMinutes: number,
+  newMinutes: number,
+  startTimes: string[]
+): boolean => {
+  const start = Date.parse(originalStartIso);
+  const end = start + newMinutes * MS_PER_MIN;
+  const free = [
+    [start, start + originalMinutes * MS_PER_MIN] as [number, number],
+    ...startTimes.map((iso): [number, number] => {
+      const s = Date.parse(iso);
+      return [s, s + newMinutes * MS_PER_MIN];
+    })
+  ].sort((a, b) => a[0] - b[0]);
+  // Se avanza un cursor desde el inicio actual por tramos libres contiguos o traslapados.
+  let covered = start;
+  for (const [s, e] of free) {
+    if (s > covered) break;
+    covered = Math.max(covered, e);
+    if (covered >= end) return true;
+  }
+  return covered >= end;
 };
 
 const addDays = (key: string, days: number): string => {
@@ -377,15 +412,37 @@ export function EditAppointmentModal({
     };
   }, [date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots]);
 
-  const slotOptions = useMemo(() => {
-    if (isWalkIn) return [originalStartIso];
+  const originalMinutes = currentServices.reduce((sum, s) => sum + s.durationMinutes, 0);
+
+  /* Mismo día y barbero: el inicio actual se puede conservar aunque ya no caiga en la rejilla de 15 min
+     (el backend no lo exige cuando solo cambian los servicios), pero solo si la nueva duración cabe. */
+  const { slotOptions, originalDoesNotFit } = useMemo(() => {
+    if (isWalkIn) return { slotOptions: [originalStartIso], originalDoesNotFit: false };
     const fromApi = slots.find((s) => s.barberId === barberId)?.startTimes ?? [];
-    // Mismo día y barbero: el inicio actual siempre se puede conservar, aunque ya no caiga en la rejilla
-    // (el backend no lo exige cuando solo cambian los servicios).
     const keepsOriginal = date === originalDate && barberId === appointment.barberId;
-    if (keepsOriginal && !fromApi.includes(originalStartIso)) return [...fromApi, originalStartIso].sort();
-    return fromApi;
-  }, [isWalkIn, slots, barberId, date, originalDate, originalStartIso, appointment.barberId]);
+    if (!keepsOriginal || fromApi.includes(originalStartIso))
+      return { slotOptions: fromApi, originalDoesNotFit: false };
+    // Mientras carga, si falló la consulta o la duración no creció, se conserva sin más (el backend valida al guardar).
+    const fits =
+      loadingSlots ||
+      !!slotsError ||
+      totalMinutes <= originalMinutes ||
+      originalFitsInFreeTime(originalStartIso, originalMinutes, totalMinutes, fromApi);
+    if (!fits) return { slotOptions: fromApi, originalDoesNotFit: true };
+    return { slotOptions: [...fromApi, originalStartIso].sort(), originalDoesNotFit: false };
+  }, [
+    isWalkIn,
+    slots,
+    barberId,
+    date,
+    originalDate,
+    originalStartIso,
+    appointment.barberId,
+    loadingSlots,
+    slotsError,
+    totalMinutes,
+    originalMinutes
+  ]);
 
   // Si el inicio elegido ya no está disponible (cambió fecha, barbero o servicios), no hay selección.
   const effectiveStart = slotOptions.includes(startIso) ? startIso : '';
@@ -403,7 +460,6 @@ export function EditAppointmentModal({
 
   const walkInChecked = isWalkIn && !loadingSlots && !slotsError && serviceIds.length > 0;
   const walkInTimeOffered = slots.find((s) => s.barberId === barberId)?.startTimes.includes(originalStartIso) ?? false;
-  const originalMinutes = currentServices.reduce((sum, s) => sum + s.durationMinutes, 0);
   // Con otro barbero el backend exige que la hora esté entre sus horarios, así que se bloquea el guardado.
   const walkInBlocked = walkInChecked && barberChanged && !walkInTimeOffered;
   // Con el mismo barbero no lo exige (la hora puede haber quedado fuera de la rejilla de 15 min): solo se advierte.
@@ -427,7 +483,11 @@ export function EditAppointmentModal({
         else if (effectiveStart === '') {
           // Se despliegan los horarios para que se vea qué falta elegir.
           setIsSlotsOpen(true);
-          setError('Elige un horario disponible.');
+          setError(
+            originalDoesNotFit
+              ? 'La nueva duración no cabe en el horario actual. Elige un horario disponible.'
+              : 'Elige un horario disponible.'
+          );
         } else if (!dirty) setError('No hay cambios que guardar.');
       }
       return;
@@ -603,6 +663,12 @@ export function EditAppointmentModal({
               </div>
             )}
           </Tile>
+          {originalDoesNotFit && effectiveStart === '' && (
+            <div role="status" className={`${notice} border-(--accent)/40 bg-(--accent)/10 font-normal`}>
+              Con los servicios elegidos ({formatDuration(totalMinutes)}) la cita ya no cabe en el horario actual de las{' '}
+              {formatAppointmentTime(originalStartIso)}. Elige otro horario, cambia de barbero o quita un servicio.
+            </div>
+          )}
           {walkInBlocked && (
             <div role="alert" className={`${notice} border-[#ff4d4d]/40 bg-[#ff4d4d]/10 text-[#ff4d4d]`}>
               {WALK_IN_UNAVAILABLE_MESSAGE}

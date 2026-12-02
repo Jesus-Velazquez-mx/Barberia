@@ -191,7 +191,10 @@ router.post('/clients', create);
  *               completedServicesCount: { type: integer }
  *     responses:
  *       200:
- *         description: Cliente actualizado exitosamente.
+ *         description: >
+ *           Cliente actualizado exitosamente. Retorna los mismos campos que GET /api/clients/{id}
+ *           más `profile` (`facialStructureType`, `completedServicesCount`), con la misma forma que
+ *           `user.profile` en la respuesta de login.
  *       400:
  *         description: Error de validación o ningún campo proporcionado.
  *       401:
@@ -214,7 +217,7 @@ router.put('/clients', update);
  *   delete:
  *     summary: Elimina físicamente a un cliente
  *     tags: [Clients]
- *     description: Elimina el registro del cliente tanto de `clients` como de `users` en una transacción atómica. Un cliente puede eliminar su propia cuenta, y los managers pueden eliminar cualquier cuenta de cliente.
+ *     description: Elimina el registro del cliente tanto de `clients` como de `users` en una transacción atómica. Un cliente puede eliminar su propia cuenta; los managers y recepcionistas pueden eliminar cualquier cuenta de cliente. No se puede eliminar a un cliente con citas agendadas, reagendadas o iniciadas en cualquier sucursal.
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -236,6 +239,8 @@ router.put('/clients', update);
  *         description: No autorizado para eliminar este cliente.
  *       404:
  *         description: Cliente no encontrado.
+ *       409:
+ *         description: El cliente tiene citas agendadas, reagendadas o iniciadas.
  *       500:
  *         description: Error interno del servidor.
  */
