@@ -36,6 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrbarber.cliente.R
 import com.mrbarber.cliente.features.loyalty.domain.model.LoyaltyStatus
@@ -64,6 +65,12 @@ fun HomeRoute(
 
     LaunchedEffect(state.isLoggedOut) {
         if (state.isLoggedOut) onLoggedOut()
+    }
+
+    // Se actualiza la tarjeta de fidelidad al volver a Home (por ejemplo, después de agendar).
+    LifecycleResumeEffect(Unit) {
+        viewModel.onScreenResumed()
+        onPauseOrDispose { }
     }
 
     Home(
