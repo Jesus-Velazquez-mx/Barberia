@@ -45,6 +45,9 @@ const getClientErrorMessage = (error: unknown, fallback: string): string => {
     if (error.status === 409) {
       if (/phone/i.test(msg)) return 'Este teléfono ya está registrado.';
       if (/email/i.test(msg)) return 'Este correo electrónico ya está registrado.';
+      if (/pending appointments/i.test(msg)) {
+        return 'No se puede eliminar al cliente porque tiene citas agendadas, reagendadas o en curso. Cancélalas o espera a que concluyan e inténtalo de nuevo.';
+      }
     }
     if (error.status === 404) return 'No encontramos al cliente.';
     if (error.status === 403) return 'No tienes permiso para realizar esta acción.';
