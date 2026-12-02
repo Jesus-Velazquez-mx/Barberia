@@ -25,16 +25,17 @@
    - 3.6 [Recuperación de contraseña](#36-recuperación-de-contraseña)
 4. [Descripción de funcionalidades](#4-descripción-de-funcionalidades)
    - 4.1 [Panorama y matriz de funcionalidades por perfil](#41-panorama-y-matriz-de-funcionalidades-por-perfil)
-   - 4.2 [Gestión de citas](#42-gestión-de-citas)
-     - 4.2.1 [Programación de citas](#421-programación-de-citas)
-     - 4.2.2 [Consulta, edición, reprogramación y cancelación](#422-consulta-edición-reprogramación-y-cancelación)
-     - 4.2.3 [Estado y progreso de la cita](#423-estado-y-progreso-de-la-cita)
-   - 4.3 [Recordatorios automáticos](#43-recordatorios-automáticos)
-   - 4.4 [Historial del cliente](#44-historial-del-cliente)
-   - 4.5 [Recomendación personalizada de cortes](#45-recomendación-personalizada-de-cortes)
-   - 4.6 [Programa de fidelidad](#46-programa-de-fidelidad)
-   - 4.7 [Generación de reportes administrativos](#47-generación-de-reportes-administrativos)
-   - 4.8 [Funcionalidades en desarrollo](#48-funcionalidades-en-desarrollo)
+   - 4.2 [Manejo de catálogos](#42-manejo-de-catálogos)
+   - 4.3 [Gestión de citas](#43-gestión-de-citas)
+     - 4.3.1 [Programación de citas](#431-programación-de-citas)
+     - 4.3.2 [Consulta, edición, reprogramación y cancelación](#432-consulta-edición-reprogramación-y-cancelación)
+     - 4.3.3 [Estado y progreso de la cita](#433-estado-y-progreso-de-la-cita)
+   - 4.4 [Recordatorios automáticos](#44-recordatorios-automáticos)
+   - 4.5 [Historial del cliente](#45-historial-del-cliente)
+   - 4.6 [Recomendación personalizada de cortes](#46-recomendación-personalizada-de-cortes)
+   - 4.7 [Programa de fidelidad](#47-programa-de-fidelidad)
+   - 4.8 [Generación de reportes administrativos](#48-generación-de-reportes-administrativos)
+   - 4.9 [Funcionalidades en desarrollo](#49-funcionalidades-en-desarrollo)
 5. [Instrucciones de uso](#5-instrucciones-de-uso)
    - 5.1 [Navegación general](#51-navegación-general)
    - 5.2 [Citas](#52-citas)
@@ -315,31 +316,32 @@ Esta sección explica **qué hace** cada funcionalidad del sistema, quién puede
 
 ### 4.1 Panorama y matriz de funcionalidades por perfil
 
-Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma, quién puede usarlas y en qué estado se encuentran**. Cada funcionalidad disponible se explica con detalle en los apartados 4.2 a 4.7; las que aún no lo están se enumeran en el 4.8.
+Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma, quién puede usarlas y en qué estado se encuentran**. Cada funcionalidad disponible se explica con detalle en los apartados 4.2 a 4.8; las que aún no lo están se enumeran en el 4.9.
 
 **Estados de las funcionalidades**
 
 | Estado | Significado |
 |---|---|
 | **Disponible** | Funciona actualmente en la plataforma. |
-| **No disponible aún** | Está contemplada, pero todavía no puede utilizarse. Se enumera en el apartado [4.8](#48-funcionalidades-en-desarrollo). |
+| **No disponible aún** | Está contemplada, pero todavía no puede utilizarse. Se enumera en el apartado [4.9](#49-funcionalidades-en-desarrollo). |
 
 **Funcionalidades por perfil**
 
 | Funcionalidad | Cliente | Recepcionista | Gerente / Asistente | Estado | Detalle |
 |---|---|---|---|---|---|
 | Acceso al sistema (registro, inicio y cierre de sesión, recuperación de contraseña) | ✔ | ✔ | ✔ | Disponible | [Sección 3](#3-acceso-al-sistema) |
-| Programación de citas | ✔ Propias | ✔ A nombre de un cliente, de su sucursal | ✔ A nombre de un cliente, de sus sucursales | Disponible | [4.2.1](#421-programación-de-citas) |
-| Consulta, edición, reprogramación y cancelación de citas | ✔ Propias, con 8 horas o más de anticipación | ✔ De su sucursal | ✔ De todas sus sucursales | Disponible | [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) |
-| Estado y progreso de la cita | ✔ Solo consulta | ✔ | ✔ | Disponible | [4.2.3](#423-estado-y-progreso-de-la-cita) |
-| Recordatorios automáticos | ✔ Los recibe | — | — | Disponible | [4.3](#43-recordatorios-automáticos) |
-| Historial del cliente | ✔ El propio | ✔ Parcial (ver nota 1) | ✔ Parcial (ver nota 1) | Disponible para el cliente; página dedicada para el personal no disponible aún | [4.4](#44-historial-del-cliente) |
-| Recomendación personalizada de cortes | ✔ | — | — | Disponible | [4.5](#45-recomendación-personalizada-de-cortes) |
-| Programa de fidelidad: conteo de citas completadas y consulta de avance | ✔ Consulta su avance | ✔ Consulta el avance de los clientes | ✔ Consulta el avance de los clientes | Disponible | [4.6](#46-programa-de-fidelidad) |
-| Programa de fidelidad: recompensa automática | ✔ | ✔ | ✔ | Disponible | [4.6](#46-programa-de-fidelidad) |
-| Gestión de niveles de stock mínimo | — | ✔ | ✔ | No disponible aún | [4.8](#48-funcionalidades-en-desarrollo) |
-| Control de movimientos de inventario | — | ✔ | ✔ | No disponible aún | [4.8](#48-funcionalidades-en-desarrollo) |
-| Generación de reportes administrativos | — | — | ✔ | Disponible | [4.7](#47-generación-de-reportes-administrativos) |
+| Manejo de catálogos | — | ✔ Según el catálogo | ✔ | Disponible | [4.2](#42-manejo-de-catálogos) |
+| Programación de citas | ✔ Propias | ✔ A nombre de un cliente, de su sucursal | ✔ A nombre de un cliente, de sus sucursales | Disponible | [4.3.1](#431-programación-de-citas) |
+| Consulta, edición, reprogramación y cancelación de citas | ✔ Propias, con 8 horas o más de anticipación | ✔ De su sucursal | ✔ De todas sus sucursales | Disponible | [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) |
+| Estado y progreso de la cita | ✔ Solo consulta | ✔ | ✔ | Disponible | [4.3.3](#433-estado-y-progreso-de-la-cita) |
+| Recordatorios automáticos | ✔ Los recibe | — | — | Disponible | [4.4](#44-recordatorios-automáticos) |
+| Historial del cliente | ✔ El propio | ✔ Parcial (ver nota 1) | ✔ Parcial (ver nota 1) | Disponible para el cliente; página dedicada para el personal no disponible aún | [4.5](#45-historial-del-cliente) |
+| Recomendación personalizada de cortes | ✔ | — | — | Disponible | [4.6](#46-recomendación-personalizada-de-cortes) |
+| Programa de fidelidad: conteo de citas completadas y consulta de avance | ✔ Consulta su avance | ✔ Consulta el avance de los clientes | ✔ Consulta el avance de los clientes | Disponible | [4.7](#47-programa-de-fidelidad) |
+| Programa de fidelidad: recompensa automática | ✔ | ✔ | ✔ | Disponible | [4.7](#47-programa-de-fidelidad) |
+| Gestión de niveles de stock mínimo | — | ✔ | ✔ | No disponible aún | [4.9](#49-funcionalidades-en-desarrollo) |
+| Control de movimientos de inventario | — | ✔ | ✔ | No disponible aún | [4.9](#49-funcionalidades-en-desarrollo) |
+| Generación de reportes administrativos | — | — | ✔ | Disponible | [4.8](#48-generación-de-reportes-administrativos) |
 
 > **Nota:** el símbolo ✔ indica que el perfil puede usar la funcionalidad; el guion (—) indica que no forma parte de su perfil. Para las funcionalidades aún no disponibles, la columna muestra el perfil al que está destinada.
 >
@@ -347,7 +349,7 @@ Este apartado resume, de un vistazo, **qué funcionalidades ofrece la plataforma
 
 **Catálogos por perfil**
 
-Además de las funcionalidades anteriores, el personal administra la información base de la barbería mediante catálogos. Su operación se describe en la sección [6. Administración de catálogos](#6-administración-de-catálogos).
+Además de las funcionalidades anteriores, el personal administra la información base de la barbería mediante catálogos. Su funcionamiento general se explica en el apartado [4.2](#42-manejo-de-catálogos) y las instrucciones de cada uno, en la sección [6. Administración de catálogos](#6-administración-de-catálogos).
 
 | Catálogo | Cliente | Recepcionista | Gerente / Asistente | Detalle |
 |---|---|---|---|---|
@@ -361,7 +363,7 @@ Además de las funcionalidades anteriores, el personal administra la informació
 | Insumos | — | ✔ Crea, consulta, actualiza y elimina | ✔ Administra | [6.9](#69-insumos) |
 | Estilos y cortes | — | — | ✔ Administra | [6.10](#610-estilos-y-cortes) |
 
-> **Nota:** el catálogo de *Estilos y cortes* lo administra únicamente el gerente o asistente, desde **Gestión › Estilos de corte**; su información alimenta las recomendaciones de corte (apartado 4.5).
+> **Nota:** el catálogo de *Estilos y cortes* lo administra únicamente el gerente o asistente, desde **Gestión › Estilos de corte**; su información alimenta las recomendaciones de corte (apartado 4.6).
 
 **Alcance de cada perfil en las citas**
 
@@ -371,9 +373,51 @@ Además de las funcionalidades anteriores, el personal administra la informació
 
 Los barberos no son usuarios del sistema; por ello no aparecen en las tablas anteriores.
 
-### 4.2 Gestión de citas
+### 4.2 Manejo de catálogos
 
-#### 4.2.1 Programación de citas
+**Disponible para:** Recepcionista (según el catálogo) · Gerente/Asistente
+
+Un **catálogo** es una lista de información base que la barbería registra y mantiene para que el sistema funcione. El manejo de catálogos permite al personal **crear, consultar, actualizar y eliminar** (operaciones **CRUD**) sus registros. El cliente no tiene acceso a esta función.
+
+**Catálogos del sistema**
+
+| Catálogo | Qué registra | Alcance |
+|---|---|---|
+| **Sucursales** | Locales de la barbería. | Las sucursales a cargo del gerente o asistente. |
+| **Turnos** | Horarios de trabajo del personal. | Compartido por todas las sucursales. |
+| **Categorías de servicios** | Grupos en los que se clasifican los servicios. | Compartido por todas las sucursales. |
+| **Servicios** | Servicios que se ofrecen, con su duración y precio. | Compartido por todas las sucursales. |
+| **Personal** | Barberos y recepcionistas. | Por sucursal. |
+| **Clientes** | Cuentas de los clientes registrados. | Compartido por todas las sucursales. |
+| **Categorías de insumos** | Grupos en los que se clasifican los insumos. | Compartido por todas las sucursales. |
+| **Insumos** | Insumos internos, como tijeras o shampoo. | Por sucursal. |
+| **Estilos y cortes** | Cortes que el sistema puede recomendar. | Compartido por todas las sucursales. |
+
+Los permisos de cada perfil sobre estos catálogos se resumen en la tabla *Catálogos por perfil* del apartado [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil).
+
+**Operaciones disponibles**
+
+| Operación | Qué permite |
+|---|---|
+| **Crear** | Dar de alta un registro nuevo mediante un formulario. |
+| **Consultar** | Ver los registros en una tabla dividida en páginas, buscarlos por texto y, en algunos catálogos, filtrarlos. |
+| **Actualizar** | Modificar los datos de un registro existente. En los catálogos que manejan estado, también permite reactivar registros inactivos (el personal dado de baja se reactiva desde el alta). |
+| **Eliminar o dar de baja** | Según el catálogo, desactivar el registro o borrarlo definitivamente. |
+
+**Reglas generales**
+
+- **No se permiten registros duplicados**, por ejemplo, dos servicios con el mismo nombre. Los registros inactivos siguen contando.
+- Algunos catálogos **dependen de otros**: por ejemplo, un servicio requiere una categoría de servicios activa.
+- La **desactivación o baja** conserva el registro y su historial, y puede revertirse. Aplica a sucursales, categorías de servicios, servicios, personal y estilos de corte.
+- La **eliminación definitiva** no puede deshacerse. Aplica a turnos, clientes, categorías de insumos e insumos.
+- El sistema **impide algunas eliminaciones o bajas**, por ejemplo, la de un cliente o un barbero con citas pendientes.
+- Un cambio en un catálogo **compartido** afecta a toda la barbería.
+
+Las reglas comunes y el orden recomendado de configuración se detallan en el apartado [6.1](#61-conceptos-generales); los campos, procedimientos y errores frecuentes de cada catálogo, en los apartados [6.2](#62-sucursales) a [6.10](#610-estilos-y-cortes).
+
+### 4.3 Gestión de citas
+
+#### 4.3.1 Programación de citas
 
 **Disponible para:** Cliente · Recepcionista · Gerente/Asistente
 
@@ -418,21 +462,21 @@ El personal debe indicar para quién es la cita. Hay dos opciones:
 
 **Resultado de la programación**
 
-- Al confirmar, la cita se crea con estado **Agendada** y el sistema muestra el aviso *«Cita agendada correctamente»*; después lleva al usuario a su listado de citas (*Mis Citas* para el cliente, *Citas* para el personal). Los estados de la cita se describen en el apartado [4.2.3](#423-estado-y-progreso-de-la-cita).
-- Si la cita lleva la **recompensa del programa de fidelidad** (o el resumen la anticipaba), en lugar de ese aviso se abre una **ventana de confirmación** con el resultado. Desde ella se puede ir al listado de citas o agendar otra (ver [4.6](#46-programa-de-fidelidad)).
+- Al confirmar, la cita se crea con estado **Agendada** y el sistema muestra el aviso *«Cita agendada correctamente»*; después lleva al usuario a su listado de citas (*Mis Citas* para el cliente, *Citas* para el personal). Los estados de la cita se describen en el apartado [4.3.3](#433-estado-y-progreso-de-la-cita).
+- Si la cita lleva la **recompensa del programa de fidelidad** (o el resumen la anticipaba), en lugar de ese aviso se abre una **ventana de confirmación** con el resultado. Desde ella se puede ir al listado de citas o agendar otra (ver [4.7](#47-programa-de-fidelidad)).
 - Si otra persona reserva el mismo horario mientras se completa el formulario, el sistema avisa que **el horario ya no está disponible**, actualiza los horarios y permite elegir otro; los datos capturados no se pierden.
-- La cita **no admite capturar notas** al momento de agendarla. Las notas pueden agregarse después, al editar la cita (apartado [4.2.2](#422-consulta-edición-reprogramación-y-cancelación)).
+- La cita **no admite capturar notas** al momento de agendarla. Las notas pueden agregarse después, al editar la cita (apartado [4.3.2](#432-consulta-edición-reprogramación-y-cancelación)).
 
 **Aspectos a considerar**
 
 - El sistema **no procesa pagos**: el precio mostrado es informativo y el pago se realiza de forma presencial en la barbería.
 - Para cambiar la **sucursal** de una cita ya agendada es necesario cancelarla y programar una nueva; tampoco puede cambiarse el cliente de una cita.
-- Los clientes que llegan sin cita se registran como *servicio sin cita*, función exclusiva del personal que se describe en el apartado [4.2.3](#423-estado-y-progreso-de-la-cita).
-- Si al cliente le corresponde una recompensa del programa de fidelidad, esta se aplica automáticamente a la cita que se agende. El resumen muestra antes de confirmar el **servicio gratuito** y el **total a pagar**; consulte el apartado [4.6](#46-programa-de-fidelidad).
+- Los clientes que llegan sin cita se registran como *servicio sin cita*, función exclusiva del personal que se describe en el apartado [4.3.3](#433-estado-y-progreso-de-la-cita).
+- Si al cliente le corresponde una recompensa del programa de fidelidad, esta se aplica automáticamente a la cita que se agende. El resumen muestra antes de confirmar el **servicio gratuito** y el **total a pagar**; consulte el apartado [4.7](#47-programa-de-fidelidad).
 
 Los pasos detallados se encuentran en los apartados [5.2.1 Agendar una cita (cliente)](#521-agendar-una-cita-cliente) y [5.2.2 Agendar una cita (personal)](#522-agendar-una-cita-personal).
 
-#### 4.2.2 Consulta, edición, reprogramación y cancelación
+#### 4.3.2 Consulta, edición, reprogramación y cancelación
 
 **Disponible para:** Cliente · Recepcionista · Gerente/Asistente
 
@@ -442,7 +486,7 @@ Una vez programada, la cita puede **consultarse, modificarse y cancelarse**. Est
 
 | Perfil | Qué se muestra |
 |---|---|
-| **Cliente** | Únicamente **sus propias citas**, organizadas en tres pestañas: **Próximas citas**, **Citas pasadas** y **Citas canceladas**. Una cita pasa a *pasadas* cuando termina su horario o cuando se completó o se registró como ausencia. Se incluyen las citas de aproximadamente los últimos 11 meses (ver [4.4](#44-historial-del-cliente)). |
+| **Cliente** | Únicamente **sus propias citas**, organizadas en tres pestañas: **Próximas citas**, **Citas pasadas** y **Citas canceladas**. Una cita pasa a *pasadas* cuando termina su horario o cuando se completó o se registró como ausencia. Se incluyen las citas de aproximadamente los últimos 11 meses (ver [4.5](#45-historial-del-cliente)). |
 | **Recepcionista** | Las citas **de su sucursal**, en un solo listado. |
 | **Gerente / Asistente** | Las citas de **todas las sucursales a su cargo**, en un solo listado, con la posibilidad de filtrar por sucursal cuando tiene más de una. |
 
@@ -485,7 +529,7 @@ El **precio y la duración** de cada servicio corresponden a los vigentes **al m
 - Solo pueden cancelarse las citas **futuras** con estado **Agendada** o **Reagendada**.
 - Al cancelar se puede indicar, de forma **opcional**, el **motivo** de la cancelación (hasta 255 caracteres). La acción **no se puede deshacer**.
 - La cita cancelada cambia a estado **Cancelada**: ya no ocupa el horario del barbero, que vuelve a quedar disponible, y permanece en el historial (para el cliente, en la pestaña *Citas canceladas*).
-- Si la cita incluía una **recompensa del programa de fidelidad**, el cliente **la conserva** y se le aplicará automáticamente en la siguiente cita que agende, ya sea que cancele el cliente o el personal. La recompensa solo se pierde si el cliente no se presenta y la cita se registra como *Ausencia* (ver apartado [4.6](#46-programa-de-fidelidad)).
+- Si la cita incluía una **recompensa del programa de fidelidad**, el cliente **la conserva** y se le aplicará automáticamente en la siguiente cita que agende, ya sea que cancele el cliente o el personal. La recompensa solo se pierde si el cliente no se presenta y la cita se registra como *Ausencia* (ver apartado [4.7](#47-programa-de-fidelidad)).
 - Como el sistema no procesa pagos, cancelar o reprogramar **no genera cargos ni reembolsos**.
 
 **Reglas según el perfil**
@@ -502,7 +546,7 @@ El **precio y la duración** de cada servicio corresponden a los vigentes **al m
 - Los **barberos no son usuarios** del sistema: no pueden consultar ni modificar citas. Quien reasigna o reprograma las citas de un barbero es el personal.
 - Por ahora el sistema **no envía notificaciones** al cliente cuando el personal edita o cancela su cita; se recomienda avisarle directamente.
 
-#### 4.2.3 Estado y progreso de la cita
+#### 4.3.3 Estado y progreso de la cita
 
 **Disponible para:** Cliente (consulta) · Recepcionista · Gerente/Asistente
 
@@ -513,7 +557,7 @@ Toda cita tiene un **estado** que indica en qué punto se encuentra: desde que s
 | Estado | Significado | ¿Ocupa el horario del barbero? |
 |---|---|---|
 | **Agendada** | La cita fue programada y está pendiente de atenderse. | Sí |
-| **Reagendada** | La cita fue agendada y luego se cambió su fecha, hora o barbero (ver [4.2.2](#422-consulta-edición-reprogramación-y-cancelación)). Se comporta igual que una cita agendada. | Sí |
+| **Reagendada** | La cita fue agendada y luego se cambió su fecha, hora o barbero (ver [4.3.2](#432-consulta-edición-reprogramación-y-cancelación)). Se comporta igual que una cita agendada. | Sí |
 | **Iniciada** | El cliente llegó y el personal registró su llegada (*check-in*). La cita está en curso. | Sí |
 | **Completada** | La cita ya se atendió y terminó. | No |
 | **Cancelada** | La cita se canceló antes de iniciar. | No |
@@ -586,7 +630,7 @@ El **cliente** consulta el estado y el seguimiento de sus citas en el detalle de
 
 **Efecto en el programa de fidelidad**
 
-El estado final de la cita determina cómo avanza el conteo de servicios del cliente registrado (ver [4.6](#46-programa-de-fidelidad)):
+El estado final de la cita determina cómo avanza el conteo de servicios del cliente registrado (ver [4.7](#47-programa-de-fidelidad)):
 
 | Estado final | Cita sin recompensa | Cita con recompensa |
 |---|---|---|
@@ -594,7 +638,7 @@ El estado final de la cita determina cómo avanza el conteo de servicios del cli
 | **Ausencia** | Sin cambio. | El cliente **pierde la recompensa** y su conteo se reinicia a cero, incluido el excedente. |
 | **Cancelada** | Sin cambio. | Sin cambio: el cliente **conserva** la recompensa y se le aplicará automáticamente en la siguiente cita que agende. |
 
-Las citas de visitantes nunca modifican ningún conteo. El detalle de cómo se otorga la recompensa y dónde se consulta el avance se explica en el apartado [4.6](#46-programa-de-fidelidad).
+Las citas de visitantes nunca modifican ningún conteo. El detalle de cómo se otorga la recompensa y dónde se consulta el avance se explica en el apartado [4.7](#47-programa-de-fidelidad).
 
 **Reglas según el perfil**
 
@@ -606,7 +650,7 @@ Las citas de visitantes nunca modifican ningún conteo. El detalle de cómo se o
 | Registrar servicio sin cita | — | ✔ De su sucursal | ✔ De sus sucursales |
 | Transiciones automáticas | Las reciben sus citas | Las reciben las citas de su sucursal | Las reciben las citas de sus sucursales |
 
-### 4.3 Recordatorios automáticos
+### 4.4 Recordatorios automáticos
 
 **Disponible para:** Cliente
 
@@ -621,7 +665,7 @@ Cada cita genera hasta **dos recordatorios**:
 | Primer aviso | **24 horas** antes de la cita | Saludo con el nombre del cliente, la anticipación (24 horas) y la fecha y hora de la cita |
 | Segundo aviso | **4 horas** antes de la cita | Igual que el anterior, indicando 4 horas de anticipación |
 
-El mensaje también recuerda que, si necesita reprogramar o cancelar, debe hacerlo desde la plataforma con anticipación (recuerde que el cliente solo puede modificar su cita con **8 horas o más** de aviso; ver [4.2.2](#422-consulta-edición-reprogramación-y-cancelación)).
+El mensaje también recuerda que, si necesita reprogramar o cancelar, debe hacerlo desde la plataforma con anticipación (recuerde que el cliente solo puede modificar su cita con **8 horas o más** de aviso; ver [4.3.2](#432-consulta-edición-reprogramación-y-cancelación)).
 
 El sistema revisa las citas próximas **cada 15 minutos**, por lo que el mensaje puede llegar con una diferencia de algunos minutos respecto a la hora exacta: el primer aviso llega entre unas 24 horas y 15 minutos y 23 horas y 30 minutos antes de la cita, y el segundo entre unas 4 horas y 15 minutos y 3 horas y 30 minutos antes.
 
@@ -653,11 +697,11 @@ La vinculación se hace una sola vez desde la opción **Recordatorios** del men�
 4. Regrese a la plataforma. La pantalla se actualiza al volver a la pestaña; si no lo hace, presione **Ya escanee el código**.
 5. Cuando la vinculación se completó, la pantalla muestra la etiqueta **Notificaciones Activas** y el mensaje **Telegram vinculado**.
 
-📷 **[Apoyo visual pendiente — Figura 4.3-1: pantalla Recordatorios con el código QR para vincular]**
+📷 **[Apoyo visual pendiente — Figura 4.4-1: pantalla Recordatorios con el código QR para vincular]**
 
-📷 **[Apoyo visual pendiente — Figura 4.3-2: pantalla Recordatorios con la cuenta vinculada]**
+📷 **[Apoyo visual pendiente — Figura 4.4-2: pantalla Recordatorios con la cuenta vinculada]**
 
-📷 **[Apoyo visual pendiente — Figura 4.3-3: mensaje de confirmación del bot y ejemplo de recordatorio recibido en Telegram]**
+📷 **[Apoyo visual pendiente — Figura 4.4-3: mensaje de confirmación del bot y ejemplo de recordatorio recibido en Telegram]**
 
 **Qué hace el personal**
 
@@ -683,15 +727,15 @@ La vinculación se hace una sola vez desde la opción **Recordatorios** del men�
 - Conserve la conversación con el bot de Mr. Barber y **no lo bloquee**; de lo contrario no podrá recibir los mensajes.
 - Si recibe el recordatorio y ya **no podrá asistir**, cancele o reprograme su cita desde **Mis Citas** lo antes posible, recordando la regla de 8 horas.
 - Al reprogramar, los avisos se calculan de nuevo con el nuevo horario; no es necesario hacer nada adicional.
-- Los recordatorios son **informativos**: no confirman la cita ni sustituyen el registro de llegada del cliente (ver [4.2.3](#423-estado-y-progreso-de-la-cita)).
+- Los recordatorios son **informativos**: no confirman la cita ni sustituyen el registro de llegada del cliente (ver [4.3.3](#433-estado-y-progreso-de-la-cita)).
 
 > **Nota:** el único canal de recordatorios es **Telegram**. El sistema **no envía** confirmación al agendar una cita ni avisos cuando una cita se edita o se cancela. Tampoco existe una opción para **desvincular** Telegram desde la plataforma.
 
-### 4.4 Historial del cliente
+### 4.5 Historial del cliente
 
 **Disponible para:** Cliente
 
-> **Perfil de personal (recepcionista y gerente/asistente):** la consulta del historial de un cliente mediante una **página dedicada** es una **funcionalidad en desarrollo** (ver [4.8](#48-funcionalidades-en-desarrollo)). Mientras tanto, el personal puede localizar las citas de un cliente buscándolo por nombre o correo y filtrando por fecha en el listado de **Citas** (ver [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) y la nota 1 de [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil)). Esta sección describe únicamente el historial que consulta el **cliente**.
+> **Perfil de personal (recepcionista y gerente/asistente):** la consulta del historial de un cliente mediante una **página dedicada** es una **funcionalidad en desarrollo** (ver [4.9](#49-funcionalidades-en-desarrollo)). Mientras tanto, el personal puede localizar las citas de un cliente buscándolo por nombre o correo y filtrando por fecha en el listado de **Citas** (ver [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) y la nota 1 de [4.1](#41-panorama-y-matriz-de-funcionalidades-por-perfil)). Esta sección describe únicamente el historial que consulta el **cliente**.
 
 El historial del cliente es el registro de **todas las citas ligadas a su cuenta**: las que ya se atendieron, las que no se concretaron y las que canceló. Se consulta en la opción **Mis Citas** del menú, que reúne en una sola pantalla las citas próximas y el historial. Las citas agendadas a nombre del cliente por la recepción o la gerencia también aparecen aquí, siempre que se hayan registrado como **cliente registrado** (las citas de visitantes no pertenecen a ninguna cuenta).
 
@@ -715,10 +759,10 @@ El historial se organiza en tres pestañas. Cada una muestra, junto a su nombre,
 |---|---|
 | **#** | Número de la cita dentro del listado (no es un identificador permanente). |
 | **Fecha de servicio** | Fecha y horario de inicio y fin. |
-| **Servicios** | Servicios de la cita. Una estrella indica que la cita **incluye un servicio gratis** del programa de fidelidad (ver [4.6](#46-programa-de-fidelidad)). |
+| **Servicios** | Servicios de la cita. Una estrella indica que la cita **incluye un servicio gratis** del programa de fidelidad (ver [4.7](#47-programa-de-fidelidad)). |
 | **Barbero** | Barbero que atendió o atenderá la cita y su sucursal. |
 | **Creada** | Fecha en que se agendó la cita. |
-| **Estado** | Estado de la cita (ver [4.2.3](#423-estado-y-progreso-de-la-cita)). Si la cita fue un servicio sin cita, se acompaña de la etiqueta *Walk-in*. |
+| **Estado** | Estado de la cita (ver [4.3.3](#433-estado-y-progreso-de-la-cita)). Si la cita fue un servicio sin cita, se acompaña de la etiqueta *Walk-in*. |
 
 **Detalle de una cita del historial**
 
@@ -733,18 +777,18 @@ Presione el botón **Filtros** para abrir el panel. El cliente puede combinar:
 
 Los filtros se aplican de inmediato y el botón **Filtros** indica cuántos hay activos. **Restablecer filtros** los limpia. No hay filtros por fecha de servicio ni por estado, porque las pestañas ya separan las citas por situación.
 
-📷 **[Apoyo visual pendiente — Figura 4.4-1: pantalla Mis Citas con las pestañas Próximas, Pasadas y Canceladas]**
+📷 **[Apoyo visual pendiente — Figura 4.5-1: pantalla Mis Citas con las pestañas Próximas, Pasadas y Canceladas]**
 
-📷 **[Apoyo visual pendiente — Figura 4.4-2: panel de filtros del historial]**
+📷 **[Apoyo visual pendiente — Figura 4.5-2: panel de filtros del historial]**
 
-📷 **[Apoyo visual pendiente — Figura 4.4-3: detalle de una cita completada, con su seguimiento]**
+📷 **[Apoyo visual pendiente — Figura 4.5-3: detalle de una cita completada, con su seguimiento]**
 
 **Aspectos a considerar**
 
 - El historial muestra **solo las citas del cliente que inició sesión**; no puede consultar las de otras personas.
 - Las citas de un servicio **sin cita** (*walk-in*) agendadas por el personal a nombre del cliente aparecen también en su historial.
 - Si el cliente **elimina su cuenta**, **se pierde su historial de citas** y sus puntos de lealtad (así lo advierte la plataforma antes de confirmar). Elimine la cuenta solo si no necesita conservar esa información.
-- El historial de **recomendaciones de corte** es independiente y se consulta en la opción **Recomendación de corte** (ver [4.5](#45-recomendación-personalizada-de-cortes)).
+- El historial de **recomendaciones de corte** es independiente y se consulta en la opción **Recomendación de corte** (ver [4.6](#46-recomendación-personalizada-de-cortes)).
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -766,7 +810,7 @@ Los filtros se aplican de inmediato y el botón **Filtros** indica cuántos hay 
 - Si una cita no aparece donde espera, revise las **otras pestañas** y los **filtros activos** (el contador del botón *Filtros* lo indica).
 - Para el procedimiento paso a paso, consulte [5.2.3](#523-consultar-y-filtrar-citas) y [5.6](#56-historial-del-cliente).
 
-### 4.5 Recomendación personalizada de cortes
+### 4.6 Recomendación personalizada de cortes
 
 **Disponible para:** Cliente
 
@@ -811,11 +855,11 @@ En la misma pantalla, el apartado **Recomendaciones anteriores** lista las recom
 | **Cliente** | Puede generar recomendaciones y consultar las suyas. |
 | **Recepcionista** y **Gerente / Asistente** | No cuentan con esta función; no aparece en su menú. |
 
-📷 **[Apoyo visual pendiente — Figura 4.5-1: pantalla Recomendación de corte con el formulario y el historial]**
+📷 **[Apoyo visual pendiente — Figura 4.6-1: pantalla Recomendación de corte con el formulario y el historial]**
 
-📷 **[Apoyo visual pendiente — Figura 4.5-2: ventana «Tu recomendación» con los cortes sugeridos]**
+📷 **[Apoyo visual pendiente — Figura 4.6-2: ventana «Tu recomendación» con los cortes sugeridos]**
 
-📷 **[Apoyo visual pendiente — Figura 4.5-3: resultado «Sin corte adecuado»]**
+📷 **[Apoyo visual pendiente — Figura 4.6-3: resultado «Sin corte adecuado»]**
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -842,7 +886,7 @@ En la misma pantalla, el apartado **Recomendaciones anteriores** lista las recom
 - Revise **Recomendaciones anteriores** para volver a ver un corte que le interesó y mencionárselo al barbero.
 - Para ver el procedimiento paso a paso, consulte [5.3](#53-obtener-una-recomendación-de-corte).
 
-### 4.6 Programa de fidelidad
+### 4.7 Programa de fidelidad
 
 **Disponible para:** Cliente (consulta de su avance y uso de la recompensa) · Recepcionista y Gerente/Asistente (consulta del avance de los clientes y agendado de citas con recompensa)
 
@@ -952,13 +996,13 @@ Al confirmar, se abre la ventana **Cita agendada** (o **Servicio sin cita regist
 | **Recepcionista** | Consultar el avance de los clientes en la lista de **Clientes** y agendar con recompensa a nombre de un cliente registrado, en su sucursal. Puede marcar *Ausencia* manualmente. |
 | **Gerente / Asistente** | Consultar el avance de los clientes en la lista de **Clientes** y agendar con recompensa a nombre de un cliente registrado, en las sucursales a su cargo. |
 
-📷 **[Apoyo visual pendiente — Figura 4.6-1: tarjeta «Programa de lealtad» en Mi Perfil del cliente, con una recompensa disponible]**
+📷 **[Apoyo visual pendiente — Figura 4.7-1: tarjeta «Programa de lealtad» en Mi Perfil del cliente, con una recompensa disponible]**
 
-📷 **[Apoyo visual pendiente — Figura 4.6-2: columna «Servicios» de la lista de Clientes, con la barra de progreso y sus etiquetas]**
+📷 **[Apoyo visual pendiente — Figura 4.7-2: columna «Servicios» de la lista de Clientes, con la barra de progreso y sus etiquetas]**
 
-📷 **[Apoyo visual pendiente — Figura 4.6-3: resumen «Información de la cita» con el servicio gratuito antes de confirmar]**
+📷 **[Apoyo visual pendiente — Figura 4.7-3: resumen «Información de la cita» con el servicio gratuito antes de confirmar]**
 
-📷 **[Apoyo visual pendiente — Figura 4.6-4: detalle de una cita con la etiqueta «Incluye un servicio gratis» y el total a pagar]**
+📷 **[Apoyo visual pendiente — Figura 4.7-4: detalle de una cita con la etiqueta «Incluye un servicio gratis» y el total a pagar]**
 
 **Mensajes del sistema relacionados**
 
@@ -977,12 +1021,12 @@ Al confirmar, se abre la ventana **Cita agendada** (o **Servicio sin cita regist
 - **Para el cliente:** si no podrá asistir a una cita con recompensa, **cancélela con anticipación** (8 horas o más) en lugar de faltar: al cancelar conserva la recompensa; al no presentarse la pierde junto con todo su avance.
 - **Para el cliente:** si tiene una cita con recompensa abierta, las demás citas que agende serán normales hasta que esa se complete.
 - **Para el personal:** antes de marcar *Ausencia* en una cita con recompensa, confirme que el cliente realmente no se presentó, porque la acción no puede revertirse y hace perder la recompensa y el avance.
-- **Para el personal:** al agendar a nombre de un cliente, selecciónelo como **cliente registrado**; con un visitante no hay conteo ni recompensa (ver [4.2.1](#421-programación-de-citas)).
+- **Para el personal:** al agendar a nombre de un cliente, selecciónelo como **cliente registrado**; con un visitante no hay conteo ni recompensa (ver [4.3.1](#431-programación-de-citas)).
 - **Para el personal:** si cambia los servicios de una cita con recompensa, recuerde que el servicio gratuito pasa a ser el más barato de la nueva selección; informe al cliente para que el cobro en la barbería sea el correcto.
 
 Para ver cómo agendar una cita, consulte [5.2.1](#521-agendar-una-cita-cliente) y [5.2.2](#522-agendar-una-cita-personal); para la consulta del avance, el apartado [5.7](#57-programa-de-fidelidad).
 
-### 4.7 Generación de reportes administrativos
+### 4.8 Generación de reportes administrativos
 
 **Disponible para:** Gerente/Asistente
 
@@ -1031,7 +1075,7 @@ Si se busca por nombre, estas reglas se aplican a los barberos que coinciden con
 
 - Cada cita cuenta en la **fecha para la que está programada**, no en la fecha en que se creó. Una cita reagendada cuenta en su nueva fecha.
 - Se consideran **agendadas** todas las citas del periodo, **sin importar su estado**: incluye las canceladas, las ausencias y las que aún no se atienden.
-- Se consideran **finalizadas** únicamente las que tienen estado **Completada** (ver [4.2.3](#423-estado-y-progreso-de-la-cita)).
+- Se consideran **finalizadas** únicamente las que tienen estado **Completada** (ver [4.3.3](#433-estado-y-progreso-de-la-cita)).
 - Las **citas y los servicios se cuentan por separado**: una cita con tres servicios suma 1 cita y 3 servicios.
 - Los servicios sin cita (*walk-in*), las citas de visitantes y las citas con recompensa del programa de fidelidad (incluido su servicio gratuito) se cuentan igual que las demás.
 - El **porcentaje de servicios finalizados** es la parte de los servicios agendados que se finalizó, con un decimal. Por ejemplo, 5 finalizados de 8 agendados equivalen a **62.5 %**. Las cancelaciones, las ausencias y las citas pendientes forman parte de los agendados, por lo que reducen el porcentaje.
@@ -1083,13 +1127,13 @@ Al final se muestra el **detalle por barbero**, ordenado por nombre y con **10 b
 | **Gerente / Asistente** | Genera reportes únicamente de las sucursales a su cargo. Cada reporte evalúa **una sucursal**. |
 | **Recepcionista** y **Cliente** | No cuentan con esta función; no aparece en su menú. |
 
-📷 **[Apoyo visual pendiente — Figura 4.7-1: página Reportes con el formulario para generar el reporte]**
+📷 **[Apoyo visual pendiente — Figura 4.8-1: página Reportes con el formulario para generar el reporte]**
 
-📷 **[Apoyo visual pendiente — Figura 4.7-2: resumen del reporte y gráfica «¿Qué pasó con los servicios agendados?»]**
+📷 **[Apoyo visual pendiente — Figura 4.8-2: resumen del reporte y gráfica «¿Qué pasó con los servicios agendados?»]**
 
-📷 **[Apoyo visual pendiente — Figura 4.7-3: vista de tabla de los servicios por resultado]**
+📷 **[Apoyo visual pendiente — Figura 4.8-3: vista de tabla de los servicios por resultado]**
 
-📷 **[Apoyo visual pendiente — Figura 4.7-4: tabla con el detalle por barbero]**
+📷 **[Apoyo visual pendiente — Figura 4.8-4: tabla con el detalle por barbero]**
 
 **Errores frecuentes y cómo resolverlos**
 
@@ -1118,13 +1162,13 @@ Al final se muestra el **detalle por barbero**, ordenado por nombre y con **10 b
 
 Para ver el procedimiento paso a paso, consulte [5.8](#58-generación-de-reportes-administrativos).
 
-### 4.8 Funcionalidades en desarrollo
+### 4.9 Funcionalidades en desarrollo
 
 Funcionalidades contempladas que aún no están disponibles en el sistema:
 
 - Gestión de niveles de stock mínimo de insumos.
 - Control de movimientos de inventario (entradas y salidas).
-- Página dedicada al historial del cliente para el personal (recepcionista y gerente/asistente); ver [4.4](#44-historial-del-cliente).
+- Página dedicada al historial del cliente para el personal (recepcionista y gerente/asistente); ver [4.5](#45-historial-del-cliente).
 
 *(por desarrollar: descripción de cada una según sus casos de uso.)*
 
@@ -1213,7 +1257,7 @@ En una computadora con la ventana amplia, el menú permanece fijo en el costado 
 
 En **Mis Citas**, el detalle de una cita funciona de forma similar: para regresar al listado, el cliente presiona **Volver a mis citas**.
 
-> **Nota:** la pantalla *Inventario* menciona **existencias**, pero el control de existencias aún no está disponible (ver [4.8](#48-funcionalidades-en-desarrollo)).
+> **Nota:** la pantalla *Inventario* menciona **existencias**, pero el control de existencias aún no está disponible (ver [4.9](#49-funcionalidades-en-desarrollo)).
 
 > 📷 **[Apoyo visual pendiente — Figura 5.1-B]** Una pantalla secundaria (por ejemplo, *Turnos*) con el enlace *Volver a Gestión* señalado y la opción *Gestión* resaltada en el menú.
 
@@ -1263,7 +1307,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 #### 5.2.1 Agendar una cita (cliente)
 
-**Perfil:** Cliente. Para conocer las reglas que rigen la programación (disponibilidad, anticipación, duración), consulte el apartado [4.2.1](#421-programación-de-citas).
+**Perfil:** Cliente. Para conocer las reglas que rigen la programación (disponibilidad, anticipación, duración), consulte el apartado [4.3.1](#431-programación-de-citas).
 
 > 📷 **[Apoyo visual pendiente — Figura 5.2.1-A]** Pantalla *Agendar Cita* del cliente al ingresar: formulario con los campos *Sucursal* y *Servicio*, y el mensaje *«Selecciona una sucursal y al menos un servicio para ver la disponibilidad»*.
 
@@ -1292,7 +1336,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 8. Presione la hora que prefiera; quedará resaltada.
 9. Presione **Seleccionar horario**. La ventana se cierra y los datos se reflejan en el panel **Información de la cita**.
 10. Revise el panel **Información de la cita**: sucursal, fecha, horario con el nombre del barbero, servicios elegidos, **precio total** y **duración total**.
-    - Si le corresponde la **recompensa del programa de fidelidad**, el panel muestra el aviso **«Esta cita incluye un servicio gratis»**, el servicio gratuito marcado como **Gratis** y el **Total a pagar** (ver [4.6](#46-programa-de-fidelidad)). No necesita activar nada.
+    - Si le corresponde la **recompensa del programa de fidelidad**, el panel muestra el aviso **«Esta cita incluye un servicio gratis»**, el servicio gratuito marcado como **Gratis** y el **Total a pagar** (ver [4.7](#47-programa-de-fidelidad)). No necesita activar nada.
 11. Presione **Agendar Cita**. El botón se habilita solo cuando ya eligió sucursal, servicio y horario.
 12. Si todo es correcto, la cita queda con estado *Agendada* y ocurre lo siguiente:
     - **Cita sin recompensa:** el sistema muestra el aviso **«Cita agendada correctamente»** y lo lleva a **Mis Citas**.
@@ -1324,7 +1368,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 | *El horario seleccionado ya no está disponible. Elige otro.* | Otra persona reservó ese horario antes de que usted confirmara. | La ventana de horarios se reabre ya actualizada; elija otro horario y confirme de nuevo. |
 | *La sucursal o el servicio seleccionado no existe.* | La sucursal o el servicio fue dado de baja mientras usted agendaba. | Recargue la página y vuelva a elegir. |
 | *No se pudo agendar la cita. Intenta de nuevo.* | Error inesperado o falla de conexión. | Revise su conexión e intente de nuevo. Antes de repetir, consulte **Mis Citas** para confirmar que la cita no se haya creado. |
-| *Tu estado de lealtad cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó agendada**, sin descuento. Consulte su avance en **Mi Perfil** y sus citas en **Mis Citas** (ver [4.6](#46-programa-de-fidelidad)). |
+| *Tu estado de lealtad cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó agendada**, sin descuento. Consulte su avance en **Mi Perfil** y sus citas en **Mis Citas** (ver [4.7](#47-programa-de-fidelidad)). |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y repita el procedimiento. |
 
 Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
@@ -1340,7 +1384,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 #### 5.2.2 Agendar una cita (personal)
 
-**Perfil:** Recepcionista · Gerente/Asistente. Para conocer las reglas que rigen la programación, consulte el apartado [4.2.1](#421-programación-de-citas). Este procedimiento es el mismo que el del cliente ([5.2.1](#521-agendar-una-cita-cliente)), con un paso adicional: **indicar a nombre de quién se agenda la cita**.
+**Perfil:** Recepcionista · Gerente/Asistente. Para conocer las reglas que rigen la programación, consulte el apartado [4.3.1](#431-programación-de-citas). Este procedimiento es el mismo que el del cliente ([5.2.1](#521-agendar-una-cita-cliente)), con un paso adicional: **indicar a nombre de quién se agenda la cita**.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.2.2-A]** Pantalla *Agendar Cita* del personal, con los botones *Cliente registrado* y *Visitante* bajo la sección *Cliente*.
 
@@ -1370,7 +1414,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 5. Con la sucursal y los servicios elegidos, aparece el **calendario de disponibilidad**. Presione un día **disponible** (turquesa).
 6. En la ventana **Horarios disponibles**, despliegue al barbero que atenderá, presione la hora deseada y presione **Seleccionar horario**.
 7. Revise el panel **Información de la cita**: ahora incluye el **cliente** (si es visitante se muestra con la leyenda *(visitante)*), la sucursal, la fecha, el horario con el barbero, los servicios, el precio total y la duración total.
-   - Si al cliente registrado le corresponde la **recompensa del programa de fidelidad**, el panel muestra el aviso **«Esta cita incluye un servicio gratis»**, el servicio gratuito marcado como **Gratis** y el **Total a pagar** (ver [4.6](#46-programa-de-fidelidad)). No tiene que activar nada.
+   - Si al cliente registrado le corresponde la **recompensa del programa de fidelidad**, el panel muestra el aviso **«Esta cita incluye un servicio gratis»**, el servicio gratuito marcado como **Gratis** y el **Total a pagar** (ver [4.7](#47-programa-de-fidelidad)). No tiene que activar nada.
 8. Presione **Agendar Cita**. El botón se habilita únicamente cuando están completos el cliente, la sucursal, los servicios y el horario.
 9. La cita queda con estado *Agendada* y ocurre lo siguiente:
    - **Cita sin recompensa:** el sistema muestra **«Cita agendada correctamente»** y lo lleva al listado **Citas**.
@@ -1402,13 +1446,13 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 | *No hay horarios disponibles para esta fecha. Prueba con otro día.* | El día se llenó. | Elija otro día o ajuste los servicios solicitados. |
 | *No se pudieron cargar los horarios disponibles. Intenta de nuevo.* | Falla de conexión o del servidor. | Verifique la conexión, cierre la ventana y vuelva a presionar el día. |
 | *No se pudo agendar la cita. Intenta de nuevo.* | Error inesperado o falla de conexión. | Revise la conexión e intente de nuevo. Antes de repetir, consulte **Citas** para confirmar que no se haya creado. |
-| *El estado de lealtad del cliente cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó agendada**, sin descuento. Infórmelo al cliente y revise sus citas pendientes (ver [4.6](#46-programa-de-fidelidad)). |
+| *El estado de lealtad del cliente cambió antes de confirmar, por lo que esta cita se registró sin servicio gratis.* | La recompensa que mostraba el resumen ya no correspondía al crear la cita. | La cita **sí quedó agendada**, sin descuento. Infórmelo al cliente y revise sus citas pendientes (ver [4.7](#47-programa-de-fidelidad)). |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y repita el procedimiento. |
 
 **Recomendaciones de uso**
 
 - **Prefiera «Cliente registrado»** siempre que el cliente tenga cuenta: solo así la cita suma al programa de fidelidad, aparece en su historial y genera recordatorios. Si el cliente aún no tiene cuenta, puede invitarlo a registrarse (ver [3.2](#32-registro-de-un-cliente-nuevo)) y **luego** agendar a su nombre.
-- **Recuerde al cliente que active sus recordatorios:** para recibirlos debe vincular Telegram desde la opción **Recordatorios** de su cuenta (ver [4.3](#43-recordatorios-automáticos)).
+- **Recuerde al cliente que active sus recordatorios:** para recibirlos debe vincular Telegram desde la opción **Recordatorios** de su cuenta (ver [4.4](#44-recordatorios-automáticos)).
 - **Use «Visitante» solo para personas sin cuenta.** Registre el nombre completo, pues será el único dato de identificación de la cita; una cita de visitante no puede convertirse después en la de un cliente registrado.
 - **Verifique al cliente correcto** antes de confirmar: dos personas pueden compartir nombre, así que apóyese en el correo que se muestra en la lista.
 - **Confirme los servicios con el cliente** antes de elegir el horario: agregar o quitar servicios después descarta el horario ya seleccionado.
@@ -1418,7 +1462,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 #### 5.2.3 Consultar y filtrar citas
 
-**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer qué citas ve cada perfil y las reglas de consulta, consulte los apartados [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) y [4.4](#44-historial-del-cliente). El procedimiento del **cliente** (*Mis Citas*) y el del **personal** (*Citas*) son distintos, por lo que se explican por separado.
+**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer qué citas ve cada perfil y las reglas de consulta, consulte los apartados [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) y [4.5](#45-historial-del-cliente). El procedimiento del **cliente** (*Mis Citas*) y el del **personal** (*Citas*) son distintos, por lo que se explican por separado.
 
 ---
 
@@ -1501,7 +1545,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 **Cómo consultar el historial de un cliente**
 
-El personal no cuenta con una página dedicada al historial de un cliente (ver [4.4](#44-historial-del-cliente)). Para consultarlo: escriba el nombre o correo del cliente en la búsqueda y defina en **Fecha de servicio** un periodo amplio (por ejemplo, desde hace un año hasta hoy). Después, ordene por fecha o filtre por estado.
+El personal no cuenta con una página dedicada al historial de un cliente (ver [4.5](#45-historial-del-cliente)). Para consultarlo: escriba el nombre o correo del cliente en la búsqueda y defina en **Fecha de servicio** un periodo amplio (por ejemplo, desde hace un año hasta hoy). Después, ordene por fecha o filtre por estado.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.2.3-E]** Panel *Filtros* del personal con todos los campos.
 >
@@ -1536,7 +1580,7 @@ El personal no cuenta con una página dedicada al historial de un cliente (ver [
 
 #### 5.2.4 Editar o reprogramar una cita
 
-**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer qué datos pueden modificarse y las reglas que rigen la edición, consulte el apartado [4.2.2](#422-consulta-edición-reprogramación-y-cancelación). La forma de **abrir** la edición cambia según el perfil; la ventana **Editar cita** funciona igual para todos.
+**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer qué datos pueden modificarse y las reglas que rigen la edición, consulte el apartado [4.3.2](#432-consulta-edición-reprogramación-y-cancelación). La forma de **abrir** la edición cambia según el perfil; la ventana **Editar cita** funciona igual para todos.
 
 **Antes de comenzar**, verifique que la cita cumpla con lo siguiente:
 
@@ -1682,13 +1726,13 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Cliente:** haga sus cambios con anticipación; con menos de 8 horas ya no podrá hacerlos por su cuenta.
 - **Cliente:** si no encuentra un horario conveniente, cierre la ventana sin guardar: su cita original se mantiene.
 - **Personal:** confirme el cambio con el cliente antes de guardarlo y **avísele después**, ya que el sistema no envía notificaciones por ediciones.
-- **Recordatorios:** al reprogramar, los recordatorios de los clientes registrados se calculan con el nuevo horario (ver [4.3](#43-recordatorios-automáticos)).
-- **Recompensa de fidelidad:** si la cita incluye un servicio gratis, la edición no quita la recompensa (tampoco la agrega a una cita que no la tiene). Al cambiar los servicios, el gratuito pasa a ser el más barato de la nueva selección; la ventana lo muestra junto con el **Total a pagar** antes de guardar (ver [4.6](#46-programa-de-fidelidad)).
+- **Recordatorios:** al reprogramar, los recordatorios de los clientes registrados se calculan con el nuevo horario (ver [4.4](#44-recordatorios-automáticos)).
+- **Recompensa de fidelidad:** si la cita incluye un servicio gratis, la edición no quita la recompensa (tampoco la agrega a una cita que no la tiene). Al cambiar los servicios, el gratuito pasa a ser el más barato de la nueva selección; la ventana lo muestra junto con el **Total a pagar** antes de guardar (ver [4.7](#47-programa-de-fidelidad)).
 - Utilice las **notas** para indicaciones sobre el servicio y evite incluir en ellas información personal delicada.
 
 #### 5.2.5 Cancelar una cita
 
-**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer las reglas que rigen la cancelación, consulte el apartado [4.2.2](#422-consulta-edición-reprogramación-y-cancelación). La forma de **abrir** la cancelación cambia según el perfil; la ventana **Cancelar cita** es prácticamente igual para todos.
+**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer las reglas que rigen la cancelación, consulte el apartado [4.3.2](#432-consulta-edición-reprogramación-y-cancelación). La forma de **abrir** la cancelación cambia según el perfil; la ventana **Cancelar cita** es prácticamente igual para todos.
 
 > **Importante:** la cancelación **no se puede deshacer**. Si solo necesita cambiar la fecha, la hora, el barbero, los servicios o las notas, **edite la cita** (ver [5.2.4](#524-editar-o-reprogramar-una-cita)).
 
@@ -1761,7 +1805,7 @@ El seguimiento de la cita muestra el evento **Cita cancelada** con su fecha y ho
 |---|---|---|
 | No aparece el botón **Cancelar cita**. | La cita ya comenzó o su estado es *Iniciada*, *Completada*, *Cancelada* o *Ausencia*. | Esa cita ya no puede cancelarse. |
 | *No puedes cancelar la cita con menos de 8 horas de anticipación.* | El cliente intenta cancelar fuera del plazo permitido. | Comuníquese con la barbería: el personal puede cancelarla mientras no haya comenzado. |
-| *Esta cita ya comenzó, no se puede cancelar.* | La hora de inicio ya llegó. | Cierre la ventana. Si el cliente no se presentó, la cita pasará a *Ausencia* (ver [4.2.3](#423-estado-y-progreso-de-la-cita)). |
+| *Esta cita ya comenzó, no se puede cancelar.* | La hora de inicio ya llegó. | Cierre la ventana. Si el cliente no se presentó, la cita pasará a *Ausencia* (ver [4.3.3](#433-estado-y-progreso-de-la-cita)). |
 | *Solo se pueden cancelar citas agendadas o reagendadas.* | El estado de la cita no permite cancelarla. | Cierre la ventana para revisar el estado actual. El listado del personal se actualiza solo; el cliente debe actualizar la página. |
 | No se encuentra la cita que se desea cancelar. | Está en otro periodo o hay filtros activos. | Presione **Restablecer filtros** y ajuste el periodo en **Fecha de servicio** (personal), o revise la pestaña **Próximas citas** (cliente). |
 
@@ -1787,14 +1831,14 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Cliente:** recuerde el plazo de **8 horas**. Después de ese plazo, comuníquese con la barbería.
 - **Personal:** confirme la cancelación con el cliente y, si usted la realiza, **avísele**, ya que el sistema no envía notificaciones por cancelaciones.
 - **Personal:** las citas de **visitantes** solo puede cancelarlas el personal, porque no tienen una cuenta asociada.
-- **Recordatorios:** una cita cancelada deja de generar recordatorios (ver [4.3](#43-recordatorios-automáticos)). Un mensaje enviado antes de la cancelación permanece en Telegram.
-- **Recompensa de fidelidad:** cancelar no hace perder la recompensa; no presentarse sí. Si no se va a asistir, es preferible cancelar a tiempo (ver [4.6](#46-programa-de-fidelidad)).
+- **Recordatorios:** una cita cancelada deja de generar recordatorios (ver [4.4](#44-recordatorios-automáticos)). Un mensaje enviado antes de la cancelación permanece en Telegram.
+- **Recompensa de fidelidad:** cancelar no hace perder la recompensa; no presentarse sí. Si no se va a asistir, es preferible cancelar a tiempo (ver [4.7](#47-programa-de-fidelidad)).
 - Como el sistema **no procesa pagos**, cancelar no genera cargos ni reembolsos.
 - Si escribe un motivo, sea breve y evite incluir información personal delicada. El motivo se muestra en el seguimiento de la cita, por lo que **el cliente también puede ver el que escriba el personal**.
 
 #### 5.2.6 Registrar la llegada del cliente (check-in)
 
-**Perfil:** Recepcionista · Gerente/Asistente. El cliente no registra su propia llegada. Para conocer las reglas que rigen el check-in, consulte el apartado [4.2.3](#423-estado-y-progreso-de-la-cita). El check-in cambia el estado de la cita a **Iniciada** y puede registrarse desde el **listado** de citas o desde el **detalle** de una cita.
+**Perfil:** Recepcionista · Gerente/Asistente. El cliente no registra su propia llegada. Para conocer las reglas que rigen el check-in, consulte el apartado [4.3.3](#433-estado-y-progreso-de-la-cita). El check-in cambia el estado de la cita a **Iniciada** y puede registrarse desde el **listado** de citas o desde el **detalle** de una cita.
 
 > **Importante:** el check-in se registra **de inmediato**, sin ventana de confirmación, y **no se puede deshacer**. Después de registrarlo, la cita ya no puede editarse ni cancelarse, y pasa automáticamente a **Completada** al llegar su hora de término. Regístrelo solo cuando el cliente **ya se encuentre en la barbería**.
 
@@ -1910,7 +1954,7 @@ Los servicios sin cita **no requieren check-in manual**: el sistema lo registra 
 | *No se pudo conectar con el servidor. Verifica tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión. Antes de repetir, actualice la página y compruebe si la cita ya aparece como *Iniciada*. |
 | El sistema le pide iniciar sesión nuevamente. | La sesión expiró. | Inicie sesión (ver [3.4](#34-expiración-de-la-sesión)) y compruebe el estado de la cita antes de repetir el registro. |
 
-> **Si el cliente llega después de la ventana:** la cita pasa a **Ausencia** y no puede reactivarse. Si desea atenderlo, puede registrar un **servicio sin cita**, siempre que quede disponibilidad ese día (ver [5.2.7](#527-registrar-un-servicio-sin-cita)). Si la cita incluía una recompensa del programa de fidelidad, la *Ausencia* hace que el cliente la pierda (ver [4.6](#46-programa-de-fidelidad)).
+> **Si el cliente llega después de la ventana:** la cita pasa a **Ausencia** y no puede reactivarse. Si desea atenderlo, puede registrar un **servicio sin cita**, siempre que quede disponibilidad ese día (ver [5.2.7](#527-registrar-un-servicio-sin-cita)). Si la cita incluía una recompensa del programa de fidelidad, la *Ausencia* hace que el cliente la pierda (ver [4.7](#47-programa-de-fidelidad)).
 
 Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-técnico).
 
@@ -1925,7 +1969,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 #### 5.2.7 Registrar un servicio sin cita
 
-**Perfil:** Recepcionista · Gerente/Asistente. Los clientes no pueden registrar servicios sin cita. Para conocer las reglas que los rigen, consulte *Servicios sin cita* en el apartado [4.2.3](#423-estado-y-progreso-de-la-cita). Use este procedimiento cuando una persona **llega a la barbería sin haber agendado** y desea atenderse **ese mismo día**. En los listados, estos servicios se identifican con la etiqueta **Walk-in**.
+**Perfil:** Recepcionista · Gerente/Asistente. Los clientes no pueden registrar servicios sin cita. Para conocer las reglas que los rigen, consulte *Servicios sin cita* en el apartado [4.3.3](#433-estado-y-progreso-de-la-cita). Use este procedimiento cuando una persona **llega a la barbería sin haber agendado** y desea atenderse **ese mismo día**. En los listados, estos servicios se identifican con la etiqueta **Walk-in**.
 
 > **Importante:** al llegar la hora de inicio, el sistema **registra el check-in automáticamente**. Después, el servicio ya no puede editarse ni cancelarse, y pasa a **Completada** al llegar su hora de término. Registre el servicio solo si el cliente **está en la barbería** y aceptó el horario.
 
@@ -1977,7 +2021,7 @@ En este modo **no hay calendario**. Cuando la sucursal y al menos un servicio es
 
 **D. Revisar y registrar**
 
-1. En el panel **Información de la cita**, identificado con la etiqueta **Walk-in**, revise el cliente, la sucursal, la fecha (la de hoy), el horario con el barbero, los servicios, el precio total y la duración total. Si al cliente registrado le corresponde la **recompensa del programa de fidelidad**, el panel muestra además el servicio gratuito y el **Total a pagar** (ver [4.6](#46-programa-de-fidelidad)).
+1. En el panel **Información de la cita**, identificado con la etiqueta **Walk-in**, revise el cliente, la sucursal, la fecha (la de hoy), el horario con el barbero, los servicios, el precio total y la duración total. Si al cliente registrado le corresponde la **recompensa del programa de fidelidad**, el panel muestra además el servicio gratuito y el **Total a pagar** (ver [4.7](#47-programa-de-fidelidad)).
 2. Compruebe que **la hora elegida no haya pasado** mientras capturaba los datos, ya que la lista de horarios no se actualiza sola.
 3. Presione **Registrar servicio**. El botón se habilita cuando están completos el cliente, la sucursal, los servicios y el horario. Presiónelo una sola vez y espere sin cerrar la página.
 
@@ -1999,7 +2043,7 @@ Si la operación es correcta, ocurre lo siguiente:
 - **Servicio sin recompensa:** el sistema muestra **«Servicio sin cita registrado correctamente.»** y lo lleva al listado **Citas**.
 - **Servicio con recompensa:** se abre la ventana **Servicio sin cita registrado**, con el servicio gratuito y el total a pagar. Presione **Ver citas** para ir al listado, o **Registrar otro** para volver al formulario vacío. Cerrar la ventana tiene el mismo efecto que **Registrar otro**.
 
-Si el resumen anticipaba la recompensa pero ya no correspondía al registrar, la ventana avisa que el servicio **se registró sin servicio gratis** (ver [4.6](#46-programa-de-fidelidad)).
+Si el resumen anticipaba la recompensa pero ya no correspondía al registrar, la ventana avisa que el servicio **se registró sin servicio gratis** (ver [4.7](#47-programa-de-fidelidad)).
 
 El servicio avanza así:
 
@@ -2060,15 +2104,15 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 - **Comunique la hora de inicio y el barbero** antes de registrar, sobre todo si el cliente tendrá que esperar.
 - **Confirme que el barbero seleccionado sea el que eligió el cliente** antes de presionar **Registrar servicio**, en especial después de cambiar los servicios o de recibir un aviso de horario ocupado.
 - **Confirme todos los servicios desde el registro.** Solo podrán cambiarse antes de la hora de inicio, que puede ser en pocos minutos.
-- **Prefiera «Cliente registrado»** si el cliente tiene cuenta: así el servicio queda en su historial y, al completarse, cuenta para el programa de fidelidad (ver [4.6](#46-programa-de-fidelidad)). Los servicios de **visitantes** no suman a ningún conteo.
+- **Prefiera «Cliente registrado»** si el cliente tiene cuenta: así el servicio queda en su historial y, al completarse, cuenta para el programa de fidelidad (ver [4.7](#47-programa-de-fidelidad)). Los servicios de **visitantes** no suman a ningún conteo.
 - **Cancele a tiempo los servicios que no se realizarán**, para liberar el horario y evitar que se registren como atendidos.
-- Los servicios sin cita **no generan recordatorios** (ver [4.3](#43-recordatorios-automáticos)).
+- Los servicios sin cita **no generan recordatorios** (ver [4.4](#44-recordatorios-automáticos)).
 - **No use este procedimiento para un cliente que ya tiene una cita de hoy.** Si llegó dentro de la ventana permitida, registre su check-in (ver [5.2.6](#526-registrar-la-llegada-del-cliente-check-in)).
 - Recuerde al cliente que el **pago se realiza en la barbería**.
 
 #### 5.2.8 Seguimiento de estados
 
-**Perfil:** Cliente (solo consulta) · Recepcionista · Gerente/Asistente. La opción **Marcar inasistencia** es exclusiva del **recepcionista**. Para conocer el significado de cada estado, el ciclo de vida de la cita y las transiciones automáticas, consulte el apartado [4.2.3](#423-estado-y-progreso-de-la-cita).
+**Perfil:** Cliente (solo consulta) · Recepcionista · Gerente/Asistente. La opción **Marcar inasistencia** es exclusiva del **recepcionista**. Para conocer el significado de cada estado, el ciclo de vida de la cita y las transiciones automáticas, consulte el apartado [4.3.3](#433-estado-y-progreso-de-la-cita).
 
 El seguimiento permite saber **en qué punto se encuentra una cita** y **qué ha ocurrido con ella**. La plataforma lo muestra de dos formas:
 
@@ -2186,7 +2230,7 @@ El sistema aplica estos cambios sin intervención del personal. Los revisa cada 
 | Pasan 10 minutos de la hora de inicio de una cita **sin check-in** (no aplica a servicios sin cita) | **Agendada** o **Reagendada** → **Ausencia** | Si el cliente llegó a tiempo, registrar su check-in **antes** de que se cumplan los 10 minutos. |
 | Llega la hora de término de una cita **Iniciada** | **Iniciada** → **Completada** | Nada. No existe un botón para completar la cita. |
 
-El sistema no envía ningún aviso al cliente cuando cambia el estado de su cita. El efecto de cada estado final en el programa de fidelidad se describe en *Efecto en el programa de fidelidad*, en el apartado [4.2.3](#423-estado-y-progreso-de-la-cita).
+El sistema no envía ningún aviso al cliente cuando cambia el estado de su cita. El efecto de cada estado final en el programa de fidelidad se describe en *Efecto en el programa de fidelidad*, en el apartado [4.3.3](#433-estado-y-progreso-de-la-cita).
 
 ---
 
@@ -2211,7 +2255,7 @@ Use esta opción cuando ya sepa que el cliente **no se presentará** y quiera ce
 4. Presione **Marcar inasistencia**, en la parte inferior de la ventana. Si abrió el detalle antes de la hora de inicio, el botón se habilita al llegar esa hora.
    - Mientras la ventana de check-in siga abierta, este botón aparece **junto al botón Check-in**. Asegúrese de presionar el correcto.
 5. En la ventana **Confirmar inasistencia**, revise los datos del cliente, la fecha y el horario.
-   - Si la cita incluye una recompensa, aparece el aviso **«Al confirmar, el cliente perderá el servicio gratis y todo el progreso acumulado: su contador de lealtad volverá a 0.»** (ver [4.6](#46-programa-de-fidelidad)).
+   - Si la cita incluye una recompensa, aparece el aviso **«Al confirmar, el cliente perderá el servicio gratis y todo el progreso acumulado: su contador de lealtad volverá a 0.»** (ver [4.7](#47-programa-de-fidelidad)).
 6. Presione **Confirmar inasistencia**. Para regresar al detalle sin hacer cambios, presione **Volver**; para cerrar sin hacer cambios, presione la **X**.
 7. Mientras se procesa, el botón muestra **Marcando...** y la ventana no puede cerrarse.
 
@@ -2283,7 +2327,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 ### 5.3 Obtener una recomendación de corte
 
-**Perfil:** Cliente. El personal no cuenta con esta función. Para conocer cómo funciona la recomendación y qué reglas la rigen, consulte el apartado [4.5](#45-recomendación-personalizada-de-cortes). La recomendación es una **guía de apoyo**: no agenda una cita ni limita los servicios que puede reservar.
+**Perfil:** Cliente. El personal no cuenta con esta función. Para conocer cómo funciona la recomendación y qué reglas la rigen, consulte el apartado [4.6](#46-recomendación-personalizada-de-cortes). La recomendación es una **guía de apoyo**: no agenda una cita ni limita los servicios que puede reservar.
 
 **Antes de comenzar:**
 
@@ -2456,7 +2500,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 ### 5.4 Recordatorios
 
-**Perfil:** Cliente. El personal no cuenta con esta función. Para conocer cuándo se envían los avisos y qué citas los generan, consulte el apartado [4.3](#43-recordatorios-automáticos).
+**Perfil:** Cliente. El personal no cuenta con esta función. Para conocer cuándo se envían los avisos y qué citas los generan, consulte el apartado [4.4](#44-recordatorios-automáticos).
 
 Los recordatorios llegan por **Telegram**, aproximadamente **24 horas** y **4 horas** antes de cada cita. Una vez vinculada la cuenta, el envío es **automático**: ni el cliente ni el personal deben hacer algo para que se envíen.
 
@@ -2564,7 +2608,7 @@ Responder al mensaje en Telegram **no confirma, cambia ni cancela** la cita.
 | Situación | Causa probable | Qué hacer |
 |---|---|---|
 | El aviso no llegó a la hora exacta. | El sistema revisa las citas cada 15 minutos. | Una diferencia de algunos minutos es normal. |
-| No llegó ningún aviso. | La cuenta no está vinculada, el bot está bloqueado, la cita no cumple las condiciones o se agendó con poca anticipación. | Revise **Recordatorios** y el estado de la cita en **Mis Citas**; compruebe que no haya bloqueado el bot. Consulte las condiciones en [4.3](#43-recordatorios-automáticos). |
+| No llegó ningún aviso. | La cuenta no está vinculada, el bot está bloqueado, la cita no cumple las condiciones o se agendó con poca anticipación. | Revise **Recordatorios** y el estado de la cita en **Mis Citas**; compruebe que no haya bloqueado el bot. Consulte las condiciones en [4.4](#44-recordatorios-automáticos). |
 | Solo llegó el aviso de 4 horas. | Agendó o reprogramó con poca anticipación, o vinculó su cuenta cuando el primer aviso ya no correspondía. | No es necesario hacer nada. |
 | Los mensajes llegan a otra cuenta de Telegram. | La cuenta se vinculó desde ese Telegram. | Contacte a soporte; la pantalla no permite cambiar la vinculación. |
 | El horario del mensaje no coincide con **Mis Citas**. | La cita cambió después de que se envió el mensaje. | Tome como referencia **Mis Citas**. Si tiene dudas, comuníquese con la barbería. |
@@ -2611,7 +2655,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 Debajo de sus datos se encuentran los botones **Cambiar Contraseña** y **Actualizar Datos**. Después aparece la tarjeta **Programa de lealtad** y, más abajo, las opciones **Cerrar Sesión** y **Eliminar Cuenta**.
 
-3. En la tarjeta **Programa de lealtad**, consulte cuántas citas completadas lleva, cuántas le faltan para obtener un servicio gratis y si tiene una recompensa disponible o ya agendada. El contenido de la tarjeta se explica en el apartado [4.6](#46-programa-de-fidelidad).
+3. En la tarjeta **Programa de lealtad**, consulte cuántas citas completadas lleva, cuántas le faltan para obtener un servicio gratis y si tiene una recompensa disponible o ya agendada. El contenido de la tarjeta se explica en el apartado [4.7](#47-programa-de-fidelidad).
 
 Esta pantalla no muestra el historial de citas.
 
@@ -2780,7 +2824,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 ### 5.7 Programa de fidelidad
 
-**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer cómo se acumula el avance, qué cubre la recompensa y en qué casos se conserva o se pierde, consulte el apartado [4.6](#46-programa-de-fidelidad).
+**Perfil:** Cliente · Recepcionista · Gerente/Asistente. Para conocer cómo se acumula el avance, qué cubre la recompensa y en qué casos se conserva o se pierde, consulte el apartado [4.7](#47-programa-de-fidelidad).
 
 En las pantallas, esta función aparece con el nombre **Programa de lealtad**. Funciona de forma **automática**: cada cita completada de un cliente registrado cuenta para el avance y, al reunir **6**, la siguiente cita que se agende incluye **un servicio gratis**, el más barato de la cita.
 
@@ -2809,7 +2853,7 @@ En las pantallas, esta función aparece con el nombre **Programa de lealtad**. F
 
 5. Si desea consultar las reglas, presione **¿Cómo funciona el programa de lealtad?** Presiónelo de nuevo para ocultarlas.
 
-El avance se actualiza al entrar a la página y al volver a la ventana del navegador. Una cita cuenta hasta que aparece como **Completada**, lo que ocurre de forma automática al llegar su hora de término (ver [4.2.3](#423-estado-y-progreso-de-la-cita)); registrar la llegada, por sí solo, todavía no la suma.
+El avance se actualiza al entrar a la página y al volver a la ventana del navegador. Una cita cuenta hasta que aparece como **Completada**, lo que ocurre de forma automática al llegar su hora de término (ver [4.3.3](#433-estado-y-progreso-de-la-cita)); registrar la llegada, por sí solo, todavía no la suma.
 
 > 📷 **[Apoyo visual pendiente — Figura 5.7-A]** Tarjeta *Programa de lealtad* con el avance incompleto y la leyenda *Faltan N citas*.
 >
@@ -2911,7 +2955,7 @@ La recompensa **no se puede pasar a otra cita que ya esté agendada**. Si el cli
 | *No se pudo cargar tu progreso de lealtad. Intenta de nuevo.* | No se pudo completar la consulta. | Presione **Reintentar**. Si persiste, intente más tarde. |
 | *No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.* | No hubo conexión con el servidor. | Revise su conexión y presione **Reintentar**. |
 | El conteo no aumentó después de una cita. | La cita todavía no aparece como **Completada**, terminó como **Cancelada** o **Ausencia**, o se registró como cita de visitante o en otra cuenta. | Revise el estado de la cita en **Mis Citas** y vuelva a abrir **Mi Perfil**. Si la cita aparece como *Completada* en su cuenta y no tenía recompensa, repórtelo a soporte. |
-| El conteo disminuyó o volvió a cero. | Se completó una cita con recompensa (se restan 6) o no se presentó a una (el conteo vuelve a cero). | Revise sus **Citas pasadas** y consulte las reglas en [4.6](#46-programa-de-fidelidad). |
+| El conteo disminuyó o volvió a cero. | Se completó una cita con recompensa (se restan 6) o no se presentó a una (el conteo vuelve a cero). | Revise sus **Citas pasadas** y consulte las reglas en [4.7](#47-programa-de-fidelidad). |
 | Tiene 6 o más citas y no aparece **Recompensa disponible**. | Ya tiene una cita con recompensa pendiente. | Presione **Ver mis citas** y revise **Próximas citas**. |
 
 *Al consultar el avance (personal).*
@@ -2952,7 +2996,7 @@ Si el problema persiste, consulte la sección [7. Soporte técnico](#7-soporte-t
 
 ### 5.8 Generación de reportes administrativos
 
-**Perfil:** Gerente/Asistente. Para conocer qué barberos incluye el reporte y cómo se calculan sus cifras, consulte el apartado [4.7](#47-generación-de-reportes-administrativos).
+**Perfil:** Gerente/Asistente. Para conocer qué barberos incluye el reporte y cómo se calculan sus cifras, consulte el apartado [4.8](#48-generación-de-reportes-administrativos).
 
 El reporte muestra el **desempeño de los barberos** de una sucursal en un periodo: sus citas y servicios agendados, cuántos se finalizaron y qué pasó con el resto.
 
@@ -3087,7 +3131,7 @@ Si necesita conservar o comparar cifras, regístrelas antes de generar otro repo
 
 | Situación | Causa probable | Qué hacer |
 |---|---|---|
-| Un barbero no aparece en el reporte. | Está dado de baja o fue reasignado y no tuvo citas de la sucursal en el periodo, ahora pertenece a una sucursal que no está a su cargo, o no coincide con el nombre buscado. | Revise las fechas, deje vacíos los campos de nombre y consulte las reglas en [4.7](#47-generación-de-reportes-administrativos). |
+| Un barbero no aparece en el reporte. | Está dado de baja o fue reasignado y no tuvo citas de la sucursal en el periodo, ahora pertenece a una sucursal que no está a su cargo, o no coincide con el nombre buscado. | Revise las fechas, deje vacíos los campos de nombre y consulte las reglas en [4.8](#48-generación-de-reportes-administrativos). |
 | No aparece la lista para elegir un barbero en la gráfica. | Está en la vista **Tabla** o menos de dos barberos tienen servicios agendados. | Presione **Gráfica**. Para revisar a todos los evaluados, use la vista **Tabla**. |
 | Un barbero está en la tabla, pero no en la lista de la gráfica. | No tuvo servicios agendados en el periodo. | No es un error. |
 | Las cifras difieren de un reporte anterior del mismo periodo. | Las citas cambiaron entre una consulta y otra (por ejemplo, se completaron o cancelaron citas pendientes), o cambió la asignación de algún barbero. | Compare las fechas en que generó cada reporte y revise las citas del periodo (ver [5.2.3](#523-consultar-y-filtrar-citas)). |
@@ -3177,7 +3221,7 @@ Algunos registros dependen de otros: por ejemplo, no puede registrar un servicio
 | 7 | Insumos | Una sucursal y una categoría de insumos. | Llevar el registro de los insumos de cada sucursal. |
 
 - Para que una sucursal **pueda recibir citas**, debe estar activa, tener al menos un barbero activo con turno asignado y debe existir al menos un servicio activo.
-- Los **estilos de corte** no dependen de otros catálogos; se necesitan para las recomendaciones de corte (ver [4.5](#45-recomendación-personalizada-de-cortes)).
+- Los **estilos de corte** no dependen de otros catálogos; se necesitan para las recomendaciones de corte (ver [4.6](#46-recomendación-personalizada-de-cortes)).
 - Los **clientes** pueden registrarse en cualquier momento, ya sea por su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)) o por el personal.
 
 **Cómo está organizada una pantalla de catálogo**
@@ -3331,7 +3375,7 @@ El catálogo de **Sucursales** es el directorio de los locales de la barbería. 
 - **Agendar citas:** el cliente o el personal eligen primero la sucursal.
 - **Asignar personal:** cada barbero y cada recepcionista trabaja en una sucursal.
 - **Controlar insumos:** cada insumo pertenece a una sucursal.
-- **Generar reportes:** los reportes de desempeño se consultan por sucursal (ver [4.7](#47-generación-de-reportes-administrativos)).
+- **Generar reportes:** los reportes de desempeño se consultan por sucursal (ver [4.8](#48-generación-de-reportes-administrativos)).
 
 **Quién accede**
 
@@ -3437,7 +3481,7 @@ También puede desactivarla al editarla, cambiando **Estado** a **Inactivo**. El
 | Área | Efecto |
 |---|---|
 | **Citas nuevas** | La sucursal no se ofrece al agendar y no se pueden registrar citas ni servicios sin cita en ella. |
-| **Citas ya agendadas** | **No se cancelan** y siguen sus cambios automáticos de estado (ver [4.2.3](#423-estado-y-progreso-de-la-cita)). Se pueden cancelar, con las reglas habituales, pero **no se puede cambiar su fecha, hora ni barbero**. |
+| **Citas ya agendadas** | **No se cancelan** y siguen sus cambios automáticos de estado (ver [4.3.3](#433-estado-y-progreso-de-la-cita)). Se pueden cancelar, con las reglas habituales, pero **no se puede cambiar su fecha, hora ni barbero**. |
 | **Listado y detalle de citas** | En lugar del nombre de la sucursal puede mostrarse el texto genérico *Sucursal*. |
 | **Personal** | No se da de baja. En los formularios de *Personal*, la sucursal no se ofrece para nuevas asignaciones; al editar a alguien que ya pertenece a ella, aparece marcada como *(inactiva)*. |
 | **Recepcionista de la sucursal** | Conserva su cuenta, pero no puede agendar citas, porque su sucursal no está disponible. |
@@ -3989,7 +4033,7 @@ Consulte también los errores comunes del apartado [6.1](#61-conceptos-generales
 - **No incluya el precio ni la duración en el nombre**: el sistema ya los muestra y el texto podría quedar desactualizado.
 - **Renombre para corregir o aclarar**, no para convertir un servicio en otro: las citas anteriores mostrarían el nombre nuevo. Para un servicio diferente, registre uno nuevo y desactive el anterior si ya no se ofrece.
 - **Evite registrar como servicios separados opciones que no puedan combinarse**, porque al agendar se pueden elegir varios en una misma cita.
-- **Tenga cuidado con los servicios de $0.00.** En una cita con recompensa de fidelidad, el servicio gratuito es **el más barato**, por lo que la recompensa se aplicaría al de $0.00 y no habría descuento en el total (ver [4.6](#46-programa-de-fidelidad)).
+- **Tenga cuidado con los servicios de $0.00.** En una cita con recompensa de fidelidad, el servicio gratuito es **el más barato**, por lo que la recompensa se aplicaría al de $0.00 y no habría descuento en el total (ver [4.7](#47-programa-de-fidelidad)).
 - **Comunique los cambios de precio.** Las citas ya registradas conservan el precio anterior, así que podrán cobrarse importes distintos por el mismo servicio.
 - **Desactive el servicio si la suspensión es temporal** y reactívelo después, en lugar de registrarlo de nuevo.
 
@@ -4161,7 +4205,7 @@ La baja **no borra el registro**: la persona queda como **Inactiva** y puede rea
 |---|---|
 | **Barbero en citas nuevas** | Deja de ofrecerse al agendar. |
 | **Citas anteriores del barbero** | Se conservan y siguen mostrando su nombre. |
-| **Reportes** | La baja no borra las citas ni los servicios que ya tenía registrados (ver [4.7](#47-generación-de-reportes-administrativos)). |
+| **Reportes** | La baja no borra las citas ni los servicios que ya tenía registrados (ver [4.8](#48-generación-de-reportes-administrativos)). |
 | **Acceso del recepcionista** | No puede iniciar sesión y el sistema rechaza sus operaciones, aunque ya tuviera una sesión abierta. |
 | **Sucursal y turno** | El registro conserva ambos. Un turno asignado a personal dado de baja no puede eliminarse (ver [6.3](#63-turnos)). |
 | **Correo y teléfono** | Continúan ocupados. |
@@ -4265,9 +4309,9 @@ Este apartado describe lo propio del catálogo de clientes. El funcionamiento ge
 El catálogo reúne a los **clientes registrados**, es decir, quienes tienen una cuenta en la plataforma, ya sea porque se registraron por su cuenta (ver [3.2](#32-registro-de-un-cliente-nuevo)) o porque los registró el personal. Una cuenta permite al cliente:
 
 - Iniciar sesión y consultar sus citas.
-- Acumular avance en el **programa de fidelidad** (ver [4.6](#46-programa-de-fidelidad)).
-- Obtener **recomendaciones de corte** (ver [4.5](#45-recomendación-personalizada-de-cortes)).
-- Recibir **recordatorios**, si vincula Telegram (ver [4.3](#43-recordatorios-automáticos)).
+- Acumular avance en el **programa de fidelidad** (ver [4.7](#47-programa-de-fidelidad)).
+- Obtener **recomendaciones de corte** (ver [4.6](#46-recomendación-personalizada-de-cortes)).
+- Recibir **recordatorios**, si vincula Telegram (ver [4.4](#44-recordatorios-automáticos)).
 
 Los **visitantes**, atendidos sin cuenta, **no aparecen** en este catálogo. No es obligatorio registrar a alguien para agendarle una cita (ver [5.2.2](#522-agendar-una-cita-personal)).
 
@@ -4606,7 +4650,7 @@ Un **insumo** es un producto o material que la barbería usa para prestar sus se
 
 El catálogo registra **qué insumos maneja cada sucursal**, con su categoría, unidad de medida y datos de identificación.
 
-> **Importante:** el catálogo **no registra cuántas unidades hay**. Actualmente la plataforma no permite capturar ni consultar existencias, niveles mínimos, costos, entradas o salidas (ver [4.8](#48-funcionalidades-en-desarrollo)).
+> **Importante:** el catálogo **no registra cuántas unidades hay**. Actualmente la plataforma no permite capturar ni consultar existencias, niveles mínimos, costos, entradas o salidas (ver [4.9](#49-funcionalidades-en-desarrollo)).
 
 **Quién accede**
 
@@ -4781,7 +4825,7 @@ Este apartado describe lo propio del catálogo de estilos de corte. El funcionam
 
 **Para qué sirve**
 
-El catálogo reúne los **cortes que el sistema puede recomendar** a los clientes (ver [4.5](#45-recomendación-personalizada-de-cortes)). Para cada uno se registran su nombre, una descripción, las formas de rostro a las que favorece y una foto de referencia.
+El catálogo reúne los **cortes que el sistema puede recomendar** a los clientes (ver [4.6](#46-recomendación-personalizada-de-cortes)). Para cada uno se registran su nombre, una descripción, las formas de rostro a las que favorece y una foto de referencia.
 
 Un estilo de corte **no es un servicio**: no tiene precio ni duración, no se elige al agendar y no se vincula con las citas. Los servicios que se reservan se administran en [6.5](#65-servicios). El cliente no puede explorar el catálogo; conoce los estilos a través de sus recomendaciones.
 
@@ -5046,62 +5090,62 @@ Este glosario reúne, en orden alfabético, los términos que se utilizan en la 
 
 | Término | Definición | Ver |
 |---|---|---|
-| **Agendada** | Estado de una cita programada que está pendiente de atenderse. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
-| **Agendar** | Reservar un horario con un barbero para recibir uno o más servicios. También se le llama *programar* una cita. | [4.2.1](#421-programación-de-citas) |
+| **Agendada** | Estado de una cita programada que está pendiente de atenderse. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
+| **Agendar** | Reservar un horario con un barbero para recibir uno o más servicios. También se le llama *programar* una cita. | [4.3.1](#431-programación-de-citas) |
 | **Almacenamiento local** | Espacio del navegador (`localStorage`) en el que el sistema guarda los datos necesarios para conservar la sesión iniciada. | [2.1](#21-navegador-web-compatible) |
 | **Asistente** | Véase **Gerente / Asistente**. | — |
-| **Ausencia** | Estado de una cita a la que el cliente no se presentó. Puede asignarse automáticamente o ser marcada por la recepción. En algunas pantallas se utiliza el término *inasistencia*. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Ausencia** | Estado de una cita a la que el cliente no se presentó. Puede asignarse automáticamente o ser marcada por la recepción. En algunas pantallas se utiliza el término *inasistencia*. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
 | **Baja (dar de baja)** | Acción que deja un registro fuera de operación, pero lo conserva como **inactivo** junto con su historial. En algunos catálogos se le llama *desactivación*. No es lo mismo que una **eliminación definitiva**. | [6.1](#61-conceptos-generales) |
 | **Barbero** | Persona que atiende las citas. El gerente o asistente la registra como parte del personal, pero no tiene cuenta ni acceso a la plataforma. | [6.6](#66-personal) |
-| **Bot de Telegram** | Cuenta automatizada de Mr. Barber en Telegram. Confirma la vinculación de la cuenta del cliente y envía los recordatorios. | [4.3](#43-recordatorios-automáticos) |
-| **Cancelada** | Estado de una cita que se canceló antes de iniciar. Se conserva en el historial y deja libre el horario del barbero. | [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) |
+| **Bot de Telegram** | Cuenta automatizada de Mr. Barber en Telegram. Confirma la vinculación de la cuenta del cliente y envía los recordatorios. | [4.4](#44-recordatorios-automáticos) |
+| **Cancelada** | Estado de una cita que se canceló antes de iniciar. Se conserva en el historial y deja libre el horario del barbero. | [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) |
 | **Catálogo** | Lista de información base que la barbería registra y mantiene para que el sistema funcione, como las sucursales, el personal, los servicios o los insumos. | [6.1](#61-conceptos-generales) |
 | **Categoría** | Grupo que sirve para clasificar los servicios o los insumos. Cada uno de estos dos catálogos tiene sus propias categorías. | [6.4](#64-categorías-de-servicios) y [6.8](#68-categorías-de-insumos) |
 | **Check-in** | Registro de la llegada del cliente. La cita pasa al estado **Iniciada**. Lo realiza el personal, salvo en los servicios sin cita, en los que el sistema lo registra automáticamente. | [5.2.6](#526-registrar-la-llegada-del-cliente-check-in) |
-| **Cita** | Reservación de un horario con un barbero, en una sucursal, para recibir uno o más servicios. | [4.2](#42-gestión-de-citas) |
-| **Cita con recompensa** | Cita que incluye un servicio gratis del programa de fidelidad. El servicio gratuito es el más barato de la cita. | [4.6](#46-programa-de-fidelidad) |
+| **Cita** | Reservación de un horario con un barbero, en una sucursal, para recibir uno o más servicios. | [4.3](#43-gestión-de-citas) |
+| **Cita con recompensa** | Cita que incluye un servicio gratis del programa de fidelidad. El servicio gratuito es el más barato de la cita. | [4.7](#47-programa-de-fidelidad) |
 | **Cliente** | Perfil de la persona que recibe los servicios y que, con su cuenta, puede gestionar sus propias citas. | [1.3](#13-perfiles-de-usuario) |
-| **Cliente registrado** | Cliente que tiene una cuenta en la plataforma. Sus citas aparecen en su historial, suman al programa de fidelidad y pueden generar recordatorios. | [4.2.1](#421-programación-de-citas) |
+| **Cliente registrado** | Cliente que tiene una cuenta en la plataforma. Sus citas aparecen en su historial, suman al programa de fidelidad y pueden generar recordatorios. | [4.3.1](#431-programación-de-citas) |
 | **Código QR** | Imagen que el cliente escanea con su teléfono para vincular su cuenta de la plataforma con Telegram. | [5.4](#54-recordatorios) |
-| **Completada** | Estado de una cita que ya se atendió y terminó. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
-| **Confianza** | Porcentaje orientativo que indica qué tan seguro está el sistema de una recomendación de corte. | [4.5](#45-recomendación-personalizada-de-cortes) |
+| **Completada** | Estado de una cita que ya se atendió y terminó. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
+| **Confianza** | Porcentaje orientativo que indica qué tan seguro está el sistema de una recomendación de corte. | [4.6](#46-recomendación-personalizada-de-cortes) |
 | **Credenciales** | Correo electrónico y contraseña con los que se inicia sesión. | [2.3](#23-credenciales-de-acceso) |
 | **CRUD** | Nombre que reciben las cuatro operaciones básicas sobre un registro: crear, consultar, actualizar y eliminar. | [6.1](#61-conceptos-generales) |
-| **Disponibilidad** | Horarios libres de un barbero en los que cabe la duración completa de una cita. El sistema la calcula según su turno, sus demás citas y los días de operación. | [4.2.1](#421-programación-de-citas) |
+| **Disponibilidad** | Horarios libres de un barbero en los que cabe la duración completa de una cita. El sistema la calcula según su turno, sus demás citas y los días de operación. | [4.3.1](#431-programación-de-citas) |
 | **Eliminación definitiva** | Acción que borra un registro. No se puede deshacer. | [6.1](#61-conceptos-generales) |
-| **Estado de una cita** | Indicador del punto en que se encuentra una cita: **Agendada**, **Reagendada**, **Iniciada**, **Completada**, **Cancelada** o **Ausencia**. Los tres últimos son estados finales. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Estado de una cita** | Indicador del punto en que se encuentra una cita: **Agendada**, **Reagendada**, **Iniciada**, **Completada**, **Cancelada** o **Ausencia**. Los tres últimos son estados finales. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
 | **Estilo de corte** | Corte de cabello registrado en el catálogo de la barbería, que el sistema puede sugerir en una recomendación. | [6.10](#610-estilos-y-cortes) |
-| **Estructura facial** | Forma del rostro que el sistema identifica a partir de una fotografía para sugerir cortes: ovalada, redonda, cuadrada, rectangular o de corazón. | [4.5](#45-recomendación-personalizada-de-cortes) |
-| **Existencias** | Cantidad disponible de un insumo. El control de existencias aún no está disponible. | [4.8](#48-funcionalidades-en-desarrollo) |
+| **Estructura facial** | Forma del rostro que el sistema identifica a partir de una fotografía para sugerir cortes: ovalada, redonda, cuadrada, rectangular o de corazón. | [4.6](#46-recomendación-personalizada-de-cortes) |
+| **Existencias** | Cantidad disponible de un insumo. El control de existencias aún no está disponible. | [4.9](#49-funcionalidades-en-desarrollo) |
 | **Gerente / Asistente** | Perfil de usuario que administra las sucursales a su cargo: sus citas, personal e insumos, además de consultar reportes. También administra clientes y catálogos compartidos. | [1.3](#13-perfiles-de-usuario) |
 | **Inactivo** | Registro que se conserva en el sistema, pero que no está disponible para operaciones nuevas. | [6.1](#61-conceptos-generales) |
 | **Inasistencia** | Véase **Ausencia**. | — |
-| **Iniciada** | Estado de una cita en curso, después de que se registra la llegada del cliente. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Iniciada** | Estado de una cita en curso, después de que se registra la llegada del cliente. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
 | **Insumo** | Producto o material de uso interno de una sucursal, como tijeras o shampoo. En las pantallas de la plataforma aparece como **suministro**. | [6.9](#69-insumos) |
 | **Modo consulta** | Forma de acceso a una pantalla en la que se pueden ver, buscar y filtrar los registros, pero no crearlos, modificarlos ni eliminarlos. | [6.1](#61-conceptos-generales) |
 | **Perfil** | Tipo de usuario que determina las pantallas y las acciones disponibles: **Cliente**, **Recepcionista** o **Gerente / Asistente**. También se le llama *rol*. No debe confundirse con la pantalla **Mi Perfil**, donde el cliente administra sus datos. | [1.3](#13-perfiles-de-usuario) |
 | **Personal** | En general, los usuarios que trabajan en la barbería: recepcionistas y gerentes o asistentes. En la pantalla **Personal** se administran únicamente barberos y recepcionistas. | [6.6](#66-personal) |
 | **Preferencias** | Texto opcional con el que el cliente describe lo que busca al solicitar una recomendación de corte. | [5.3](#53-obtener-una-recomendación-de-corte) |
-| **Programa de fidelidad** | Beneficio para clientes registrados: al completar 6 citas, la siguiente que se agende incluye un servicio gratis. En las pantallas aparece como **Programa de lealtad**. | [4.6](#46-programa-de-fidelidad) |
-| **Reagendada** | Estado de una cita a la que se le cambió la fecha, la hora o el barbero. Se comporta igual que una cita **Agendada**. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Programa de fidelidad** | Beneficio para clientes registrados: al completar 6 citas, la siguiente que se agende incluye un servicio gratis. En las pantallas aparece como **Programa de lealtad**. | [4.7](#47-programa-de-fidelidad) |
+| **Reagendada** | Estado de una cita a la que se le cambió la fecha, la hora o el barbero. Se comporta igual que una cita **Agendada**. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
 | **Reactivar** | Volver a poner en operación un registro **inactivo**. | [6.1](#61-conceptos-generales) |
 | **Recepcionista** | Perfil del personal que atiende la operación de su sucursal: gestiona sus citas e insumos y también administra clientes. | [1.3](#13-perfiles-de-usuario) |
-| **Recomendación de corte** | Sugerencia de estilos del catálogo basada en la estructura facial del cliente y en sus preferencias. Es solo una guía de apoyo. | [4.5](#45-recomendación-personalizada-de-cortes) |
-| **Recompensa** | Servicio gratis que otorga el programa de fidelidad y que se aplica automáticamente al agendar una cita. | [4.6](#46-programa-de-fidelidad) |
-| **Recordatorio** | Aviso sobre una cita próxima que el cliente recibe por Telegram, aproximadamente 24 y 4 horas antes, según la anticipación con la que se haya agendado. | [4.3](#43-recordatorios-automáticos) |
-| **Reporte de desempeño** | Consulta de las citas y los servicios agendados y finalizados por los barberos de una sucursal durante un periodo. | [4.7](#47-generación-de-reportes-administrativos) |
-| **Reprogramar** | Cambiar la fecha, la hora o el barbero de una cita. La cita pasa al estado **Reagendada**. | [4.2.2](#422-consulta-edición-reprogramación-y-cancelación) |
-| **Seguimiento** | Línea de tiempo del detalle de una cita que muestra sus hechos relevantes, con fecha y hora. | [4.2.3](#423-estado-y-progreso-de-la-cita) |
+| **Recomendación de corte** | Sugerencia de estilos del catálogo basada en la estructura facial del cliente y en sus preferencias. Es solo una guía de apoyo. | [4.6](#46-recomendación-personalizada-de-cortes) |
+| **Recompensa** | Servicio gratis que otorga el programa de fidelidad y que se aplica automáticamente al agendar una cita. | [4.7](#47-programa-de-fidelidad) |
+| **Recordatorio** | Aviso sobre una cita próxima que el cliente recibe por Telegram, aproximadamente 24 y 4 horas antes, según la anticipación con la que se haya agendado. | [4.4](#44-recordatorios-automáticos) |
+| **Reporte de desempeño** | Consulta de las citas y los servicios agendados y finalizados por los barberos de una sucursal durante un periodo. | [4.8](#48-generación-de-reportes-administrativos) |
+| **Reprogramar** | Cambiar la fecha, la hora o el barbero de una cita. La cita pasa al estado **Reagendada**. | [4.3.2](#432-consulta-edición-reprogramación-y-cancelación) |
+| **Seguimiento** | Línea de tiempo del detalle de una cita que muestra sus hechos relevantes, con fecha y hora. | [4.3.3](#433-estado-y-progreso-de-la-cita) |
 | **Servicio** | Trabajo que ofrece la barbería y que puede incluirse en una cita. Tiene una duración y un precio. | [6.5](#65-servicios) |
 | **Servicio sin cita (*walk-in*)** | Atención a un cliente que llega sin haber agendado. El personal la registra el mismo día y en los listados se identifica con la etiqueta **Walk-in**. | [5.2.7](#527-registrar-un-servicio-sin-cita) |
-| **Servicios agendados y finalizados** | En los reportes, los *agendados* son todos los servicios de las citas del periodo, sin importar su estado; los *finalizados* son solo los de citas **Completadas**. | [4.7](#47-generación-de-reportes-administrativos) |
+| **Servicios agendados y finalizados** | En los reportes, los *agendados* son todos los servicios de las citas del periodo, sin importar su estado; los *finalizados* son solo los de citas **Completadas**. | [4.8](#48-generación-de-reportes-administrativos) |
 | **Sesión** | Periodo durante el cual una persona permanece identificada en la plataforma después de ingresar sus credenciales. Dura hasta 24 horas. | [3.4](#34-expiración-de-la-sesión) |
 | **SKU** | Clave opcional que sirve para identificar un insumo. No puede repetirse dentro de la misma sucursal. | [6.9](#69-insumos) |
 | **Sucursal** | Cada uno de los locales de la barbería. | [6.2](#62-sucursales) |
 | **Suministro** | Véase **Insumo**. | — |
 | **Turno** | Horario de trabajo, con hora de inicio y de fin, que se asigna a barberos y recepcionistas. En el caso de los barberos, delimita los horarios en que pueden recibir citas. | [6.3](#63-turnos) |
 | **Unidad de medida** | Unidad en la que se maneja un insumo, por ejemplo, *botella*. | [6.9](#69-insumos) |
-| **Visitante** | Persona sin cuenta para quien el personal registra una cita, capturando solo su nombre. Su cita no suma al programa de fidelidad ni genera recordatorios. | [4.2.1](#421-programación-de-citas) |
+| **Visitante** | Persona sin cuenta para quien el personal registra una cita, capturando solo su nombre. Su cita no suma al programa de fidelidad ni genera recordatorios. | [4.3.1](#431-programación-de-citas) |
 
 ---
 
