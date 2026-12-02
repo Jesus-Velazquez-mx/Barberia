@@ -21,7 +21,7 @@ class UpdateProfileUseCase @Inject constructor(
         return repository.updateProfile(clean)
     }
 
-    /** Las reglas replican las del backend (PUT /api/users). */
+    /** Las reglas replican las del backend (PUT /api/clients/{id}). */
     private fun validate(profile: Profile): String? = when {
         profile.firstName.length < 2 -> "El nombre debe tener al menos 2 letras"
         profile.lastName.length < 2 -> "El apellido debe tener al menos 2 letras"

@@ -8,7 +8,6 @@ import com.mrbarber.cliente.features.profile.data.mapper.toProfile
 import com.mrbarber.cliente.features.profile.data.mapper.toSessionUser
 import com.mrbarber.cliente.features.profile.data.mapper.toUpdateDto
 import com.mrbarber.cliente.features.profile.data.remote.UserApi
-import com.mrbarber.cliente.features.profile.data.remote.dto.UpdateUserRequestDto
 import com.mrbarber.cliente.features.profile.domain.model.Profile
 import com.mrbarber.cliente.features.profile.domain.repository.ProfileRepository
 import kotlinx.coroutines.flow.Flow
@@ -31,7 +30,7 @@ class ProfileRepositoryImpl @Inject constructor(
         sessionStorage.session.map { it?.user?.toProfile() }
 
     override suspend fun updateProfile(profile: Profile): Result<Profile> =
-        safeApiCall(json) { api.updateUser(UpdateUserRequestDto(profile.toUpdateDto())) }
+        safeApiCall(json) { api.updateUser(profile.id, profile.toUpdateDto()) }
             .map { dto ->
                 val user = dto.toSessionUser()
                 sessionStorage.updateUser(user)
