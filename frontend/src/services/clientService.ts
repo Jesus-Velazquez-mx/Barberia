@@ -1,5 +1,5 @@
 import type { ClientPayload, ClientRecord } from '../types/clientType';
-import type { User } from '../types/auth';
+import type { EditUserFormValues, User } from '../types/auth';
 import { apiClient } from './apiClient';
 
 interface ClientApi {
@@ -22,6 +22,19 @@ interface ClientDetailApi extends ClientApi {
     createdAt: string;
     updatedAt: string;
 }
+
+/* Respuesta de PUT /clients/:id: los campos del detalle más `profile`, igual que user.profile del login. */
+interface ClientUpdateApi extends ClientDetailApi {
+    profile: {
+        facialStructureType: FacialStructureType | null;
+        completedServicesCount: number;
+    };
+}
+
+/* Campos que el cliente puede cambiar de su propio perfil; phone en null lo borra. */
+export type UpdateOwnProfileValues = Omit<Partial<EditUserFormValues>, 'phone'> & {
+    phone?: string | null;
+};
 
 const authHeaders = (token: string): RequestInit => ({ headers: { Authorization: `Bearer ${token}` } });
 
@@ -96,23 +109,37 @@ export const getClientById = async (id: string, token: string): Promise<ClientRe
     return toClientRecord(data);
 };
 
+/* Convierte el detalle de un cliente al User que se guarda en la sesión (requiere `profile`). */
+const toUser = (data: ClientDetailApi): User => ({
+    id: data.id,
+    role: data.role,
+    email: data.email,
+    phone: data.phone,
+    firstName: data.firstName,
+    lastName: data.lastName,
+    birthDate: data.birthDate ? data.birthDate.slice(0, 10) : '',
+    gender: data.gender,
+    createdAt: data.createdAt,
+    updatedAt: data.updatedAt,
+    profile: {
+        facialStructureType: data.facialStructureType,
+        completedServicesCount: data.completedServicesCount
+    }
+});
+
 /* Perfil completo de un cliente. Un cliente solo puede consultar el suyo. */
 export const getClientProfile = async (id: string, token: string): Promise<User> => {
     const { data } = await apiClient.get<ClientDetailApi>(`/clients/${id}`, authHeaders(token));
-    return {
-        id: data.id,
-        role: data.role,
-        email: data.email,
-        phone: data.phone,
-        firstName: data.firstName,
-        lastName: data.lastName,
-        birthDate: data.birthDate ? data.birthDate.slice(0, 10) : '',
-        gender: data.gender,
-        createdAt: data.createdAt,
-        updatedAt: data.updatedAt,
-        profile: {
-            facialStructureType: data.facialStructureType,
-            completedServicesCount: data.completedServicesCount
-        }
-    };
+    return toUser(data);
+};
+
+/* El cliente actualiza sus propios datos. Devuelve el User listo para reemplazar el de la sesión. */
+export const updateOwnProfile = async (id: string, values: UpdateOwnProfileValues, token: string): Promise<User> => {
+    const { data } = await apiClient.put<ClientUpdateApi>(`/clients/${id}`, values, authHeaders(token));
+    return { ...toUser(data), profile: data.profile };
+};
+
+/* El cliente cambia su propia contraseña. */
+export const changeOwnPassword = async (id: string, newPassword: string, token: string): Promise<void> => {
+    await apiClient.put<ClientUpdateApi>(`/clients/${id}`, { password: newPassword }, authHeaders(token));
 };
