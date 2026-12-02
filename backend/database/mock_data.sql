@@ -311,7 +311,7 @@ INSERT INTO appointments (
 
 INSERT INTO appointments (
     id, shop_id, client_id, is_registered_client, guest_client_name, barber_id,
-    is_walk_in, status, original_scheduled_start, scheduled_start, scheduled_end,
+    is_walk_in, status, original_scheduled_start, rescheduled_at, scheduled_start, scheduled_end,
     checked_in_at, completed_at, cancelled_at, cancellation_reason,
     notes, is_reward_redemption
 ) VALUES
@@ -320,6 +320,7 @@ INSERT INTO appointments (
      '7a3be44f-9740-437b-86d2-c0a0463a0ea2', true, NULL, '0d67c12d-3947-4ac2-8667-83410cfd5ce1',
      false, 'rescheduled',
      date_trunc('day', now() + interval '2 days') + interval '12 hours',
+     now() - interval '1 day',
      date_trunc('day', now() + interval '5 days') + interval '15 hours', 
      date_trunc('day', now() + interval '5 days') + interval '15 hours 45 minutes',
      NULL, NULL, NULL, NULL,

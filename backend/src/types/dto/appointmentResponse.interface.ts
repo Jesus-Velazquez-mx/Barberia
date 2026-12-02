@@ -24,6 +24,7 @@ export interface ClientAppointmentResponse {
     isWalkIn: boolean;
     status: AppointmentStatus;
     originalScheduledStart: Date;
+    rescheduledAt: Date | null;
     scheduledStart: Date;
     scheduledEnd: Date;
     checkedInAt: Date | null;

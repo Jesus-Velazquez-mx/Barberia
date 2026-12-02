@@ -347,6 +347,9 @@ CREATE TABLE appointments (
     is_walk_in                  boolean NOT NULL DEFAULT false,
     status                      appointment_status NOT NULL DEFAULT 'scheduled',
     original_scheduled_start    timestamptz NOT NULL,
+    -- Last time the date/time or the barber changed. NULL = never rescheduled.
+    -- Unlike status = 'rescheduled', it survives check-in, completion, cancellation and no-show.
+    rescheduled_at              timestamptz,
     scheduled_start             timestamptz NOT NULL,
     scheduled_end               timestamptz NOT NULL,
     checked_in_at               timestamptz,
