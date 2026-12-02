@@ -2,15 +2,9 @@ package com.mrbarber.cliente.features.perfil.data.remote.dto
 
 import kotlinx.serialization.Serializable
 
-/** Cuerpo de PUT /api/users. */
-@Serializable
-data class UpdateUserRequestDto(
-    val user: UpdateUserDto
-)
-
+/** Cuerpo de PUT /api/clients/{id}; el id va en la ruta. */
 @Serializable
 data class UpdateUserDto(
-    val id: String,
     val email: String,
     val phone: String,
     val firstName: String,
