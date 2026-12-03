@@ -488,12 +488,13 @@ export function StaffAppointmentsContainer() {
         <EditAppointmentContainer
           appointment={editingAppointment}
           role={role as UserRole}
-          onDone={(updated) =>
-            handleActionDone(
-              updated.scheduledStart !== editingAppointment.scheduledStart ? 'Cita reprogramada.' : 'Cita actualizada.',
-              updated
-            )
-          }
+          onDone={(updated) => {
+            /* Igual que el backend: cambiar el horario o el barbero reprograma la cita. */
+            const wasRescheduled =
+              updated.scheduledStart !== editingAppointment.scheduledStart ||
+              updated.barberId !== editingAppointment.barberId;
+            return handleActionDone(wasRescheduled ? 'Cita reprogramada.' : 'Cita actualizada.', updated);
+          }}
           onClose={() => setEditingAppointment(null)}
         />
       )}

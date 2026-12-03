@@ -139,11 +139,10 @@ export function ClientAppointmentDetailContainer() {
               client={client}
               onDone={async (updated) => {
                 await load({ silent: true });
-                setToast({
-                  message:
-                    updated.scheduledStart !== appointment.scheduledStart ? 'Cita reprogramada.' : 'Cita actualizada.',
-                  type: 'success'
-                });
+                /* Igual que el backend: cambiar el horario o el barbero reprograma la cita. */
+                const wasRescheduled =
+                  updated.scheduledStart !== appointment.scheduledStart || updated.barberId !== appointment.barberId;
+                setToast({ message: wasRescheduled ? 'Cita reprogramada.' : 'Cita actualizada.', type: 'success' });
               }}
               onClose={() => setIsEditOpen(false)}
             />
