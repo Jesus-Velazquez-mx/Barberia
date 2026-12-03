@@ -5,8 +5,9 @@ export interface Appointment {
     shop_id: string;
     client_id: string | null;
     is_registered_client: boolean;
+    client_name: string | null;
+    client_email: string | null;
     guest_client_name: string | null;
-    client_email: string;
     barber_id: string;
     is_walk_in: boolean;
     status: AppointmentStatus;

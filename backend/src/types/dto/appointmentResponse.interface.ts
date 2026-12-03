@@ -42,8 +42,9 @@ export interface ClientAppointmentResponse {
 
 export interface AppointmentResponse extends ClientAppointmentResponse {
     client: AppointmentClient | null;
+    clientName: string | null;
+    clientEmail: string | null;
     guestClientName: string | null;
-    clientEmail: string;
     isRegisteredClient: boolean;
 }
 

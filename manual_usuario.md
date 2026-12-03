@@ -2579,7 +2579,7 @@ La ventana del personal **no pide escribir una palabra de confirmación**: al pr
 | **Programa de fidelidad** | Pierde su avance y las recompensas que no haya utilizado. |
 | **Recomendaciones de corte** | Se eliminan su foto de perfil y el historial de recomendaciones. |
 | **Recordatorios** | Se pierde la vinculación con Telegram. |
-| **Citas anteriores** | La barbería conserva sus registros. En las pantallas de citas, el personal los ve como **«Cliente»** con la etiqueta **Visitante**, sin el nombre ni el correo anteriores. |
+| **Citas anteriores** | La barbería conserva sus registros con el nombre y el correo que tenía al agendarlas (aunque ya no quedan ligados a una cuenta) y sin la etiqueta **Visitante**. |
 | **Correo y teléfono** | Pueden utilizarse para una cuenta nueva. La cuenta nueva no recupera lo anterior. |
 
 **Errores frecuentes y cómo resolverlos**
@@ -4562,7 +4562,7 @@ Solo puede eliminar su cuenta si **no tiene citas pendientes** (**Agendadas** o 
 - Su historial de **recomendaciones de corte**.
 - La vinculación con **Telegram** para recibir recordatorios.
 
-La barbería **conserva registros de las citas**, incluido el correo que tenía la cuenta al agendarlas, aunque ya no queden ligados a ella.
+La barbería **conserva registros de las citas**, incluidos el nombre y el correo que tenía la cuenta al agendarlas, aunque ya no queden ligados a ella.
 
 **Antes de eliminarla**
 

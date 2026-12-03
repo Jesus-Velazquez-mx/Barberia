@@ -1,10 +1,11 @@
+import { jest } from '@jest/globals';
 import request from 'supertest';
 import express from 'express';
-import router from '../src/routes/routes.js';
 import connection from '../src/connection/connection.js';
 import { getBusinessDayStart } from '../src/utils/businessTime.js';
 import { signToken } from '../src/services/jwtTokenService.js';
 import type { User, UserRole } from '../src/types/entities/user.interface.js';
+import { generateUniqueEmail, generateUniquePhone } from './helpers/uniqueValues.js';
 import {
     insertManager,
     insertShop,
@@ -15,6 +16,16 @@ import {
     cleanupFixtures,
     getSeededShiftId,
 } from './helpers/availabilityFixtures.js';
+
+// S3 se reemplaza por un mock: eliminar un cliente también intenta borrar su foto del bucket.
+jest.unstable_mockModule('../src/services/bucketService.js', () => ({
+    deleteUserPhoto: jest.fn<(userId: string) => Promise<void>>().mockResolvedValue(undefined),
+    moveHaircutPhoto: jest.fn(),
+    generatePresignedURL: jest.fn(),
+    generateHaircutImageURL: jest.fn(),
+}));
+
+const { default: router } = await import('../src/routes/routes.js');
 
 const { connectDB, closeDB, getPool } = connection;
 
@@ -326,6 +337,8 @@ describe('GET /api/appointments', () => {
 
         expect(today).not.toHaveProperty('client');
         expect(today).not.toHaveProperty('isRegisteredClient');
+        expect(today).not.toHaveProperty('clientName');
+        expect(today).not.toHaveProperty('clientEmail');
         expect(today).not.toHaveProperty('guestClientName');
     });
 
@@ -334,7 +347,12 @@ describe('GET /api/appointments', () => {
         const today = res.body.data.find((a: { id: string }) => a.id === ids.today);
         const guest = res.body.data.find((a: { id: string }) => a.id === ids.day2Guest);
 
-        expect(today).toMatchObject({ isRegisteredClient: true, guestClientName: null });
+        expect(today).toMatchObject({
+            isRegisteredClient: true,
+            clientName: 'Fixture User',
+            clientEmail: expect.any(String),
+            guestClientName: null,
+        });
         expect(today.client).toEqual({
             id: client1Id,
             firstName: expect.any(String),
@@ -343,7 +361,82 @@ describe('GET /api/appointments', () => {
             phone: expect.any(String),
             completedServicesCount: expect.any(Number),
         });
-        expect(guest).toMatchObject({ isRegisteredClient: false, guestClientName: 'Invitado', client: null });
+        expect(guest).toMatchObject({
+            isRegisteredClient: false,
+            clientName: null,
+            clientEmail: null,
+            guestClientName: 'Invitado',
+            client: null,
+        });
+    });
+
+    describe('cuenta de cliente eliminada', () => {
+        test('tras eliminar a un cliente con cita finalizada, el personal conserva isRegisteredClient, clientName y clientEmail', async () => {
+            const clientEmail = generateUniqueEmail('deleted_client');
+            const createClientRes = await request(app)
+                .post('/api/clients')
+                .set('Authorization', `Bearer ${managerToken}`)
+                .send({
+                    firstName: 'Sofía',
+                    lastName: 'Martínez',
+                    email: clientEmail,
+                    password: 'password123',
+                    phone: generateUniquePhone(),
+                    birthDate: '1994-05-15',
+                    gender: 'female',
+                });
+            expect(createClientRes.status).toBe(201);
+            const deletedClientId = createClientRes.body.data.id as string;
+
+            const completedId = await insertAppointment(shop1, barber1, ...slot(-2, 10 * HOUR_MS), {
+                clientId: deletedClientId,
+                status: 'completed',
+            });
+            const cancelledId = await insertAppointment(shop1, barber1, ...slot(4, 10 * HOUR_MS), {
+                clientId: deletedClientId,
+                status: 'cancelled',
+            });
+
+            const deleteRes = await request(app)
+                .delete(`/api/clients/${deletedClientId}`)
+                .set('Authorization', `Bearer ${managerToken}`);
+            expect(deleteRes.status).toBe(200);
+
+            const expectedSnapshot = {
+                client: null,
+                isRegisteredClient: true,
+                clientName: 'Sofía Martínez',
+                clientEmail,
+                guestClientName: null,
+            };
+
+            for (const token of [managerToken, receptionistToken]) {
+                const detailRes = await request(app)
+                    .get(`/api/appointments/${completedId}`)
+                    .set('Authorization', `Bearer ${token}`);
+                expect(detailRes.status).toBe(200);
+                expect(detailRes.body.data).toMatchObject(expectedSnapshot);
+
+                const [pastFrom] = slot(-3, 0);
+                const [, pastTo] = slot(-1, 23 * HOUR_MS);
+                const listPastRes = await get(
+                    token,
+                    `?from=${pastFrom.toISOString()}&to=${pastTo.toISOString()}&status=completed`
+                );
+                expect(listPastRes.status).toBe(200);
+                const completedItem = listPastRes.body.data.find((a: { id: string }) => a.id === completedId);
+                expect(completedItem).toMatchObject(expectedSnapshot);
+
+                const registeredListRes = await get(token, '?clientType=registered&status=cancelled');
+                expect(registeredListRes.status).toBe(200);
+                const cancelledItem = registeredListRes.body.data.find((a: { id: string }) => a.id === cancelledId);
+                expect(cancelledItem).toMatchObject(expectedSnapshot);
+
+                const visitorListRes = await get(token, '?clientType=visitor&status=cancelled');
+                expect(visitorListRes.status).toBe(200);
+                expect(visitorListRes.body.data.some((a: { id: string }) => a.id === cancelledId)).toBe(false);
+            }
+        });
     });
 
     describe('barbero de la cita', () => {

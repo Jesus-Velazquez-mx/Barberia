@@ -79,9 +79,21 @@ const router = Router();
  *                         firstName: { type: string, example: Juan }
  *                         lastName: { type: string, example: Pérez }
  *                     isWalkIn: { type: boolean }
- *                     clientId: { type: string, format: uuid, nullable: true }
- *                     isRegisteredClient: { type: boolean }
- *                     guestClientName: { type: string, nullable: true }
+ *                     client:
+ *                       type: object
+ *                       nullable: true
+ *                       description: Solo para personal. Datos actuales del cliente registrado; null para invitados o cuentas eliminadas.
+ *                       properties:
+ *                         id: { type: string, format: uuid }
+ *                         firstName: { type: string, example: Ana }
+ *                         lastName: { type: string, example: López }
+ *                         email: { type: string, example: ana@example.com }
+ *                         phone: { type: string, nullable: true, example: "5512345678" }
+ *                         completedServicesCount: { type: integer, example: 2 }
+ *                     isRegisteredClient: { type: boolean, description: Solo para personal. }
+ *                     clientName: { type: string, nullable: true, description: Solo para personal. Nombre del cliente registrado al agendar (se conserva si la cuenta se elimina); null para invitados. }
+ *                     clientEmail: { type: string, nullable: true, description: Solo para personal. Correo del cliente registrado al agendar (se conserva si la cuenta se elimina); null para invitados. }
+ *                     guestClientName: { type: string, nullable: true, description: Solo para personal. }
  *                     status: { type: string, example: scheduled }
  *                     scheduledStart: { type: string, format: date-time }
  *                     scheduledEnd: { type: string, format: date-time }
@@ -208,9 +220,21 @@ router.post('/appointments', create);
  *                           firstName: { type: string, example: Juan }
  *                           lastName: { type: string, example: Pérez }
  *                       isWalkIn: { type: boolean }
- *                       clientId: { type: string, format: uuid, nullable: true }
- *                       isRegisteredClient: { type: boolean }
- *                       guestClientName: { type: string, nullable: true }
+ *                       client:
+ *                         type: object
+ *                         nullable: true
+ *                         description: Solo para personal. Datos actuales del cliente registrado; null para invitados o cuentas eliminadas.
+ *                         properties:
+ *                           id: { type: string, format: uuid }
+ *                           firstName: { type: string, example: Ana }
+ *                           lastName: { type: string, example: López }
+ *                           email: { type: string, example: ana@example.com }
+ *                           phone: { type: string, nullable: true, example: "5512345678" }
+ *                           completedServicesCount: { type: integer, example: 2 }
+ *                       isRegisteredClient: { type: boolean, description: Solo para personal. }
+ *                       clientName: { type: string, nullable: true, description: Solo para personal. Nombre del cliente registrado al agendar (se conserva si la cuenta se elimina); null para invitados. }
+ *                       clientEmail: { type: string, nullable: true, description: Solo para personal. Correo del cliente registrado al agendar (se conserva si la cuenta se elimina); null para invitados. }
+ *                       guestClientName: { type: string, nullable: true, description: Solo para personal. }
  *                       status: { type: string, example: scheduled }
  *                       scheduledStart: { type: string, format: date-time }
  *                       scheduledEnd: { type: string, format: date-time }
