@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Calendar, Check, ChevronDown, Lock, Plus, X } from 'lucide-react';
+import { ApiError } from '../../types/api';
 import type { AppointmentRecord } from '../../types/appointmentType';
 import {
   formatAppointmentTime,
@@ -62,6 +63,13 @@ export interface LoadSlotsParams {
   excludeAppointmentId: string;
 }
 
+export class SlotConflictError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'SlotConflictError';
+  }
+}
+
 interface EditAppointmentModalProps {
   appointment: AppointmentRecord;
   role: UserRole;
@@ -71,7 +79,7 @@ interface EditAppointmentModalProps {
   barbers: BarberOption[];
   /** GET /shops/:shopId/availability excluyendo la propia cita. */
   loadSlots: (params: LoadSlotsParams) => Promise<SlotsByBarber[]>;
-  /** PUT /appointments/:id. Debe lanzar un Error con mensaje legible si falla. */
+  /** PUT /appointments/:id. Debe lanzar un Error con mensaje legible si falla (SlotConflictError o ApiError 409 recarga los horarios). */
   onSubmit: (appointmentId: string, payload: UpdatePayload) => Promise<void>;
   onClose: () => void;
 }
@@ -160,9 +168,8 @@ function Tile({
 }) {
   return (
     <Tag
-      className={`rounded-lg border bg-black/20 px-3.5 py-2.5 ${
-        editable ? 'border-(--accent)' : 'border-white/10'
-      } ${className}`}
+      className={`rounded-lg border bg-black/20 px-3.5 py-2.5 ${editable ? 'border-(--accent)' : 'border-white/10'
+        } ${className}`}
     >
       <span className="block text-[0.7rem] font-semibold uppercase tracking-wide text-(--text)">{label}</span>
       <div className="mt-0.5 flex items-center justify-between gap-2 text-sm font-semibold text-(--text-h)">
@@ -244,11 +251,10 @@ function BarberSelect({
                     onChange(option.id);
                     setOpen(false);
                   }}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 px-3 py-2 text-left !text-sm font-semibold transition-colors ${
-                    isSelected
-                      ? 'bg-(--accent)/15 text-(--text-h)'
-                      : 'bg-transparent text-(--text) hover:bg-white/5 hover:text-(--text-h)'
-                  }`}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 px-3 py-2 text-left !text-sm font-semibold transition-colors ${isSelected
+                    ? 'bg-(--accent)/15 text-(--text-h)'
+                    : 'bg-transparent text-(--text) hover:bg-white/5 hover:text-(--text-h)'
+                    }`}
                 >
                   {option.name}
                   {isSelected && <Check size={14} aria-hidden="true" className="shrink-0 text-(--accent)" />}
@@ -313,6 +319,7 @@ export function EditAppointmentModal({
   const [slots, setSlots] = useState<SlotsByBarber[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [slotsError, setSlotsError] = useState<string | null>(null);
+  const [slotsVersion, setSlotsVersion] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -410,7 +417,7 @@ export function EditAppointmentModal({
     return () => {
       cancelled = true;
     };
-  }, [date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots]);
+  }, [date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots, slotsVersion]);
 
   const originalMinutes = currentServices.reduce((sum, s) => sum + s.durationMinutes, 0);
 
@@ -506,6 +513,13 @@ export function EditAppointmentModal({
       onClose();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo guardar la cita.');
+      if (e instanceof SlotConflictError || (e instanceof ApiError && e.status === 409)) {
+        setSlotsVersion((v) => v + 1);
+        if (!isWalkIn) {
+          setStartIso('');
+          setIsSlotsOpen(true);
+        }
+      }
     } finally {
       setSaving(false);
     }
@@ -577,7 +591,11 @@ export function EditAppointmentModal({
                   min={minDate}
                   max={maxDate}
                   aria-label="Fecha"
-                  onChange={(e) => e.target.value && setDate(e.target.value)}
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    setError(null);
+                    setDate(e.target.value);
+                  }}
                   onClick={(e) => {
                     try {
                       e.currentTarget.showPicker();
@@ -639,27 +657,31 @@ export function EditAppointmentModal({
                     No hay horarios disponibles ese día. Prueba con otra fecha o barbero.
                   </span>
                 )}
-                <div className="flex flex-wrap gap-2">
-                  {slotOptions.map((iso) => {
-                    const selected = iso === effectiveStart;
-                    return (
-                      <button
-                        type="button"
-                        key={iso}
-                        onClick={() => setStartIso(iso)}
-                        aria-pressed={selected}
-                        className={`cursor-pointer rounded-lg border px-3.5 py-1.5 !text-sm transition-colors ${
-                          selected
+                {!loadingSlots && slotOptions.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {slotOptions.map((iso) => {
+                      const selected = iso === effectiveStart;
+                      return (
+                        <button
+                          type="button"
+                          key={iso}
+                          onClick={() => {
+                            setError(null);
+                            setStartIso(iso);
+                          }}
+                          aria-pressed={selected}
+                          className={`cursor-pointer rounded-lg border px-3.5 py-1.5 !text-sm transition-colors ${selected
                             ? 'border-(--accent) bg-(--accent)/15 text-(--text-h)'
                             : 'border-white/15 bg-black/20 text-(--text-h) hover:border-(--accent)'
-                        }`}
-                      >
-                        {formatAppointmentTime(iso)}
-                        {iso === originalStartIso && <span className="text-(--text)"> · actual</span>}
-                      </button>
-                    );
-                  })}
-                </div>
+                            }`}
+                        >
+                          {formatAppointmentTime(iso)}
+                          {iso === originalStartIso && <span className="text-(--text)"> · actual</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </Tile>
