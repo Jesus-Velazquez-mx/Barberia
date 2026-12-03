@@ -11,6 +11,8 @@ export interface Appointment {
     is_walk_in: boolean;
     status: AppointmentStatus;
     original_scheduled_start: Date;
+    // Último cambio de fecha, hora o barbero; null si nunca se reagendó.
+    rescheduled_at: Date | null;
     scheduled_start: Date;
     scheduled_end: Date;
     checked_in_at: Date | null;

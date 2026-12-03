@@ -33,12 +33,15 @@ function buildTimeline(appointment: AppointmentRecord): TimelineEvent[] {
     }
   ];
 
-  if (appointment.status === 'rescheduled' && appointment.originalScheduledStart) {
+  // rescheduledAt se conserva al iniciar, completar, cancelar o marcar ausencia, así que el evento no desaparece.
+  if (appointment.rescheduledAt) {
     events.push({
       key: 'rescheduled',
       title: 'Cita reagendada',
-      at: appointment.updatedAt,
-      detail: `Fecha original: ${formatAppointmentDateTime(appointment.originalScheduledStart)}`,
+      at: appointment.rescheduledAt,
+      detail: appointment.originalScheduledStart
+        ? `Fecha original: ${formatAppointmentDateTime(appointment.originalScheduledStart)}`
+        : undefined,
       status: 'rescheduled'
     });
   }

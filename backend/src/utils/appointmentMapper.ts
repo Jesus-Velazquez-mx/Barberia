@@ -42,6 +42,7 @@ export const toClientAppointmentResponse = (
         isWalkIn: appointment.is_walk_in,
         status: appointment.status,
         originalScheduledStart: appointment.original_scheduled_start,
+        rescheduledAt: appointment.rescheduled_at ?? null,
         scheduledStart: appointment.scheduled_start,
         scheduledEnd: appointment.scheduled_end,
         checkedInAt: appointment.checked_in_at,
