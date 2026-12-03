@@ -7,7 +7,7 @@ import { getLoyaltyStateForUpdate } from './clientRepository.js';
 import { evaluateReward } from '../utils/loyalty.js';
 
 const APPOINTMENT_COLUMNS = `id, shop_id, client_id, is_registered_client, guest_client_name, barber_id, is_walk_in,
-    status, original_scheduled_start, scheduled_start, scheduled_end, checked_in_at, completed_at, cancelled_at,
+    status, original_scheduled_start, rescheduled_at, scheduled_start, scheduled_end, checked_in_at, completed_at, cancelled_at,
     cancellation_reason, notes, is_reward_redemption, created_at, updated_at`;
 
 export interface AppointmentListFilters {
@@ -219,7 +219,7 @@ export const createAppointmentWithServices = async (
                                        scheduled_start, scheduled_end, notes, is_walk_in, is_reward_redemption)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
              RETURNING id, shop_id, client_id, is_registered_client, guest_client_name, barber_id, is_walk_in,
-                       status, original_scheduled_start, scheduled_start, scheduled_end, checked_in_at, completed_at, cancelled_at,
+                       status, original_scheduled_start, rescheduled_at, scheduled_start, scheduled_end, checked_in_at, completed_at, cancelled_at,
                        cancellation_reason, notes, is_reward_redemption, created_at, updated_at`,
             [
                 data.shopId,
@@ -313,9 +313,25 @@ export const updateAppointmentWithServices = async (
             throw new ApiError(ApiErrorCode.CONFLICT, 'Selected time slot is no longer available');
         }
 
+        // rescheduled_at solo avanza si cambia el horario o el barbero (las expresiones del SET leen la fila
+        // anterior); editar servicios o notas lo conserva. Los horarios se comparan en milisegundos, la precisión
+        // del Date de JS: con microsegundos en la columna, reenviar la misma hora parecería un cambio. Por lo
+        // mismo, un horario que no cambia conserva su valor guardado en vez de reescribirse truncado.
         const result = await client.query(
             `UPDATE appointments
-             SET barber_id = $2, scheduled_start = $3, scheduled_end = $4, notes = $5, status = $6
+             SET barber_id = $2, notes = $5, status = $6,
+                 scheduled_start = CASE
+                     WHEN date_trunc('milliseconds', scheduled_start) = $3 THEN scheduled_start
+                     ELSE $3
+                 END,
+                 scheduled_end = CASE
+                     WHEN date_trunc('milliseconds', scheduled_end) = $4 THEN scheduled_end
+                     ELSE $4
+                 END,
+                 rescheduled_at = CASE
+                     WHEN barber_id <> $2 OR date_trunc('milliseconds', scheduled_start) <> $3 THEN now()
+                     ELSE rescheduled_at
+                 END
              WHERE id = $1
              RETURNING ${APPOINTMENT_COLUMNS}`,
             [data.appointmentId, data.barberId, data.scheduledStart, data.scheduledEnd, data.notes, data.status]

@@ -37,8 +37,10 @@ export interface AppointmentRecord {
     scheduledEnd: string;
     checkedInAt: string | null;
     completedAt: string | null;
-    /* Solo en citas reagendadas: fecha y hora en que estaba agendada originalmente. */
+    /* Fecha y hora en que estaba agendada originalmente. */
     originalScheduledStart: string | null;
+    /* Último cambio de fecha, hora o barbero; null si nunca se reagendó. Se conserva en cualquier estado. */
+    rescheduledAt: string | null;
     /* Solo en citas canceladas. */
     cancelledAt: string | null;
     cancellationReason: string | null;
