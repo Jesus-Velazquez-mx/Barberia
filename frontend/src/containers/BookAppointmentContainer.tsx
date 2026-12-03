@@ -1,27 +1,38 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useFieldArray, useForm } from 'react-hook-form';
-import { Plus, X } from 'lucide-react';
+import { useFieldArray, useForm, type UseFormRegisterReturn } from 'react-hook-form';
+import { Check, ChevronDown, Plus, Star, X } from 'lucide-react';
 import { Button } from '../components/common/ButtonComponent';
 import { InputField } from '../components/common/InputFieldComponent';
 import { SelectField } from '../components/common/SelectFieldComponent';
 import { AvailabilityCalendar } from '../components/appointments/AvailabilityCalendarComponent';
+import {
+  BookingConfirmationModal,
+  type BookingConfirmationData
+} from '../components/appointments/BookingConfirmationModalComponent';
+import { BookingErrorModal, type BookingErrorData } from '../components/appointments/BookingErrorModalComponent';
 import { SlotPickerModal } from '../components/appointments/SlotPickerModalComponent';
+import { NextSlotPicker } from '../components/appointments/NextSlotPickerComponent';
+import { WalkInBadge } from '../components/appointments/WalkInBadgeComponent';
 import { Toast } from '../components/common/ToastComponent';
 import { getShops, getActiveBarbersByShop, getOfferedServices } from '../services/shopService';
-import { getShopAvailability } from '../services/availabilityService';
+import { getNextAvailability, getShopAvailability } from '../services/availabilityService';
 import { createAppointment } from '../services/appointmentService';
 import { searchClients } from '../services/clientService';
+import { getLoyaltyStatus } from '../services/loyaltyService';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../types/api';
 import type { AvailableSlot, DayAvailability } from '../types/availabilityType';
 import type { PublicBarber } from '../types/barber';
 import type { ClientRecord } from '../types/clientType';
+import type { LoyaltyStatus } from '../types/loyaltyType';
 import type { OfferedService } from '../types/offeredService';
-import { formatPrice } from '../utils/appointmentUtils';
+import { formatPrice, getRewardPreview } from '../utils/appointmentUtils';
 import { formatSlotTime } from '../utils/availabilityUtils';
+import { getTodayIso } from '../utils/dateFormat';
 import { formatDuration } from '../utils/offeredServiceUtils';
 import { joinFullName } from '../utils/personUtils';
+import { getApiErrorMessage } from '../utils/apiErrorUtils';
 
 /* Para quién agenda el personal: un cliente con cuenta o un visitante sin cuenta. */
 type ClientMode = 'registered' | 'guest';
@@ -41,6 +52,136 @@ function SummaryTile({ label, children, className = '' }: { label: string; child
   );
 }
 
+function ServiceSelect({
+  id,
+  label,
+  options,
+  value,
+  registerProps,
+  onChange
+}: {
+  id: string;
+  label: string;
+  options: OfferedService[];
+  value: string;
+  registerProps: UseFormRegisterReturn;
+  onChange: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const selected = options.find((option) => option.id === value);
+  const labelId = `${id}-label`;
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => document.removeEventListener('mousedown', handlePointerDown);
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="flex w-full flex-col gap-2">
+      <span id={labelId} className="w-full text-left text-[0.9rem] font-semibold text-(--labels)">
+        {label}
+      </span>
+      <div
+        className="relative"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && open) {
+            event.stopPropagation();
+            setOpen(false);
+          }
+        }}
+      >
+        <input type="hidden" {...registerProps} />
+        <button
+          id={id}
+          type="button"
+          aria-labelledby={`${labelId} ${id}-value`}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={`${id}-options`}
+          onClick={() => setOpen((isOpen) => !isOpen)}
+          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border bg-[#121212] px-3 py-2.5 text-left outline-none transition-colors ${
+            open ? 'border-(--accent)' : 'border-[#333333] hover:border-white/20'
+          }`}
+        >
+          <span className="min-w-0">
+            <span
+              id={`${id}-value`}
+              className={`block truncate text-[16px] font-semibold ${selected ? 'text-(--text-h)' : 'text-(--text)'}`}
+            >
+              {selected?.name ?? 'Selecciona un servicio'}
+            </span>
+          </span>
+          <span className="flex shrink-0 items-center gap-2">
+            {selected && (
+              <div className="flex justify-end items-center">
+                <span className="mt-0.5 block text-xs font-normal text-(--text) pr-2">
+                  {formatDuration(selected.durationMinutes)}
+                </span>
+                <span className="text-sm font-semibold text-(--accent)">{formatPrice(selected.price)}</span>
+              </div>
+            )}
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className={`text-(--text) transition-transform ${open ? 'rotate-180' : ''}`}
+            />
+          </span>
+        </button>
+
+        {open && (
+          <ul
+            id={`${id}-options`}
+            role="listbox"
+            aria-labelledby={labelId}
+            className="absolute inset-x-0 top-full z-30 m-0 mt-1.5 max-h-64 list-none overflow-y-auto rounded-lg border border-white/10 bg-[#1E1E1E] p-1 shadow-xl shadow-black/50"
+          >
+            {options.map((option) => {
+              const isSelected = option.id === value;
+              return (
+                <li key={option.id} role="option" aria-selected={isSelected}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(option.id);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md border-0 px-3 py-2.5 text-left transition-colors ${
+                      isSelected
+                        ? 'bg-(--accent)/15 text-(--text-h)'
+                        : 'bg-transparent text-(--text) hover:bg-white/5 hover:text-(--text-h)'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <span className="block truncate text-sm font-semibold text-white">{option.name}</span>
+                      {option.description && <span className="block truncate text-xs">{option.description}</span>}
+                    </div>
+                    <div className="flex shrink-0 justify-end">
+                      <div className="flex flex-col items-end">
+                        <span className="text-sm font-semibold text-(--accent)">{formatPrice(option.price)}</span>
+                        <span className="block text-xs font-normal text-(--text)">
+                          {formatDuration(option.durationMinutes)}
+                        </span>
+                      </div>
+                      {isSelected && (
+                        <Check size={14} aria-hidden="true" className="text-(--accent) self-center ml-4" />
+                      )}
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
 interface BookAppointmentFormValues {
   clientSearch: string;
   guestClientName: string;
@@ -53,31 +194,15 @@ const DEFAULT_CLIENT_SEARCH_ERROR = 'No se pudo buscar clientes. Intenta de nuev
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-// Fecha local de hoy en YYYY-MM-DD.
-const getTodayLocal = (): string => {
-  const now = new Date();
-  const offsetMs = now.getTimezoneOffset() * 60_000;
-  return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
-};
-
-/* Convierte errores de la API en mensajes legibles siguiendo el patrón de EditUserModalContainer. */
+/* Convierte errores de la API en mensajes en español; 404 y 409 tienen mensajes propios de este flujo. */
 const formatApiError = (error: unknown, fallbackMessage: string): string => {
-  if (error instanceof ApiError) {
-    if (error.status === 400 && error.errors.length > 0) {
-      return error.errors
-        .map((e: unknown) => (typeof e === 'string' ? e : ((e as { message?: string }).message ?? JSON.stringify(e))))
-        .join(' ');
-    }
-    if (error.status === 404) {
-      return error.message || 'La sucursal o el servicio seleccionado no existe.';
-    }
-    if (error.status === 409) {
-      return 'El horario seleccionado ya no está disponible. Elige otro.';
-    }
-    return error.message;
+  if (error instanceof ApiError && error.status === 404) {
+    return getApiErrorMessage(error, 'La sucursal o el servicio seleccionado no existe.');
   }
-
-  return fallbackMessage;
+  if (error instanceof ApiError && error.status === 409) {
+    return 'El horario seleccionado ya no está disponible. Elige otro.';
+  }
+  return getApiErrorMessage(error, fallbackMessage);
 };
 
 // Ventana de reserva: desde hoy hasta 30 días después
@@ -93,10 +218,27 @@ const APPOINTMENTS_ROUTE_BY_ROLE: Record<string, string> = {
 const BOOKING_SUCCESS_MESSAGE = 'Cita agendada correctamente.';
 const DEFAULT_BOOKING_ERROR = 'No se pudo agendar la cita. Intenta de nuevo.';
 
-export function BookAppointmentContainer() {
+/* Servicio sin cita (walk-in): solo personal y solo horarios de hoy. */
+const WALK_IN_SUCCESS_MESSAGE = 'Servicio sin cita registrado correctamente.';
+const DEFAULT_WALK_IN_ERROR = 'No se pudo registrar el servicio sin cita. Intenta de nuevo.';
+const DEFAULT_NEXT_SLOT_ERROR = 'No se pudo consultar el próximo horario disponible. Intenta de nuevo.';
+const WALK_IN_ERROR_TITLE = 'No se registró el servicio';
+const WALK_IN_SLOT_TAKEN_MESSAGE = 'El horario seleccionado se ocupó mientras tanto.';
+const WALK_IN_SLOT_PASSED_MESSAGE = 'El horario seleccionado ya pasó.';
+const WALK_IN_CONFLICT_DETAIL =
+  'Los datos capturados se conservan y los horarios se consultan de nuevo. Revisa el horario antes de registrar.';
+/* Mensaje con el que el backend marca el 409 de un horario que ya pasó (según el reloj del servidor). */
+const SLOT_PASSED_API_MESSAGE = 'Selected time slot has already passed';
+
+interface BookAppointmentContainerProps {
+  /* true: registrar un servicio sin cita en el próximo slot de hoy en lugar de elegir día en el calendario. */
+  isWalkIn?: boolean;
+}
+
+export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentContainerProps) {
   const { user, token } = useAuth();
   const navigate = useNavigate();
-  const today = getTodayLocal();
+  const today = getTodayIso();
   const [todayYear, todayMonth, todayDay] = today.split('-').map(Number);
   const currentMonthIndex = todayYear * 12 + (todayMonth - 1);
 
@@ -126,6 +268,21 @@ export function BookAppointmentContainer() {
   const [clientSearchError, setClientSearchError] = useState<string | null>(null);
   const [clientMode, setClientMode] = useState<ClientMode | null>(null);
   const [selectedClient, setSelectedClient] = useState<ClientRecord | null>(null);
+  const [nextSlots, setNextSlots] = useState<AvailableSlot[]>([]);
+  const [isFetchingNextSlots, setIsFetchingNextSlots] = useState(false);
+  const [nextSlotsError, setNextSlotsError] = useState<string | null>(null);
+  /* Walk-in: aviso cuando un recálculo cambia el horario del barbero elegido o lo deja sin horarios. */
+  const [slotNotice, setSlotNotice] = useState<string | null>(null);
+  /* Walk-in: por qué no se registró el servicio; se muestra en un modal. */
+  const [walkInError, setWalkInError] = useState<BookingErrorData | null>(null);
+  /* Walk-in: barbero seleccionado (preseleccionado o elegido por el personal). Es ref para que el efecto 5
+     lo lea sin volver a dispararse. */
+  const chosenBarberIdRef = useRef<string | null>(null);
+  /* Último horario confirmado, para que el efecto 5 compare sin depender de confirmedSlot. */
+  const confirmedSlotRef = useRef<AvailableSlot | null>(null);
+  const [loyaltyStatus, setLoyaltyStatus] = useState<LoyaltyStatus | null>(null);
+  const [loyaltyVersion, setLoyaltyVersion] = useState(0);
+  const [bookingConfirmation, setBookingConfirmation] = useState<BookingConfirmationData | null>(null);
 
   const { register, watch, control, reset, setValue } = useForm<BookAppointmentFormValues>({
     defaultValues: { clientSearch: '', guestClientName: '', shopId: '', services: [{ serviceId: '' }] }
@@ -140,20 +297,10 @@ export function BookAppointmentContainer() {
 
   const SHOP_OPTIONS = useMemo(() => [{ value: '', label: 'Selecciona una sucursal' }, ...shopOptions], [shopOptions]);
 
-  /* Cada opción del dropdown muestra la duración y el precio del servicio. */
-  const serviceOptions = useMemo(
-    () =>
-      offeredServices.map((service) => ({
-        value: service.id,
-        label: `${service.name} · ${formatDuration(service.durationMinutes)} · ${formatPrice(service.price)}`
-      })),
-    [offeredServices]
-  );
-
   // Servicios ya elegidos (sin filas vacías)
   const selectedServiceIds = services.map((s) => s.serviceId).filter(Boolean);
   const serviceKey = selectedServiceIds.join(',');
-  const canAddService = services.length < serviceOptions.length && services.every((s) => s.serviceId);
+  const canAddService = services.length < offeredServices.length && services.every((s) => s.serviceId);
 
   /* Detalle de los servicios elegidos y totales de la cita. */
   const selectedServices = selectedServiceIds
@@ -161,6 +308,25 @@ export function BookAppointmentContainer() {
     .filter((service): service is OfferedService => Boolean(service));
   const totalDuration = selectedServices.reduce((sum, service) => sum + service.durationMinutes, 0);
   const totalPrice = selectedServices.reduce((sum, service) => sum + service.price, 0);
+
+  /* Cliente cuyo estado de lealtad aplica a esta reserva (null en modo visitante o sin cliente seleccionado). */
+  const loyaltyClientId = !isStaff
+    ? user?.role === 'client'
+      ? user.id
+      : null
+    : clientMode === 'registered' && selectedClient
+      ? selectedClient.id
+      : null;
+
+  /* Vista previa informativa del servicio gratis: la decisión definitiva la toma el servidor al crear la cita. */
+  const rewardApplies = Boolean(loyaltyStatus?.rewardAppliesOnNextBooking);
+  const rewardPreview =
+    rewardApplies && selectedServices.length > 0
+      ? getRewardPreview(selectedServices.map((service) => ({ serviceId: service.id, price: service.price })))
+      : null;
+  const freePreviewService = rewardPreview?.rewardDiscount
+    ? (selectedServices.find((service) => service.id === rewardPreview.rewardDiscount?.serviceId) ?? null)
+    : null;
 
   /* 0. Buscar clientes en cada pulsación; si llega otra, la respuesta anterior se descarta */
   useEffect(() => {
@@ -237,7 +403,7 @@ export function BookAppointmentContainer() {
 
   /* 3. Calcular la disponibilidad real de cada día del mes visible en el calendario */
   useEffect(() => {
-    if (!shopId || selectedServiceIds.length === 0) {
+    if (isWalkIn || !shopId || selectedServiceIds.length === 0) {
       setAvailabilityByDate({});
       return;
     }
@@ -281,11 +447,11 @@ export function BookAppointmentContainer() {
     return () => {
       active = false;
     };
-  }, [shopId, serviceKey, view.year, view.month, today, maxDate, availabilityVersion]);
+  }, [isWalkIn, shopId, serviceKey, view.year, view.month, today, maxDate, availabilityVersion]);
 
   /* 4. Consultar los slots detallados cada vez que cambie sucursal, fecha o servicio */
   useEffect(() => {
-    if (!shopId || !selectedDate || selectedServiceIds.length === 0) {
+    if (isWalkIn || !shopId || !selectedDate || selectedServiceIds.length === 0) {
       setFetchedSlots([]);
       setFetchError(null);
       return;
@@ -328,15 +494,102 @@ export function BookAppointmentContainer() {
     return () => {
       active = false;
     };
-  }, [shopId, selectedDate, serviceKey, barbers, availabilityVersion]);
+  }, [isWalkIn, shopId, selectedDate, serviceKey, barbers, availabilityVersion]);
+
+  useEffect(() => {
+    confirmedSlotRef.current = confirmedSlot;
+  }, [confirmedSlot]);
+
+  /* 5. Walk-in: próximo slot de hoy de cada barbero. La primera vez se preselecciona el más próximo en general.
+     Desde que hay un barbero seleccionado, al recalcular se conserva (con su nuevo horario) o se deja sin
+     selección; nunca se cambia por otro barbero. */
+  useEffect(() => {
+    if (!isWalkIn || !token || !shopId || selectedServiceIds.length === 0) {
+      setNextSlots([]);
+      setNextSlotsError(null);
+      setIsFetchingNextSlots(false);
+      return;
+    }
+
+    let active = true;
+    setIsFetchingNextSlots(true);
+    setNextSlotsError(null);
+
+    getNextAvailability({ shopId, serviceIds: selectedServiceIds, token })
+      .then((data) => {
+        if (!active) return;
+        setNextSlots(data);
+
+        const previous = confirmedSlotRef.current;
+        const chosenBarberId = chosenBarberIdRef.current;
+        if (!chosenBarberId) {
+          const nearest = data[0] ?? null;
+          // El preseleccionado cuenta como elegido: el personal puede aceptarlo sin hacer clic.
+          chosenBarberIdRef.current = nearest?.barberId ?? null;
+          setConfirmedSlot(nearest);
+          return;
+        }
+
+        const sameBarber = data.find((slot) => slot.barberId === chosenBarberId) ?? null;
+        if (!sameBarber) {
+          const unavailable = 'El barbero elegido ya no tiene horarios disponibles hoy.';
+          setSlotNotice(data.length > 0 ? `${unavailable} Selecciona otro.` : unavailable);
+        } else if (previous && previous.startTime !== sameBarber.startTime) {
+          setSlotNotice(`El horario de ${sameBarber.barberName} cambió a las ${formatSlotTime(sameBarber.startTime)}.`);
+        }
+        // null deshabilita el botón: canBook exige un horario confirmado.
+        setConfirmedSlot(sameBarber);
+      })
+      .catch((error) => {
+        if (!active) return;
+        setNextSlotsError(formatApiError(error, DEFAULT_NEXT_SLOT_ERROR));
+        setNextSlots([]);
+        setConfirmedSlot(null);
+      })
+      .finally(() => {
+        if (active) setIsFetchingNextSlots(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isWalkIn, token, shopId, serviceKey, availabilityVersion]);
+
+  /* Walk-in: si el personal solo tiene una sucursal (p. ej. recepcionista), se preselecciona. */
+  useEffect(() => {
+    if (isStaff && shopOptions.length === 1 && !shopId) {
+      setValue('shopId', shopOptions[0].value);
+    }
+  }, [isStaff, shopOptions, shopId, setValue]);
+
+  /* 6. Cargar estado de lealtad del cliente en sesión o del cliente registrado seleccionado por el personal. */
+  useEffect(() => {
+    if (!token || !loyaltyClientId) {
+      setLoyaltyStatus(null);
+      return;
+    }
+
+    let active = true;
+    setLoyaltyStatus(null);
+
+    getLoyaltyStatus(token, loyaltyClientId)
+      .then((data) => {
+        if (active) setLoyaltyStatus(data);
+      })
+      .catch((error) => {
+        console.error(formatApiError(error, 'Error al consultar el estado de lealtad.'));
+        if (active) setLoyaltyStatus(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [token, loyaltyClientId, loyaltyVersion]);
 
   /* Cada fila ofrece solo los servicios que no se eligieron en otra fila */
   const getServiceOptions = (index: number) => {
     const takenByOthers = services.filter((_, i) => i !== index).map((s) => s.serviceId);
-    return [
-      { value: '', label: 'Selecciona un servicio' },
-      ...serviceOptions.filter((option) => !takenByOthers.includes(option.value))
-    ];
+    return offeredServices.filter((option) => !takenByOthers.includes(option.id));
   };
 
   const resetSelection = () => {
@@ -344,6 +597,20 @@ export function BookAppointmentContainer() {
     setSelectedSlot(null);
     setConfirmedSlot(null);
     setIsModalOpen(false);
+    setSlotNotice(null);
+  };
+
+  /* Cambiar de sucursal o cancelar sí olvida el barbero elegido en el walk-in (cambiar servicios no). */
+  const resetSelectionAndBarber = () => {
+    resetSelection();
+    chosenBarberIdRef.current = null;
+  };
+
+  /* Walk-in: el personal elige un horario; se recuerda el barbero para conservarlo en los recálculos. */
+  const handleSelectNextSlot = (slot: AvailableSlot) => {
+    chosenBarberIdRef.current = slot.barberId;
+    setSlotNotice(null);
+    setConfirmedSlot(slot);
   };
 
   /* Al cambiar de modo se limpia lo escrito en el otro, para no arrastrar datos de un tipo de cliente al otro. */
@@ -360,27 +627,58 @@ export function BookAppointmentContainer() {
     reset({ clientSearch: '', guestClientName: '', shopId: '', services: [{ serviceId: '' }] });
     setClientMode(null);
     setSelectedClient(null);
-    resetSelection();
+    resetSelectionAndBarber();
     setView({ year: todayYear, month: todayMonth - 1 });
   };
 
-  /* Agendar: crea la cita en el backend y manda al usuario a la página de citas agendadas;
-     el aviso viaja en el state y lo pinta DashboardLayout. */
+  /* Agendar: crea la cita en el backend. Si no hay recompensa en vista previa ni en respuesta,
+     navega directo a citas con toast; de lo contrario muestra la confirmación con el resultado del servidor. */
   const handleBook = async () => {
     if (!canBook || !confirmedSlot || !token) return;
 
     setIsBooking(true);
     try {
-      await createAppointment(token, {
+      const created = await createAppointment(token, {
         barberId: confirmedSlot.barberId,
         serviceIds: selectedServiceIds,
         scheduledStart: confirmedSlot.startTime,
-        ...clientTarget
+        ...clientTarget,
+        ...(isWalkIn ? { isWalkIn: true } : {})
       });
-      navigate(APPOINTMENTS_ROUTE_BY_ROLE[user?.role ?? 'client'] ?? '/client/appointments', {
-        state: { toast: BOOKING_SUCCESS_MESSAGE }
+      if (!created.isRewardRedemption && !rewardApplies) {
+        navigate(APPOINTMENTS_ROUTE_BY_ROLE[user?.role ?? 'client'] ?? '/client/appointments', {
+          state: { toast: isWalkIn ? WALK_IN_SUCCESS_MESSAGE : BOOKING_SUCCESS_MESSAGE }
+        });
+        return;
+      }
+
+      setBookingConfirmation({
+        appointment: created,
+        isWalkIn,
+        isStaff,
+        previewExpectedReward: rewardApplies,
+        shopName: shopLabel ?? 'Sucursal',
+        barberName: confirmedSlot.barberName,
+        clientName: clientLabel,
+        serviceNames: new Map(offeredServices.map((service) => [service.id, service.name]))
       });
     } catch (error) {
+      // Walk-in: el motivo se muestra en un modal y el formulario se conserva. Con un 409 se recalculan los
+      // horarios (efecto 5); el message del backend indica si la hora pasó o si el horario se ocupó.
+      if (isWalkIn) {
+        if (error instanceof ApiError && error.status === 409) {
+          setWalkInError({
+            reason:
+              error.message === SLOT_PASSED_API_MESSAGE ? WALK_IN_SLOT_PASSED_MESSAGE : WALK_IN_SLOT_TAKEN_MESSAGE,
+            detail: WALK_IN_CONFLICT_DETAIL
+          });
+          setAvailabilityVersion((version) => version + 1);
+        } else {
+          setWalkInError({ reason: formatApiError(error, DEFAULT_WALK_IN_ERROR) });
+        }
+        return;
+      }
+
       setBookingError(formatApiError(error, DEFAULT_BOOKING_ERROR));
       // El horario lo tomó alguien más: se descarta, se recarga la disponibilidad y se reabre el modal para elegir otro.
       if (error instanceof ApiError && error.status === 409) {
@@ -412,6 +710,18 @@ export function BookAppointmentContainer() {
     setIsModalOpen(false);
   };
 
+  const handleViewAppointments = () => {
+    setBookingConfirmation(null);
+    navigate(APPOINTMENTS_ROUTE_BY_ROLE[user?.role ?? 'client'] ?? '/client/appointments');
+  };
+
+  const handleBookAnother = () => {
+    setBookingConfirmation(null);
+    handleCancel();
+    setAvailabilityVersion((version) => version + 1);
+    setLoyaltyVersion((version) => version + 1);
+  };
+
   /* A quién se agenda (solo personal). El backend exige clientId o guestClientName, nunca ambos;
      un cliente no envía ninguno y la cita queda a su nombre. */
   const guestName = clientMode === 'guest' ? guestClientName.trim() : '';
@@ -423,7 +733,11 @@ export function BookAppointmentContainer() {
         : null;
 
   const canBook = Boolean(
-    shopId && selectedServiceIds.length > 0 && confirmedSlot && (!isStaff || clientTarget !== null)
+    shopId &&
+    selectedServiceIds.length > 0 &&
+    confirmedSlot &&
+    (!isStaff || clientTarget !== null) &&
+    (!isWalkIn || (isStaff && !isFetchingNextSlots))
   );
 
   const clientLabel =
@@ -452,18 +766,23 @@ export function BookAppointmentContainer() {
             id="booking-shop"
             label="Sucursal"
             options={SHOP_OPTIONS}
-            registerProps={register('shopId', { onChange: resetSelection })}
+            registerProps={register('shopId', { onChange: resetSelectionAndBarber })}
           />
 
           <div className="flex flex-col gap-3">
             {fields.map((field, index) => (
               <div key={field.id} className="flex items-end gap-3">
                 <div className="flex-1">
-                  <SelectField
+                  <ServiceSelect
                     id={`booking-service-${index}`}
                     label={fields.length > 1 ? `Servicio ${index + 1}` : 'Servicio'}
                     options={getServiceOptions(index)}
-                    registerProps={register(`services.${index}.serviceId`, { onChange: resetSelection })}
+                    value={services[index]?.serviceId ?? ''}
+                    registerProps={register(`services.${index}.serviceId`)}
+                    onChange={(value) => {
+                      setValue(`services.${index}.serviceId`, value, { shouldDirty: true, shouldTouch: true });
+                      resetSelection();
+                    }}
                   />
                 </div>
                 {index > 0 && (
@@ -482,7 +801,7 @@ export function BookAppointmentContainer() {
               </div>
             ))}
 
-            {services.length < serviceOptions.length && (
+            {services.length < offeredServices.length && (
               <button
                 type="button"
                 disabled={!canAddService}
@@ -523,44 +842,66 @@ export function BookAppointmentContainer() {
 
               {clientMode === 'registered' && (
                 <>
-                  <InputField
-                    id="booking-client-search"
-                    label="Buscar cliente"
-                    type="text"
-                    placeholder="Nombre, apellido o correo"
-                    autoComplete="off"
-                    registerProps={register('clientSearch')}
-                  />
-
-                  {clientSearchTerm && (
+                  {selectedClient ? (
+                    <div className="flex flex-col gap-2">
+                      <span className="text-left text-[0.9rem] font-semibold text-(--labels)">
+                        Cliente seleccionado
+                      </span>
+                      <div className="flex items-center justify-between rounded-lg border border-(--accent) bg-(--accent)/10 px-3 py-2.5">
+                        <div className="flex min-w-0 flex-col">
+                          <span className="truncate text-sm font-semibold text-(--text-h)">
+                            {joinFullName(selectedClient)}
+                          </span>
+                          <span className="truncate text-xs text-(--text)">{selectedClient.email}</span>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label={`Deseleccionar a ${joinFullName(selectedClient)}`}
+                          onClick={() => setSelectedClient(null)}
+                          className="ml-3 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-transparent text-(--text) transition-colors hover:border-(--accent) hover:text-(--accent)"
+                        >
+                          <X size={18} />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
                     <>
-                      {clientSearchError ? (
-                        <p className="m-0 text-sm text-[#ff4d4d]">{clientSearchError}</p>
-                      ) : clientResults.length > 0 ? (
-                        <ul className="m-0 flex max-h-60 list-none flex-col gap-2 overflow-y-auto p-0">
-                          {clientResults.map((client) => {
-                            const isSelected = selectedClient?.id === client.id;
-                            return (
-                              <li key={client.id}>
-                                <button
-                                  type="button"
-                                  aria-pressed={isSelected}
-                                  onClick={() => setSelectedClient(client)}
-                                  className={`flex w-full cursor-pointer flex-col items-start rounded-lg border px-3 py-2 text-left transition-colors ${
-                                    isSelected
-                                      ? 'border-(--accent) bg-(--accent)/10'
-                                      : 'border-[#333333] bg-[#121212] hover:border-(--accent)'
-                                  }`}
-                                >
-                                  <span className="text-sm font-semibold text-(--text-h)">{joinFullName(client)}</span>
-                                  <span className="text-xs text-(--text)">{client.email}</span>
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      ) : (
-                        !isSearchingClients && <p className="m-0 text-sm text-(--text)">No se encontraron clientes.</p>
+                      <InputField
+                        id="booking-client-search"
+                        label="Buscar cliente"
+                        type="text"
+                        placeholder="Nombre, apellido o correo"
+                        autoComplete="off"
+                        registerProps={register('clientSearch')}
+                      />
+
+                      {clientSearchTerm && (
+                        <>
+                          {clientSearchError ? (
+                            <p className="m-0 text-sm text-[#ff4d4d]">{clientSearchError}</p>
+                          ) : clientResults.length > 0 ? (
+                            <ul className="m-0 flex max-h-60 list-none flex-col gap-2 overflow-y-auto p-0">
+                              {clientResults.map((client) => (
+                                <li key={client.id}>
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedClient(client)}
+                                    className="flex w-full cursor-pointer flex-col items-start rounded-lg border border-[#333333] bg-[#121212] px-3 py-2 text-left transition-colors hover:border-(--accent)"
+                                  >
+                                    <span className="text-sm font-semibold text-(--text-h)">
+                                      {joinFullName(client)}
+                                    </span>
+                                    <span className="text-xs text-(--text)">{client.email}</span>
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            !isSearchingClients && (
+                              <p className="m-0 text-sm text-(--text)">No se encontraron clientes.</p>
+                            )
+                          )}
+                        </>
                       )}
                     </>
                   )}
@@ -582,9 +923,27 @@ export function BookAppointmentContainer() {
           )}
         </div>
 
-        {/* Calendario */}
+        {/* Calendario (en un walk-in, el próximo horario de hoy de cada barbero) */}
         <div className="w-full max-w-190 min-[110rem]:col-start-2 min-[110rem]:row-span-2 min-[110rem]:row-start-1">
-          {shopId && selectedServiceIds.length > 0 ? (
+          {isWalkIn && shopId && selectedServiceIds.length > 0 ? (
+            <>
+              {slotNotice && (
+                <p
+                  role="status"
+                  className="mb-3 mt-0 rounded-lg border border-(--accent)/40 px-4 py-2 text-sm text-(--accent)"
+                >
+                  {slotNotice}
+                </p>
+              )}
+              <NextSlotPicker
+                slots={nextSlots}
+                isLoading={isFetchingNextSlots}
+                error={nextSlotsError}
+                selectedSlot={confirmedSlot}
+                onSelectSlot={handleSelectNextSlot}
+              />
+            </>
+          ) : shopId && selectedServiceIds.length > 0 ? (
             <AvailabilityCalendar
               year={view.year}
               month={view.month}
@@ -607,7 +966,10 @@ export function BookAppointmentContainer() {
 
         {/* Resumen de la selección */}
         <div className="rounded-xl border border-[#2c2c2c] bg-[#1a1a1a] p-6 min-w-fit w-full max-w-190 min-[110rem]:col-start-1 min-[110rem]:row-start-2">
-          <h2 className="mb-4 mt-0 text-2xl text-(--text-h)">Información de la cita</h2>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="m-0 text-2xl text-(--text-h)">Información de la cita</h2>
+            {isWalkIn && <WalkInBadge />}
+          </div>
 
           <div className="grid grid-cols-2 gap-3">
             {isStaff && (
@@ -616,11 +978,30 @@ export function BookAppointmentContainer() {
               </SummaryTile>
             )}
             <SummaryTile label="Sucursal">{shopLabel ?? '—'}</SummaryTile>
-            <SummaryTile label="Fecha">{selectedDate ?? '—'}</SummaryTile>
+            <SummaryTile label="Fecha">{isWalkIn ? `${today} (hoy)` : (selectedDate ?? '—')}</SummaryTile>
             <SummaryTile label="Horario" className="col-span-2">
               {confirmedSlot ? `${formatSlotTime(confirmedSlot.startTime)} · ${confirmedSlot.barberName}` : '—'}
             </SummaryTile>
           </div>
+
+          {rewardApplies && (
+            <div
+              role="status"
+              className="mt-4 flex items-start gap-2.5 rounded-lg border border-(--accent)/40 bg-(--accent)/10 px-3.5 py-2.5 text-sm text-(--text-h)"
+            >
+              <Star size={16} fill="currentColor" className="mt-0.5 shrink-0 text-(--accent)" aria-hidden="true" />
+              <span>
+                {freePreviewService && rewardPreview?.rewardDiscount ? (
+                  <>
+                    Esta cita incluye un servicio gratis: <strong>{freePreviewService.name}</strong> (&#8722;
+                    {formatPrice(rewardPreview.rewardDiscount.amount)})
+                  </>
+                ) : (
+                  'Esta cita incluye un servicio gratis. Selecciona al menos un servicio para ver el descuento.'
+                )}
+              </span>
+            </div>
+          )}
 
           <section className="mt-6">
             <h3 className="m-0 mb-3 font-sans text-xs font-bold uppercase tracking-wide text-(--accent)">
@@ -628,18 +1009,28 @@ export function BookAppointmentContainer() {
             </h3>
             {selectedServices.length > 0 ? (
               <ul className="m-0 list-none p-0">
-                {selectedServices.map((service) => (
-                  <li
-                    key={service.id}
-                    className="flex items-baseline justify-between gap-4 border-b border-white/5 py-2 text-sm first:pt-0"
-                  >
-                    <span className="text-(--text-h)">
-                      {service.name}
-                      <span className="ml-2 text-xs text-(--text)">{formatDuration(service.durationMinutes)}</span>
-                    </span>
-                    <span className="font-semibold text-(--text-h)">{formatPrice(service.price)}</span>
-                  </li>
-                ))}
+                {selectedServices.map((service) => {
+                  const isFree = rewardPreview?.rewardDiscount?.serviceId === service.id;
+                  return (
+                    <li
+                      key={service.id}
+                      className="flex items-baseline justify-between gap-4 border-b border-white/5 py-2 text-sm first:pt-0"
+                    >
+                      <span className="text-(--text-h)">
+                        {service.name}
+                        <span className="ml-2 text-xs text-(--text)">{formatDuration(service.durationMinutes)}</span>
+                      </span>
+                      {isFree ? (
+                        <span className="flex items-baseline gap-2">
+                          <span className="text-xs text-(--text) line-through">{formatPrice(service.price)}</span>
+                          <span className="font-semibold text-(--accent)">Gratis</span>
+                        </span>
+                      ) : (
+                        <span className="font-semibold text-(--text-h)">{formatPrice(service.price)}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <p className="m-0 text-sm text-(--text)">—</p>
@@ -647,11 +1038,20 @@ export function BookAppointmentContainer() {
           </section>
 
           <div className="mt-4 flex justify-between">
-            <h3 className="m-0 font-sans text-xs font-bold uppercase tracking-wide text-(--accent)">Total</h3>
+            <h3 className="m-0 font-sans text-xs font-bold uppercase tracking-wide text-(--accent)">
+              {rewardPreview?.rewardDiscount ? 'Total a pagar' : 'Total'}
+            </h3>
             <div className="flex flex-col items-end">
-              <span className={`text-(--accent) ${totalPrice > 0 ? 'text-2xl font-semibold' : null}`}>
-                {totalPrice > 0 ? formatPrice(totalPrice) : '—'}
-              </span>
+              {rewardPreview?.rewardDiscount ? (
+                <>
+                  <span className="text-xs text-(--text) line-through">{formatPrice(totalPrice)}</span>
+                  <span className="text-2xl font-semibold text-(--accent)">{formatPrice(rewardPreview.amountDue)}</span>
+                </>
+              ) : (
+                <span className={`text-(--accent) ${totalPrice > 0 ? 'text-2xl font-semibold' : ''}`}>
+                  {totalPrice > 0 ? formatPrice(totalPrice) : '—'}
+                </span>
+              )}
               <span>{totalDuration > 0 ? formatDuration(totalDuration) : null}</span>
             </div>
           </div>
@@ -670,9 +1070,14 @@ export function BookAppointmentContainer() {
               disabled={!canBook || isBooking}
               className="h-12! px-8! normal-case! disabled:cursor-not-allowed! disabled:opacity-50!"
             >
-              Agendar Cita
+              {isWalkIn ? 'Registrar servicio' : 'Agendar Cita'}
             </Button>
           </div>
+          {isWalkIn && confirmedSlot && (
+            <p className="mb-0 mt-3 text-right text-xs text-(--text)">
+              La cita pasará sola a &quot;en curso&quot; a las {formatSlotTime(confirmedSlot.startTime)}.
+            </p>
+          )}
         </div>
       </div>
 
@@ -687,6 +1092,14 @@ export function BookAppointmentContainer() {
         onSelectSlot={setSelectedSlot}
         onConfirm={handleConfirm}
       />
+
+      <BookingConfirmationModal
+        confirmation={bookingConfirmation}
+        onViewAppointments={handleViewAppointments}
+        onBookAnother={handleBookAnother}
+      />
+
+      <BookingErrorModal error={walkInError} title={WALK_IN_ERROR_TITLE} onClose={() => setWalkInError(null)} />
 
       <Toast message={bookingError} type="error" onDismiss={() => setBookingError(null)} />
     </div>

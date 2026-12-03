@@ -12,9 +12,9 @@ BEGIN;
 -- ---------- managers ----------
 
 INSERT INTO users (id, role, email, phone, password_hash, first_name, last_name, birth_date, gender) VALUES
-    ('b27c93cf-2282-4b40-81ea-efb5f7bec219', 'manager', 'alejandra.manager@barbershop.test',     '5550000001', '$2b$10$YtXR954w3ctSLIHysqgg1ebETZPsH8ElQ2az5WKrPcpJnm0sGWPXq', 'Alejandra',  'Garcia Sandoval', '1976-10-01', 'female'), -- Password: 'Password123'
-    ('ca85606b-6af7-4583-82e6-89bcb6a8d4c6', 'manager', 'kozo.fuyutsuki@nerv-barbershop.test',  '5550000002', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Kozo',   'Fuyutsuki', '1976-10-01', 'male'),
-    ('63bc8b10-4ea0-4247-bf38-c527e5940368', 'manager', 'keel.lorenz@nerv-barbershop.test',  '5650000002', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Keel',   'Lorenz', '1976-10-01', 'male');
+    ('b27c93cf-2282-4b40-81ea-efb5f7bec219', 'manager', 'alejandra.manager@barbershop.test',   '5550000001', '$2b$10$YtXR954w3ctSLIHysqgg1ebETZPsH8ElQ2az5WKrPcpJnm0sGWPXq', 'Alejandra',  'Garcia Sandoval', '1976-10-01', 'female'), -- Password: 'Password123'
+    ('ca85606b-6af7-4583-82e6-89bcb6a8d4c6', 'manager', 'kozo.fuyutsuki@nerv-barbershop.test', '5550000002', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Kozo',       'Fuyutsuki', '1976-10-01', 'male'),
+    ('63bc8b10-4ea0-4247-bf38-c527e5940368', 'manager', 'keel.lorenz@nerv-barbershop.test',    '5650000002', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Keel',       'Lorenz', '1976-10-01', 'male');
 
 INSERT INTO managers (user_id, title, deleted_at) VALUES
     ('b27c93cf-2282-4b40-81ea-efb5f7bec219', 'Regional Director', null),
@@ -41,7 +41,7 @@ INSERT INTO barbers (id, first_name, last_name, email, phone, shop_id, shift_id,
 
 INSERT INTO users (id, role, email, phone, password_hash, first_name, last_name, birth_date, gender) VALUES
     ('5204b553-fe01-4c42-a624-7d566e006147', 'receptionist', 'alejandra.recepcionista@barbershop.test', '5550000008', '$2b$10$YtXR954w3ctSLIHysqgg1ebETZPsH8ElQ2az5WKrPcpJnm0sGWPXq', 'Alejandra',  'Garcia Sandoval', '1994-05-02', 'female'), -- Password: 'Password123'
-    ('01bd0371-7afc-4756-a7de-26bcb37a163e', 'receptionist', 'ritsuko.akagi@nerv-barbershop.test',    '5550000009', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Ritsuko', 'Akagi', '1994-05-02', 'female');
+    ('01bd0371-7afc-4756-a7de-26bcb37a163e', 'receptionist', 'ritsuko.akagi@nerv-barbershop.test',      '5550000009', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Ritsuko', 'Akagi', '1994-05-02', 'female');
 
 INSERT INTO receptionists (user_id, shop_id, shift_id) VALUES
     ('5204b553-fe01-4c42-a624-7d566e006147', '064e25fa-26c1-4ec8-9d49-78fc5f520519', (SELECT id FROM shifts WHERE name = 'morning')),
@@ -51,15 +51,15 @@ INSERT INTO receptionists (user_id, shop_id, shift_id) VALUES
 
 INSERT INTO users (id, role, email, phone, password_hash, first_name, last_name, birth_date, gender) VALUES
     ('9df92579-03de-47c4-aa1f-76658d361e2b', 'client', 'alejandra.cliente@barbershop.test',    '5550000010', '$2b$10$YtXR954w3ctSLIHysqgg1ebETZPsH8ElQ2az5WKrPcpJnm0sGWPXq', 'Alejandra',  'Garcia Sandoval', '2004-10-01', 'female'), -- Password: 'Password123'
-    ('7a3be44f-9740-437b-86d2-c0a0463a0ea2', 'client', 'rei.ayanami@nerv-barbershop.test',    '5550000011', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Rei',    'Ayanami', '2004-10-01', 'female'),
+    ('7a3be44f-9740-437b-86d2-c0a0463a0ea2', 'client', 'rei.ayanami@nerv-barbershop.test',    '5550000011',  '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Rei',    'Ayanami', '2004-10-01', 'female'),
     ('c8d0e26f-6adb-4d84-91ca-4d8fe6e7da97', 'client', 'mari.illustrious@nerv-barbershop.test','5550000012', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Mari',   'Makinami Illustrious', '2004-10-01', 'female'),
-    ('df0942b0-7ce1-4edd-8583-01483bcf4cf4', 'client', 'hikari.horaki@nerv-barbershop.test',  '5550000013', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Hikari', 'Horaki', '2004-10-01', 'female'),
-    ('25cb4434-8409-4473-bfce-82ba2f9084c2', 'client', 'maya.ibuki@nerv-barbershop.test',     '5550000014', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Maya',   'Ibuki', '2004-10-01', 'female'),
-    ('cc458df9-eea1-43ce-a33a-7bb4cefb7ef5', 'client', 'shigeru.aoba@nerv-barbershop.test',   '5550000015', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Shigeru','Aoba', '2004-10-01', 'female'),
-    ('fb9cd491-e105-4e20-b7be-008b91290f9f', 'client', 'makoto.hyuga@nerv-barbershop.test',   '5550000016', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Makoto', 'Hyuga', '2004-10-01', 'female'),
-    ('f2406620-80c1-44d4-a2f6-a102e74d87a9', 'client', 'yui.ikari@nerv-barbershop.test',      '5550000017', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Yui',    'Ikari', '2004-10-01', 'female'),
-    ('a69aca94-e01a-436f-b54f-4ca8b068b2d0', 'client', 'naoko.akagi@nerv-barbershop.test',    '5550000018', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Naoko',  'Akagi', '2004-10-01', 'female'),
-    ('76a1be5b-c058-4a10-929f-2b4aea92829a', 'client', 'sakura.suzuhara@nerv-barbershop.test','5550000019', '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Sakura', 'Suzuhara', '2004-10-01', 'female');
+    ('df0942b0-7ce1-4edd-8583-01483bcf4cf4', 'client', 'hikari.horaki@nerv-barbershop.test',  '5550000013',  '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Hikari', 'Horaki', '2004-10-01', 'female'),
+    ('25cb4434-8409-4473-bfce-82ba2f9084c2', 'client', 'maya.ibuki@nerv-barbershop.test',     '5550000014',  '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Maya',   'Ibuki', '2004-10-01', 'female'),
+    ('cc458df9-eea1-43ce-a33a-7bb4cefb7ef5', 'client', 'shigeru.aoba@nerv-barbershop.test',   '5550000015',  '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Shigeru','Aoba', '2004-10-01', 'female'),
+    ('fb9cd491-e105-4e20-b7be-008b91290f9f', 'client', 'makoto.hyuga@nerv-barbershop.test',   '5550000016',  '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Makoto', 'Hyuga', '2004-10-01', 'female'),
+    ('f2406620-80c1-44d4-a2f6-a102e74d87a9', 'client', 'yui.ikari@nerv-barbershop.test',      '5550000017',  '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Yui',    'Ikari', '2004-10-01', 'female'),
+    ('a69aca94-e01a-436f-b54f-4ca8b068b2d0', 'client', 'naoko.akagi@nerv-barbershop.test',    '5550000018',  '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Naoko',  'Akagi', '2004-10-01', 'female'),
+    ('76a1be5b-c058-4a10-929f-2b4aea92829a', 'client', 'sakura.suzuhara@nerv-barbershop.test','5550000019',  '$2b$10$Qsyyw2A9nY41jcwqGvOSL..ymmVpMw.IqpaFUEQkBZcXW.SNZIxoS', 'Sakura', 'Suzuhara', '2004-10-01', 'female');
 
 INSERT INTO clients (user_id, facial_structure_type) VALUES
     ('9df92579-03de-47c4-aa1f-76658d361e2b', 'oval'),
@@ -80,35 +80,44 @@ WHERE user_id = '9df92579-03de-47c4-aa1f-76658d361e2b';
 -- ---------- services catalog ----------
 
 INSERT INTO services_categories (id, name, description) VALUES
-    ('5750bab7-2364-4955-829c-44bcb11b3b1f', 'Haircuts',      'Standard and specialty haircuts.'),
-    ('bae72ba4-252c-42f9-a854-87c85f37a185', 'Beard & Shave', 'Beard grooming and shaving services.'),
-    ('9d90d1c7-9eae-45e0-863e-90ecc30f4c20', 'Hair Coloring', 'Full and partial coloring services.'),
-    ('fc2c1299-9731-498e-8332-f0add96ac5ad', 'Kids',          'Services for children under 12.');
+    ('5750bab7-2364-4955-829c-44bcb11b3b1f', 'Cortes de cabello', 'Cortes clásicos y especializados.'),
+    ('bae72ba4-252c-42f9-a854-87c85f37a185', 'Barba y afeitado', 'Servicios de arreglo de barba y afeitado.'),
+    ('9d90d1c7-9eae-45e0-863e-90ecc30f4c20', 'Coloración',       'Servicios de coloración completa y parcial.'),
+    ('fc2c1299-9731-498e-8332-f0add96ac5ad', 'Infantil',         'Servicios para menores de 12 años.');
 
 INSERT INTO services (id, category_id, name, description, duration_minutes, price) VALUES
-    ('208bea03-e5d3-490a-9f43-54a1ee0decca', '5750bab7-2364-4955-829c-44bcb11b3b1f', 'Classic Haircut',  'Scissor cut with clippers on the sides.', 30, 150.00),
-    ('ade5fab3-14a5-4455-8ccd-853439ca35fa', '5750bab7-2364-4955-829c-44bcb11b3b1f', 'Skin Fade',         'High-contrast fade with a razor finish.', 45, 200.00),
-    ('d4d0d57a-01e0-48f8-83ef-1fc1fcd1aeb4', 'bae72ba4-252c-42f9-a854-87c85f37a185', 'Beard Trim',        'Shape and trim with straight razor edging.', 20, 100.00),
-    ('3d4c9ce3-31e5-4825-8fa4-cbfae2b7f341', 'bae72ba4-252c-42f9-a854-87c85f37a185', 'Hot Towel Shave',   'Traditional straight razor shave.', 30, 180.00),
-    ('49dfa392-f57e-4632-9c03-f06a37d03aca', '9d90d1c7-9eae-45e0-863e-90ecc30f4c20', 'Full Color',        'Full head hair coloring.', 90, 450.00),
-    ('532342cc-94fb-4fdc-8dba-cee063e7554c', 'fc2c1299-9731-498e-8332-f0add96ac5ad', 'Kids Haircut',      'Haircut for clients under 12.', 25, 120.00);
+    ('208bea03-e5d3-490a-9f43-54a1ee0decca', '5750bab7-2364-4955-829c-44bcb11b3b1f', 'Corte clásico',                'Corte con tijera y máquina en los laterales.', 30, 150.00),
+    ('208bea03-e5d3-490a-9f43-54a1ee0deccb', '5750bab7-2364-4955-829c-44bcb11b3b1f', 'Corte premium',                'Corte con tijera y máquina en los laterales.', 30, 300.00),
+    ('ade5fab3-14a5-4455-8ccd-853439ca35fa', '5750bab7-2364-4955-829c-44bcb11b3b1f', 'Degradado a piel',             'Degradado de alto contraste con acabado a navaja.', 45, 200.00),
+    ('d4d0d57a-01e0-48f8-83ef-1fc1fcd1aeb4', 'bae72ba4-252c-42f9-a854-87c85f37a185', 'Arreglo de barba',             'Perfilado y recorte de barba con acabado a navaja.', 20, 100.00),
+    ('3d4c9ce3-31e5-4825-8fa4-cbfae2b7f341', 'bae72ba4-252c-42f9-a854-87c85f37a185', 'Afeitado con toalla caliente', 'Afeitado tradicional con navaja.', 30, 180.00),
+    ('49dfa392-f57e-4632-9c03-f06a37d03aca', '9d90d1c7-9eae-45e0-863e-90ecc30f4c20', 'Coloración completa',          'Coloración de todo el cabello.', 90, 450.00),
+    ('532342cc-94fb-4fdc-8dba-cee063e7554c', 'fc2c1299-9731-498e-8332-f0add96ac5ad', 'Corte infantil',               'Corte de cabello para menores de 12 años.', 25, 120.00),
+    ('0c6b6d1e-8a5e-4f1b-a17d-2e9912c3a901', '5750bab7-2364-4955-829c-44bcb11b3b1f', 'Lavado y peinado',             'Lavado del cabello, peinado básico y producto de acabado.', 20, 100.00),
+    ('13c8f49d-5e7d-4b20-9a64-e6cdd73ba802', '5750bab7-2364-4955-829c-44bcb11b3b1f', 'Corte y barba',                'Corte completo con recorte y perfilado de barba.', 50, 240.00),
+    ('7adba0e3-7b14-4f62-b32c-81f1e2b96f03', '5750bab7-2364-4955-829c-44bcb11b3b1f', 'Repaso de contornos y nuca',   'Repaso del nacimiento del cabello, las patillas y la nuca.', 15, 80.00),
+    ('1dfc2b70-4c3d-49e8-8d21-d5b1c0e9a604', 'bae72ba4-252c-42f9-a854-87c85f37a185', 'Arreglo de barba y bigote',    'Recorte y perfilado de barba y bigote.', 25, 140.00),
+    ('b36c8c9a-c4b7-4f0e-b3b5-a5ce7e7a6105', 'bae72ba4-252c-42f9-a854-87c85f37a185', 'Diseño de barba',              'Diseño detallado de la línea de la barba y definición de contornos.', 30, 160.00),
+    ('90fdf3e5-1c66-41b8-ac50-29ab62f1b706', '9d90d1c7-9eae-45e0-863e-90ecc30f4c20', 'Retoque de raíces',            'Aplicación de color para cubrir raíces y crecimiento nuevo.', 60, 300.00),
+    ('cd62dc5e-7955-42fd-85bc-1ffb1d4e7207', '9d90d1c7-9eae-45e0-863e-90ecc30f4c20', 'Cobertura de canas',           'Coloración permanente localizada para cubrir canas.', 75, 380.00),
+    ('e33e0dc8-0e2c-4e7d-a06e-d6fbca52a808', 'fc2c1299-9731-498e-8332-f0add96ac5ad', 'Lavado y corte infantil',      'Lavado suave y corte de cabello para menores de 12 años.', 30, 140.00);
 
 -- ---------- supplies (per-shop inventory) ----------
 
 INSERT INTO supplies_categories (id, name, description) VALUES
-    ('547da365-0ebc-4f75-902b-8299a267a0a8', 'Tools',              'Reusable equipment.'),
-    ('cc194507-1902-4c5d-9eeb-157b0b7391b9', 'Hair Care Products', 'Shampoos, conditioners, and styling products.'),
-    ('8f0ab4c4-8238-4f52-aed3-b4657c5d7fcb', 'Disposables',        'Single-use consumables.');
+    ('547da365-0ebc-4f75-902b-8299a267a0a8', 'Herramientas',                      'Equipo reutilizable.'),
+    ('cc194507-1902-4c5d-9eeb-157b0b7391b9', 'Productos para el cuidado capilar', 'Shampoos, acondicionadores y productos para peinar.'),
+    ('8f0ab4c4-8238-4f52-aed3-b4657c5d7fcb', 'Desechables',                       'Consumibles de un solo uso.');
 
 INSERT INTO supplies (id, shop_id, category_id, name, description, unit, sku) VALUES
-    ('a078e949-e605-4034-a206-632e10fbab6d', '064e25fa-26c1-4ec8-9d49-78fc5f520519', '547da365-0ebc-4f75-902b-8299a267a0a8', 'Professional Scissors', 'Stainless steel cutting shears.', 'unit',   'TS-SCI-001'),
-    ('c7191516-5657-45a3-81d2-556a9212f072', '064e25fa-26c1-4ec8-9d49-78fc5f520519', '547da365-0ebc-4f75-902b-8299a267a0a8', 'Clipper Set',           'Cordless clipper with guard set.', 'unit',   'TS-CLP-001'),
-    ('1abf3ceb-c5b5-4e37-8c68-24004ffec14a', '064e25fa-26c1-4ec8-9d49-78fc5f520519', 'cc194507-1902-4c5d-9eeb-157b0b7391b9', 'NERV Shampoo',          'House-brand shampoo.', 'bottle', 'TS-SHM-001'),
-    ('a16cc485-dc8e-41ec-92b5-dee03b71c3f4', '064e25fa-26c1-4ec8-9d49-78fc5f520519', '8f0ab4c4-8238-4f52-aed3-b4657c5d7fcb', 'Disposable Razors',     'Single-use straight razor blades.', 'box',    'TS-RAZ-001'),
-    ('3e27bdd3-2168-41f7-91d6-f9b8248ad5ba', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361', '547da365-0ebc-4f75-902b-8299a267a0a8', 'Professional Scissors', 'Stainless steel cutting shears.', 'unit',   'MT-SCI-001'),
-    ('358e5e20-35ac-4c2d-9167-760c44b8cc91', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361', '547da365-0ebc-4f75-902b-8299a267a0a8', 'Clipper Set',           'Cordless clipper with guard set.', 'unit',   'MT-CLP-001'),
-    ('bfbfa605-434d-4c17-a1de-739902af5ecf', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361', 'cc194507-1902-4c5d-9eeb-157b0b7391b9', 'NERV Shampoo',          'House-brand shampoo.', 'bottle', 'MT-SHM-001'),
-    ('409313f0-6dc9-4fca-8e0d-4c0230878bac', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361', '8f0ab4c4-8238-4f52-aed3-b4657c5d7fcb', 'Disposable Razors',     'Single-use straight razor blades.', 'box',    'MT-RAZ-001');
+    ('a078e949-e605-4034-a206-632e10fbab6d', '064e25fa-26c1-4ec8-9d49-78fc5f520519', '547da365-0ebc-4f75-902b-8299a267a0a8', 'Tijeras profesionales', 'Tijeras de corte de acero inoxidable.', 'unit',   'TS-SCI-001'),
+    ('c7191516-5657-45a3-81d2-556a9212f072', '064e25fa-26c1-4ec8-9d49-78fc5f520519', '547da365-0ebc-4f75-902b-8299a267a0a8', 'Máquina cortapelo con peines guía', 'Máquina cortapelo inalámbrica con juego de peines guía.', 'unit',   'TS-CLP-001'),
+    ('1abf3ceb-c5b5-4e37-8c68-24004ffec14a', '064e25fa-26c1-4ec8-9d49-78fc5f520519', 'cc194507-1902-4c5d-9eeb-157b0b7391b9', 'Shampoo NERV',          'Shampoo de marca propia.', 'bottle', 'TS-SHM-001'),
+    ('a16cc485-dc8e-41ec-92b5-dee03b71c3f4', '064e25fa-26c1-4ec8-9d49-78fc5f520519', '8f0ab4c4-8238-4f52-aed3-b4657c5d7fcb', 'Hojas de navaja desechables', 'Hojas de navaja recta de un solo uso.', 'box',    'TS-RAZ-001'),
+    ('3e27bdd3-2168-41f7-91d6-f9b8248ad5ba', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361', '547da365-0ebc-4f75-902b-8299a267a0a8', 'Tijeras profesionales', 'Tijeras de corte de acero inoxidable.', 'unit',   'MT-SCI-001'),
+    ('358e5e20-35ac-4c2d-9167-760c44b8cc91', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361', '547da365-0ebc-4f75-902b-8299a267a0a8', 'Máquina cortapelo con peines guía', 'Máquina cortapelo inalámbrica con juego de peines guía.', 'unit',   'MT-CLP-001'),
+    ('bfbfa605-434d-4c17-a1de-739902af5ecf', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361', 'cc194507-1902-4c5d-9eeb-157b0b7391b9', 'Shampoo NERV',          'Shampoo de marca propia.', 'bottle', 'MT-SHM-001'),
+    ('409313f0-6dc9-4fca-8e0d-4c0230878bac', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361', '8f0ab4c4-8238-4f52-aed3-b4657c5d7fcb', 'Hojas de navaja desechables', 'Hojas de navaja recta de un solo uso.', 'box',    'MT-RAZ-001');
 
 INSERT INTO supply_stock (supply_id, quantity_on_hand, reorder_threshold, unit_cost) VALUES
     ('a078e949-e605-4034-a206-632e10fbab6d', 8,  2, 12.50),
@@ -123,46 +132,47 @@ INSERT INTO supply_stock (supply_id, quantity_on_hand, reorder_threshold, unit_c
 -- ---------- haircut styles (AI recommendation knowledge base) ----------
 
 INSERT INTO haircut_styles (id, name, description) VALUES
-    ('4dd02f15-8665-4c28-ad3d-b789847c462f', 'Angel Wing Undercut',    'Sharp undercut with a swept-back top.'),
-    ('09fecd6b-d3c8-4453-8d01-1c9d833bbd37', 'EVA Pilot Crop',         'Short, low-maintenance crop with tapered sides.'),
-    ('0b18355b-f649-4ee9-a2eb-7c379be103fc', 'Classic Ikari Side Part','Traditional side part with a clean fade.'),
-    ('829a128a-61f4-49e3-b2ae-1b4c88862750', 'Rei Bob',                'Straight, blunt bob with even bangs.'),
-    ('df283b6c-dc95-41b1-9336-5bd32ceda854', 'Commander Slickback',    'Slicked-back style for a formal look.'),
-    ('10000000-0000-4000-8000-000000000001', 'Textured Crop',          'Choppy, textured top with a softly tapered fringe.'),
-    ('10000000-0000-4000-8000-000000000002', 'French Crop',            'Short crop with a blunt fringe and tapered sides.'),
-    ('10000000-0000-4000-8000-000000000003', 'Taper Fade',             'Graduated taper that blends neatly into the sides.'),
-    ('10000000-0000-4000-8000-000000000004', 'Low Fade',               'Fade kept low around the ears and neckline.'),
-    ('10000000-0000-4000-8000-000000000005', 'Mid Fade',               'Balanced fade beginning around the temple area.'),
-    ('10000000-0000-4000-8000-000000000006', 'High Fade',              'Bold fade that starts high on the sides.'),
-    ('10000000-0000-4000-8000-000000000007', 'Skin Fade',              'Fade that blends down to bare skin.'),
-    ('10000000-0000-4000-8000-000000000008', 'Buzz Cut',               'Evenly clipped short cut with minimal styling.'),
-    ('10000000-0000-4000-8000-000000000009', 'Crew Cut',               'Short tapered cut with slightly more length on top.'),
-    ('10000000-0000-4000-8000-00000000000a', 'Ivy League',             'Classic short top with a neat, tapered side.'),
-    ('10000000-0000-4000-8000-00000000000b', 'Disconnected Undercut',  'Strong contrast between a long top and closely cut sides.'),
-    ('10000000-0000-4000-8000-00000000000c', 'Pompadour',              'Volume-heavy top swept upward and backward.'),
-    ('10000000-0000-4000-8000-00000000000d', 'Modern Pompadour',       'Textured pompadour with tapered or faded sides.'),
-    ('10000000-0000-4000-8000-00000000000e', 'Quiff',                  'Raised front section brushed forward and upward.'),
-    ('10000000-0000-4000-8000-00000000000f', 'Comb Over',              'Longer top styled to one side over a taper.'),
-    ('10000000-0000-4000-8000-000000000010', 'Deep Side Part',         'Defined side part with a polished, structured top.'),
-    ('10000000-0000-4000-8000-000000000011', 'Faux Hawk',              'Central lift with shorter, styled sides.'),
-    ('10000000-0000-4000-8000-000000000012', 'Spiky Hair',             'Short top styled into defined spikes.'),
-    ('10000000-0000-4000-8000-000000000013', 'Messy Fringe',           'Relaxed forward fringe with texture and movement.'),
-    ('10000000-0000-4000-8000-000000000014', 'Curtain Haircut',        'Medium-length hair split naturally down the middle.'),
-    ('10000000-0000-4000-8000-000000000015', 'Wavy Shag',              'Layered, textured cut designed to enhance waves.'),
-    ('10000000-0000-4000-8000-000000000016', 'Modern Mullet',          'Shorter crown and sides with a flowing back.'),
-    ('10000000-0000-4000-8000-000000000017', 'Mohawk',                 'Narrow raised strip of hair with closely cut sides.'),
-    ('10000000-0000-4000-8000-000000000018', 'Tapered Afro',           'Rounded natural afro with tapered sides.'),
-    ('10000000-0000-4000-8000-000000000019', 'Temple Fade',            'Clean fade concentrated around the temples.'),
-    ('10000000-0000-4000-8000-00000000001a', 'Caesar Cut',             'Short, horizontal fringe with even overall length.'),
-    ('10000000-0000-4000-8000-00000000001b', 'High Top Fade',          'Full volume on top with sharply faded sides.'),
-    ('10000000-0000-4000-8000-00000000001c', 'Burst Fade',             'Rounded fade that curves around the ears.'),
-    ('10000000-0000-4000-8000-00000000001d', 'Braids',                 'Protective braided style with a variety of patterns.'),
-    ('10000000-0000-4000-8000-00000000001e', 'Cornrows',               'Hair braided tightly in straight or curved rows.'),
-    ('10000000-0000-4000-8000-00000000001f', 'Dreadlocks',             'Naturally mature or maintained lock style.'),
-    ('10000000-0000-4000-8000-000000000020', 'Bantu Knots',            'Small coiled knots distributed across the head.'),
-    ('10000000-0000-4000-8000-000000000021', 'Wolf Cut',               'Heavily layered cut with a full, shaggy shape.'),
-    ('10000000-0000-4000-8000-000000000022', 'Classic Taper',          'Timeless short cut with a gradual, clean taper.'),
-    ('10000000-0000-4000-8000-000000000023', 'Slicked Back Crop',      'Textured crop brushed smoothly backward.');
+    ('4dd02f15-8665-4c28-ad3d-b789847c462f', 'Angel Wing Undercut',    'Corte undercut marcado, con la parte superior peinada hacia atrás.'),
+    ('09fecd6b-d3c8-4453-8d01-1c9d833bbd37', 'EVA Pilot Crop',         'Corte corto y fácil de mantener, con laterales degradados.'),
+    ('0b18355b-f649-4ee9-a2eb-7c379be103fc', 'Classic Ikari Side Part','Raya lateral clásica con un degradado limpio.'),
+    ('829a128a-61f4-49e3-b2ae-1b4c88862750', 'Rei Bob',                'Corte bob recto, de líneas definidas y con flequillo parejo.'),
+    ('df283b6c-dc95-41b1-9336-5bd32ceda854', 'Commander Slickback',    'Estilo peinado hacia atrás para un look formal.'),
+    ('10000000-0000-4000-8000-000000000001', 'Textured Crop',          'Parte superior texturizada y entrecortada, con flequillo suavemente degradado.'),
+    ('10000000-0000-4000-8000-000000000002', 'French Crop',            'Corte crop corto con flequillo recto y laterales degradados.'),
+    ('10000000-0000-4000-8000-000000000003', 'Taper Fade',             'Degradado gradual que se integra limpiamente en los laterales.'),
+    ('10000000-0000-4000-8000-000000000004', 'Low Fade',               'Degradado bajo alrededor de las orejas y la nuca.'),
+    ('10000000-0000-4000-8000-000000000005', 'Mid Fade',               'Degradado equilibrado que comienza a la altura de las sienes.'),
+    ('10000000-0000-4000-8000-000000000006', 'High Fade',              'Degradado marcado que comienza en la parte alta de los laterales.'),
+    ('10000000-0000-4000-8000-000000000007', 'Skin Fade',              'Degradado que se difumina hasta llegar a la piel.'),
+    ('10000000-0000-4000-8000-000000000008', 'Buzz Cut',               'Corte muy corto y uniforme que requiere poco peinado.'),
+    ('10000000-0000-4000-8000-000000000009', 'Crew Cut',               'Corte corto y degradado, con un poco más de largo en la parte superior.'),
+    ('10000000-0000-4000-8000-00000000000a', 'Ivy League',             'Corte corto clásico, con laterales prolijos y degradados.'),
+    ('10000000-0000-4000-8000-00000000000b', 'Disconnected Undercut',  'Contraste marcado entre la parte superior larga y los laterales muy cortos.'),
+    ('10000000-0000-4000-8000-00000000000c', 'Pompadour',              'Parte superior voluminosa peinada hacia arriba y hacia atrás.'),
+    ('10000000-0000-4000-8000-00000000000d', 'Modern Pompadour',       'Pompadour texturizado con laterales degradados o en transición.'),
+    ('10000000-0000-4000-8000-00000000000e', 'Quiff',                  'Mechón frontal levantado y peinado hacia adelante y arriba.'),
+    ('10000000-0000-4000-8000-00000000000f', 'Comb Over',              'Parte superior más larga peinada hacia un lado sobre laterales degradados.'),
+    ('10000000-0000-4000-8000-000000000010', 'Deep Side Part',         'Raya lateral definida y parte superior pulida y estructurada.'),
+    ('10000000-0000-4000-8000-000000000011', 'Faux Hawk',              'Volumen al centro con laterales más cortos y estilizados.'),
+    ('10000000-0000-4000-8000-000000000012', 'Spiky Hair',             'Parte superior corta peinada en picos definidos.'),
+    ('10000000-0000-4000-8000-000000000013', 'Messy Fringe',           'Flequillo relajado hacia el frente, con textura y movimiento.'),
+    ('10000000-0000-4000-8000-000000000014', 'Curtain Haircut',        'Cabello de largo medio, dividido naturalmente por el centro.'),
+    ('10000000-0000-4000-8000-000000000015', 'Wavy Shag',              'Corte en capas y con textura que realza las ondas.'),
+    ('10000000-0000-4000-8000-000000000016', 'Modern Mullet',          'Coronilla y laterales más cortos, con la parte posterior larga.'),
+    ('10000000-0000-4000-8000-000000000017', 'Mohawk',                 'Franja estrecha de cabello levantado, con los laterales muy cortos.'),
+    ('10000000-0000-4000-8000-000000000018', 'Tapered Afro',           'Afro natural y redondeado, con laterales degradados.'),
+    ('10000000-0000-4000-8000-000000000019', 'Temple Fade',            'Degradado limpio concentrado alrededor de las sienes.'),
+    ('10000000-0000-4000-8000-00000000001a', 'Caesar Cut',             'Flequillo corto y recto, con un largo uniforme.'),
+    ('10000000-0000-4000-8000-00000000001b', 'High Top Fade',          'Volumen en la parte superior y laterales con degradado marcado.'),
+    ('10000000-0000-4000-8000-00000000001c', 'Burst Fade',             'Degradado redondeado que sigue la curva alrededor de las orejas.'),
+    ('10000000-0000-4000-8000-00000000001d', 'Braids',                 'Peinado protector con trenzas en distintos patrones.'),
+    ('10000000-0000-4000-8000-00000000001e', 'Cornrows',               'Trenzas pegadas al cuero cabelludo en líneas rectas o curvas.'),
+    ('10000000-0000-4000-8000-00000000001f', 'Dreadlocks',             'Rastas naturales o mantenidas.'),
+    ('10000000-0000-4000-8000-000000000020', 'Bantu Knots',            'Pequeños moños enrollados distribuidos por toda la cabeza.'),
+    ('10000000-0000-4000-8000-000000000021', 'Wolf Cut',               'Corte muy capeado con volumen y forma despeinada.'),
+    ('10000000-0000-4000-8000-000000000022', 'Classic Taper',          'Corte clásico con un degradado gradual y prolijo.'),
+    ('10000000-0000-4000-8000-000000000023', 'Slicked Back Crop',      'Corte crop texturizado, peinado suavemente hacia atrás.'),
+    ('10000000-0000-4000-8000-000000000024', 'Kim Jong Un',            'Corte clásico para líderes atractivos.');
 
 INSERT INTO haircut_style_facial_structures (haircut_style_id, facial_structure_type) VALUES
     ('4dd02f15-8665-4c28-ad3d-b789847c462f', 'oval'),
@@ -209,9 +219,20 @@ INSERT INTO haircut_style_facial_structures (haircut_style_id, facial_structure_
     ('10000000-0000-4000-8000-000000000020', 'round'), ('10000000-0000-4000-8000-000000000020', 'heart'),
     ('10000000-0000-4000-8000-000000000021', 'oval'), ('10000000-0000-4000-8000-000000000021', 'triangle'),
     ('10000000-0000-4000-8000-000000000022', 'square'), ('10000000-0000-4000-8000-000000000022', 'oval'),
-    ('10000000-0000-4000-8000-000000000023', 'oval'), ('10000000-0000-4000-8000-000000000023', 'rectangle');
+    ('10000000-0000-4000-8000-000000000023', 'oval'), ('10000000-0000-4000-8000-000000000023', 'rectangle'),
+    ('10000000-0000-4000-8000-000000000024', 'oval'), ('10000000-0000-4000-8000-000000000024', 'rectangle'),
+    ('10000000-0000-4000-8000-000000000024', 'square'), ('10000000-0000-4000-8000-000000000024', 'round'),
+    ('10000000-0000-4000-8000-000000000024', 'triangle'), ('10000000-0000-4000-8000-000000000024', 'diamond'),
+    ('10000000-0000-4000-8000-000000000024', 'heart');
 
 -- ---------- appointments ----------
+
+-- Rei (A2) redeems a reward, so she must already hold the 6 completed appointments the
+-- reward guard (trg_appointments_check_reward_insert) requires before her reward appointment
+-- is inserted; completing A2 then subtracts 6 from her counter through the loyalty trigger.
+UPDATE clients
+SET completed_services_count = 6
+WHERE user_id = '7a3be44f-9740-437b-86d2-c0a0463a0ea2';
 
 INSERT INTO appointments (
     id, shop_id, client_id, is_registered_client, guest_client_name, barber_id,
@@ -299,7 +320,7 @@ INSERT INTO appointments (
 
 INSERT INTO appointments (
     id, shop_id, client_id, is_registered_client, guest_client_name, barber_id,
-    is_walk_in, status, original_scheduled_start, scheduled_start, scheduled_end,
+    is_walk_in, status, original_scheduled_start, rescheduled_at, scheduled_start, scheduled_end,
     checked_in_at, completed_at, cancelled_at, cancellation_reason,
     notes, is_reward_redemption
 ) VALUES
@@ -308,6 +329,7 @@ INSERT INTO appointments (
      '7a3be44f-9740-437b-86d2-c0a0463a0ea2', true, NULL, '0d67c12d-3947-4ac2-8667-83410cfd5ce1',
      false, 'rescheduled',
      date_trunc('day', now() + interval '2 days') + interval '12 hours',
+     now() - interval '1 day',
      date_trunc('day', now() + interval '5 days') + interval '15 hours', 
      date_trunc('day', now() + interval '5 days') + interval '15 hours 45 minutes',
      NULL, NULL, NULL, NULL,
@@ -315,39 +337,39 @@ INSERT INTO appointments (
 
 INSERT INTO appointments (
     id, shop_id, client_id, is_registered_client, guest_client_name, barber_id,
-    is_walk_in, status, scheduled_start, scheduled_end,
+    is_walk_in, status, rescheduled_at, scheduled_start, scheduled_end,
     checked_in_at, completed_at, cancelled_at, cancellation_reason,
     notes, is_reward_redemption
 ) VALUES
-    -- A12: scheduled, entra en ventana reminder_24h (en 24 horas exactas)
+    -- A13: scheduled, entra en ventana reminder_24h (en 24 horas exactas)
     ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c12', '064e25fa-26c1-4ec8-9d49-78fc5f520519',
      '9df92579-03de-47c4-aa1f-76658d361e2b', true, NULL, '60bdbfde-b471-4a48-a8dc-208a709793de',
-     false, 'scheduled',
-     now() + interval '24 hours', now() + interval '24 hours 45 minutes',
+     false, 'scheduled', NULL,
+     now() + interval '24 hours', now() + interval '25 hours 5 minutes',
      NULL, NULL, NULL, NULL,
      'Mock 24h reminder test (scheduled).', false),
 
-    -- A13: scheduled, entra en ventana reminder_4h (en 4 horas exactas)
+    -- A14: scheduled, entra en ventana reminder_4h (en 4 horas exactas)
     ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c13', '064e25fa-26c1-4ec8-9d49-78fc5f520519',
      '9df92579-03de-47c4-aa1f-76658d361e2b', true, NULL, '0d67c12d-3947-4ac2-8667-83410cfd5ce1',
-     false, 'scheduled',
+     false, 'scheduled', NULL,
      now() + interval '4 hours', now() + interval '4 hours 30 minutes',
      NULL, NULL, NULL, NULL,
      'Mock 4h reminder test (scheduled).', false),
 
-    -- A14: rescheduled, entra en ventana reminder_24h (en 23h 50m)
+    -- A15: rescheduled, entra en ventana reminder_24h (en 23h 50m)
     ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c14', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361',
      '9df92579-03de-47c4-aa1f-76658d361e2b', true, NULL, 'cf28b56a-f463-4300-8743-e20979b0901e',
-     false, 'rescheduled',
+     false, 'rescheduled', now(),
      now() + interval '23 hours 50 minutes', now() + interval '24 hours 35 minutes',
      NULL, NULL, NULL, NULL,
      'Mock 24h reminder test (rescheduled).', false),
 
-    -- A15: rescheduled, entra en ventana reminder_4h (en 3h 50m)
+    -- A16: rescheduled, entra en ventana reminder_4h (en 3h 50m)
     ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c15', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361',
      '9df92579-03de-47c4-aa1f-76658d361e2b', true, NULL, '347e8a2f-973c-4fab-97a2-144616b2ede0',
-     false, 'rescheduled',
-     now() + interval '3 hours 50 minutes', now() + interval '4 hours 20 minutes',
+     false, 'rescheduled', now(),
+     now() + interval '3 hours 50 minutes', now() + interval '4 hours 50 minutes',
      NULL, NULL, NULL, NULL,
      'Mock 4h reminder test (rescheduled).', false);
 
@@ -366,7 +388,13 @@ INSERT INTO appointment_services (appointment_id, service_id, price_at_booking, 
     ('5c088974-46e9-4077-955a-6b66e8e10c8a', 'ade5fab3-14a5-4455-8ccd-853439ca35fa', 200.00, 45), -- A9: Skin Fade
     ('7f9d8e6a-6c4b-4d1a-9f2e-8b7c6a5d4e3f', '3d4c9ce3-31e5-4825-8fa4-cbfae2b7f341', 180.00, 30), -- A10: Hot Towel Shave
     ('8a6e5d4c-3b2f-4a1e-9d8c-7b6a5f4e3d2c', '208bea03-e5d3-490a-9f43-54a1ee0decca', 150.00, 30), -- A11: Classic Haircut
-    ('9b7c6d5e-4f3a-4b2c-8d1e-6f5a4b3c2d1e', 'ade5fab3-14a5-4455-8ccd-853439ca35fa', 200.00, 45); -- A12: Skin Fade
+    ('9b7c6d5e-4f3a-4b2c-8d1e-6f5a4b3c2d1e', 'ade5fab3-14a5-4455-8ccd-853439ca35fa', 200.00, 45), -- A12: Skin Fade
+    ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c12', 'ade5fab3-14a5-4455-8ccd-853439ca35fa', 200.00, 45), -- A13: Skin Fade (24h reminder mock)
+    ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c12', 'd4d0d57a-01e0-48f8-83ef-1fc1fcd1aeb4', 100.00, 20), -- A13: Beard Trim
+    ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c13', '208bea03-e5d3-490a-9f43-54a1ee0decca', 150.00, 30), -- A14: Classic Haircut (4h reminder mock)
+    ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c14', 'ade5fab3-14a5-4455-8ccd-853439ca35fa', 200.00, 45), -- A15: Skin Fade (24h reminder mock, rescheduled)
+    ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c15', '3d4c9ce3-31e5-4825-8fa4-cbfae2b7f341', 180.00, 30), -- A16: Hot Towel Shave (4h reminder mock, rescheduled)
+    ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c15', '208bea03-e5d3-490a-9f43-54a1ee0decca', 150.00, 30); -- A16: Classic Haircut
 
 -- ---------- AI recommendation history ----------
 

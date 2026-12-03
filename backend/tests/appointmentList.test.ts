@@ -299,6 +299,11 @@ describe('GET /api/appointments', () => {
             expectIds(await get(managerToken, `?barberId=${barber2}`), ['shop2Cancelled']);
         });
 
+        test('filtra por isWalkIn', async () => {
+            expectIds(await get(managerToken, '?isWalkIn=true'), ['day2Guest']);
+            expectIds(await get(managerToken, '?isWalkIn=false'), ['today', 'shop2Cancelled', 'lastDay']);
+        });
+
         test('combina filtros', async () => {
             const res = await get(managerToken, `?shopId=${shop1}&clientType=registered&status=scheduled`);
             expectIds(res, ['today']);
@@ -339,5 +344,57 @@ describe('GET /api/appointments', () => {
             completedServicesCount: expect.any(Number),
         });
         expect(guest).toMatchObject({ isRegisteredClient: false, guestClientName: 'Invitado', client: null });
+    });
+
+    describe('barbero de la cita', () => {
+        const getById = (token: string, id: string) =>
+            request(app).get(`/api/appointments/${id}`).set('Authorization', `Bearer ${token}`);
+        const setBarber1 = (firstName: string, lastName: string, isAcceptingBookings: boolean) =>
+            getPool().query(
+                `UPDATE barbers SET first_name = $2, last_name = $3, is_accepting_bookings = $4 WHERE id = $1`,
+                [barber1, firstName, lastName, isAcceptingBookings]
+            );
+
+        test('cada cita de la lista trae su propio barbero', async () => {
+            const res = await get(managerToken);
+            for (const appointment of res.body.data) {
+                expect(appointment.barber.id).toBe(appointment.barberId);
+            }
+            expect(new Set(res.body.data.map((a: { barberId: string }) => a.barberId))).toEqual(
+                new Set([barber1, barber2])
+            );
+        });
+
+        test('cliente y personal reciben el nombre aunque el barbero ya no acepte reservas', async () => {
+            const expected = { id: barber1, firstName: 'Carlos', lastName: 'Pausado' };
+            await setBarber1('Carlos', 'Pausado', false);
+            try {
+                for (const token of [client1Token, receptionistToken, managerToken]) {
+                    const list = await get(token);
+                    const today = list.body.data.find((a: { id: string }) => a.id === ids.today);
+                    expect(today.barber).toEqual(expected);
+
+                    const single = await getById(token, ids.today!);
+                    expect(single.status).toBe(200);
+                    expect(single.body.data.barber).toEqual(expected);
+                }
+            } finally {
+                await setBarber1('Barber', 'Fixture', true);
+            }
+        });
+
+        test('una cita terminada conserva el nombre de un barbero dado de baja', async () => {
+            const deletedBarber = (
+                await insertBarber(shop1, { firstName: 'Dado', lastName: 'DeBaja', isDeleted: true })
+            ).id;
+            const appointmentId = await insertAppointment(shop1, deletedBarber, ...slot(-3, 12 * HOUR_MS), {
+                clientId: client1Id,
+                status: 'completed',
+            });
+
+            const res = await getById(client1Token, appointmentId);
+            expect(res.status).toBe(200);
+            expect(res.body.data.barber).toEqual({ id: deletedBarber, firstName: 'Dado', lastName: 'DeBaja' });
+        });
     });
 });

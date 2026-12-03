@@ -7,6 +7,7 @@ import {
     checkInAppointment,
     getAppointment,
     listAppointments,
+    markAppointmentNoShow,
     registerAppointment,
     updateAppointment,
 } from '../services/appointmentService.js';
@@ -35,6 +36,7 @@ const createAppointmentSchema = z
             .max(100, 'Guest client name must be at most 100 characters')
             .optional(),
         notes: notesField.optional(),
+        isWalkIn: z.boolean().optional(),
     })
     .refine((data) => !(data.clientId && data.guestClientName), {
         message: 'Provide either clientId or guestClientName, not both',
@@ -84,6 +86,10 @@ const listAppointmentsQuerySchema = z.object({
     shopId: z.uuid('Invalid shop ID format').optional(),
     clientType: z.enum(['registered', 'visitor'], 'Invalid clientType, expected registered or visitor').optional(),
     barberId: z.uuid('Invalid barber ID format').optional(),
+    isWalkIn: z
+        .enum(['true', 'false'])
+        .transform((val) => val === 'true')
+        .optional(),
 });
 
 // Agendar cita.
@@ -163,6 +169,26 @@ export const checkIn: ApiHandler<AppointmentResponse> = async (req, res) => {
         const result = await checkInAppointment(id, token);
 
         sendSuccess({ res, data: result, message: 'Appointment checked in successfully' });
+    } catch (error: unknown) {
+        if (error instanceof ZodError) {
+            sendValidationError({ res, error });
+            return;
+        }
+        if (error instanceof ApiError) {
+            sendFail({ res, message: error.message, status: error.code });
+            return;
+        }
+        sendInternalServerError({ res, error: [String(error)] });
+    }
+};
+
+export const markNoShow: ApiHandler<AppointmentResponse> = async (req, res) => {
+    try {
+        const token = extractBearerFromHeader(req);
+        const { id } = appointmentIdParamSchema.parse(req.params);
+        const result = await markAppointmentNoShow(id, token);
+
+        sendSuccess({ res, data: result, message: 'Appointment marked as no-show successfully' });
     } catch (error: unknown) {
         if (error instanceof ZodError) {
             sendValidationError({ res, error });

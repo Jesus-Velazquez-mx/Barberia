@@ -5,7 +5,11 @@ import type { Client } from '../types/entities/client.interface.js';
 import type { UserResponse } from '../types/dto/userResponse.interface.js';
 import type { ManagerResponse } from '../types/dto/managerResponse.interface.js';
 import type { ReceptionistResponse } from '../types/dto/receptionistResponse.interface.js';
-import type { ClientResponse, ClientDetailResponse } from '../types/dto/clientResponse.interface.js';
+import type {
+    ClientResponse,
+    ClientDetailResponse,
+    ClientUpdateResponse,
+} from '../types/dto/clientResponse.interface.js';
 import type { ClientWithUser } from '../repositories/clientRepository.js';
 
 /**
@@ -56,6 +60,14 @@ export const toClientDetailResponse = (client: ClientWithUser): ClientDetailResp
     createdAt: client.created_at,
     updatedAt: client.updated_at,
     clientTelegramId: client.client_telegram_id,
+});
+
+export const toClientUpdateResponse = (client: ClientWithUser): ClientUpdateResponse => ({
+    ...toClientDetailResponse(client),
+    profile: {
+        facialStructureType: client.facial_structure_type,
+        completedServicesCount: client.completed_services_count,
+    },
 });
 
 // The *Profile mappers below are used to nest role data inside `user` in

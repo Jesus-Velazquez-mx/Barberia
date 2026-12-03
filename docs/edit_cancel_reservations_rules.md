@@ -14,14 +14,14 @@ Resumen de las reglas de negocio definidas para editar y cancelar citas. Para el
    - **El cliente no se puede editar.**
    - Para cambiar la **sucursal**, hay que cancelar la cita y crear una nueva.
 8. **Duración y traslapes**: la duración de la cita es la suma de las duraciones de todos sus servicios. Un barbero nunca puede tener dos citas traslapadas. Si se cambian los servicios sin cambiar de barbero y la duración total resulta mayor que la original, el sistema debe validar que el barbero tenga tiempo libre suficiente para el cambio.
-9. **Límites de rescheduled**: una cita puede ser reagendada un máximo de 2 veces.
+9. **Sin límite de reagendas**: no hay un número máximo de veces que una cita puede reagendarse (ni cancelarse).
 10. **Sin bitácora**: por ahora no se lleva un registro de auditoría de los cambios en las citas.
 
 ## 2. Reglas por rol
 
 ### Cliente
 - Puede editar y cancelar sus citas solo cuando faltan **8 horas o más** para la hora agendada. Con menos de 8 horas no puede editar ni cancelar.
-- Si no se presenta a una cita y esta incluía un servicio gratis del programa de lealtad, **pierde ese servicio gratis** y su contador de visitas **vuelve a cero**.
+- Si no se presenta a una cita y esta incluía un servicio gratis del programa de lealtad, **pierde ese servicio gratis** y su contador de visitas **vuelve a cero**, incluido cualquier progreso que excediera el umbral (es intencional, como incentivo para no faltar).
 
 ### Recepcionista
 - Puede crear, editar y cancelar citas **solo de su sucursal asignada**.
@@ -34,8 +34,10 @@ Resumen de las reglas de negocio definidas para editar y cancelar citas. Para el
 
 ## 3. Cancelaciones y programa de lealtad
 
-- Si una cita con **canje de recompensa** se cancela (ya sea por el cliente o por el personal), el cliente **conserva la recompensa** y puede usarla en otra cita.
+- Si una cita con **canje de recompensa** se cancela (ya sea por el cliente o por el personal), el cliente **conserva la recompensa** y se le aplica automáticamente en la siguiente cita que agende.
 - La recompensa **solo se pierde cuando la cita se marca como no-show** (el cliente no se presentó).
+- **Editar nunca agrega ni quita la recompensa.** La recompensa se decide solo al crear la cita; reprogramar, cambiar de barbero o editar las notas la conserva, y la petición de edición no puede definirla (`PUT /api/appointments/:id` con `isRewardRedemption` responde `400`).
+- Si se cambian los servicios de una cita con recompensa, **se recalcula el servicio gratis**: siempre es el de menor precio de los que quede (en un empate, el de menor `service_id`). Los servicios que se conservan mantienen el precio con el que se agendaron.
 
 ## 4. Barberos y citas pendientes
 
@@ -47,4 +49,4 @@ Resumen de las reglas de negocio definidas para editar y cancelar citas. Para el
 - **Citas de invitados**: una cita de un cliente no registrado (invitado) **no puede convertirse** en una cita de cliente registrado, ni al revés.
 - **Disponibilidad**: cualquier nuevo horario debe respetar el turno del barbero, el horario de la sucursal (lunes a sábado) y la regla de una sola cita a la vez por barbero.
 - **Pagos**: el pago siempre se realiza en persona en la barbería; el sistema no gestiona pagos, por lo que cancelar o reprogramar no implica reembolsos ni cargos.
-- **Notificaciones**: las confirmaciones, recordatorios y notificaciones de cualquier operación sobre citas (agendar, editar, cancelar) están **pendientes de implementar**.
+- **Notificaciones**: los **recordatorios** de citas ya están implementados y se envían únicamente por **Telegram** (unas 24 horas y 4 horas antes de la cita). Al reagendar, los recordatorios se calculan con el nuevo horario; al cancelar, dejan de enviarse. **No** se envía confirmación al agendar ni aviso al editar o cancelar una cita.

@@ -13,11 +13,12 @@ import {
     updateClientTelegramId
 } from '../repositories/clientRepository.js';
 import type { FacialStructureType } from '../types/entities/client.interface.js';
-import type { ClientDetailResponse } from '../types/dto/clientResponse.interface.js';
-import { toClientDetailResponse } from '../utils/userMapper.js';
+import type { ClientDetailResponse, ClientUpdateResponse } from '../types/dto/clientResponse.interface.js';
+import { toClientDetailResponse, toClientUpdateResponse } from '../utils/userMapper.js';
 import { isUserSessionValid } from '../utils/userSession.js';
 import { canCreateClient } from './userPermissions.js';
 import type { ClientWithUser } from '../repositories/clientRepository.js';
+import { deleteUserPhoto } from './bucketService.js';
 
 export interface CreateClientDTO {
     firstName: string;
@@ -142,7 +143,7 @@ export const searchClients = async (term: string, token: string): Promise<Client
  * Un cliente puede actualizar su propio perfil; el personal (manager y receptionist) puede actualizar cualquier cliente.
  * Solo el personal puede modificar 'completedServicesCount'.
  */
-export const updateClient = async (fields: UpdateClientDTO, token: string): Promise<ClientDetailResponse> => {
+export const updateClient = async (fields: UpdateClientDTO, token: string): Promise<ClientUpdateResponse> => {
     const actor = decodeToken(token);
     if (!(await isUserActive(actor.id))) {
         throw new ApiError(ApiErrorCode.ACCOUNT_DEACTIVATED, 'Account is deactivated');
@@ -174,7 +175,7 @@ export const updateClient = async (fields: UpdateClientDTO, token: string): Prom
     }
 
     const updated = await updateClientById(updateData);
-    return toClientDetailResponse(updated);
+    return toClientUpdateResponse(updated);
 };
 
 /**
@@ -205,6 +206,7 @@ export const deleteClient = async (id: string, token: string): Promise<void> => 
         throw new ApiError(ApiErrorCode.CONFLICT, 'Cannot delete a client with pending appointments');
     }
 
+    await deleteUserPhoto(id);
     await deleteClientById(id);
 };
 

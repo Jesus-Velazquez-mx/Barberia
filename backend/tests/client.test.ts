@@ -1,6 +1,6 @@
+import { jest } from '@jest/globals';
 import request from 'supertest';
 import express from 'express';
-import router from '../src/routes/routes.js';
 import connection from '../src/connection/connection.js';
 import { signToken } from '../src/services/jwtTokenService.js';
 import type { User, UserRole } from '../src/types/entities/user.interface.js';
@@ -9,7 +9,20 @@ import {
     generateUniquePhone,
     generateUniqueName as uniqueName,
 } from './helpers/uniqueValues.js';
-import { getSeededShiftId } from './helpers/availabilityFixtures.js';
+import { getSeededShiftId, insertBarber, insertAppointment, cleanupFixtures } from './helpers/availabilityFixtures.js';
+
+// S3 se reemplaza por un mock: borrar un cliente también borra su foto del bucket.
+// El mock debe registrarse antes de cargar el router (ESM), por eso se importa con await import.
+const deleteUserPhoto = jest.fn<(userId: string) => Promise<void>>().mockResolvedValue(undefined);
+
+jest.unstable_mockModule('../src/services/bucketService.js', () => ({
+    deleteUserPhoto,
+    moveHaircutPhoto: jest.fn(),
+    generatePresignedURL: jest.fn(),
+    generateHaircutImageURL: jest.fn(),
+}));
+
+const { default: router } = await import('../src/routes/routes.js');
 
 const { connectDB, closeDB, getPool } = connection;
 
@@ -71,6 +84,8 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+    // Citas y barberos creados con los fixtures compartidos (antes que las sucursales que referencian).
+    await cleanupFixtures();
     const pool = getPool();
     if (createdUserIds.length > 0) {
         // Limpieza en cascada respetando restricciones
@@ -488,6 +503,11 @@ describe('CRUD de Clientes (/api/clients)', () => {
             expect(response.status).toBe(200);
             expect(response.body.data.firstName).toBe('Alejandro');
             expect(response.body.data.phone).toBe(newPhone);
+            // Incluye `profile` con la misma forma que user.profile del login, para reemplazar la sesión guardada
+            expect(response.body.data.profile).toEqual({
+                facialStructureType: null,
+                completedServicesCount: 0,
+            });
 
             // Comprobación en base de datos
             const uCheck = await getPool().query('SELECT first_name, phone FROM users WHERE id = $1', [clientUser.id]);
@@ -658,6 +678,87 @@ describe('CRUD de Clientes (/api/clients)', () => {
     // 4. DELETE (DELETE /api/clients/:id)
     // =========================================================================
     describe('DELETE /api/clients/:id (Borrado Físico de Clientes)', () => {
+        let shopId: string;
+        let barberId: string;
+        // Cada cita usa un día distinto en el futuro para no chocar con el horario del barbero
+        let dayOffset = 0;
+
+        beforeAll(async () => {
+            shopId = await insertShop(managerUser.id);
+            barberId = (await insertBarber(shopId)).id;
+        });
+
+        beforeEach(() => {
+            deleteUserPhoto.mockClear();
+        });
+
+        const insertClientWithAppointment = async (
+            status: 'scheduled' | 'rescheduled' | 'checked_in' | 'completed' | 'cancelled'
+        ) => {
+            const clientUser = await insertUser('client');
+            await getPool().query('INSERT INTO clients (user_id) VALUES ($1)', [clientUser.id]);
+            dayOffset += 1;
+            const start = new Date(Date.UTC(2100, 0, dayOffset, 16, 0));
+            const end = new Date(start.getTime() + 30 * 60 * 1000);
+            await insertAppointment(shopId, barberId, start, end, { clientId: clientUser.id, status });
+            return clientUser;
+        };
+
+        test.each(['scheduled', 'rescheduled', 'checked_in'] as const)(
+            'Debe responder 409 Conflict si el cliente tiene una cita %s y no borrar la cuenta',
+            async (status) => {
+                const clientUser = await insertClientWithAppointment(status);
+                const token = mintToken(clientUser.id, 'client', clientUser.email);
+
+                const response = await request(app)
+                    .delete(`/api/clients/${clientUser.id}`)
+                    .set('Authorization', `Bearer ${token}`);
+
+                expect(response.status).toBe(409);
+                expect(response.body.message).toContain('Cannot delete a client with pending appointments');
+                expect(deleteUserPhoto).not.toHaveBeenCalled();
+
+                const usersCheck = await getPool().query('SELECT 1 FROM users WHERE id = $1', [clientUser.id]);
+                expect(usersCheck.rows.length).toBe(1);
+            }
+        );
+
+        test.each(['manager', 'receptionist'] as const)(
+            'Debe responder 409 Conflict si un %s intenta eliminar a un cliente con citas pendientes y no borrar la cuenta',
+            async (staffRole) => {
+                const clientUser = await insertClientWithAppointment('scheduled');
+                const staffToken = staffRole === 'manager' ? managerToken : receptionistToken;
+
+                const response = await request(app)
+                    .delete(`/api/clients/${clientUser.id}`)
+                    .set('Authorization', `Bearer ${staffToken}`);
+
+                expect(response.status).toBe(409);
+                expect(response.body.message).toContain('Cannot delete a client with pending appointments');
+                expect(deleteUserPhoto).not.toHaveBeenCalled();
+
+                const usersCheck = await getPool().query('SELECT 1 FROM users WHERE id = $1', [clientUser.id]);
+                expect(usersCheck.rows.length).toBe(1);
+            }
+        );
+
+        test.each(['completed', 'cancelled'] as const)(
+            'Un cliente con una cita %s puede eliminar su cuenta (200)',
+            async (status) => {
+                const clientUser = await insertClientWithAppointment(status);
+                const token = mintToken(clientUser.id, 'client', clientUser.email);
+
+                const response = await request(app)
+                    .delete(`/api/clients/${clientUser.id}`)
+                    .set('Authorization', `Bearer ${token}`);
+
+                expect(response.status).toBe(200);
+
+                const usersCheck = await getPool().query('SELECT 1 FROM users WHERE id = $1', [clientUser.id]);
+                expect(usersCheck.rows.length).toBe(0);
+            }
+        );
+
         test('Un cliente puede eliminar su propia cuenta mediante borrado físico (Hard delete)', async () => {
             const clientUser = await insertUser('client');
             await getPool().query('INSERT INTO clients (user_id) VALUES ($1)', [clientUser.id]);
@@ -669,6 +770,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
 
             expect(response.status).toBe(200);
             expect(response.body.message).toContain('Client deleted successfully');
+            expect(deleteUserPhoto).toHaveBeenCalledWith(clientUser.id);
 
             // Verificar borrado físico en ambas tablas: clients y users
             const pool = getPool();
@@ -688,6 +790,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                 .set('Authorization', `Bearer ${managerToken}`);
 
             expect(response.status).toBe(200);
+            expect(deleteUserPhoto).toHaveBeenCalledWith(clientUser.id);
 
             const pool = getPool();
             const check = await pool.query('SELECT * FROM users WHERE id = $1', [clientUser.id]);
@@ -703,8 +806,9 @@ describe('CRUD de Clientes (/api/clients)', () => {
                 .set('Authorization', `Bearer ${receptionistToken}`);
 
             expect(response.status).toBe(200);
+            expect(deleteUserPhoto).toHaveBeenCalledWith(clientUser.id);
 
-            // La base de datos debe conservarse intacta
+            // El usuario debe quedar eliminado de la base de datos
             const pool = getPool();
             const check = await pool.query('SELECT * FROM users WHERE id = $1', [clientUser.id]);
             expect(check.rows.length).toBe(0);
@@ -724,6 +828,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
 
             expect(response.status).toBe(403);
             expect(response.body.message).toContain('You do not have permission to delete this account');
+            expect(deleteUserPhoto).not.toHaveBeenCalled();
         });
 
         test('Debe responder 404 Not Found si el cliente a eliminar no existe', async () => {
@@ -734,6 +839,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
 
             expect(response.status).toBe(404);
             expect(response.body.message).toContain('Client not found');
+            expect(deleteUserPhoto).not.toHaveBeenCalled();
         });
 
         test('Debe responder 401 Unauthorized si no se envía token', async () => {

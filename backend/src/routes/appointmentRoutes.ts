@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { cancel, checkIn, create, getById, list, update } from '../controllers/appointmentController.js';
+import { cancel, checkIn, create, getById, list, markNoShow, update } from '../controllers/appointmentController.js';
 
 const router = Router();
 
@@ -13,10 +13,15 @@ const router = Router();
  *       Agenda una cita para un barbero, uno o más servicios y un horario. La sucursal se deriva del barbero (`barberId`), ya que cada barbero trabaja en una sola sucursal. `scheduledStart` debe ser uno de los `startTimes`
  *       devueltos por `GET /api/shops/{id}/availability` para ese barbero y esos mismos servicios. La duración de la cita es la suma de las duraciones de los servicios. Requiere token JWT.
  *       Permisos por rol:
- *       - client: solo para sí mismo (`clientId` se puede omitir); no puede agendar para invitados.
+ *       - client: solo para sí mismo (`clientId` se puede omitir); no puede agendar para invitados ni crear citas walk-in (403).
  *       - receptionist: para un cliente registrado (`clientId`) o un invitado (`guestClientName`), solo en su sucursal.
  *       - manager: para un cliente registrado (`clientId`) o un invitado (`guestClientName`), solo en las sucursales que administra.
+ *       Walk-ins: al enviar `isWalkIn: true`, solo receptionist (su sucursal) o manager (sus sucursales) pueden registrarlo, y `scheduledStart` debe ser del día actual en la zona horaria del negocio (400 si es de otro día).
  *       Si dos personas intentan reservar el mismo horario al mismo tiempo, solo una lo obtiene; la otra recibe 409.
+ *       Recompensa de lealtad: se aplica automáticamente; no se solicita ni se puede rechazar, y `isRewardRedemption` en el cuerpo se ignora.
+ *       Si el cliente registrado tiene 6 o más en su contador y no tiene otra cita de recompensa abierta (`scheduled`, `rescheduled` o `checked_in`),
+ *       el servicio de menor precio queda gratis (en empate, el de menor `serviceId`), lo agende él o el personal, también en walk-ins.
+ *       Los invitados nunca la reciben. Quien no califica recibe una cita normal, sin error.
  *     security:
  *       - bearerAuth: []
  *     requestBody:
@@ -48,6 +53,9 @@ const router = Router();
  *               notes:
  *                 type: string
  *                 maxLength: 500
+ *               isWalkIn:
+ *                 type: boolean
+ *                 description: Opcional. Marca la cita como un walk-in (cliente sin cita previa registrado por staff). Requiere rol manager o receptionist en su sucursal y fecha en el día actual del negocio.
  *     responses:
  *       201:
  *         description: Cita creada. `data` contiene la cita con `barberId` y la lista `services` agendados.
@@ -62,6 +70,15 @@ const router = Router();
  *                     id: { type: string, format: uuid }
  *                     shopId: { type: string, format: uuid }
  *                     barberId: { type: string, format: uuid }
+ *                     barber:
+ *                       type: object
+ *                       nullable: true
+ *                       description: Barbero de la cita. Se incluye aunque ya no acepte reservas o esté dado de baja.
+ *                       properties:
+ *                         id: { type: string, format: uuid }
+ *                         firstName: { type: string, example: Juan }
+ *                         lastName: { type: string, example: Pérez }
+ *                     isWalkIn: { type: boolean }
  *                     clientId: { type: string, format: uuid, nullable: true }
  *                     isRegisteredClient: { type: boolean }
  *                     guestClientName: { type: string, nullable: true }
@@ -69,6 +86,15 @@ const router = Router();
  *                     scheduledStart: { type: string, format: date-time }
  *                     scheduledEnd: { type: string, format: date-time }
  *                     notes: { type: string, nullable: true }
+ *                     isRewardRedemption: { type: boolean, description: La cita canjea la recompensa de lealtad. }
+ *                     rewardDiscount:
+ *                       type: object
+ *                       nullable: true
+ *                       description: Servicio gratis (el de menor precio de la cita). Es null si la cita no canjea recompensa.
+ *                       properties:
+ *                         serviceId: { type: string, format: uuid }
+ *                         amount: { type: number, example: 200 }
+ *                     amountDue: { type: number, example: 150, description: Suma de priceAtBooking menos rewardDiscount.amount. }
  *                     services:
  *                       type: array
  *                       items:
@@ -77,19 +103,23 @@ const router = Router();
  *                           serviceId: { type: string, format: uuid }
  *                           priceAtBooking: { type: number, example: 200 }
  *                           durationMinutesAtBooking: { type: integer, example: 30 }
+ *                     rescheduledAt: { type: string, format: date-time, nullable: true, description: Último cambio de fecha, hora o barbero; null si nunca se reagendó. }
  *                     createdAt: { type: string, format: date-time }
  *                     updatedAt: { type: string, format: date-time }
  *                 message: { type: string, example: Appointment created successfully }
  *       400:
- *         description: Error de validación en los campos proporcionados (p. ej. serviceIds vacío o con repetidos).
+ *         description: Error de validación en los campos proporcionados o walk-in programado fuera del día actual.
  *       401:
  *         description: Token ausente o inválido.
  *       403:
- *         description: Cuenta desactivada o el rol no tiene permiso para agendar esta cita.
+ *         description: Cuenta desactivada, el rol no tiene permiso para agendar esta cita o cliente intentando crear walk-in.
  *       404:
  *         description: Sucursal, barbero, servicio o cliente no encontrado / inactivo.
  *       409:
- *         description: El horario ya no está disponible.
+ *         description: |
+ *           El horario ya no está disponible. `message` indica el motivo:
+ *           - `Selected time slot has already passed`: solo walk-ins; la hora de inicio ya transcurrió según el reloj del servidor.
+ *           - `Selected time slot is not available` o `Selected time slot is no longer available`: el horario no se ofrece o lo tomó otra reserva.
  *       422:
  *         description: Fecha pasada o fuera del rango agendable, o falta clientId / guestClientName.
  *       500:
@@ -149,6 +179,10 @@ router.post('/appointments', create);
  *         name: barberId
  *         schema: { type: string, format: uuid }
  *         description: Solo recepción y gerentes. Citas de un barbero.
+ *       - in: query
+ *         name: isWalkIn
+ *         schema: { type: boolean }
+ *         description: Solo recepción y gerentes. Filtra por citas walk-in (true) o normales (false).
  *     responses:
  *       200:
  *         description: Lista de citas (puede estar vacía). Cada cita incluye su lista `services`.
@@ -165,6 +199,15 @@ router.post('/appointments', create);
  *                       id: { type: string, format: uuid }
  *                       shopId: { type: string, format: uuid }
  *                       barberId: { type: string, format: uuid }
+ *                       barber:
+ *                         type: object
+ *                         nullable: true
+ *                         description: Barbero de la cita. Se incluye aunque ya no acepte reservas o esté dado de baja.
+ *                         properties:
+ *                           id: { type: string, format: uuid }
+ *                           firstName: { type: string, example: Juan }
+ *                           lastName: { type: string, example: Pérez }
+ *                       isWalkIn: { type: boolean }
  *                       clientId: { type: string, format: uuid, nullable: true }
  *                       isRegisteredClient: { type: boolean }
  *                       guestClientName: { type: string, nullable: true }
@@ -172,6 +215,15 @@ router.post('/appointments', create);
  *                       scheduledStart: { type: string, format: date-time }
  *                       scheduledEnd: { type: string, format: date-time }
  *                       notes: { type: string, nullable: true }
+ *                       isRewardRedemption: { type: boolean, description: La cita canjea la recompensa de lealtad. }
+ *                       rewardDiscount:
+ *                         type: object
+ *                         nullable: true
+ *                         description: Servicio gratis (el de menor precio de la cita). Es null si la cita no canjea recompensa.
+ *                         properties:
+ *                           serviceId: { type: string, format: uuid }
+ *                           amount: { type: number, example: 200 }
+ *                       amountDue: { type: number, example: 150, description: Suma de priceAtBooking menos rewardDiscount.amount. }
  *                       services:
  *                         type: array
  *                         items:
@@ -180,6 +232,7 @@ router.post('/appointments', create);
  *                             serviceId: { type: string, format: uuid }
  *                             priceAtBooking: { type: number, example: 200 }
  *                             durationMinutesAtBooking: { type: integer, example: 30 }
+ *                       rescheduledAt: { type: string, format: date-time, nullable: true, description: Último cambio de fecha, hora o barbero; null si nunca se reagendó. }
  *                       createdAt: { type: string, format: date-time }
  *                       updatedAt: { type: string, format: date-time }
  *                 message: { type: string, example: Appointments retrieved successfully }
@@ -250,10 +303,14 @@ router.get('/appointments/:id', getById);
  *       - Un nuevo `scheduledStart` debe ser uno de los `startTimes` de `GET /api/shops/{id}/availability` para el barbero y los servicios finales,
  *         **enviando `excludeAppointmentId` con el id de esta cita** para que su horario actual no la bloquee, y caer dentro de los 30 días
  *         posteriores a la fecha en que se agendó. Puede ser un día anterior o posterior, o el mismo día a otra hora.
+ *       - En un servicio sin cita (walk-in) la fecha y la hora no se pueden cambiar: un `scheduledStart` distinto del actual responde 422
+ *         (enviar el actual se acepta). El barbero, los servicios y las notas se pueden editar si hay disponibilidad a esa misma hora.
  *       - `barberId` debe ser un barbero activo de la misma sucursal que la cita; se puede conservar el mismo.
  *       - La duración es la suma de las duraciones de los servicios; si crece, el barbero debe tener tiempo libre suficiente. Los servicios que se
  *         conservan mantienen su precio y duración originales; los nuevos usan los valores actuales del catálogo.
- *       - Cambiar `scheduledStart` o `barberId` deja la cita en `rescheduled`; editar solo servicios o notas conserva su estado.
+ *       - Cambiar `scheduledStart` o `barberId` deja la cita en `rescheduled` y actualiza `rescheduledAt`; editar solo servicios o notas conserva
+ *         ambos. `rescheduledAt` se mantiene aunque la cita pase después a otro estado.
+ *       - La edición no agrega ni quita la recompensa de lealtad; si la cita la canjea, al cambiar los servicios se recalcula cuál es el gratis.
  *       Si una edición y otra reserva compiten por el mismo horario, solo una lo obtiene; la otra recibe 409.
  *     security:
  *       - bearerAuth: []
@@ -289,7 +346,7 @@ router.get('/appointments/:id', getById);
  *                 description: Envía null para borrar las notas.
  *     responses:
  *       200:
- *         description: Cita actualizada. `data` tiene la misma forma que la respuesta de `POST /api/appointments` (con `originalScheduledStart` sin cambios).
+ *         description: Cita actualizada. `data` tiene la misma forma que la respuesta de `POST /api/appointments` (con `originalScheduledStart` sin cambios y `rescheduledAt` con la fecha del último cambio de horario o barbero).
  *       400:
  *         description: Error de validación (UUID, fecha, servicios repetidos, cuerpo vacío o campos no editables).
  *       401:
@@ -301,12 +358,11 @@ router.get('/appointments/:id', getById);
  *       409:
  *         description: La cita ya no es editable (estado distinto de scheduled / rescheduled o ya inició) o el horario no está disponible.
  *       422:
- *         description: Barbero de otra sucursal o que no acepta reservas, o nuevo horario fuera de los 30 días posteriores a la fecha en que se agendó.
+ *         description: Barbero de otra sucursal o que no acepta reservas, nuevo horario fuera de los 30 días posteriores a la fecha en que se agendó, o intento de cambiar la fecha u hora de un walk-in.
  *       500:
  *         description: Error interno del servidor.
  */
 router.put('/appointments/:id', update);
-
 
 /**
  * @swagger
@@ -409,5 +465,43 @@ router.put('/appointments/:id/cancel', cancel);
  *         description: Error interno del servidor.
  */
 router.put('/appointments/:id/check-in', checkIn);
+
+/**
+ * @swagger
+ * /api/appointments/{id}/no-show:
+ *   put:
+ *     summary: Marca una cita como no-show
+ *     tags: [Appointments]
+ *     description: |
+ *       Permite únicamente a la recepción de la sucursal marcar como no-show desde `scheduledStart`.
+ *       Solo aplica a citas `scheduled` o `rescheduled` que no sean walk-ins. El job automático conserva su
+ *       tolerancia de 10 minutos. La transición es atómica; si la cita ya cambió de estado, responde 409.
+ *       Si la cita canjeaba recompensa, el trigger de base de datos reinicia el contador de lealtad del cliente.
+ *       Requiere token JWT.
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: string, format: uuid }
+ *         description: Id de la cita.
+ *     responses:
+ *       200:
+ *         description: Cita actualizada con estado `no_show`.
+ *       400:
+ *         description: Id con formato UUID inválido.
+ *       401:
+ *         description: Token ausente o inválido.
+ *       403:
+ *         description: El usuario no es recepcionista de la sucursal de la cita.
+ *       404:
+ *         description: Cita no encontrada.
+ *       409:
+ *         description: La cita no es elegible, es un walk-in o ya cambió de estado.
+ *       500:
+ *         description: Error interno del servidor.
+ */
+router.put('/appointments/:id/no-show', markNoShow);
 
 export default router;

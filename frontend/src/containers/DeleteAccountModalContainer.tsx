@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { deleteUser } from '../services/userService';
+import { deleteClient } from '../services/clientService';
 import { ApiError } from '../types/api';
 import type { DeleteAccountFormValues } from '../types/auth';
 import { DeleteAccountModal } from '../components/profile/DeleteAccountModalComponent';
 import { useAuth } from '../context/AuthContext';
 
 const CONFIRMATION_WORD = 'ELIMINAR';
+/* El backend responde 409 si el cliente tiene citas agendadas, reagendadas o iniciadas. */
+const PENDING_APPOINTMENTS_MESSAGE =
+  'No puedes eliminar tu cuenta mientras tengas citas agendadas, reagendadas o en curso. Cancélalas o espera a que concluyan e inténtalo de nuevo.';
 
 interface DeleteAccountModalContainerProps {
   isOpen: boolean;
@@ -51,10 +54,15 @@ export function DeleteAccountModalContainer({ isOpen, onClose }: DeleteAccountMo
     }
 
     try {
-      await deleteUser(user.id, token);
+      await deleteClient(user.id, token);
       logout();
       navigate('/');
     } catch (error) {
+      if (error instanceof ApiError && error.status === 409) {
+        setServerError(PENDING_APPOINTMENTS_MESSAGE);
+        return;
+      }
+
       const errorMessage =
         error instanceof ApiError ? error.message : 'No se pudo eliminar la cuenta. Intenta de nuevo.';
       setServerError(errorMessage);

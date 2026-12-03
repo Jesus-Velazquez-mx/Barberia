@@ -41,6 +41,8 @@ describe('Pruebas de endpoints de Categorías de Insumos (Supplies Categories)',
 
     let categoryId1: string;
     let categoryId2: string;
+    let categoryName1: string;
+    let categoryName2: string;
 
     // Arreglo para guardar IDs creados en las pruebas y borrarlos al final
     const createdCategoryIds: string[] = [];
@@ -57,9 +59,11 @@ describe('Pruebas de endpoints de Categorías de Insumos (Supplies Categories)',
         clientToken = mintToken(clientUser.id, 'client', clientUser.email);
         receptionistToken = mintToken(receptionistUser.id, 'receptionist', receptionistUser.email);
 
-        // 2. Insertar categorías base para probar los GET
-        categoryId1 = await insertCategory('A_Test Category', 'Descripción A');
-        categoryId2 = await insertCategory('Z_Test Category', 'Descripción Z');
+        // 2. Insertar categorías base con nombres únicos para probar los GET
+        categoryName1 = generateUniqueFixtureName('A_Test Category');
+        categoryName2 = generateUniqueFixtureName('Z_Test Category');
+        categoryId1 = await insertCategory(categoryName1, 'Descripción A');
+        categoryId2 = await insertCategory(categoryName2, 'Descripción Z');
         createdCategoryIds.push(categoryId1, categoryId2);
     });
 
@@ -85,7 +89,7 @@ describe('Pruebas de endpoints de Categorías de Insumos (Supplies Categories)',
             // Verificar que al menos nuestras 2 categorías insertadas existan en la respuesta
             const cat1 = res.body.data.find((c: any) => c.id === categoryId1);
             expect(cat1).toBeDefined();
-            expect(cat1.name).toBe('A_Test Category');
+            expect(cat1.name).toBe(categoryName1);
 
             const cat2 = res.body.data.find((c: any) => c.id === categoryId2);
             expect(cat2).toBeDefined();
@@ -120,7 +124,7 @@ describe('Pruebas de endpoints de Categorías de Insumos (Supplies Categories)',
 
             expect(res.status).toBe(200);
             expect(res.body.data.id).toBe(categoryId1);
-            expect(res.body.data.name).toBe('A_Test Category');
+            expect(res.body.data.name).toBe(categoryName1);
             expect(res.body.data.description).toBe('Descripción A');
         });
 
@@ -222,7 +226,7 @@ describe('Pruebas de endpoints de Categorías de Insumos (Supplies Categories)',
             const res = await request(app)
                 .post('/api/suppliesCategories')
                 .set('Authorization', `Bearer ${managerToken}`)
-                .send({ name: 'A_Test Category' }); // Ya fue creada en el beforeAll
+                .send({ name: categoryName1 }); // Ya fue creada en el beforeAll
 
             expect(res.status).toBe(409);
             expect(res.body.message).toMatch(/already in use/i);
@@ -300,7 +304,7 @@ describe('Pruebas de endpoints de Categorías de Insumos (Supplies Categories)',
             const res = await request(app)
                 .put(`/api/suppliesCategories/${categoryToEditId}`)
                 .set('Authorization', `Bearer ${managerToken}`)
-                .send({ name: 'A_Test Category' }); // Nombre existente
+                .send({ name: categoryName1 }); // Nombre existente
 
             expect(res.status).toBe(409);
         });

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Pencil, RotateCw, XCircle } from 'lucide-react';
 import type { AppointmentRecord } from '../types/appointmentType';
@@ -6,6 +6,8 @@ import { useAuth } from '../context/AuthContext';
 import { AppointmentDetailContent } from '../components/appointments/AppointmentDetailContentComponent';
 import { AppointmentStatusBadge } from '../components/appointments/AppointmentStatusBadgeComponent';
 import { RewardBadge } from '../components/appointments/RewardBadgeComponent';
+import { WalkInBadge } from '../components/appointments/WalkInBadgeComponent';
+import { Toast } from '../components/common/ToastComponent';
 import { getAppointmentById, type AppointmentClientInfo } from '../services/appointmentService';
 import { CancelAppointmentContainer, EditAppointmentContainer } from './AppointmentActionsContainer';
 
@@ -20,6 +22,8 @@ export function ClientAppointmentDetailContainer() {
 
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isCancelOpen, setIsCancelOpen] = useState(false);
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const dismissToast = useCallback(() => setToast(null), []);
 
   /* El backend no devuelve los datos del cliente en sus propias citas; se completan con la sesión. */
   const client: AppointmentClientInfo | undefined = user
@@ -96,6 +100,7 @@ export function ClientAppointmentDetailContainer() {
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm text-[var(--text)]">ID: {appointment.id.slice(0, 8)}</span>
             <div className="flex flex-wrap items-center gap-2">
+              {appointment.isWalkIn && <WalkInBadge />}
               {appointment.isRewardRedemption && <RewardBadge />}
               <AppointmentStatusBadge status={appointment.status} />
             </div>
@@ -132,7 +137,13 @@ export function ClientAppointmentDetailContainer() {
               appointment={appointment}
               role="client"
               client={client}
-              onDone={() => load({ silent: true })}
+              onDone={async (updated) => {
+                await load({ silent: true });
+                /* Igual que el backend: cambiar el horario o el barbero reprograma la cita. */
+                const wasRescheduled =
+                  updated.scheduledStart !== appointment.scheduledStart || updated.barberId !== appointment.barberId;
+                setToast({ message: wasRescheduled ? 'Cita reprogramada.' : 'Cita actualizada.', type: 'success' });
+              }}
               onClose={() => setIsEditOpen(false)}
             />
           )}
@@ -142,12 +153,17 @@ export function ClientAppointmentDetailContainer() {
               appointment={appointment}
               role="client"
               client={client}
-              onDone={() => load({ silent: true })}
+              onDone={async () => {
+                await load({ silent: true });
+                setToast({ message: 'Cita cancelada.', type: 'success' });
+              }}
               onClose={() => setIsCancelOpen(false)}
             />
           )}
         </>
       )}
+
+      <Toast message={toast?.message ?? null} type={toast?.type} onDismiss={dismissToast} />
     </div>
   );
 }
