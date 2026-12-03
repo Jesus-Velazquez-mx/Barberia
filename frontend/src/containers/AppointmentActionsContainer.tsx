@@ -3,6 +3,7 @@ import type { AppointmentRecord } from '../types/appointmentType';
 import { useAuth } from '../context/AuthContext';
 import {
   EditAppointmentModal,
+  SlotConflictError,
   type BarberOption,
   type LoadSlotsParams,
   type ModalService,
@@ -20,6 +21,9 @@ import { ApiError } from '../types/api';
 
 /* Errores de disponibilidad cuya traducción general pide elegir otro horario. */
 const SLOT_CONFLICT_MESSAGES = ['Selected time slot is not available', 'Selected time slot is no longer available'];
+
+/* Errores de disponibilidad tras los cuales conviene volver a consultar los horarios. */
+const AVAILABILITY_CONFLICT_MESSAGES = [...SLOT_CONFLICT_MESSAGES, 'Selected services do not fit in the barber shift'];
 
 interface ActionProps {
   appointment: AppointmentRecord;
@@ -96,10 +100,13 @@ export function EditAppointmentContainer({ appointment, role, client, onDone, on
     try {
       await updateAppointment(token, appointmentId, payload, client);
     } catch (error) {
-      if (appointment.isWalkIn && error instanceof ApiError && SLOT_CONFLICT_MESSAGES.includes(error.message)) {
-        throw new Error(WALK_IN_UNAVAILABLE_MESSAGE);
-      }
-      throw new Error(getApiErrorMessage(error, 'No se pudo guardar la cita.'));
+      const isSlotConflict =
+        error instanceof ApiError && error.status === 409 && AVAILABILITY_CONFLICT_MESSAGES.includes(error.message);
+      const message =
+        appointment.isWalkIn && error instanceof ApiError && SLOT_CONFLICT_MESSAGES.includes(error.message)
+          ? WALK_IN_UNAVAILABLE_MESSAGE
+          : getApiErrorMessage(error, 'No se pudo guardar la cita.');
+      throw isSlotConflict ? new SlotConflictError(message) : new Error(message);
     }
     await onDone();
   };
