@@ -272,6 +272,41 @@ describe('PUT /api/appointments/:id', () => {
         expect(cancelled.body.data.rescheduledAt).toBe(rescheduledAt);
     });
 
+    test('con horarios en microsegundos, editar solo notas solo cambia las notas y updated_at', async () => {
+        const id = await bookOwn(barber1, at(dayA, '15:30'));
+        // La API guarda milisegundos; los datos insertados por SQL (p. ej. con now()) traen microsegundos.
+        await getPool().query(
+            `UPDATE appointments
+             SET scheduled_start = scheduled_start + interval '454 microseconds',
+                 scheduled_end = scheduled_end + interval '454 microseconds'
+             WHERE id = $1`,
+            [id]
+        );
+        // Como texto para no perder los microsegundos al pasar por un Date.
+        const readRow = async () =>
+            (
+                await getPool().query(
+                    `SELECT status, scheduled_start::text, scheduled_end::text, rescheduled_at, updated_at::text, notes
+                     FROM appointments WHERE id = $1`,
+                    [id]
+                )
+            ).rows[0];
+        const before = await readRow();
+
+        const res = await edit(clients[0].token, id, { notes: 'Solo notas' });
+
+        expect(res.status).toBe(200);
+        expect(res.body.data.rescheduledAt).toBeNull();
+        const after = await readRow();
+        expect(after).toEqual({ ...before, notes: 'Solo notas', updated_at: expect.any(String) });
+        expect(after.updated_at).not.toBe(before.updated_at);
+
+        const moved = await edit(clients[0].token, id, { scheduledStart: at(dayB, '15:30') });
+        expect(moved.status).toBe(200);
+        expect(moved.body.data.status).toBe('rescheduled');
+        expect(moved.body.data.rescheduledAt).not.toBeNull();
+    });
+
     test('un client no puede editar la cita de otro cliente ni la de un invitado', async () => {
         const othersId = await bookOwn(barber6, at(dayA, '12:00'), clients[1]);
         expect((await edit(clients[0].token, othersId, { notes: 'x' })).status).toBe(403);
