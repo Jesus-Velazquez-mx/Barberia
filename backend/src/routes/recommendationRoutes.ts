@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { testAiService, getHaircutRecommendation } from '../controllers/recommendationController.js';
 import { getClientRecommendationHistory } from '../controllers/recommendationHistoryController.js';
-import { getBucketPresignedURL } from '../controllers/bucketController.js';
+import { getBucketPresignedURL, getHaircutImageURL } from '../controllers/bucketController.js';
 
 const router = Router();
 
@@ -214,9 +214,33 @@ router.get('/recommendations', getClientRecommendationHistory);
  *   get:
  *     summary: Genera un formulario presignado para subir una imagen
  *     tags: [Storage]
- *     description: Genera una URL y los campos necesarios para subir una imagen directamente a S3. La carga debe enviarse como multipart/form-data, incluir todos los campos retornados y declarar un Content-Type que comience con image/. El archivo no puede superar los 5 MB.
+ *     description: >-
+ *       Genera una URL y los campos necesarios para subir una imagen directamente a S3. La carga debe enviarse
+ *       como multipart/form-data, incluir todos los campos retornados y declarar el Content-Type como campo del
+ *       formulario. El archivo no puede superar los 5 MB y el formulario caduca en 2 minutos.
+ *
+ *       - `target=user` (por defecto): foto del cliente autenticado (solo clientes), guardada en
+ *         `<AWS_BUCKET_KEY_PREFIX_USER><id del usuario>`. El Content-Type debe comenzar con `image/`. Al pedir
+ *         el formulario se descarta la estructura facial guardada del cliente.
+ *       - `target=haircut`: foto de catálogo de un estilo de corte (solo managers), guardada en
+ *         `<AWS_BUCKET_KEY_PREFIX_HAIRCUTS><nombre en snake_case>.<jpg|png|webp>`. El Content-Type subido debe
+ *         ser exactamente `contentType`. Reemplaza la foto anterior del corte: las versiones con otra extensión
+ *         se eliminan al pedir el formulario.
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: target
+ *         schema: { type: string, enum: [user, haircut], default: user }
+ *         description: Destino de la foto.
+ *       - in: query
+ *         name: haircutId
+ *         schema: { type: string, format: uuid }
+ *         description: Requerido con `target=haircut`. ID del estilo de corte.
+ *       - in: query
+ *         name: contentType
+ *         schema: { type: string, enum: [image/jpeg, image/png, image/webp] }
+ *         description: Requerido con `target=haircut`. Tipo de la imagen que se va a subir.
  *     responses:
  *       200:
  *         description: Formulario presignado generado exitosamente.
@@ -242,13 +266,64 @@ router.get('/recommendations', getClientRecommendationHistory);
  *                 message:
  *                   type: string
  *                   example: Presigned URL generated successfully
+ *       400:
+ *         description: "`target` inválido, o con `target=haircut` falta `haircutId`/`contentType` o no son válidos."
  *       401:
- *         description: Token ausente, inválido o el usuario no es un cliente.
+ *         description: Token ausente o inválido.
+ *       403:
+ *         description: >-
+ *           La cuenta está desactivada, o el rol no corresponde al destino (`user` solo clientes, `haircut`
+ *           solo managers).
+ *       404:
+ *         description: Con `target=haircut`, el corte no existe.
  *       502:
  *         description: No se pudieron resolver las credenciales de AWS.
  *       500:
  *         description: Error inesperado al generar el formulario presignado.
  */
 router.get('/presigned-url', getBucketPresignedURL);
+
+/**
+ * @swagger
+ * /api/haircuts/{haircutId}/image-url:
+ *   get:
+ *     summary: Genera una URL presignada para ver la foto de un corte de cabello
+ *     tags: [Storage]
+ *     description: >-
+ *       Devuelve una URL presignada (GET) de corta duración para mostrar la foto de catálogo de un corte.
+ *       Es pública: no requiere token. La foto se busca en el bucket por el nombre del corte en snake_case
+ *       (por ejemplo, "Wolf Cut" -> `wolf_cut`) con extensión jpg, png o webp.
+ *     parameters:
+ *       - in: path
+ *         name: haircutId
+ *         required: true
+ *         schema: { type: string, format: uuid }
+ *         description: ID del estilo de corte.
+ *     responses:
+ *       200:
+ *         description: URL generada exitosamente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               required: [data, message]
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   required: [url, expiresIn]
+ *                   properties:
+ *                     url: { type: string, format: uri, description: URL presignada de la imagen. }
+ *                     expiresIn: { type: integer, description: Segundos de vigencia de la URL., example: 300 }
+ *                 message: { type: string, example: Haircut image URL generated successfully }
+ *       400:
+ *         description: haircutId no es un UUID válido.
+ *       404:
+ *         description: No existe el corte o no hay una imagen para él en el bucket.
+ *       502:
+ *         description: No se pudieron resolver las credenciales de AWS.
+ *       500:
+ *         description: Error inesperado al generar la URL.
+ */
+router.get('/haircuts/:haircutId/image-url', getHaircutImageURL);
 
 export default router;

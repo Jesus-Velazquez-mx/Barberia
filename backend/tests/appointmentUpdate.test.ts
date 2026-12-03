@@ -198,6 +198,7 @@ describe('PUT /api/appointments/:id', () => {
         expect(new Date(res.body.data.scheduledStart).toISOString()).toBe(at(dayB, '12:00'));
         expect(new Date(res.body.data.scheduledEnd).toISOString()).toBe(at(dayB, '12:30'));
         expect(new Date(res.body.data.originalScheduledStart).toISOString()).toBe(at(dayA, '12:00'));
+        expect(res.body.data.rescheduledAt).not.toBeNull();
     });
 
     test('una cita rescheduled sigue ocupando el horario del barbero', async () => {
@@ -248,6 +249,62 @@ describe('PUT /api/appointments/:id', () => {
         expect(res.status).toBe(200);
         expect(res.body.data.barberId).toBe(barber5);
         expect(res.body.data.status).toBe('rescheduled');
+        expect(res.body.data.rescheduledAt).not.toBeNull();
+    });
+
+    test('rescheduledAt se conserva al editar solo notas y al cancelar la cita', async () => {
+        const id = await bookOwn(barber1, at(dayA, '15:00'));
+        const moved = await edit(clients[0].token, id, { scheduledStart: at(dayB, '15:00') });
+        expect(moved.status).toBe(200);
+        const rescheduledAt = moved.body.data.rescheduledAt;
+        expect(rescheduledAt).not.toBeNull();
+
+        const notesOnly = await edit(clients[0].token, id, { notes: 'Solo notas' });
+        expect(notesOnly.status).toBe(200);
+        expect(notesOnly.body.data.rescheduledAt).toBe(rescheduledAt);
+
+        const cancelled = await request(app)
+            .put(`/api/appointments/${id}/cancel`)
+            .set('Authorization', `Bearer ${clients[0].token}`)
+            .send({});
+        expect(cancelled.status).toBe(200);
+        expect(cancelled.body.data.status).toBe('cancelled');
+        expect(cancelled.body.data.rescheduledAt).toBe(rescheduledAt);
+    });
+
+    test('con horarios en microsegundos, editar solo notas solo cambia las notas y updated_at', async () => {
+        const id = await bookOwn(barber1, at(dayA, '15:30'));
+        // La API guarda milisegundos; los datos insertados por SQL (p. ej. con now()) traen microsegundos.
+        await getPool().query(
+            `UPDATE appointments
+             SET scheduled_start = scheduled_start + interval '454 microseconds',
+                 scheduled_end = scheduled_end + interval '454 microseconds'
+             WHERE id = $1`,
+            [id]
+        );
+        // Como texto para no perder los microsegundos al pasar por un Date.
+        const readRow = async () =>
+            (
+                await getPool().query(
+                    `SELECT status, scheduled_start::text, scheduled_end::text, rescheduled_at, updated_at::text, notes
+                     FROM appointments WHERE id = $1`,
+                    [id]
+                )
+            ).rows[0];
+        const before = await readRow();
+
+        const res = await edit(clients[0].token, id, { notes: 'Solo notas' });
+
+        expect(res.status).toBe(200);
+        expect(res.body.data.rescheduledAt).toBeNull();
+        const after = await readRow();
+        expect(after).toEqual({ ...before, notes: 'Solo notas', updated_at: expect.any(String) });
+        expect(after.updated_at).not.toBe(before.updated_at);
+
+        const moved = await edit(clients[0].token, id, { scheduledStart: at(dayB, '15:30') });
+        expect(moved.status).toBe(200);
+        expect(moved.body.data.status).toBe('rescheduled');
+        expect(moved.body.data.rescheduledAt).not.toBeNull();
     });
 
     test('un client no puede editar la cita de otro cliente ni la de un invitado', async () => {
@@ -334,6 +391,7 @@ describe('PUT /api/appointments/:id', () => {
 
         expect(res.status).toBe(200);
         expect(res.body.data.status).toBe('scheduled');
+        expect(res.body.data.rescheduledAt).toBeNull();
         expect(new Date(res.body.data.scheduledEnd).toISOString()).toBe(at(dayA, '13:45'));
         expect(res.body.data.services).toHaveLength(2);
         expect(res.body.data.services).toEqual(
@@ -384,5 +442,158 @@ describe('PUT /api/appointments/:id', () => {
             [barber5, at(dayB, '14:00')]
         );
         expect(count.rows[0].n).toBe(1);
+    });
+
+    test('ISS-05: permite consultar disponibilidad, reprogramar y editar servicios conservando un servicio desactivado', async () => {
+        const inactiveServiceId = await insertService({ durationMinutes: 30, price: 250 });
+        const foreignInactiveServiceId = await insertService({ durationMinutes: 15, price: 90 });
+
+        // Se agenda la cita mientras ambos servicios están activos en un horario libre (15:00).
+        const createRes = await request(app)
+            .post('/api/appointments')
+            .set('Authorization', `Bearer ${clients[0].token}`)
+            .send({
+                barberId: barber1,
+                serviceIds: [inactiveServiceId],
+                scheduledStart: at(dayA, '15:00'),
+            });
+        expect(createRes.status).toBe(201);
+        const apptId = createRes.body.data.id as string;
+
+        // Se desactivan los servicios en el catálogo después de agendar.
+        await getPool().query(`UPDATE services SET is_active = false WHERE id = ANY($1::uuid[])`, [
+            [inactiveServiceId, foreignInactiveServiceId],
+        ]);
+
+        // 1. La consulta de disponibilidad con excludeAppointmentId responde 200 (y sin excludeAppointmentId falla con 404).
+        const availWithoutExclude = await request(app)
+            .get(`/api/shops/${shopId}/availability`)
+            .query({ date: dayB, serviceIds: inactiveServiceId });
+        expect(availWithoutExclude.status).toBe(404);
+
+        const availWithExclude = await request(app)
+            .get(`/api/shops/${shopId}/availability`)
+            .set('Authorization', `Bearer ${clients[0].token}`)
+            .query({ date: dayB, serviceIds: inactiveServiceId, excludeAppointmentId: apptId });
+        expect(availWithExclude.status).toBe(200);
+
+        // 2. Reprogramar fecha/hora y barbero manteniendo el servicio desactivado funciona y conserva el snapshot.
+        const rescheduleRes = await edit(clients[0].token, apptId, {
+            barberId: barber5,
+            scheduledStart: at(dayB, '15:00'),
+        });
+        expect(rescheduleRes.status).toBe(200);
+        expect(rescheduleRes.body.data.status).toBe('rescheduled');
+        expect(rescheduleRes.body.data.services).toEqual([
+            { serviceId: inactiveServiceId, priceAtBooking: 250, durationMinutesAtBooking: 30 },
+        ]);
+
+        // 3. Modificar la lista agregando un servicio activo mientras se conserva el inactivo funciona.
+        const addActiveRes = await edit(clients[0].token, apptId, {
+            serviceIds: [inactiveServiceId, shortServiceId],
+        });
+        expect(addActiveRes.status).toBe(200);
+        expect(new Date(addActiveRes.body.data.scheduledEnd).toISOString()).toBe(at(dayB, '15:45'));
+        expect(addActiveRes.body.data.services).toEqual(
+            expect.arrayContaining([
+                { serviceId: inactiveServiceId, priceAtBooking: 250, durationMinutesAtBooking: 30 },
+                { serviceId: shortServiceId, priceAtBooking: 100, durationMinutesAtBooking: 15 },
+            ])
+        );
+
+        // 4. Intentar agregar un servicio inactivo que NO pertenecía a la cita sigue fallando con 404.
+        const addForeignInactiveRes = await edit(clients[0].token, apptId, {
+            serviceIds: [inactiveServiceId, foreignInactiveServiceId],
+        });
+        expect(addForeignInactiveRes.status).toBe(404);
+    });
+
+    test('ISS-04: permite editar notas, servicios y horario conservando un barbero que dejó de aceptar reservas, pero impide reasignar a otro que no acepta', async () => {
+        const pausedBarber = (await insertBarber(shopId, { firstName: 'Pausado', lastName: 'Original' })).id;
+        const otherPausedBarber = (await insertBarber(shopId)).id;
+
+        const apptId = await bookOwn(pausedBarber, at(dayA, '15:00'));
+
+        // Ambos barberos dejan de aceptar nuevas reservas después de agendarse la cita.
+        await getPool().query(`UPDATE barbers SET is_accepting_bookings = false WHERE id = ANY($1::uuid[])`, [
+            [pausedBarber, otherPausedBarber],
+        ]);
+
+        // 1. Editar solo notas conservando al barbero original funciona (200).
+        const editNotes = await edit(receptionistToken, apptId, { notes: 'Nota con barbero pausado' });
+        expect(editNotes.status).toBe(200);
+        expect(editNotes.body.data.barberId).toBe(pausedBarber);
+        expect(editNotes.body.data.notes).toBe('Nota con barbero pausado');
+        expect(editNotes.body.data.barber).toEqual({ id: pausedBarber, firstName: 'Pausado', lastName: 'Original' });
+
+        // 2. Reprogramar horario y agregar servicio conservando al barbero original funciona (200).
+        const editScheduleAndServices = await edit(receptionistToken, apptId, {
+            barberId: pausedBarber,
+            scheduledStart: at(dayB, '15:00'),
+            serviceIds: [serviceId, shortServiceId],
+        });
+        expect(editScheduleAndServices.status).toBe(200);
+        expect(editScheduleAndServices.body.data.status).toBe('rescheduled');
+        expect(new Date(editScheduleAndServices.body.data.scheduledStart).toISOString()).toBe(at(dayB, '15:00'));
+        expect(new Date(editScheduleAndServices.body.data.scheduledEnd).toISOString()).toBe(at(dayB, '15:45'));
+
+        // 3. Reasignar a otro barbero que tampoco acepta reservas se rechaza con 422.
+        const reassignToOtherPaused = await edit(receptionistToken, apptId, { barberId: otherPausedBarber });
+        expect(reassignToOtherPaused.status).toBe(422);
+
+        // 4. Reasignar a un barbero que sí acepta reservas funciona (200).
+        const reassignToActive = await edit(receptionistToken, apptId, { barberId: barber2 });
+        expect(reassignToActive.status).toBe(200);
+        expect(reassignToActive.body.data.barberId).toBe(barber2);
+        expect(reassignToActive.body.data.barber.id).toBe(barber2);
+    });
+
+    test('ISS-10: un servicio sin cita bloquea cambios de fecha u hora, pero permite editar notas, servicios y barbero en su mismo horario', async () => {
+        const walkInBarber = (await insertBarber(shopId)).id;
+        const otherWalkInBarber = (await insertBarber(shopId)).id;
+        // Se inserta por SQL en un día abierto y dentro del turno, así no depende de cuándo corra la prueba.
+        const start = at(dayA, '12:00');
+        const walkInId = await insertAppointment(shopId, walkInBarber, start, at(dayA, '12:30'), { isWalkIn: true });
+        await getPool().query(
+            `INSERT INTO appointment_services (appointment_id, service_id, price_at_booking, duration_minutes_at_booking)
+             VALUES ($1, $2, 200, 30)`,
+            [walkInId, serviceId]
+        );
+
+        // 1. Intentar mover el walk-in a otra fecha se rechaza con 422.
+        const moveDay = await edit(receptionistToken, walkInId, { scheduledStart: at(dayB, '12:00') });
+        expect(moveDay.status).toBe(422);
+
+        // 2. Intentar cambiar la hora el mismo día también se rechaza con 422.
+        const moveTime = await edit(receptionistToken, walkInId, { scheduledStart: at(dayA, '12:15') });
+        expect(moveTime.status).toBe(422);
+
+        // 3. Reenviar la hora actual no es un cambio: con notas conserva el estado.
+        const sameStartNotes = await edit(receptionistToken, walkInId, { scheduledStart: start, notes: 'Misma hora' });
+        expect(sameStartNotes.status).toBe(200);
+        expect(sameStartNotes.body.data.status).toBe('scheduled');
+        expect(sameStartNotes.body.data.notes).toBe('Misma hora');
+
+        // 4. La hora actual junto con otro barbero (así lo envía la app móvil) también se acepta.
+        const sameStartBarber = await edit(receptionistToken, walkInId, {
+            scheduledStart: start,
+            barberId: otherWalkInBarber,
+        });
+        expect(sameStartBarber.status).toBe(200);
+        expect(sameStartBarber.body.data.status).toBe('rescheduled');
+        expect(sameStartBarber.body.data.barberId).toBe(otherWalkInBarber);
+
+        // 5. Editar notas, agregar servicio y cambiar de barbero sin enviar la hora funciona y mantiene isWalkIn = true.
+        const editAllowed = await edit(receptionistToken, walkInId, {
+            barberId: walkInBarber,
+            serviceIds: [serviceId, shortServiceId],
+            notes: 'Walk-in actualizado',
+        });
+        expect(editAllowed.status).toBe(200);
+        expect(editAllowed.body.data.isWalkIn).toBe(true);
+        expect(editAllowed.body.data.barberId).toBe(walkInBarber);
+        expect(editAllowed.body.data.notes).toBe('Walk-in actualizado');
+        expect(new Date(editAllowed.body.data.scheduledStart).toISOString()).toBe(start);
+        expect(new Date(editAllowed.body.data.scheduledEnd).toISOString()).toBe(at(dayA, '12:45'));
     });
 });

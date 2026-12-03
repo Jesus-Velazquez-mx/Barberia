@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { updateUser, type UpdateUserValues } from '../services/userService';
+import { updateOwnProfile, type UpdateOwnProfileValues } from '../services/clientService';
 import { ApiError } from '../types/api';
 import type { EditUserFormValues, User } from '../types/auth';
 import { EditUserModal } from '../components/profile/EditUserModalComponent';
@@ -73,7 +73,7 @@ export function EditUserModalContainer({ user, isOpen, onClose, onUpdated }: Edi
 
     const phone = values.phone?.trim();
 
-    const payload: UpdateUserValues = {
+    const payload: UpdateOwnProfileValues = {
       firstName: values.firstName.trim(),
       lastName: values.lastName.trim(),
       ...(dirtyFields.email && { email: values.email.trim() }),
@@ -81,9 +81,8 @@ export function EditUserModalContainer({ user, isOpen, onClose, onUpdated }: Edi
       ...(dirtyFields.birthDate && values.birthDate && { birthDate: displayToIsoDate(values.birthDate) }),
       ...(dirtyFields.gender && values.gender && { gender: values.gender })
     };
-    console.log(dirtyFields, payload);
     try {
-      const updated = await updateUser(user.id, payload, token);
+      const updated = await updateOwnProfile(user.id, payload, token);
       onUpdated(updated);
       // El modal ya cumplió su propósito: se cierra y el aviso vive como toast flotante.
       onClose();

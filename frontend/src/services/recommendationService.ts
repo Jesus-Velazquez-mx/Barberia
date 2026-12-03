@@ -1,6 +1,12 @@
 import { apiClient, type ApiClientResponse } from './apiClient';
 import { ApiError } from '../types/api';
-import type { GeneratedRecommendation, HaircutRecommendation, PresignedUploadForm } from '../types/recommendation';
+import { NETWORK_ERROR_MESSAGE } from '../utils/apiErrorUtils';
+import type {
+    GeneratedRecommendation,
+    HaircutImageUrl,
+    HaircutRecommendation,
+    PresignedUploadForm
+} from '../types/recommendation';
 
 const authHeaders = (token: string) => ({ Authorization: `Bearer ${token}` });
 
@@ -10,6 +16,16 @@ export const getRecommendationHistory = async (clientId: string, token: string):
         `/recommendations?clientId=${encodeURIComponent(clientId)}`,
         { headers: authHeaders(token) }
     );
+
+    return response.data;
+};
+
+/*
+ * GET /haircuts/:haircutId/image-url => URL presignada (pública, sin token) de la foto de catálogo de un corte.
+ * Responde 404 si el corte no tiene foto en el bucket. La URL caduca en 5 minutos.
+ */
+export const getHaircutImageUrl = async (haircutId: string): Promise<HaircutImageUrl> => {
+    const response = await apiClient.get<HaircutImageUrl>(`/haircuts/${encodeURIComponent(haircutId)}/image-url`);
 
     return response.data;
 };
@@ -43,7 +59,7 @@ export const uploadPhotoToS3 = async (form: PresignedUploadForm, photo: File): P
         // Sin header Content-Type: el navegador lo genera con el boundary del multipart
         response = await fetch(form.url, { method: 'POST', body });
     } catch {
-        throw new ApiError('Network error — could not upload the photo', 0);
+        throw new ApiError(NETWORK_ERROR_MESSAGE, 0);
     }
 
     if (!response.ok) {

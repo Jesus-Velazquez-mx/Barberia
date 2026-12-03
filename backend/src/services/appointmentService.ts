@@ -7,9 +7,13 @@ import {
     getAppointments,
     getServicesByAppointmentIds,
     updateAppointmentWithServices,
+    markAppointmentAsNoShow,
+    markAppointmentAsNoShowById,
+    autoCheckInWalkInAppointments,
+    completeCheckedInAppointments
 } from '../repositories/appointmentRepository.js';
 import { getShopById, getShopIdsByManagerId } from '../repositories/shopRepository.js';
-import { getBarberById } from '../repositories/barberRepository.js';
+import { getAppointmentBarbersById, getBarberById } from '../repositories/barberRepository.js';
 import { getAppointmentClientsById, getClientByUserId } from '../repositories/clientRepository.js';
 import { getReceptionistByUserId } from '../repositories/receptionistRepository.js';
 import { getAllShifts } from '../repositories/shiftRepository.js';
@@ -21,6 +25,7 @@ import {
 } from './availabilityService.js';
 import {
     canCheckInAppointment,
+    canMarkAppointmentNoShow,
     canCreateAppointment,
     canEditAppointment,
     canManageShopWalkIns,
@@ -40,7 +45,11 @@ import type {
     ListAppointmentsQuery,
     UpdateAppointmentRequest,
 } from '../types/dto/appointmentRequest.interface.js';
-import type { AppointmentResponse, ClientAppointmentResponse } from '../types/dto/appointmentResponse.interface.js';
+import type {
+    AppointmentBarber,
+    AppointmentResponse,
+    ClientAppointmentResponse,
+} from '../types/dto/appointmentResponse.interface.js';
 
 const MS_PER_MINUTE = 60_000;
 const MS_PER_DAY = 24 * 60 * MS_PER_MINUTE;
@@ -48,6 +57,12 @@ export const NO_SHOW_GRACE_MINUTES = 10;
 // Días que cubre la ventana por defecto, hoy incluido: hasta el último día que availabilityService deja agendar.
 const DEFAULT_WINDOW_DAYS = MAX_BOOKING_DAYS_AHEAD + 1;
 const MAX_WINDOW_DAYS = 366;
+
+/** Barbero que acompaña a la respuesta de una cita, aunque esté pausado o dado de baja. */
+const getResponseBarber = async (barberId: string): Promise<AppointmentBarber | null> => {
+    const [barber] = await getAppointmentBarbersById([barberId]);
+    return barber ?? null;
+};
 
 /**
  * Agenda una nueva cita para un cliente registrado o un invitado.
@@ -59,6 +74,11 @@ export const registerAppointment = async (
     token: string
 ): Promise<AppointmentResponse | ClientAppointmentResponse> => {
     const performer = await isUserSessionValid(token);
+
+    const isWalkIn = data.isWalkIn ?? false;
+    if (isWalkIn && performer.role === 'client') {
+        throw new ApiError(ApiErrorCode.FORBIDDEN, 'Clients cannot create walk-in appointments');
+    }
 
     // Un cliente que no indica a quién agenda, agenda para sí mismo.
     const clientId = data.guestClientName
@@ -93,16 +113,29 @@ export const registerAppointment = async (
         throw new ApiError(ApiErrorCode.FORBIDDEN, 'Not authorized to create this appointment');
     }
 
+    if (
+        isWalkIn &&
+        !canManageShopWalkIns(performer, { shopId: shop.id, shopManagerId: shop.manager_id }, receptionistShopId)
+    ) {
+        throw new ApiError(ApiErrorCode.FORBIDDEN, 'Not authorized to manage walk-ins of this shop');
+    }
+
     if (clientId !== null && !(await getClientByUserId(clientId))) {
         throw new ApiError(ApiErrorCode.NOT_FOUND, 'Client not found');
     }
 
-    // Reutiliza el cálculo de disponibilidad: valida fecha (no pasada, máx. días de anticipación),
-    // servicios, barbero elegible, turno (día abierto) y citas existentes.
-    // scheduledStart es un instante UTC real; el día de negocio al que pertenece se calcula en
-    // BUSINESS_TIMEZONE (no recortando el ISO en UTC: cerca de medianoche el día de calendario
-    // del negocio puede no coincidir con el día de calendario en UTC).
     const scheduledStart = new Date(data.scheduledStart);
+
+    if (isWalkIn) {
+        const appointmentDay = getBusinessToday(scheduledStart.getTime());
+        const today = getBusinessToday();
+        if (appointmentDay !== today) {
+            throw new ApiError(
+                ApiErrorCode.BAD_REQUEST,
+                'Walk-in appointments must be scheduled for the current business day'
+            );
+        }
+    }
     const startIso = scheduledStart.toISOString();
     const availability = await getAvailableSlots({
         shopId: shop.id,
@@ -114,6 +147,11 @@ export const registerAppointment = async (
         throw new ApiError(ApiErrorCode.NOT_FOUND, 'Barber not found or is not accepting bookings at this shop');
     }
     if (!barberSlots.startTimes.includes(startIso)) {
+        // En un walk-in se distingue el horario que ya pasó del que está ocupado, siempre con el reloj del servidor.
+        // Se evalúa después de calcular la disponibilidad para cubrir un horario que venza mientras se calcula.
+        if (isWalkIn && scheduledStart.getTime() < Date.now()) {
+            throw new ApiError(ApiErrorCode.CONFLICT, 'Selected time slot has already passed');
+        }
         throw new ApiError(ApiErrorCode.CONFLICT, 'Selected time slot is not available');
     }
 
@@ -129,6 +167,7 @@ export const registerAppointment = async (
         scheduledStart,
         scheduledEnd: new Date(scheduledStart.getTime() + durationMinutes * MS_PER_MINUTE),
         notes: data.notes ?? null,
+        isWalkIn,
         services: services.map((s) => ({
             serviceId: s.id,
             priceAtBooking: s.price,
@@ -136,12 +175,14 @@ export const registerAppointment = async (
         })),
     });
 
+    const responseBarber = await getResponseBarber(appointment.barber_id);
+
     if (performer.role === 'client') {
-        return toClientAppointmentResponse(appointment, bookedServices);
+        return toClientAppointmentResponse(appointment, bookedServices, responseBarber);
     }
 
     const [client] = await getAppointmentClientsById(clientId !== null ? [clientId] : []);
-    return toAppointmentResponse(appointment, bookedServices, client ?? null);
+    return toAppointmentResponse(appointment, bookedServices, responseBarber, client ?? null);
 };
 
 /** Días después de la fecha en que se agendó dentro de los cuales se puede reprogramar una cita. */
@@ -267,6 +308,7 @@ const loadModifiableAppointment = async (
  * Valida rol y alcance, estado (scheduled / rescheduled), que la cita no haya empezado, el límite de 8 horas
  * (solo clientes), la ventana de 30 días desde que se agendó y la disponibilidad del barbero excluyendo la
  * propia cita. Cambiar horario o barbero la deja en `rescheduled`; editar solo servicios o notas conserva el estado.
+ * En un walk-in la fecha y la hora no se pueden cambiar (sí se acepta reenviar la hora actual).
  */
 export const updateAppointment = async (
     appointmentId: string,
@@ -282,6 +324,13 @@ export const updateAppointment = async (
     const startChanged = scheduledStart.getTime() !== appointment.scheduled_start.getTime();
     const notes = data.notes !== undefined ? data.notes : appointment.notes;
 
+    if (appointment.is_walk_in && startChanged) {
+        throw new ApiError(
+            ApiErrorCode.INVALID_INPUT,
+            'Date and time of walk-in appointments cannot be modified'
+        );
+    }
+
     const barber = await getBarberById(barberId);
     if (!barber || barber.deleted_at !== null) {
         throw new ApiError(ApiErrorCode.NOT_FOUND, 'Barber not found');
@@ -295,7 +344,8 @@ export const updateAppointment = async (
         }
     }
 
-    // Los servicios que ya estaban agendados conservan su snapshot; los nuevos usan el catálogo actual.
+    // Los servicios que ya estaban agendados conservan su snapshot (incluso si fueron desactivados);
+    // solo los servicios nuevos se validan contra el catálogo activo.
     const currentServices = await getServicesByAppointmentIds([appointment.id]);
     let finalServices = currentServices.map((s) => ({
         serviceId: s.service_id,
@@ -303,16 +353,27 @@ export const updateAppointment = async (
         durationMinutesAtBooking: s.duration_minutes_at_booking,
     }));
     if (data.serviceIds) {
-        const catalog = await getBookableServices(data.serviceIds);
         const currentById = new Map(finalServices.map((s) => [s.serviceId, s]));
-        finalServices = catalog.map(
-            (s) =>
-                currentById.get(s.id) ?? {
+        const addedServiceIds = data.serviceIds.filter((id) => !currentById.has(id));
+        const addedCatalog = addedServiceIds.length > 0 ? await getBookableServices(addedServiceIds) : [];
+        const addedById = new Map(
+            addedCatalog.map((s) => [
+                s.id,
+                {
                     serviceId: s.id,
                     priceAtBooking: s.price,
                     durationMinutesAtBooking: s.duration_minutes,
-                }
+                },
+            ])
         );
+
+        finalServices = data.serviceIds.map((id) => {
+            const service = currentById.get(id) ?? addedById.get(id);
+            if (!service) {
+                throw new ApiError(ApiErrorCode.NOT_FOUND, 'Service not found or is inactive');
+            }
+            return service;
+        });
     }
     const servicesChanged =
         data.serviceIds !== undefined &&
@@ -374,12 +435,14 @@ export const updateAppointment = async (
         services: finalServices,
     });
 
+    const responseBarber = await getResponseBarber(updated.barber_id);
+
     if (performer.role === 'client') {
-        return toClientAppointmentResponse(updated, services);
+        return toClientAppointmentResponse(updated, services, responseBarber);
     }
 
     const [client] = await getAppointmentClientsById(updated.client_id !== null ? [updated.client_id] : []);
-    return toAppointmentResponse(updated, services, client ?? null);
+    return toAppointmentResponse(updated, services, responseBarber, client ?? null);
 };
 
 /**
@@ -397,12 +460,14 @@ export const cancelAppointment = async (
 
     const { appointment: cancelled, services } = await cancelAppointmentById(appointment.id, data.reason ?? null);
 
+    const responseBarber = await getResponseBarber(cancelled.barber_id);
+
     if (performer.role === 'client') {
-        return toClientAppointmentResponse(cancelled, services);
+        return toClientAppointmentResponse(cancelled, services, responseBarber);
     }
 
     const [client] = await getAppointmentClientsById(cancelled.client_id !== null ? [cancelled.client_id] : []);
-    return toAppointmentResponse(cancelled, services, client ?? null);
+    return toAppointmentResponse(cancelled, services, responseBarber, client ?? null);
 };
 
 /**
@@ -464,7 +529,7 @@ export const checkInAppointment = async (appointmentId: string, token: string): 
     });
 
     const [client] = await getAppointmentClientsById(checkedIn.client_id !== null ? [checkedIn.client_id] : []);
-    return toAppointmentResponse(checkedIn, services, client ?? null);
+    return toAppointmentResponse(checkedIn, services, await getResponseBarber(checkedIn.barber_id), client ?? null);
 };
 
 /**
@@ -525,12 +590,14 @@ export const getAppointment = async (
 
     const services = await getServicesByAppointmentIds([appointment.id]);
 
+    const responseBarber = await getResponseBarber(appointment.barber_id);
+
     if (performer.role === 'client') {
-        return toClientAppointmentResponse(appointment, services);
+        return toClientAppointmentResponse(appointment, services, responseBarber);
     }
 
     const [client] = await getAppointmentClientsById(appointment.client_id !== null ? [appointment.client_id] : []);
-    return toAppointmentResponse(appointment, services, client ?? null);
+    return toAppointmentResponse(appointment, services, responseBarber, client ?? null);
 };
 
 /**
@@ -576,6 +643,9 @@ export const listAppointments = async (
         if (query.clientType !== undefined) {
             filters.isRegisteredClient = query.clientType === 'registered';
         }
+        if (query.isWalkIn !== undefined) {
+            filters.isWalkIn = query.isWalkIn;
+        }
     }
 
     const appointments = await getAppointments(filters);
@@ -588,8 +658,13 @@ export const listAppointments = async (
         servicesByAppointment.set(service.appointment_id, list);
     }
 
+    const barbers = await getAppointmentBarbersById([...new Set(appointments.map((a) => a.barber_id))]);
+    const barbersById = new Map(barbers.map((b) => [b.id, b]));
+
     if (performer.role === 'client') {
-        return appointments.map((a) => toClientAppointmentResponse(a, servicesByAppointment.get(a.id) ?? []));
+        return appointments.map((a) =>
+            toClientAppointmentResponse(a, servicesByAppointment.get(a.id) ?? [], barbersById.get(a.barber_id) ?? null)
+        );
     }
 
     const clientIds = [...new Set(appointments.flatMap((a) => (a.client_id !== null ? [a.client_id] : [])))];
@@ -600,7 +675,64 @@ export const listAppointments = async (
         toAppointmentResponse(
             a,
             servicesByAppointment.get(a.id) ?? [],
+            barbersById.get(a.barber_id) ?? null,
             a.client_id !== null ? (clientsById.get(a.client_id) ?? null) : null
         )
     );
+};
+
+
+/* No hay errores en la api aquí */
+export const autoCheckInWalkIns = (now: Date): Promise<number> =>
+    autoCheckInWalkInAppointments(now);
+
+/* No hay errores en la api aquí */
+export const markNoShow = (now: Date): Promise<number> =>
+    markAppointmentAsNoShow(now, NO_SHOW_GRACE_MINUTES);
+
+export const completeFinishedAppointments = (now: Date): Promise<number> =>
+    completeCheckedInAppointments(now);
+    
+/* Esto es para hacerlo manual */
+export const markAppointmentNoShow = async (appointmentId: string, token: string): Promise<AppointmentResponse> => {
+    const performer = await isUserSessionValid(token);
+    const appointment = await getAppointmentById(appointmentId);
+    if (!appointment) {
+        throw new ApiError(ApiErrorCode.NOT_FOUND, 'Appointment not found');
+    }
+
+    const shop = await getShopById(appointment.shop_id);
+    if (!shop) {
+        throw new ApiError(ApiErrorCode.NOT_FOUND, 'Shop not found');
+    }
+
+    const receptionistShopId =
+        performer.role === 'receptionist' ? ((await getReceptionistByUserId(performer.id))?.shop_id ?? null) : null;
+
+    if (!canMarkAppointmentNoShow(performer, { shopId: appointment.shop_id }, receptionistShopId)) {
+        throw new ApiError(ApiErrorCode.FORBIDDEN, 'Not authorized to mark this appointment as no-show');
+    }
+
+    if (appointment.is_walk_in) {
+        throw new ApiError(ApiErrorCode.CONFLICT, 'Walk-in appointments cannot be marked as no-show');
+    }
+    if (appointment.status !== 'scheduled' && appointment.status !== 'rescheduled') {
+        throw new ApiError(ApiErrorCode.CONFLICT, 'Only scheduled or rescheduled appointments can be marked as no-show');
+    }
+
+    const now = new Date();
+    const graceMinutes = 0;
+    const noShowAt = appointment.scheduled_start.getTime();
+    if (now.getTime() < noShowAt) {
+        throw new ApiError(ApiErrorCode.CONFLICT, 'Appointment cannot be marked as no-show before its scheduled start');
+    }
+
+    const marked = await markAppointmentAsNoShowById(appointment.id, now, graceMinutes);
+    if (!marked) {
+        throw new ApiError(ApiErrorCode.CONFLICT, 'Appointment can no longer be marked as no-show');
+    }
+
+    const services = await getServicesByAppointmentIds([marked.id]);
+    const [client] = await getAppointmentClientsById(marked.client_id !== null ? [marked.client_id] : []);
+    return toAppointmentResponse(marked, services, await getResponseBarber(marked.barber_id), client ?? null);
 };

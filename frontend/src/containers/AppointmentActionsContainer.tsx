@@ -3,6 +3,7 @@ import type { AppointmentRecord } from '../types/appointmentType';
 import { useAuth } from '../context/AuthContext';
 import {
   EditAppointmentModal,
+  SlotConflictError,
   type BarberOption,
   type LoadSlotsParams,
   type ModalService,
@@ -15,14 +16,21 @@ import { cancelAppointment, updateAppointment, type AppointmentClientInfo } from
 import { getShopAvailability } from '../services/availabilityService';
 import { getActiveBarbersByShop, getOfferedServices } from '../services/shopService';
 import { getApiErrorMessage } from '../utils/apiErrorUtils';
+import { WALK_IN_UNAVAILABLE_MESSAGE } from '../utils/appointmentUtils';
+import { ApiError } from '../types/api';
+
+/* Errores de disponibilidad cuya traducción general pide elegir otro horario. */
+const SLOT_CONFLICT_MESSAGES = ['Selected time slot is not available', 'Selected time slot is no longer available'];
+
+/* Errores de disponibilidad tras los cuales conviene volver a consultar los horarios. */
+const AVAILABILITY_CONFLICT_MESSAGES = [...SLOT_CONFLICT_MESSAGES, 'Selected services do not fit in the barber shift'];
 
 interface ActionProps {
   appointment: AppointmentRecord;
   role: UserRole;
   /* Solo en la vista del cliente: el backend no devuelve sus datos, así que se completan con la sesión. */
   client?: AppointmentClientInfo;
-  /* Se llama después de guardar con éxito, para refrescar la vista. */
-  onDone: () => Promise<void> | void;
+  /* Se llama después de guardar con éxito, con la cita ya actualizada, para refrescar la vista y avisar al usuario. */  onDone: (updated: AppointmentRecord) => Promise<void> | void;
   onClose: () => void;
 }
 
@@ -54,7 +62,10 @@ export function EditAppointmentContainer({ appointment, role, client, onDone, on
         }));
         // El barbero actual puede haber dejado de aceptar reservas; se conserva como opción para no perderlo.
         if (!barbers.some((b) => b.id === appointment.barberId)) {
-          barbers.unshift({ id: appointment.barberId, name: appointment.barberName });
+          barbers.unshift({
+            id: appointment.barberId,
+            name: `${appointment.barberName} (no acepta nuevas citas)`
+          });
         }
         setOptions({
           barbers,
@@ -85,17 +96,24 @@ export function EditAppointmentContainer({ appointment, role, client, onDone, on
 
   const handleSubmit = async (appointmentId: string, payload: UpdatePayload) => {
     if (!token) throw new Error('Tu sesión expiró. Vuelve a iniciar sesión.');
+    let updated: AppointmentRecord;
     try {
-      await updateAppointment(token, appointmentId, payload, client);
+      updated = await updateAppointment(token, appointmentId, payload, client);
     } catch (error) {
-      throw new Error(getApiErrorMessage(error, 'No se pudo guardar la cita.'));
+      const isSlotConflict =
+        error instanceof ApiError && error.status === 409 && AVAILABILITY_CONFLICT_MESSAGES.includes(error.message);
+      const message =
+        appointment.isWalkIn && error instanceof ApiError && SLOT_CONFLICT_MESSAGES.includes(error.message)
+          ? WALK_IN_UNAVAILABLE_MESSAGE
+          : getApiErrorMessage(error, 'No se pudo guardar la cita.');
+      throw isSlotConflict ? new SlotConflictError(message) : new Error(message);
     }
-    await onDone();
+    await onDone(updated);
   };
 
   if (!options) {
     return (
-      <Modal isOpen onClose={onClose} className="!max-w-lg">
+      <Modal isOpen onClose={onClose} className="max-w-lg!">
         <h2 className="m-0 mb-4 text-xl font-semibold text-(--text-h)">Editar cita</h2>
         {loadError ? (
           <p className="text-sm font-semibold text-[#ff4d4d]" role="alert">
@@ -131,12 +149,13 @@ export function CancelAppointmentContainer({ appointment, role, client, onDone, 
 
   const handleSubmit = async (appointmentId: string, payload: CancelPayload) => {
     if (!token) throw new Error('Tu sesión expiró. Vuelve a iniciar sesión.');
+    let cancelled: AppointmentRecord;
     try {
-      await cancelAppointment(token, appointmentId, payload, client);
+      cancelled = await cancelAppointment(token, appointmentId, payload, client);
     } catch (error) {
       throw new Error(getApiErrorMessage(error, 'No se pudo cancelar la cita.'));
     }
-    await onDone();
+    await onDone(cancelled);
   };
 
   return <CancelAppointmentModal appointment={appointment} role={role} onSubmit={handleSubmit} onClose={onClose} />;

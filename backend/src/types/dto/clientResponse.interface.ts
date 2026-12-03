@@ -22,3 +22,16 @@ export interface ClientDetailResponse {
     updatedAt: Date;
     clientTelegramId: string | null;
 }
+
+// Respuesta de PUT /api/clients/:id. Además de los campos planos incluye `profile` con la
+// misma forma que AuthResponse.user.profile, para que el cliente pueda reemplazar su sesión guardada.
+export type ClientUpdateResponse = ClientDetailResponse & { profile: Omit<ClientResponse, 'userId'> };
+
+export interface LoyaltyStatusResponse {
+    completedServicesCount: number;
+    threshold: number;
+    appointmentsUntilReward: number;
+    rewardAvailable: boolean;
+    hasOpenRewardAppointment: boolean;
+    rewardAppliesOnNextBooking: boolean;
+}

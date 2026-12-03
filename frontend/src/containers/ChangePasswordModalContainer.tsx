@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { changePassword } from '../services/userService';
+import { changeOwnPassword } from '../services/clientService';
 import { ApiError } from '../types/api';
 import type { ChangePasswordFormValues } from '../types/auth';
 import { ChangePasswordModal } from '../components/profile/ChangePasswordModalComponent';
 import { Toast } from '../components/common/ToastComponent';
 import { useAuth } from '../context/AuthContext';
 
-const REQUIRED_MESSAGE = 'Debe capturar su contraseña actual, la nueva contraseña y su confirmación.';
+const REQUIRED_MESSAGE = 'Debe capturar la nueva contraseña y su confirmación.';
 const POLICY_MESSAGE = 'La contraseña debe tener al menos 8 caracteres, una mayúscula y un número.';
 /* RN-03: mínimo 8 caracteres, al menos una mayúscula y un número */
 const PASSWORD_POLICY_REGEX = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
@@ -50,7 +50,7 @@ export function ChangePasswordModalContainer({ isOpen, onClose }: ChangePassword
     }
 
     try {
-      await changePassword(user.id, { newPassword: values.newPassword }, token);
+      await changeOwnPassword(user.id, values.newPassword, token);
       reset();
       // El modal ya cumplió su propósito: se cierra y el aviso vive como toast flotante.
       onClose();

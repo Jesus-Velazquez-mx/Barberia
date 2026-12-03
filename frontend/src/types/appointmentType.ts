@@ -8,6 +8,12 @@ export interface AppointmentServiceItem {
     durationMinutesAtBooking: number;
 }
 
+/* Servicio gratis de una cita de recompensa. */
+export interface RewardDiscount {
+    serviceId: string;
+    amount: number;
+}
+
 /* Cita lista para mostrarse: ya trae los nombres (cliente, barbero, sucursal, servicios).
    El GET /appointments del backend solo devuelve ids; el servicio se encarga de completarlos
    (ver services/appointmentService.ts). */
@@ -17,6 +23,8 @@ export interface AppointmentRecord {
     shopName: string;
     barberId: string;
     barberName: string;
+    /* true para citas sin reserva previa (walk-in); pasan automáticamente a checked_in al llegar su hora. */
+    isWalkIn: boolean;
     /* null para invitados o para clientes cuya cuenta fue eliminada. */
     clientId: string | null;
     isRegisteredClient: boolean;
@@ -29,14 +37,20 @@ export interface AppointmentRecord {
     scheduledEnd: string;
     checkedInAt: string | null;
     completedAt: string | null;
-    /* Solo en citas reagendadas: fecha y hora en que estaba agendada originalmente. */
+    /* Fecha y hora en que estaba agendada originalmente. */
     originalScheduledStart: string | null;
+    /* Último cambio de fecha, hora o barbero; null si nunca se reagendó. Se conserva en cualquier estado. */
+    rescheduledAt: string | null;
     /* Solo en citas canceladas. */
     cancelledAt: string | null;
     cancellationReason: string | null;
     notes: string | null;
     /* true cuando la cita se canjeó con la recompensa de lealtad (is_reward_redemption). */
     isRewardRedemption?: boolean;
+    /* null cuando la cita no canjea recompensa. */
+    rewardDiscount: RewardDiscount | null;
+    /* Suma de los servicios menos el descuento. */
+    amountDue: number;
     services: AppointmentServiceItem[];
     createdAt: string;
     updatedAt: string;
@@ -71,4 +85,3 @@ export interface UpdateAppointmentPayload {
 export interface CancelAppointmentPayload {
     reason?: string | null;
 }
-

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { create, list, getById, update, remove } from '../controllers/clientController.js';
+import { create, list, getById, getLoyalty, update, remove } from '../controllers/clientController.js';
 
 const router = Router();
 
@@ -62,6 +62,59 @@ router.get('/clients', list);
  *         description: Error interno del servidor.
  */
 router.get('/clients/:id', getById);
+
+/**
+ * @swagger
+ * /api/clients/{id}/loyalty:
+ *   get:
+ *     summary: Obtiene el estado del programa de lealtad de un cliente
+ *     tags: [Clients]
+ *     description: >
+ *       Retorna el progreso del cliente en el programa de lealtad, el umbral requerido, si tiene una
+ *       recompensa disponible, si ya cuenta con una cita de recompensa abierta y si la recompensa se
+ *       aplicará automáticamente en su próxima cita. Un cliente solo puede consultar su propio estado;
+ *       el personal (manager o receptionist) puede consultar el de un cliente para usarlo en sus sucursales.
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: ID único del cliente.
+ *     responses:
+ *       200:
+ *         description: Éxito. Estado de lealtad del cliente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     completedServicesCount: { type: integer, example: 6 }
+ *                     threshold: { type: integer, example: 6 }
+ *                     appointmentsUntilReward: { type: integer, example: 0 }
+ *                     rewardAvailable: { type: boolean, example: true }
+ *                     hasOpenRewardAppointment: { type: boolean, example: false }
+ *                     rewardAppliesOnNextBooking: { type: boolean, example: true }
+ *                 message: { type: string, example: Client loyalty status retrieved successfully }
+ *                 error: { type: string, nullable: true, example: null }
+ *       400:
+ *         description: ID con formato inválido.
+ *       401:
+ *         description: Token ausente o inválido.
+ *       403:
+ *         description: No autorizado para consultar el estado de lealtad de este cliente.
+ *       404:
+ *         description: Cliente no encontrado.
+ *       500:
+ *         description: Error interno del servidor.
+ */
+router.get('/clients/:id/loyalty', getLoyalty);
 
 /**
  * @swagger
@@ -138,7 +191,10 @@ router.post('/clients', create);
  *               completedServicesCount: { type: integer }
  *     responses:
  *       200:
- *         description: Cliente actualizado exitosamente.
+ *         description: >
+ *           Cliente actualizado exitosamente. Retorna los mismos campos que GET /api/clients/{id}
+ *           más `profile` (`facialStructureType`, `completedServicesCount`), con la misma forma que
+ *           `user.profile` en la respuesta de login.
  *       400:
  *         description: Error de validación o ningún campo proporcionado.
  *       401:
@@ -161,7 +217,7 @@ router.put('/clients', update);
  *   delete:
  *     summary: Elimina físicamente a un cliente
  *     tags: [Clients]
- *     description: Elimina el registro del cliente tanto de `clients` como de `users` en una transacción atómica. Un cliente puede eliminar su propia cuenta, y los managers pueden eliminar cualquier cuenta de cliente.
+ *     description: Elimina el registro del cliente tanto de `clients` como de `users` en una transacción atómica. Un cliente puede eliminar su propia cuenta; los managers y recepcionistas pueden eliminar cualquier cuenta de cliente. No se puede eliminar a un cliente con citas agendadas, reagendadas o iniciadas en cualquier sucursal.
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -183,6 +239,8 @@ router.put('/clients', update);
  *         description: No autorizado para eliminar este cliente.
  *       404:
  *         description: Cliente no encontrado.
+ *       409:
+ *         description: El cliente tiene citas agendadas, reagendadas o iniciadas.
  *       500:
  *         description: Error interno del servidor.
  */

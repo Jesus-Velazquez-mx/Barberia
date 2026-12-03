@@ -1,19 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Calendar, Check, ChevronDown, Lock, Plus, X } from 'lucide-react';
+import { ApiError } from '../../types/api';
 import type { AppointmentRecord } from '../../types/appointmentType';
-import { formatAppointmentTime, formatPrice } from '../../utils/appointmentUtils';
+import {
+  formatAppointmentTime,
+  formatPrice,
+  getRewardPreview,
+  WALK_IN_UNAVAILABLE_MESSAGE
+} from '../../utils/appointmentUtils';
 import { isoToDisplayDate } from '../../utils/dateFormat';
+import { getBusinessTimezone } from '../../services/timezoneService';
 import { Button } from '../common/ButtonComponent';
 import { Modal } from '../common/ModalComponent';
 import { AppointmentStatusBadge } from './AppointmentStatusBadgeComponent';
+import { OriginalPrice, ServicePrice } from './RewardPriceComponents';
 
 /* ------------------------------------------------------------------ */
 /* Constantes (deben coincidir con el backend)                        */
 /* ------------------------------------------------------------------ */
 
-// Misma zona que BUSINESS_TIMEZONE del backend.
-const BUSINESS_TZ = 'America/Mazatlan';
 const RESCHEDULE_WINDOW_DAYS = 30; // desde la fecha en que se agendó
 const CLIENT_CUTOFF_HOURS = 8; // solo aplica al rol client
 const NOTES_MAX_LENGTH = 500; // mismo límite que valida PUT /appointments/:id
@@ -57,6 +63,13 @@ export interface LoadSlotsParams {
   excludeAppointmentId: string;
 }
 
+export class SlotConflictError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'SlotConflictError';
+  }
+}
+
 interface EditAppointmentModalProps {
   appointment: AppointmentRecord;
   role: UserRole;
@@ -66,7 +79,7 @@ interface EditAppointmentModalProps {
   barbers: BarberOption[];
   /** GET /shops/:shopId/availability excluyendo la propia cita. */
   loadSlots: (params: LoadSlotsParams) => Promise<SlotsByBarber[]>;
-  /** PUT /appointments/:id. Debe lanzar un Error con mensaje legible si falla. */
+  /** PUT /appointments/:id. Debe lanzar un Error con mensaje legible si falla (SlotConflictError o ApiError 409 recarga los horarios). */
   onSubmit: (appointmentId: string, payload: UpdatePayload) => Promise<void>;
   onClose: () => void;
 }
@@ -77,7 +90,7 @@ interface EditAppointmentModalProps {
 
 const dateKey = (value: string | number | Date): string =>
   new Intl.DateTimeFormat('en-CA', {
-    timeZone: BUSINESS_TZ,
+    timeZone: getBusinessTimezone(),
     year: 'numeric',
     month: '2-digit',
     day: '2-digit'
@@ -94,6 +107,36 @@ const formatDuration = (minutes: number): string => {
   const m = minutes % 60;
   if (h === 0) return `${m} min`;
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
+};
+
+/**
+ * Indica si [inicio actual, inicio actual + nueva duración) queda libre, usando lo único que se sabe:
+ * el tramo que ya ocupaba la cita (excluida de la consulta) y los tramos [s, s + nueva duración)
+ * de cada inicio que devolvió la disponibilidad, que el backend garantiza libres y dentro del turno.
+ */
+const originalFitsInFreeTime = (
+  originalStartIso: string,
+  originalMinutes: number,
+  newMinutes: number,
+  startTimes: string[]
+): boolean => {
+  const start = Date.parse(originalStartIso);
+  const end = start + newMinutes * MS_PER_MIN;
+  const free = [
+    [start, start + originalMinutes * MS_PER_MIN] as [number, number],
+    ...startTimes.map((iso): [number, number] => {
+      const s = Date.parse(iso);
+      return [s, s + newMinutes * MS_PER_MIN];
+    })
+  ].sort((a, b) => a[0] - b[0]);
+  // Se avanza un cursor desde el inicio actual por tramos libres contiguos o traslapados.
+  let covered = start;
+  for (const [s, e] of free) {
+    if (s > covered) break;
+    covered = Math.max(covered, e);
+    if (covered >= end) return true;
+  }
+  return covered >= end;
 };
 
 const addDays = (key: string, days: number): string => {
@@ -125,9 +168,8 @@ function Tile({
 }) {
   return (
     <Tag
-      className={`rounded-lg border bg-black/20 px-3.5 py-2.5 ${
-        editable ? 'border-(--accent)' : 'border-white/10'
-      } ${className}`}
+      className={`rounded-lg border bg-black/20 px-3.5 py-2.5 ${editable ? 'border-(--accent)' : 'border-white/10'
+        } ${className}`}
     >
       <span className="block text-[0.7rem] font-semibold uppercase tracking-wide text-(--text)">{label}</span>
       <div className="mt-0.5 flex items-center justify-between gap-2 text-sm font-semibold text-(--text-h)">
@@ -209,11 +251,10 @@ function BarberSelect({
                     onChange(option.id);
                     setOpen(false);
                   }}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 px-3 py-2 text-left !text-sm font-semibold transition-colors ${
-                    isSelected
-                      ? 'bg-(--accent)/15 text-(--text-h)'
-                      : 'bg-transparent text-(--text) hover:bg-white/5 hover:text-(--text-h)'
-                  }`}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 px-3 py-2 text-left !text-sm font-semibold transition-colors ${isSelected
+                    ? 'bg-(--accent)/15 text-(--text-h)'
+                    : 'bg-transparent text-(--text) hover:bg-white/5 hover:text-(--text-h)'
+                    }`}
                 >
                   {option.name}
                   {isSelected && <Check size={14} aria-hidden="true" className="shrink-0 text-(--accent)" />}
@@ -247,6 +288,7 @@ export function EditAppointmentModal({
   onClose
 }: EditAppointmentModalProps) {
   const isStaff = role !== 'client';
+  const isWalkIn = appointment.isWalkIn;
 
   const originalStartIso = useMemo(() => new Date(appointment.scheduledStart).toISOString(), [appointment]);
   const originalDate = useMemo(() => dateKey(originalStartIso), [originalStartIso]);
@@ -277,6 +319,7 @@ export function EditAppointmentModal({
   const [slots, setSlots] = useState<SlotsByBarber[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [slotsError, setSlotsError] = useState<string | null>(null);
+  const [slotsVersion, setSlotsVersion] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -293,12 +336,35 @@ export function EditAppointmentModal({
   const totalPrice = selectedServices.reduce((sum, s) => sum + s.price, 0);
   const originalTotal = currentServices.reduce((sum, s) => sum + s.price, 0);
 
+  const servicesChanged =
+    serviceIds.length !== originalServiceIds.length || serviceIds.some((id) => !originalServiceIds.includes(id));
+
+  /* ---------- Recompensa (editar nunca la agrega ni la quita) ---------- */
+
+  /* Sin cambios de servicios manda lo que dijo el servidor; con cambios, la vista previa con la misma regla. */
+  const reward = !appointment.rewardDiscount
+    ? null
+    : servicesChanged
+      ? getRewardPreview(selectedServices)
+      : { rewardDiscount: appointment.rewardDiscount, amountDue: appointment.amountDue };
+  const amountDue = reward ? reward.amountDue : totalPrice;
+  const originalAmountDue = reward ? appointment.amountDue : originalTotal;
+
+  /* Al cambiar barbero o servicios se borra el error anterior, que puede ya no aplicar. */
+  const changeBarber = (id: string) => {
+    setError(null);
+    setBarberId(id);
+  };
   const addService = (id: string) => {
+    setError(null);
     setServiceIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
     // Si ya no queda nada por agregar, se cierra la lista.
     if (availableToAdd.length <= 1) setIsAddingService(false);
   };
-  const removeService = (id: string) => setServiceIds((prev) => prev.filter((x) => x !== id));
+  const removeService = (id: string) => {
+    setError(null);
+    setServiceIds((prev) => prev.filter((x) => x !== id));
+  };
 
   /* ---------- Bloqueos (mismas reglas que loadModifiableAppointment) ---------- */
 
@@ -324,6 +390,7 @@ export function EditAppointmentModal({
 
   const serviceKey = [...serviceIds].sort().join(',');
 
+  /* En un walk-in la consulta no ofrece horarios: solo comprueba el barbero y los servicios a la hora fija. */
   useEffect(() => {
     // Se usa serviceKey (y no serviceIds) para no volver a consultar solo porque cambió el orden.
     const ids = serviceKey ? serviceKey.split(',') : [];
@@ -350,16 +417,39 @@ export function EditAppointmentModal({
     return () => {
       cancelled = true;
     };
-  }, [date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots]);
+  }, [date, serviceKey, lockReason, appointment.id, appointment.shopId, loadSlots, slotsVersion]);
 
-  const slotOptions = useMemo(() => {
+  const originalMinutes = currentServices.reduce((sum, s) => sum + s.durationMinutes, 0);
+
+  /* Mismo día y barbero: el inicio actual se puede conservar aunque ya no caiga en la rejilla de 15 min
+     (el backend no lo exige cuando solo cambian los servicios), pero solo si la nueva duración cabe. */
+  const { slotOptions, originalDoesNotFit } = useMemo(() => {
+    if (isWalkIn) return { slotOptions: [originalStartIso], originalDoesNotFit: false };
     const fromApi = slots.find((s) => s.barberId === barberId)?.startTimes ?? [];
-    // Mismo día y barbero: el inicio actual siempre se puede conservar, aunque ya no caiga en la rejilla
-    // (el backend no lo exige cuando solo cambian los servicios).
     const keepsOriginal = date === originalDate && barberId === appointment.barberId;
-    if (keepsOriginal && !fromApi.includes(originalStartIso)) return [...fromApi, originalStartIso].sort();
-    return fromApi;
-  }, [slots, barberId, date, originalDate, originalStartIso, appointment.barberId]);
+    if (!keepsOriginal || fromApi.includes(originalStartIso))
+      return { slotOptions: fromApi, originalDoesNotFit: false };
+    // Mientras carga, si falló la consulta o la duración no creció, se conserva sin más (el backend valida al guardar).
+    const fits =
+      loadingSlots ||
+      !!slotsError ||
+      totalMinutes <= originalMinutes ||
+      originalFitsInFreeTime(originalStartIso, originalMinutes, totalMinutes, fromApi);
+    if (!fits) return { slotOptions: fromApi, originalDoesNotFit: true };
+    return { slotOptions: [...fromApi, originalStartIso].sort(), originalDoesNotFit: false };
+  }, [
+    isWalkIn,
+    slots,
+    barberId,
+    date,
+    originalDate,
+    originalStartIso,
+    appointment.barberId,
+    loadingSlots,
+    slotsError,
+    totalMinutes,
+    originalMinutes
+  ]);
 
   // Si el inicio elegido ya no está disponible (cambió fecha, barbero o servicios), no hay selección.
   const effectiveStart = slotOptions.includes(startIso) ? startIso : '';
@@ -367,14 +457,22 @@ export function EditAppointmentModal({
 
   /* ---------- Cambios detectados ---------- */
 
-  const startChanged = effectiveStart !== '' && effectiveStart !== originalStartIso;
+  const startChanged = !isWalkIn && effectiveStart !== '' && effectiveStart !== originalStartIso;
   const barberChanged = barberId !== appointment.barberId;
-  const servicesChanged =
-    serviceIds.length !== originalServiceIds.length || serviceIds.some((id) => !originalServiceIds.includes(id));
   const notesChanged = notes.trim() !== (appointment.notes ?? '').trim();
   const willReschedule = startChanged || barberChanged;
   const dirty = willReschedule || servicesChanged || notesChanged;
-  const canSave = !lockReason && dirty && serviceIds.length > 0 && effectiveStart !== '' && !saving;
+
+  /* ---------- Disponibilidad a la hora fija de un walk-in ---------- */
+
+  const walkInChecked = isWalkIn && !loadingSlots && !slotsError && serviceIds.length > 0;
+  const walkInTimeOffered = slots.find((s) => s.barberId === barberId)?.startTimes.includes(originalStartIso) ?? false;
+  // Con otro barbero el backend exige que la hora esté entre sus horarios, así que se bloquea el guardado.
+  const walkInBlocked = walkInChecked && barberChanged && !walkInTimeOffered;
+  // Con el mismo barbero no lo exige (la hora puede haber quedado fuera de la rejilla de 15 min): solo se advierte.
+  const walkInMayNotFit = walkInChecked && !barberChanged && totalMinutes > originalMinutes && !walkInTimeOffered;
+
+  const canSave = !lockReason && dirty && serviceIds.length > 0 && effectiveStart !== '' && !walkInBlocked && !saving;
 
   /* ---------- Guardar: solo se envía lo que cambió ---------- */
 
@@ -388,10 +486,15 @@ export function EditAppointmentModal({
       // El botón de envío no se deshabilita, así que se explica por qué no se guardó.
       if (!lockReason) {
         if (serviceIds.length === 0) setError('Elige al menos un servicio.');
+        else if (walkInBlocked) setError(WALK_IN_UNAVAILABLE_MESSAGE);
         else if (effectiveStart === '') {
           // Se despliegan los horarios para que se vea qué falta elegir.
           setIsSlotsOpen(true);
-          setError('Elige un horario disponible.');
+          setError(
+            originalDoesNotFit
+              ? 'La nueva duración no cabe en el horario actual. Elige un horario disponible.'
+              : 'Elige un horario disponible.'
+          );
         } else if (!dirty) setError('No hay cambios que guardar.');
       }
       return;
@@ -399,7 +502,7 @@ export function EditAppointmentModal({
 
     const payload: UpdatePayload = {};
     if (barberChanged) payload.barberId = barberId;
-    if (startChanged) payload.scheduledStart = effectiveStart;
+    if (!isWalkIn && startChanged) payload.scheduledStart = effectiveStart;
     if (servicesChanged) payload.serviceIds = serviceIds;
     if (notesChanged) payload.notes = notes.trim() || null;
 
@@ -410,6 +513,13 @@ export function EditAppointmentModal({
       onClose();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo guardar la cita.');
+      if (e instanceof SlotConflictError || (e instanceof ApiError && e.status === 409)) {
+        setSlotsVersion((v) => v + 1);
+        if (!isWalkIn) {
+          setStartIso('');
+          setIsSlotsOpen(true);
+        }
+      }
     } finally {
       setSaving(false);
     }
@@ -459,35 +569,48 @@ export function EditAppointmentModal({
           )}
 
           <div className="grid grid-cols-2 gap-3">
-            {/* El <input type="date"> nativo muestra la fecha según el idioma del navegador (mm/dd/aaaa en en-US)
-                y no se puede forzar. Se muestra el texto en dd/mm/aaaa (igual que DateField) y el input nativo,
-                transparente, queda encima solo para abrir el calendario. */}
-            <Tile as="label" label="Fecha" editable className="relative col-span-2">
-              <span className="flex items-center justify-between gap-2">
+            {isWalkIn ? (
+              <Tile label="Fecha" locked className="col-span-2">
                 <span>{isoToDisplayDate(date)}</span>
-                <Calendar size={16} aria-hidden="true" className="shrink-0 text-(--accent)" />
-              </span>
-              <input
-                type="date"
-                value={date}
-                min={minDate}
-                max={maxDate}
-                aria-label="Fecha"
-                onChange={(e) => e.target.value && setDate(e.target.value)}
-                onClick={(e) => {
-                  try {
-                    e.currentTarget.showPicker();
-                  } catch {
-                    // Navegadores sin showPicker: el input sigue siendo editable con el teclado.
-                  }
-                }}
-                className="absolute inset-0 h-full w-full cursor-pointer opacity-0 [color-scheme:dark]"
-              />
-              <span className="mt-0.5 block text-xs font-normal text-(--text)">Hasta el {dayLabel(maxDate)}</span>
-            </Tile>
+                <span className="mt-0.5 block text-xs font-normal text-(--text)">
+                  Servicio sin cita (fecha y hora fijas)
+                </span>
+              </Tile>
+            ) : (
+              /* El <input type="date"> nativo muestra la fecha según el idioma del navegador (mm/dd/aaaa en en-US)
+                  y no se puede forzar. Se muestra el texto en dd/mm/aaaa (igual que DateField) y el input nativo,
+                  transparente, queda encima solo para abrir el calendario. */
+              <Tile as="label" label="Fecha" editable className="relative col-span-2">
+                <span className="flex items-center justify-between gap-2">
+                  <span>{isoToDisplayDate(date)}</span>
+                  <Calendar size={16} aria-hidden="true" className="shrink-0 text-(--accent)" />
+                </span>
+                <input
+                  type="date"
+                  value={date}
+                  min={minDate}
+                  max={maxDate}
+                  aria-label="Fecha"
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    setError(null);
+                    setDate(e.target.value);
+                  }}
+                  onClick={(e) => {
+                    try {
+                      e.currentTarget.showPicker();
+                    } catch {
+                      // Navegadores sin showPicker: el input sigue siendo editable con el teclado.
+                    }
+                  }}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0 [color-scheme:dark]"
+                />
+                <span className="mt-0.5 block text-xs font-normal text-(--text)">Hasta el {dayLabel(maxDate)}</span>
+              </Tile>
+            )}
 
             <Tile label="Barbero" editable className="relative">
-              <BarberSelect value={barberId} options={barbers} onChange={setBarberId} />
+              <BarberSelect value={barberId} options={barbers} onChange={changeBarber} />
             </Tile>
 
             <Tile label="Sucursal" locked>
@@ -495,7 +618,7 @@ export function EditAppointmentModal({
             </Tile>
           </div>
 
-          <Tile label={`Horarios disponibles ${totalMinutes > 0 ? `· ${totalMinutes} min` : ''}`}>
+          <Tile label={`Horarios disponibles ${totalMinutes > 0 ? `· ${totalMinutes} min` : ''}`} locked={isWalkIn}>
             <div className="flex w-full justify-between">
               {/* Resumen siempre visible, aunque la lista esté plegada. */}
               <span className="mt-1 block text-sm text-white">
@@ -507,23 +630,24 @@ export function EditAppointmentModal({
                       ? 'No hay horarios disponibles ese día.'
                       : 'Elige un horario'}
               </span>
-              <button
-                type="button"
-                onClick={() => setIsSlotsOpen((open) => !open)}
-                aria-expanded={isSlotsOpen}
-                aria-controls="available-slots"
-                className="flex w-fit cursor-pointer items-center justify-between border-0 bg-transparent p-0!"
-              >
-                <ChevronDown
-                  size={18}
-                  aria-hidden="true"
-                  className={`shrink-0 text-(--accent) transition-transform ${isSlotsOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
+              {!isWalkIn && (
+                <button
+                  type="button"
+                  onClick={() => setIsSlotsOpen((open) => !open)}
+                  aria-expanded={isSlotsOpen}
+                  aria-controls="available-slots"
+                  className="flex w-fit cursor-pointer items-center justify-between border-0 bg-transparent p-0!"
+                >
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className={`shrink-0 text-(--accent) transition-transform ${isSlotsOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+              )}
             </div>
-
-            {isSlotsOpen && (
-              <div id="available-slots" className="mt-3">
+            {!isWalkIn && isSlotsOpen && (
+              <div id="available-slots" className="mt-2">
                 {loadingSlots && <span className="text-sm text-(--text)">Cargando horarios…</span>}
                 {slotsError && (
                   <div className={`${notice} border-[#ff4d4d]/40 bg-[#ff4d4d]/10 text-[#ff4d4d]`}>{slotsError}</div>
@@ -533,30 +657,56 @@ export function EditAppointmentModal({
                     No hay horarios disponibles ese día. Prueba con otra fecha o barbero.
                   </span>
                 )}
-                <div className="flex flex-wrap gap-2">
-                  {slotOptions.map((iso) => {
-                    const selected = iso === effectiveStart;
-                    return (
-                      <button
-                        type="button"
-                        key={iso}
-                        onClick={() => setStartIso(iso)}
-                        aria-pressed={selected}
-                        className={`cursor-pointer rounded-lg border px-3.5 py-1.5 !text-sm transition-colors ${
-                          selected
+                {!loadingSlots && slotOptions.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {slotOptions.map((iso) => {
+                      const selected = iso === effectiveStart;
+                      return (
+                        <button
+                          type="button"
+                          key={iso}
+                          onClick={() => {
+                            setError(null);
+                            setStartIso(iso);
+                          }}
+                          aria-pressed={selected}
+                          className={`cursor-pointer rounded-lg border px-3.5 py-1.5 !text-sm transition-colors ${selected
                             ? 'border-(--accent) bg-(--accent)/15 text-(--text-h)'
                             : 'border-white/15 bg-black/20 text-(--text-h) hover:border-(--accent)'
-                        }`}
-                      >
-                        {formatAppointmentTime(iso)}
-                        {iso === originalStartIso && <span className="text-(--text)"> · actual</span>}
-                      </button>
-                    );
-                  })}
-                </div>
+                            }`}
+                        >
+                          {formatAppointmentTime(iso)}
+                          {iso === originalStartIso && <span className="text-(--text)"> · actual</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </Tile>
+          {originalDoesNotFit && effectiveStart === '' && (
+            <div role="status" className={`${notice} border-(--accent)/40 bg-(--accent)/10 font-normal`}>
+              Con los servicios elegidos ({formatDuration(totalMinutes)}) la cita ya no cabe en el horario actual de las{' '}
+              {formatAppointmentTime(originalStartIso)}. Elige otro horario, cambia de barbero o quita un servicio.
+            </div>
+          )}
+          {walkInBlocked && (
+            <div role="alert" className={`${notice} border-[#ff4d4d]/40 bg-[#ff4d4d]/10 text-[#ff4d4d]`}>
+              {WALK_IN_UNAVAILABLE_MESSAGE}
+            </div>
+          )}
+          {walkInMayNotFit && (
+            <div role="status" className={`${notice} border-(--accent)/40 bg-(--accent)/10 font-normal`}>
+              Es posible que estos servicios no quepan a esta hora. Si no se puede guardar, quita un servicio o cambia
+              de barbero.
+            </div>
+          )}
+          {isWalkIn && slotsError && (
+            <div role="status" className={`${notice} border-(--accent)/40 bg-(--accent)/10 font-normal`}>
+              No se pudo comprobar la disponibilidad. Se validará al guardar.
+            </div>
+          )}
 
           <section>
             <SectionTitle>Servicios</SectionTitle>
@@ -571,7 +721,7 @@ export function EditAppointmentModal({
                     <span className="ml-2 text-xs text-(--text)">{s.durationMinutes} min</span>
                   </span>
                   <span className="flex items-center gap-3">
-                    <span className="font-semibold text-(--text-h)">{formatPrice(s.price)}</span>
+                    <ServicePrice price={s.price} isFree={reward?.rewardDiscount?.serviceId === s.serviceId} />
                     {selectedServices.length > 1 && (
                       <button
                         type="button"
@@ -627,12 +777,19 @@ export function EditAppointmentModal({
             )}
 
             <div className="mt-4 flex items-start justify-between gap-4 border-t border-white/10 pt-4">
-              <span className="font-sans text-xs font-bold uppercase tracking-wide text-(--accent)">Total</span>
+              <span className="font-sans text-xs font-bold uppercase tracking-wide text-(--accent)">
+                {reward ? 'Total a pagar' : 'Total'}
+              </span>
               <div className="text-right">
-                <span className="block text-2xl font-semibold text-(--accent)">{formatPrice(totalPrice)}</span>
+                {reward && (
+                  <span className="block">
+                    <OriginalPrice amount={totalPrice} />
+                  </span>
+                )}
+                <span className="block text-2xl font-semibold text-(--accent)">{formatPrice(amountDue)}</span>
                 <span className="block text-base text-(--text)">{formatDuration(totalMinutes)}</span>
-                {totalPrice !== originalTotal && (
-                  <span className="block text-xs text-(--text)">Antes {formatPrice(originalTotal)}</span>
+                {amountDue !== originalAmountDue && (
+                  <span className="block text-xs text-(--text)">Antes {formatPrice(originalAmountDue)}</span>
                 )}
               </div>
             </div>
@@ -655,7 +812,7 @@ export function EditAppointmentModal({
           </section>
         </fieldset>
 
-        {!lockReason && willReschedule && (
+        {!lockReason && willReschedule && !walkInBlocked && (
           <div className={`${notice} border-(--accent)/40 bg-(--accent)/10 text-(--text-h)`}>
             Al guardar, la cita pasará a <strong>Reagendada</strong>.
           </div>

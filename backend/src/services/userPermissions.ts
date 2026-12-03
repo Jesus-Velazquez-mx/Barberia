@@ -73,7 +73,7 @@ export const canManageShops = (performer: UserIdentity): boolean => performer.ro
 /**
  * /shops: Solo los usuarios con el rol de 'receptionist' o 'manager0' pueden consultar sucursales inactivas.
  */
-export const canViewInactiveShops = (performer: UserIdentity): boolean => 
+export const canViewInactiveShops = (performer: UserIdentity): boolean =>
     performer.role === 'manager' || performer.role === 'receptionist';
 
 /**
@@ -82,6 +82,15 @@ export const canViewInactiveShops = (performer: UserIdentity): boolean =>
  */
 export const canViewRecommendationHistory = (performer: UserIdentity, targetClientId: string): boolean =>
     performer.role === 'client' ? performer.id === targetClientId : true;
+
+/**
+ * GET /clients/:id/loyalty: un cliente solo puede consultar su propio estado de lealtad; la recepción y los
+ * gerentes pueden consultar el de cualquier cliente para usarlo en sus sucursales.
+ */
+export const canViewClientLoyalty = (performer: UserIdentity, targetClientId: string): boolean =>
+    performer.role === 'client'
+        ? performer.id === targetClientId
+        : performer.role === 'manager' || performer.role === 'receptionist';
 
 /**
  * /suppliesCategories: los usuarios con rol 'manager' y 'receptionist' pueden consultar, crear, editar o eliminar categorías de insumos.
@@ -177,6 +186,16 @@ export const canCheckInAppointment = (
 };
 
 /**
+ * PUT /appointments/:id/no-show:
+ * - Solo la recepción puede marcar no-show, únicamente para citas de su sucursal.
+ */
+export const canMarkAppointmentNoShow = (
+    performer: UserIdentity,
+    appointment: { shopId: string },
+    receptionistShopId: string | null = null
+): boolean => performer.role === 'receptionist' && receptionistShopId === appointment.shopId;
+
+/**
  * GET /appointments/:id: ver una cita tiene el mismo alcance por rol que editarla
  * (client: las propias; receptionist: su sucursal; manager: sus sucursales).
  */
@@ -234,3 +253,19 @@ export const canManageServiceCategories = (performer: UserIdentity): boolean => 
  * /services: Solo los usuarios con rol 'manager' pueden registrar, editar o eliminar servicios del catálogo.
  */
 export const canManageServices = (performer: UserIdentity): boolean => performer.role === 'manager';
+
+/**
+ * /reports: Solo los usuarios con rol 'manager' pueden generar reportes.
+ */
+export const canGenerateReports = (performer: UserIdentity): boolean => performer.role === 'manager';
+
+/**
+ * /reports: un gerente solo genera reportes de las sucursales que administra.
+ */
+export const canGenerateShopReports = (shopId: string, managedShopIds: string[]): boolean =>
+    managedShopIds.includes(shopId);
+
+/**
+ * /haircuts: Solo los usuarios con rol 'manager' pueden administrar el catálogo de estilos de corte.
+ */
+export const canManageHaircutStyles = (performer: UserIdentity): boolean => performer.role === 'manager';
