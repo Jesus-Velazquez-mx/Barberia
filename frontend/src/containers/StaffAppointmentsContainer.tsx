@@ -116,10 +116,10 @@ export function StaffAppointmentsContainer() {
 
   const loadAppointments = useCallback(
     async ({ silent = false }: { silent?: boolean } = {}) => {
-      if (!token) return;
+      if (!token) return null;
       /* Un refresco silencioso no reemplaza a una carga visible en curso: si la descartara y también fallara,
          no se mostraría el error. */
-      if (silent && foregroundPending.current) return;
+      if (silent && foregroundPending.current) return null;
 
       const requestId = ++latestRequest.current;
       if (!silent) {
@@ -131,16 +131,18 @@ export function StaffAppointmentsContainer() {
 
       try {
         const data = await getAppointments(token, role, query);
-        if (requestId !== latestRequest.current) return;
+        if (requestId !== latestRequest.current) return null;
 
         setAppointments(data);
         // También limpia el error de una carga anterior cuando un refresco silencioso se recupera.
         setLoadError('');
         setShopCatalog((current) => mergeCatalog(current, collectShopLabels(data)));
         setServiceCatalog((current) => mergeCatalog(current, collectServiceLabels(data)));
+        return data;
       } catch (error) {
-        if (requestId !== latestRequest.current) return;
+        if (requestId !== latestRequest.current) return null;
         if (!silent) setLoadError(getApiErrorMessage(error, 'No se pudieron cargar las citas. Intenta de nuevo.'));
+        return null;
       } finally {
         if (requestId === latestRequest.current) {
           foregroundPending.current = false;
@@ -304,6 +306,17 @@ export function StaffAppointmentsContainer() {
       return 'Se habilita a partir de la hora programada de inicio.';
     }
     return undefined;
+  };
+
+  /* Aviso tras editar o cancelar. Si la cita ya no aparece en el listado (su nueva fecha queda fuera del periodo o
+     su estado fuera del filtro), se aclara para que no parezca que falló o que se eliminó. */
+  const handleActionDone = async (message: string, updated: AppointmentRecord) => {
+    const data = await loadAppointments();
+    const isHidden = data !== null && !filterAppointments(data, search, filters).some((a) => a.id === updated.id);
+    setToast({
+      message: isHidden ? `${message} Ya no aparece en el listado por el periodo o los filtros activos.` : message,
+      type: 'success'
+    });
   };
 
   /* ---------- Reglas de validación de fechas ---------- */
@@ -475,7 +488,13 @@ export function StaffAppointmentsContainer() {
         <EditAppointmentContainer
           appointment={editingAppointment}
           role={role as UserRole}
-          onDone={loadAppointments}
+          onDone={(updated) => {
+            /* Igual que el backend: cambiar el horario o el barbero reprograma la cita. */
+            const wasRescheduled =
+              updated.scheduledStart !== editingAppointment.scheduledStart ||
+              updated.barberId !== editingAppointment.barberId;
+            return handleActionDone(wasRescheduled ? 'Cita reprogramada.' : 'Cita actualizada.', updated);
+          }}
           onClose={() => setEditingAppointment(null)}
         />
       )}
@@ -484,7 +503,7 @@ export function StaffAppointmentsContainer() {
         <CancelAppointmentContainer
           appointment={cancelingAppointment}
           role={role as UserRole}
-          onDone={loadAppointments}
+          onDone={(updated) => handleActionDone('Cita cancelada.', updated)}
           onClose={() => setCancelingAppointment(null)}
         />
       )}
