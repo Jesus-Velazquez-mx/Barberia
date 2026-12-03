@@ -328,14 +328,14 @@ INSERT INTO appointments (
 
 INSERT INTO appointments (
     id, shop_id, client_id, is_registered_client, guest_client_name, barber_id,
-    is_walk_in, status, scheduled_start, scheduled_end,
+    is_walk_in, status, rescheduled_at, scheduled_start, scheduled_end,
     checked_in_at, completed_at, cancelled_at, cancellation_reason,
     notes, is_reward_redemption
 ) VALUES
     -- A13: scheduled, entra en ventana reminder_24h (en 24 horas exactas)
     ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c12', '064e25fa-26c1-4ec8-9d49-78fc5f520519',
      '9df92579-03de-47c4-aa1f-76658d361e2b', true, NULL, '60bdbfde-b471-4a48-a8dc-208a709793de',
-     false, 'scheduled',
+     false, 'scheduled', NULL,
      now() + interval '24 hours', now() + interval '25 hours 5 minutes',
      NULL, NULL, NULL, NULL,
      'Mock 24h reminder test (scheduled).', false),
@@ -343,7 +343,7 @@ INSERT INTO appointments (
     -- A14: scheduled, entra en ventana reminder_4h (en 4 horas exactas)
     ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c13', '064e25fa-26c1-4ec8-9d49-78fc5f520519',
      '9df92579-03de-47c4-aa1f-76658d361e2b', true, NULL, '0d67c12d-3947-4ac2-8667-83410cfd5ce1',
-     false, 'scheduled',
+     false, 'scheduled', NULL,
      now() + interval '4 hours', now() + interval '4 hours 30 minutes',
      NULL, NULL, NULL, NULL,
      'Mock 4h reminder test (scheduled).', false),
@@ -351,7 +351,7 @@ INSERT INTO appointments (
     -- A15: rescheduled, entra en ventana reminder_24h (en 23h 50m)
     ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c14', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361',
      '9df92579-03de-47c4-aa1f-76658d361e2b', true, NULL, 'cf28b56a-f463-4300-8743-e20979b0901e',
-     false, 'rescheduled',
+     false, 'rescheduled', now(),
      now() + interval '23 hours 50 minutes', now() + interval '24 hours 35 minutes',
      NULL, NULL, NULL, NULL,
      'Mock 24h reminder test (rescheduled).', false),
@@ -359,7 +359,7 @@ INSERT INTO appointments (
     -- A16: rescheduled, entra en ventana reminder_4h (en 3h 50m)
     ('b1c2d3e4-1234-4a5b-8c9d-0e1f2a3b4c15', '96c3c0e1-b183-446f-9d2d-d3f3fc9f9361',
      '9df92579-03de-47c4-aa1f-76658d361e2b', true, NULL, '347e8a2f-973c-4fab-97a2-144616b2ede0',
-     false, 'rescheduled',
+     false, 'rescheduled', now(),
      now() + interval '3 hours 50 minutes', now() + interval '4 hours 50 minutes',
      NULL, NULL, NULL, NULL,
      'Mock 4h reminder test (rescheduled).', false);
