@@ -4,7 +4,7 @@ Mr. Barber es una plataforma de gestión para barberías. Su enfoque principal e
 
 El producto se entrega como:
 
-- una **aplicación web** que atiende a todos los roles (clientes, recepcionistas y gerentes), y
+- una **aplicación web** que atiende a todos los roles (clientes, recepcionistas y gerentes)
 - una **aplicación Android** solo para clientes. Las funciones de personal, como el check-in y el registro de clientes sin cita, son exclusivas de la web por diseño.
 
 ## Qué hace
@@ -45,13 +45,14 @@ El registro en línea siempre crea una cuenta de cliente. Las cuentas de recepci
 
 El repositorio contiene cuatro proyectos independientes. Cada uno tiene sus propias dependencias y no comparten herramientas de workspace.
 
-<img width="1000" height="721" alt="Arquitectura Barberia v4" src="https://github.com/user-attachments/assets/29c410f6-6c23-4d7c-a7d4-5fc4ffdf9a41" />
+<img width="825" height="596" alt="Arquitectura Mr. Barber App" src="https://github.com/user-attachments/assets/19875c1d-32d5-46dc-b061-9ba7ceae2e16" />
 
 Puntos clave del diseño:
 
 - **El backend es el único componente que se comunica con la base de datos, S3 y el servicio de IA.** Los clientes (web y Android) solo llaman a la API REST.
 - **Backend por capas.** Las peticiones pasan por `routes` → `controllers` → `services` → `repositories`. La autorización vive en la capa de servicios (`userPermissions.ts`), no en middleware, así que las reglas de alcance se aplican donde sea que se invoque un servicio.
 - **Envoltorio uniforme de la API.** Cada respuesta tiene la forma `{ data, message, error }`. Los errores de negocio son errores tipados que se traducen a códigos HTTP. Los clientes desempaquetan ese mismo envoltorio.
+
 - **La disponibilidad se calcula, no se guarda.** Los horarios libres se derivan del turno de cada barbero y de sus citas existentes. Al reservar se bloquea la fila del barbero para evitar dobles reservas.
 - **Parte de la lógica de negocio vive en la base de datos.** Los triggers garantizan la consistencia de roles, el contador de lealtad, la marca de reabastecimiento, las protecciones al eliminar y `updated_at`. El archivo de esquema es la única fuente de verdad, ya que el proyecto no usa una herramienta de migraciones.
 - **Las fotos nunca pasan por el backend.** El cliente sube su foto directamente a S3 con una URL prefirmada. Después, el backend envía solo la clave de S3 al servicio de IA, que descarga la imagen por sí mismo. La clave nunca se toma del cliente, así que un usuario no puede pedir la foto de otro.
