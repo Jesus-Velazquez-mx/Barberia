@@ -73,7 +73,8 @@ export const toAppointmentResponse = (
         ...toClientAppointmentResponse(appointment, services, barber),
         client,
         isRegisteredClient: appointment.is_registered_client,
+        clientName: appointment.client_name ?? null,
+        clientEmail: appointment.client_email ?? null,
         guestClientName: appointment.guest_client_name,
-        clientEmail: appointment.client_email,
     };
 };
