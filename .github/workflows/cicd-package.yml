@@ -161,10 +161,13 @@ jobs:
       if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
       run: exit 1
 
+  # The deploy jobs need an explicit status check: without one, GitHub implies
+  # success(), which is false when any upstream job (even an indirect one, such
+  # as a test job skipped by the path filter) did not run.
   frontend-deploy:
     runs-on: ubuntu-latest
     needs: [test]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.test.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     steps:
     - uses: actions/checkout@v7
     - name: Set up Node.js 24
@@ -197,7 +200,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: Production
     needs: [test]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.test.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     steps:
     - uses: actions/checkout@v7
 
@@ -215,6 +218,7 @@ jobs:
       runs-on: ubuntu-latest
       environment: Production
       needs: [docker-hub]
+      if: ${{ !cancelled() && needs.docker-hub.result == 'success' }}
       steps:
         - name: Conectar a AWS y actualizar Docker
           uses: appleboy/ssh-action@master
