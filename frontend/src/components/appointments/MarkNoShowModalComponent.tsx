@@ -75,7 +75,7 @@ export function MarkNoShowModal({ appointment, onConfirm, onBack, onClose }: Mar
         </div>
       </div>
 
-      {appointment.isRewardRedemption && appointment.isRegisteredClient && (
+      {appointment.isRewardRedemption && appointment.isRegisteredClient && appointment.clientId !== null && (
         <p className="mt-4 rounded-lg border border-(--accent)/40 bg-(--accent)/10 px-3 py-2 text-sm text-(--text-h)">
           Al confirmar, el cliente perderá el servicio gratis y todo el progreso acumulado: su contador de lealtad
           volverá a 0.

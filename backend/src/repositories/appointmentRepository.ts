@@ -6,7 +6,7 @@ import { ApiError, ApiErrorCode } from '../errors/ApiError.js';
 import { getLoyaltyStateForUpdate } from './clientRepository.js';
 import { evaluateReward } from '../utils/loyalty.js';
 
-const APPOINTMENT_COLUMNS = `id, shop_id, client_id, is_registered_client, guest_client_name, barber_id, is_walk_in,
+const APPOINTMENT_COLUMNS = `id, shop_id, client_id, is_registered_client, client_name, client_email, guest_client_name, barber_id, is_walk_in,
     status, original_scheduled_start, rescheduled_at, scheduled_start, scheduled_end, checked_in_at, completed_at, cancelled_at,
     cancellation_reason, notes, is_reward_redemption, created_at, updated_at`;
 
@@ -218,9 +218,7 @@ export const createAppointmentWithServices = async (
             `INSERT INTO appointments (shop_id, client_id, is_registered_client, guest_client_name, barber_id,
                                        scheduled_start, scheduled_end, notes, is_walk_in, is_reward_redemption)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-             RETURNING id, shop_id, client_id, is_registered_client, guest_client_name, barber_id, is_walk_in,
-                       status, original_scheduled_start, rescheduled_at, scheduled_start, scheduled_end, checked_in_at, completed_at, cancelled_at,
-                       cancellation_reason, notes, is_reward_redemption, created_at, updated_at`,
+             RETURNING ${APPOINTMENT_COLUMNS}`,
             [
                 data.shopId,
                 data.clientId,
