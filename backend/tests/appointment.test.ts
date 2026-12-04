@@ -168,6 +168,8 @@ describe('POST /api/appointments', () => {
         expect(res.status).toBe(201);
         expect(res.body.data).not.toHaveProperty('isRegisteredClient');
         expect(res.body.data).not.toHaveProperty('client');
+        expect(res.body.data).not.toHaveProperty('clientName');
+        expect(res.body.data).not.toHaveProperty('clientEmail');
         expect(new Date(res.body.data.scheduledEnd).toISOString()).toBe(at('12:30'));
 
         const services = await getPool().query(
@@ -208,6 +210,8 @@ describe('POST /api/appointments', () => {
 
         expect(res.status).toBe(201);
         expect(res.body.data.isRegisteredClient).toBe(false);
+        expect(res.body.data.clientName).toBeNull();
+        expect(res.body.data.clientEmail).toBeNull();
         expect(res.body.data.guestClientName).toBe('Invitado');
     });
 
@@ -341,6 +345,8 @@ describe('POST /api/appointments', () => {
                 expect(res.body.data.isWalkIn).toBe(true);
                 expect(res.body.data.status).toBe('scheduled');
                 expect(res.body.data.isRegisteredClient).toBe(true);
+                expect(res.body.data.clientName).toBe('Fixture User');
+                expect(res.body.data.clientEmail).toEqual(expect.any(String));
                 expect(res.body.data.client.id).toBe(clientIds[0]);
             });
 

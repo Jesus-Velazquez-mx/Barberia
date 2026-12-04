@@ -39,8 +39,9 @@ interface AppointmentApi {
     isWalkIn: boolean;
     status: string;
     client?: AppointmentClientApi | null;
+    clientName?: string | null;
+    clientEmail?: string | null;
     guestClientName?: string | null;
-    clientEmail: string;
     isRegisteredClient?: boolean;
     originalScheduledStart: string;
     /* null si la cita nunca cambió de fecha, hora o barbero. */
@@ -178,9 +179,9 @@ function resolveClient(
     }
     return {
         clientId: null,
-        isRegisteredClient: false,
-        clientName: a.guestClientName ?? 'Cliente',
-        clientEmail: null
+        isRegisteredClient: a.isRegisteredClient ?? false,
+        clientName: a.guestClientName ?? a.clientName ?? 'Cliente',
+        clientEmail: a.clientEmail ?? null
     };
 }
 
