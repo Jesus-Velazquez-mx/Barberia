@@ -7,6 +7,7 @@ import { SelectField, type SelectOption } from '../common/SelectFieldComponent';
 import type { StaffFormValues, StaffMember, StaffRole } from '../../types/staffType';
 import { getTodayIso } from '../../utils/dateFormat';
 import { GENDER_OPTIONS } from '../../utils/genderOptions';
+import { PASSWORD_PLACEHOLDER } from '../../utils/passwordValidation';
 import { joinFullName } from '../../utils/personUtils';
 import { STAFF_ROLE_LABELS, STAFF_ROLE_OPTIONS } from '../../utils/staffOptions';
 
@@ -28,6 +29,7 @@ interface StaffFormModalProps {
   shopRegister: UseFormRegisterReturn;
   shiftRegister: UseFormRegisterReturn;
   passwordRegister: UseFormRegisterReturn;
+  confirmPasswordRegister: UseFormRegisterReturn;
   /* Integrante inactivo cuyo correo coincide con lo que se escribió en el campo de email. */
   inactiveEmailMatch?: StaffMember | null;
   onReactivate?: () => void;
@@ -57,6 +59,7 @@ export function StaffFormModal({
   shopRegister,
   shiftRegister,
   passwordRegister,
+  confirmPasswordRegister,
   inactiveEmailMatch,
   onReactivate,
   isReactivating = false,
@@ -153,7 +156,7 @@ export function StaffFormModal({
                   type="password"
                   value={reactivatePassword}
                   onChange={(event) => onReactivatePasswordChange?.(event.target.value)}
-                  placeholder="Nueva contraseña (mínimo 6 caracteres)"
+                  placeholder={PASSWORD_PLACEHOLDER}
                   autoComplete="new-password"
                   aria-label="Nueva contraseña para reactivar recepcionista"
                   aria-invalid={Boolean(reactivatePasswordError)}
@@ -228,15 +231,26 @@ export function StaffFormModal({
       </div>
 
       {showPassword && (
-        <InputField
-          id="staffPassword"
-          type="password"
-          label="Contraseña *"
-          placeholder="Mínimo 6 caracteres"
-          autoComplete="new-password"
-          error={errors.password?.message}
-          registerProps={passwordRegister}
-        />
+        <div className="grid grid-cols-1 gap-4">
+          <InputField
+            id="staffPassword"
+            type="password"
+            label="Contraseña *"
+            placeholder={PASSWORD_PLACEHOLDER}
+            autoComplete="new-password"
+            error={errors.password?.message}
+            registerProps={passwordRegister}
+          />
+          <InputField
+            id="staffConfirmPassword"
+            type="password"
+            label="Confirmar contraseña *"
+            placeholder="Repite la contraseña"
+            autoComplete="new-password"
+            error={errors.confirmPassword?.message}
+            registerProps={confirmPasswordRegister}
+          />
+        </div>
       )}
     </FormModal>
   );

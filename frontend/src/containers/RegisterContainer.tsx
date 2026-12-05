@@ -7,6 +7,7 @@ import { RegisterForm } from '../components/auth/RegisterFormComponent';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { displayToIsoDate, getTodayIso, isValidDisplayDate } from '../utils/dateFormat';
+import { validatePassword, validatePasswordConfirmation } from '../utils/passwordValidation';
 
 export function RegisterFormContainer() {
   const navigate = useNavigate();
@@ -81,12 +82,10 @@ export function RegisterFormContainer() {
         }
       })}
       passwordRegister={register('password', {
-        required: 'La contraseña es obligatoria.',
-        minLength: { value: 6, message: 'Debe tener al menos 6 caracteres.' }
+        validate: (value) => validatePassword(value)
       })}
       confirmPasswordRegister={register('confirmPassword', {
-        required: 'Confirma tu contraseña.',
-        validate: (value) => value === watch('password') || 'Las contraseñas no coinciden.'
+        validate: (value) => validatePasswordConfirmation(value, watch('password'))
       })}
       nameError={errors.firstName}
       lastnameError={errors.lastName}
