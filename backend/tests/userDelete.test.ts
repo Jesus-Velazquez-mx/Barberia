@@ -58,7 +58,7 @@ afterAll(async () => {
 });
 
 describe('Pruebas de eliminación de usuarios por roles', () => {
-    const testPassword = 'password123';
+    const testPassword = 'Password123';
 
     beforeEach(() => {
         deleteUserPhoto.mockClear();

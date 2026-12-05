@@ -53,7 +53,7 @@ describe('Pruebas de los Endpoints de Auth', () => {
     // Generamos un correo y teléfono únicos para que la prueba no truene por duplicados al correrla varias veces
     const uniqueEmail = generateUniqueEmail();
     const uniquePhone = generateUniquePhone();
-    const testPassword = 'password123';
+    const testPassword = 'Password123';
 
     /* Prueba 1: Zod en el controlador */
     test('POST /api/register debe devolver status 400 si faltan datos obligatorios', async () => {

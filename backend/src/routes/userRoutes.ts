@@ -27,7 +27,7 @@ const router = Router();
  *                   id: { type: string, format: uuid }
  *                   email: { type: string, format: email, example: cliente@mrbarber.com }
  *                   phone: { type: string, minLength: 10, maxLength: 10, example: "3312345678" }
- *                   password: { type: string, minLength: 6, example: password123 }
+ *                   password: { type: string, minLength: 8, description: Al menos 8 caracteres, una mayúscula y un número, example: Password123 }
  *                   firstName: { type: string, minLength: 2, example: Juan }
  *                   lastName: { type: string, minLength: 2, example: Pérez }
  *     responses:

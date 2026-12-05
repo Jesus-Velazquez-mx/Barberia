@@ -215,11 +215,9 @@ const APPOINTMENTS_ROUTE_BY_ROLE: Record<string, string> = {
   receptionist: '/receptionist/appointments'
 };
 
-const BOOKING_SUCCESS_MESSAGE = 'Cita agendada correctamente.';
 const DEFAULT_BOOKING_ERROR = 'No se pudo agendar la cita. Intenta de nuevo.';
 
 /* Servicio sin cita (walk-in): solo personal y solo horarios de hoy. */
-const WALK_IN_SUCCESS_MESSAGE = 'Servicio sin cita registrado correctamente.';
 const DEFAULT_WALK_IN_ERROR = 'No se pudo registrar el servicio sin cita. Intenta de nuevo.';
 const DEFAULT_NEXT_SLOT_ERROR = 'No se pudo consultar el próximo horario disponible. Intenta de nuevo.';
 const WALK_IN_ERROR_TITLE = 'No se registró el servicio';
@@ -631,8 +629,7 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
     setView({ year: todayYear, month: todayMonth - 1 });
   };
 
-  /* Agendar: crea la cita en el backend. Si no hay recompensa en vista previa ni en respuesta,
-     navega directo a citas con toast; de lo contrario muestra la confirmación con el resultado del servidor. */
+  /* Agendar: crea la cita en el backend y muestra la confirmación con el resultado del servidor. */
   const handleBook = async () => {
     if (!canBook || !confirmedSlot || !token) return;
 
@@ -645,13 +642,6 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
         ...clientTarget,
         ...(isWalkIn ? { isWalkIn: true } : {})
       });
-      if (!created.isRewardRedemption && !rewardApplies) {
-        navigate(APPOINTMENTS_ROUTE_BY_ROLE[user?.role ?? 'client'] ?? '/client/appointments', {
-          state: { toast: isWalkIn ? WALK_IN_SUCCESS_MESSAGE : BOOKING_SUCCESS_MESSAGE }
-        });
-        return;
-      }
-
       setBookingConfirmation({
         appointment: created,
         isWalkIn,
@@ -767,6 +757,9 @@ export function BookAppointmentContainer({ isWalkIn = false }: BookAppointmentCo
             label="Sucursal"
             options={SHOP_OPTIONS}
             registerProps={register('shopId', { onChange: resetSelectionAndBarber })}
+            className={`[&_option]:text-[16px] [&_select]:text-[16px] [&_select]:font-semibold ${
+              shopId ? '[&_select]:text-white' : '[&_select]:text-(--text)'
+            }`}
           />
 
           <div className="flex flex-col gap-3">

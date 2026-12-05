@@ -36,6 +36,7 @@ export interface UpdateReceptionistInput {
     phone?: string;
     birthDate?: string;
     gender?: string;
+    password?: string;
 }
 
 export interface ReassignReceptionistInput {
@@ -154,7 +155,8 @@ export const registerReceptionist = async (
 };
 
 /**
- * Actualiza los datos personales del recepcionista objetivo. La sucursal y el turno no se modifican aquí.
+ * Actualiza los datos personales y, si se envía, la contraseña del recepcionista objetivo.
+ * La sucursal y el turno no se modifican aquí.
  */
 export const updateReceptionist = async (
     target: UpdateReceptionistInput,
@@ -184,6 +186,7 @@ export const updateReceptionist = async (
         phone: target.phone,
         birthDate: target.birthDate,
         gender: target.gender,
+        ...(target.password !== undefined && { password: await bcrypt.hash(target.password, 10) }),
     });
 
     const updated = await getReceptionistWithUserById(target.id);

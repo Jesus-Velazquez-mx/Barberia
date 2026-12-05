@@ -136,7 +136,7 @@ router.get('/clients/:id/loyalty', getLoyalty);
  *               firstName: { type: string, example: Juan }
  *               lastName: { type: string, example: Pérez }
  *               email: { type: string, format: email, example: juan.perez@example.com }
- *               password: { type: string, minLength: 6, example: password123 }
+ *               password: { type: string, minLength: 8, description: Al menos 8 caracteres, una mayúscula y un número, example: Password123 }
  *               phone: { type: string, minLength: 10, maxLength: 10, nullable: true, example: "3312345678" }
  *               birthDate: { type: string, format: date, example: "1995-05-15" }
  *               gender: { type: string, example: male }
@@ -184,7 +184,7 @@ router.post('/clients', create);
  *               lastName: { type: string }
  *               email: { type: string, format: email }
  *               phone: { type: string, minLength: 10, maxLength: 10, nullable: true }
- *               password: { type: string, minLength: 6 }
+ *               password: { type: string, minLength: 8, description: Al menos 8 caracteres, una mayúscula y un número }
  *               birthDate: { type: string, format: date }
  *               gender: { type: string }
  *               facialStructureType: { type: string, enum: [oval, triangle, heart, round, diamond, square, rectangle], nullable: true }
