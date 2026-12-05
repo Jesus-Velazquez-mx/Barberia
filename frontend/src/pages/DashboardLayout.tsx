@@ -16,7 +16,7 @@ const NAV_ITEMS = {
     { to: '/manager/inventory', label: 'Inventario', icon: <Package size={20} aria-hidden="true" /> },
     { to: '/manager/management', label: 'Gestión', icon: <Settings size={20} aria-hidden="true" /> },
     { to: '/manager/reports', label: 'Reportes', icon: <ChartColumn size={20} aria-hidden="true" /> },
-    { to: '/manager/reminders', label: 'Envío Manual de Recordatorios', icon: <BellRing size={20} aria-hidden="true" /> }
+    // { to: '/manager/reminders', label: 'Envío Manual de Recordatorios', icon: <BellRing size={20} aria-hidden="true" /> }
 
   ],
   client: [
