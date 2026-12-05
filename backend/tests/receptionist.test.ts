@@ -55,7 +55,7 @@ describe('Pruebas de endpoints de Recepcionistas (Receptionists)', () => {
         phone: generateUniqueFixturePhone(),
         birthDate: '1990-05-20',
         gender: 'female',
-        password: 'secret123',
+        password: 'Secret123',
         shopId,
         shiftId,
         ...overrides,
@@ -232,7 +232,7 @@ describe('Pruebas de endpoints de Recepcionistas (Receptionists)', () => {
                 firstName: 'Ritsuko',
                 shopId: reassignShopId,
                 shiftId: otherShiftId,
-                password: 'newsecret456',
+                password: 'Newsecret456',
             });
 
             expect(res.status).toBe(201);
@@ -244,7 +244,7 @@ describe('Pruebas de endpoints de Recepcionistas (Receptionists)', () => {
 
             const login = await request(app)
                 .post('/api/auth/login')
-                .send({ email: body.email, password: 'newsecret456' });
+                .send({ email: body.email, password: 'Newsecret456' });
             expect(login.status).toBe(200);
         });
 
@@ -419,6 +419,40 @@ describe('Pruebas de endpoints de Recepcionistas (Receptionists)', () => {
             expect(res.status).toBe(200);
             expect(res.body.data.shopId).toBe(shopId);
             expect(res.body.data.shiftId).toBe(shiftId);
+        });
+
+        test('Debe cambiar la contraseña e invalidar la anterior', async () => {
+            const { res: created, body } = await createViaApi();
+            const res = await request(app)
+                .put(`/api/receptionists/${created.body.data.userId}`)
+                .set('Authorization', `Bearer ${managerToken}`)
+                .send({ password: 'Newsecret456' });
+
+            expect(res.status).toBe(200);
+            expect(res.body.data.password).toBeUndefined();
+            expect(res.body.data.password_hash).toBeUndefined();
+
+            const oldLogin = await request(app)
+                .post('/api/auth/login')
+                .send({ email: body.email, password: body.password });
+            // El login responde 404 ante credenciales inválidas (ApiErrorCode.INVALID_CREDENTIALS)
+            expect(oldLogin.status).toBe(404);
+
+            const newLogin = await request(app)
+                .post('/api/auth/login')
+                .send({ email: body.email, password: 'Newsecret456' });
+            expect(newLogin.status).toBe(200);
+        });
+
+        test('Debe responder 400 si la nueva contraseña no cumple la política', async () => {
+            const rec = await insertReceptionist(shopId, shiftId);
+            for (const password of ['', 'Corta1', 'sinmayuscula1', 'SinNumeros']) {
+                const res = await request(app)
+                    .put(`/api/receptionists/${rec.id}`)
+                    .set('Authorization', `Bearer ${managerToken}`)
+                    .send({ password });
+                expect(res.status).toBe(400);
+            }
         });
 
         test('Debe responder 400 con cuerpo vacío', async () => {

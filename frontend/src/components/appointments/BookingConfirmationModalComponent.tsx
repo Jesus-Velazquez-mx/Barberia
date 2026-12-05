@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Star, X } from 'lucide-react';
+import { CircleCheck, Star, X } from 'lucide-react';
 import type { CreatedAppointment } from '../../services/appointmentService';
 import { formatAppointmentDate, formatAppointmentTime, formatPrice } from '../../utils/appointmentUtils';
 import { formatDuration } from '../../utils/offeredServiceUtils';
@@ -62,11 +62,14 @@ export function BookingConfirmationModal({
       {confirmation && appointment && (
         <>
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="m-0 font-sans font-bold tracking-normal text-(--text-h)">
-                {confirmation.isWalkIn ? 'Servicio sin cita registrado' : 'Cita agendada'}
-              </h2>
-              <span className="mt-0.5 block text-sm text-(--text)">ID: {appointment.id.slice(0, 8)}</span>
+            <div className='flex justify-start items-center gap-4'>
+              <CircleCheck width={55} height={55} color='#079C3B' />
+              <div>
+                <h2 className="m-0 font-sans font-bold tracking-normal text-(--text-h)">
+                  {confirmation.isWalkIn ? 'Servicio sin cita registrado' : 'Cita agendada'}
+                </h2>
+                <span className="mt-0.5 block text-sm text-(--text)">ID: {appointment.id.slice(0, 8)}</span>
+              </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {confirmation.isWalkIn && <WalkInBadge />}

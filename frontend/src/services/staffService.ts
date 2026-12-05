@@ -158,7 +158,11 @@ export const updateStaff = async (id: string, payload: StaffPayload, token: stri
         return toBarberMember(data);
     }
 
-    const { data } = await apiClient.put<ReceptionistApi>(`/receptionists/${id}`, body, authHeaders(token));
+    const { data } = await apiClient.put<ReceptionistApi>(
+        `/receptionists/${id}`,
+        { ...body, ...(payload.password && { password: payload.password }) },
+        authHeaders(token)
+    );
     return toReceptionistMember(data);
 };
 

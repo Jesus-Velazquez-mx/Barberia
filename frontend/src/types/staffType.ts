@@ -18,8 +18,8 @@ export interface StaffMember {
 
 /* Valores del formulario de alta/edición de personal. */
 export interface StaffFormValues {
-    /* El diseño pide un solo campo; se separa en nombre y apellido al enviar (ver personUtils). */
-    fullName: string;
+    firstName: string;
+    lastName: string;
     phone: string;
     email: string;
     /* Formato dd/mm/aaaa en el formulario (ver utils/dateFormat). */
@@ -28,8 +28,9 @@ export interface StaffFormValues {
     role: StaffRole;
     shopId: string;
     shiftId: string;
-    /* Solo aplica al dar de alta a un recepcionista (los barberos no inician sesión). */
+    /* Solo aplica a recepcionistas (los barberos no inician sesión): obligatoria al dar de alta, opcional al editar. */
     password: string;
+    confirmPassword: string;
 }
 
 /* Lo que se envía al servicio. */
