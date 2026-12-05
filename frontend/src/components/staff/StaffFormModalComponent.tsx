@@ -20,7 +20,8 @@ interface StaffFormModalProps {
   role: StaffRole;
   shopOptions: SelectOption[];
   shiftOptions: SelectOption[];
-  fullNameRegister: UseFormRegisterReturn;
+  firstNameRegister: UseFormRegisterReturn;
+  lastNameRegister: UseFormRegisterReturn;
   phoneRegister: UseFormRegisterReturn;
   emailRegister: UseFormRegisterReturn;
   birthDateRegister: UseFormRegisterReturn;
@@ -50,7 +51,8 @@ export function StaffFormModal({
   role,
   shopOptions,
   shiftOptions,
-  fullNameRegister,
+  firstNameRegister,
+  lastNameRegister,
   phoneRegister,
   emailRegister,
   birthDateRegister,
@@ -86,15 +88,27 @@ export function StaffFormModal({
       serverError={serverError}
       isSubmitting={isSubmitting}
     >
-      <InputField
-        id="staffFullName"
-        type="text"
-        label="Nombre Completo *"
-        placeholder="Carlos Mendoza"
-        autoComplete="off"
-        error={errors.fullName?.message}
-        registerProps={fullNameRegister}
-      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <InputField
+          id="staffFirstName"
+          type="text"
+          label="Nombres *"
+          placeholder="Juan Carlos"
+          autoComplete="off"
+          error={errors.firstName?.message}
+          registerProps={firstNameRegister}
+        />
+
+        <InputField
+          id="staffLastName"
+          type="text"
+          label="Apellidos *"
+          placeholder="Pérez López"
+          autoComplete="off"
+          error={errors.lastName?.message}
+          registerProps={lastNameRegister}
+        />
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <InputField
