@@ -140,11 +140,11 @@ const router = createBrowserRouter([
           {
             path: '/manager/reports',
             element: <ManagerReportsPage />
-          },
-          {
-            path: '/manager/reminders',
-            element: <ManagerNotificationTestPage />
           }
+          // {
+          //   path: '/manager/reminders',
+          //   element: <ManagerNotificationTestPage />
+          // }
         ]
       }
     ]
