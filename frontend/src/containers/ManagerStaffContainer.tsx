@@ -340,6 +340,9 @@ export function ManagerStaffContainer() {
     // Al editar, el rol no cambia (un barbero no puede volverse recepcionista y viceversa).
     const memberRole = isEdit ? formState.member.role : values.role;
 
+    // La contraseña se envía al dar de alta a un recepcionista, o al editarlo solo si se escribió una nueva.
+    const sendsPassword = memberRole === 'receptionist' && (!isEdit || values.password !== '');
+
     const payload: StaffPayload = {
       ...name,
       email: values.email.trim(),
@@ -349,7 +352,7 @@ export function ManagerStaffContainer() {
       role: memberRole,
       shopId: values.shopId,
       shiftId: values.shiftId,
-      ...(!isEdit && memberRole === 'receptionist' && { password: values.password })
+      ...(sendsPassword && { password: values.password })
     };
 
     try {
@@ -373,8 +376,9 @@ export function ManagerStaffContainer() {
         (original.phone ?? '') !== (payload.phone ?? '') ||
         original.birthDate !== payload.birthDate ||
         original.gender !== payload.gender;
+      const passwordChanged = payload.password !== undefined;
 
-      if (!assignmentChanged && !personalChanged) {
+      if (!assignmentChanged && !personalChanged && !passwordChanged) {
         closeForm();
         return;
       }
@@ -385,7 +389,7 @@ export function ManagerStaffContainer() {
 
       // Primero los datos personales: es la llamada con más probabilidad de fallar (p. ej. email duplicado),
       // así un fallo aquí no deja la reasignación aplicada a medias.
-      if (personalChanged) {
+      if (personalChanged || passwordChanged) {
         saved = await updateStaff(original.id, payload, token);
         commit(saved);
       }
@@ -491,17 +495,27 @@ export function ManagerStaffContainer() {
   const shopRegister = register('shopId', { required: 'Selecciona una sucursal.' });
   const shiftRegister = register('shiftId', { required: 'Selecciona un turno.' });
 
-  // La contraseña solo se pide al dar de alta a un recepcionista; para barberos y en modo edición se ignora.
-  const requiresPassword = (selectedRole: StaffFormValues['role']) =>
-    formState?.mode === 'create' && selectedRole === 'receptionist';
+  // La contraseña es obligatoria al dar de alta a un recepcionista. Al editarlo es opcional, pero si se llena
+  // cualquiera de los dos campos se exigen ambos. Para barberos se ignora.
+  const requiresPassword = (formValues: StaffFormValues) => {
+    if (formState?.mode !== 'edit') return formValues.role === 'receptionist';
+    return (
+      formState.member.role === 'receptionist' && (formValues.password !== '' || formValues.confirmPassword !== '')
+    );
+  };
 
+  // `deps` revalida el otro campo, ya que la obligatoriedad y la coincidencia dependen de ambos.
   const passwordRegister = register('password', {
-    validate: (value, formValues) => !requiresPassword(formValues.role) || validatePassword(value)
+    validate: (value, formValues) =>
+      !requiresPassword(formValues) ||
+      validatePassword(value, formState?.mode === 'edit' ? 'Ingresa la nueva contraseña.' : undefined),
+    deps: ['confirmPassword']
   });
 
   const confirmPasswordRegister = register('confirmPassword', {
     validate: (value, formValues) =>
-      !requiresPassword(formValues.role) || validatePasswordConfirmation(value, formValues.password)
+      !requiresPassword(formValues) || validatePasswordConfirmation(value, formValues.password),
+    deps: ['password']
   });
 
   return (
