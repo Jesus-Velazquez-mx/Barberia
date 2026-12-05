@@ -13,12 +13,14 @@ interface ClientFormModalProps {
   onClose: () => void;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
   mode: 'create' | 'edit';
-  fullNameRegister: UseFormRegisterReturn;
+  firstNameRegister: UseFormRegisterReturn;
+  lastNameRegister: UseFormRegisterReturn;
   phoneRegister: UseFormRegisterReturn;
   emailRegister: UseFormRegisterReturn;
   birthDateRegister: UseFormRegisterReturn;
   genderRegister: UseFormRegisterReturn;
   passwordRegister: UseFormRegisterReturn;
+  confirmPasswordRegister: UseFormRegisterReturn;
   errors: FieldErrors<ClientFormValues>;
   serverError: string;
   isSubmitting: boolean;
@@ -29,12 +31,14 @@ export function ClientFormModal({
   onClose,
   onSubmit,
   mode,
-  fullNameRegister,
+  firstNameRegister,
+  lastNameRegister,
   phoneRegister,
   emailRegister,
   birthDateRegister,
   genderRegister,
   passwordRegister,
+  confirmPasswordRegister,
   errors,
   serverError,
   isSubmitting
@@ -53,21 +57,33 @@ export function ClientFormModal({
       serverError={serverError}
       isSubmitting={isSubmitting}
     >
-      <InputField
-        id="clientFullName"
-        type="text"
-        label="Nombre Completo *"
-        placeholder="Carlos Mendoza"
-        autoComplete="off"
-        error={errors.fullName?.message}
-        registerProps={fullNameRegister}
-      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <InputField
+          id="clientFirstName"
+          type="text"
+          label="Nombres *"
+          placeholder="Juan Carlos"
+          autoComplete="off"
+          error={errors.firstName?.message}
+          registerProps={firstNameRegister}
+        />
+
+        <InputField
+          id="clientLastName"
+          type="text"
+          label="Apellidos *"
+          placeholder="Pérez López"
+          autoComplete="off"
+          error={errors.lastName?.message}
+          registerProps={lastNameRegister}
+        />
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <InputField
           id="clientPhone"
           type="tel"
-          label="Teléfono *"
+          label="Teléfono"
           placeholder="667 123 4567"
           autoComplete="off"
           error={errors.phone?.message}
@@ -105,15 +121,26 @@ export function ClientFormModal({
       </div>
 
       {!isEdit && (
-        <InputField
-          id="clientPassword"
-          type="password"
-          label="Contraseña *"
-          placeholder={PASSWORD_PLACEHOLDER}
-          autoComplete="new-password"
-          error={errors.password?.message}
-          registerProps={passwordRegister}
-        />
+        <div className="grid grid-cols-1 gap-4">
+          <InputField
+            id="clientPassword"
+            type="password"
+            label="Contraseña *"
+            placeholder={PASSWORD_PLACEHOLDER}
+            autoComplete="new-password"
+            error={errors.password?.message}
+            registerProps={passwordRegister}
+          />
+          <InputField
+            id="clientConfirmPassword"
+            type="password"
+            label="Confirmar contraseña *"
+            placeholder="Repite la contraseña"
+            autoComplete="new-password"
+            error={errors.confirmPassword?.message}
+            registerProps={confirmPasswordRegister}
+          />
+        </div>
       )}
     </FormModal>
   );

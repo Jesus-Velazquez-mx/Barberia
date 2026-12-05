@@ -18,8 +18,8 @@ import { getApiErrorMessage } from '../utils/apiErrorUtils';
 import { displayToIsoDate, getTodayIso, isoToDisplayDate, isValidDisplayDate } from '../utils/dateFormat';
 import { getGenderLabel } from '../utils/genderOptions';
 import { matchesQuery, paginate } from '../utils/listUtils';
-import { validatePassword } from '../utils/passwordValidation';
-import { formatPhone, joinFullName, normalizePhone, resolveNameParts, splitFullName } from '../utils/personUtils';
+import { validatePassword, validatePasswordConfirmation } from '../utils/passwordValidation';
+import { formatPhone, joinFullName, normalizeName, normalizePhone } from '../utils/personUtils';
 
 type FormState = { mode: 'create' } | { mode: 'edit'; client: ClientRecord } | null;
 
@@ -29,12 +29,14 @@ interface ToastState {
 }
 
 const EMPTY_VALUES: ClientFormValues = {
-  fullName: '',
+  firstName: '',
+  lastName: '',
   phone: '',
   email: '',
   birthDate: '',
   gender: '',
-  password: ''
+  password: '',
+  confirmPassword: ''
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
@@ -249,12 +251,15 @@ export function ManagerClientsContainer() {
 
   const openEdit = (client: ClientRecord) => {
     reset({
-      fullName: joinFullName(client),
-      phone: formatPhone(client.phone),
+      firstName: client.firstName,
+      lastName: client.lastName,
+      // Sin teléfono el campo queda vacío (formatPhone regresaría "—", que no pasa la validación).
+      phone: client.phone ? formatPhone(client.phone) : '',
       email: client.email,
       birthDate: isoToDisplayDate(client.birthDate),
       gender: client.gender,
-      password: ''
+      password: '',
+      confirmPassword: ''
     });
     setServerError('');
     setFormState({ mode: 'edit', client });
@@ -275,16 +280,12 @@ export function ManagerClientsContainer() {
     }
 
     const isEdit = formState.mode === 'edit';
-    const name = resolveNameParts(values.fullName, isEdit ? formState.client : undefined);
-    if (!name) {
-      setServerError('Ingresa nombre y apellido.');
-      return;
-    }
-
     const payload: ClientPayload = {
-      ...name,
+      firstName: normalizeName(values.firstName),
+      lastName: normalizeName(values.lastName),
       email: values.email.trim(),
-      phone: normalizePhone(values.phone),
+      // El backend rechaza la cadena vacía; null indica que no hay teléfono (y al editar lo borra).
+      phone: normalizePhone(values.phone) || null,
       birthDate: displayToIsoDate(values.birthDate),
       gender: values.gender,
       ...(!isEdit && { password: values.password })
@@ -356,22 +357,24 @@ export function ManagerClientsContainer() {
 
   /* ---------- Reglas de validación ---------- */
 
-  const fullNameRegister = register('fullName', {
-    required: 'El nombre es obligatorio.',
-    validate: (value) => {
-      const parts = splitFullName(value);
-      if (!parts) return 'Ingresa nombre y apellido.';
-      if (parts.firstName.length < 2 || parts.lastName.length < 2) {
-        return 'Nombre y apellido deben tener al menos 2 caracteres.';
-      }
-      return true;
+  const nameRules = (requiredMessage: string) => ({
+    validate: (value: string) => {
+      const { length } = normalizeName(value);
+      if (length === 0) return requiredMessage;
+      if (length < 2) return 'Debe tener al menos 2 caracteres.';
+      return length <= 100 || 'Máximo 100 caracteres.';
     }
   });
 
+  const firstNameRegister = register('firstName', nameRules('El nombre es obligatorio.'));
+  const lastNameRegister = register('lastName', nameRules('El apellido es obligatorio.'));
+
+  // El teléfono es opcional, pero si se escribe debe ser válido.
   const phoneRegister = register('phone', {
-    required: 'El teléfono es obligatorio.',
     validate: (value) =>
-      (/^[\d\s-]+$/.test(value.trim()) && normalizePhone(value).length === 10) || 'Debe tener 10 dígitos.'
+      value.trim() === '' ||
+      (/^[\d\s-]+$/.test(value.trim()) && normalizePhone(value).length === 10) ||
+      'Debe tener 10 dígitos.'
   });
 
   const emailRegister = register('email', {
@@ -392,8 +395,16 @@ export function ManagerClientsContainer() {
   const genderRegister = register('gender', { required: 'Selecciona un género.' });
 
   // La contraseña solo se pide al dar de alta al cliente; en modo edición se ignora.
+  // `deps` revalida el otro campo, ya que la coincidencia depende de ambos.
   const passwordRegister = register('password', {
-    validate: (value) => formState?.mode !== 'create' || validatePassword(value)
+    validate: (value) => formState?.mode !== 'create' || validatePassword(value),
+    deps: ['confirmPassword']
+  });
+
+  const confirmPasswordRegister = register('confirmPassword', {
+    validate: (value, formValues) =>
+      formState?.mode !== 'create' || validatePasswordConfirmation(value, formValues.password),
+    deps: ['password']
   });
 
   return (
@@ -448,12 +459,14 @@ export function ManagerClientsContainer() {
         onClose={closeForm}
         onSubmit={handleFormSubmit}
         mode={formState?.mode ?? 'create'}
-        fullNameRegister={fullNameRegister}
+        firstNameRegister={firstNameRegister}
+        lastNameRegister={lastNameRegister}
         phoneRegister={phoneRegister}
         emailRegister={emailRegister}
         birthDateRegister={birthDateRegister}
         genderRegister={genderRegister}
         passwordRegister={passwordRegister}
+        confirmPasswordRegister={confirmPasswordRegister}
         errors={errors}
         serverError={serverError}
         isSubmitting={isSubmitting}
