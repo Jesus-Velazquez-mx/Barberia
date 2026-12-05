@@ -28,7 +28,7 @@ export interface StaffFormValues {
     role: StaffRole;
     shopId: string;
     shiftId: string;
-    /* Solo aplica al dar de alta a un recepcionista (los barberos no inician sesión). */
+    /* Solo aplica a recepcionistas (los barberos no inician sesión): obligatoria al dar de alta, opcional al editar. */
     password: string;
     confirmPassword: string;
 }

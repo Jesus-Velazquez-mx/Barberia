@@ -16,7 +16,7 @@ interface StaffFormModalProps {
   onClose: () => void;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
   mode: 'create' | 'edit';
-  /* Rol elegido en el formulario; decide si se pide contraseña. */
+  /* Rol elegido en el formulario; decide si se muestran los campos de contraseña. */
   role: StaffRole;
   shopOptions: SelectOption[];
   shiftOptions: SelectOption[];
@@ -71,8 +71,8 @@ export function StaffFormModal({
   isSubmitting
 }: StaffFormModalProps) {
   const isEdit = mode === 'edit';
-  /* La contraseña solo se pide al dar de alta a un recepcionista; los barberos no inician sesión. */
-  const showPassword = !isEdit && role === 'receptionist';
+  /* Solo los recepcionistas tienen contraseña (los barberos no inician sesión); al editar, cambiarla es opcional. */
+  const showPassword = role === 'receptionist';
 
   return (
     <FormModal
@@ -232,10 +232,20 @@ export function StaffFormModal({
 
       {showPassword && (
         <div className="grid grid-cols-1 gap-4">
+          {isEdit && (
+            <div>
+              <hr className="mt-4 mb-6" />
+              <div className="my-0">
+                <span className="text-sm text-white/60">
+                  Para cambiar la contraseña, llena ambos campos. Déjalos vacíos para conservar la actual.
+                </span>
+              </div>
+            </div>
+          )}
           <InputField
             id="staffPassword"
             type="password"
-            label="Contraseña *"
+            label={isEdit ? 'Nueva contraseña' : 'Contraseña *'}
             placeholder={PASSWORD_PLACEHOLDER}
             autoComplete="new-password"
             error={errors.password?.message}
@@ -244,7 +254,7 @@ export function StaffFormModal({
           <InputField
             id="staffConfirmPassword"
             type="password"
-            label="Confirmar contraseña *"
+            label={isEdit ? 'Confirmar nueva contraseña' : 'Confirmar contraseña *'}
             placeholder="Repite la contraseña"
             autoComplete="new-password"
             error={errors.confirmPassword?.message}
