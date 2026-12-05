@@ -5,8 +5,11 @@ export interface NameParts {
 
 export const joinFullName = ({ firstName, lastName }: NameParts): string => `${firstName} ${lastName}`.trim();
 
+/* Quita espacios sobrantes: "  Juan   Carlos " => "Juan Carlos". */
+export const normalizeName = (value: string): string => value.trim().replace(/\s+/g, ' ');
+
 /*
- * El formulario usa un solo campo "Nombre Completo"; el backend pide nombre y apellido por separado.
+ * El formulario de clientes usa un solo campo "Nombre Completo"; el backend pide nombre y apellido por separado.
  * Regla: con 2 palabras, 1 nombre y 1 apellido; con 3 o más, los dos últimos son apellidos
  * ("Juan Carlos Pérez López" => nombre "Juan Carlos", apellidos "Pérez López").
  * Regresa null si no hay al menos 2 palabras o alguna parte tiene menos de 2 caracteres.
@@ -29,7 +32,7 @@ export function splitFullName(fullName: string): NameParts | null {
  * volver a separar el texto podría mover una palabra de nombre a apellido.
  */
 export function resolveNameParts(fullName: string, original?: NameParts): NameParts | null {
-    const normalized = fullName.trim().replace(/\s+/g, ' ');
+    const normalized = normalizeName(fullName);
 
     if (original && joinFullName(original) === normalized) return original;
 

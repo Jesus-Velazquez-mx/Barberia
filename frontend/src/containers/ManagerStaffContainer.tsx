@@ -22,7 +22,7 @@ import { displayToIsoDate, getTodayIso, isoToDisplayDate, isValidDisplayDate } f
 import { getGenderLabel } from '../utils/genderOptions';
 import { matchesQuery, paginate } from '../utils/listUtils';
 import { validatePassword, validatePasswordConfirmation } from '../utils/passwordValidation';
-import { formatPhone, joinFullName, normalizePhone, resolveNameParts, splitFullName } from '../utils/personUtils';
+import { formatPhone, joinFullName, normalizeName, normalizePhone } from '../utils/personUtils';
 import { formatShiftRange, getShiftLabel } from '../utils/shiftUtils';
 import {
   STAFF_ROLE_FILTER_ALL,
@@ -39,7 +39,8 @@ interface ToastState {
 }
 
 const EMPTY_VALUES: StaffFormValues = {
-  fullName: '',
+  firstName: '',
+  lastName: '',
   phone: '',
   email: '',
   birthDate: '',
@@ -245,7 +246,8 @@ export function ManagerStaffContainer() {
 
   const openEdit = (member: StaffMember) => {
     reset({
-      fullName: joinFullName(member),
+      firstName: member.firstName,
+      lastName: member.lastName,
       phone: formatPhone(member.phone),
       email: member.email ?? '',
       birthDate: isoToDisplayDate(member.birthDate),
@@ -331,12 +333,6 @@ export function ManagerStaffContainer() {
     }
 
     const isEdit = formState.mode === 'edit';
-    const name = resolveNameParts(values.fullName, isEdit ? formState.member : undefined);
-    if (!name) {
-      setServerError('Ingresa nombre y apellido.');
-      return;
-    }
-
     // Al editar, el rol no cambia (un barbero no puede volverse recepcionista y viceversa).
     const memberRole = isEdit ? formState.member.role : values.role;
 
@@ -344,7 +340,8 @@ export function ManagerStaffContainer() {
     const sendsPassword = memberRole === 'receptionist' && (!isEdit || values.password !== '');
 
     const payload: StaffPayload = {
-      ...name,
+      firstName: normalizeName(values.firstName),
+      lastName: normalizeName(values.lastName),
       email: values.email.trim(),
       phone: normalizePhone(values.phone),
       birthDate: displayToIsoDate(values.birthDate),
@@ -464,10 +461,17 @@ export function ManagerStaffContainer() {
 
   /* ---------- Reglas de validación ---------- */
 
-  const fullNameRegister = register('fullName', {
-    required: 'El nombre es obligatorio.',
-    validate: (value) => splitFullName(value) !== null || 'Ingresa nombre y apellido.'
+  const nameRules = (requiredMessage: string) => ({
+    validate: (value: string) => {
+      const { length } = normalizeName(value);
+      if (length === 0) return requiredMessage;
+      if (length < 2) return 'Debe tener al menos 2 caracteres.';
+      return length <= 100 || 'Máximo 100 caracteres.';
+    }
   });
+
+  const firstNameRegister = register('firstName', nameRules('El nombre es obligatorio.'));
+  const lastNameRegister = register('lastName', nameRules('El apellido es obligatorio.'));
 
   const phoneRegister = register('phone', {
     required: 'El teléfono es obligatorio.',
@@ -592,7 +596,8 @@ export function ManagerStaffContainer() {
         role={role}
         shopOptions={shopOptions}
         shiftOptions={shiftOptions}
-        fullNameRegister={fullNameRegister}
+        firstNameRegister={firstNameRegister}
+        lastNameRegister={lastNameRegister}
         phoneRegister={phoneRegister}
         emailRegister={emailRegister}
         birthDateRegister={birthDateRegister}

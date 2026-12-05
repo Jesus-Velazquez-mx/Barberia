@@ -18,8 +18,8 @@ export interface StaffMember {
 
 /* Valores del formulario de alta/edición de personal. */
 export interface StaffFormValues {
-    /* El diseño pide un solo campo; se separa en nombre y apellido al enviar (ver personUtils). */
-    fullName: string;
+    firstName: string;
+    lastName: string;
     phone: string;
     email: string;
     /* Formato dd/mm/aaaa en el formulario (ver utils/dateFormat). */
