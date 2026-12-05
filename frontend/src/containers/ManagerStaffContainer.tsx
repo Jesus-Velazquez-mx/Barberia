@@ -21,7 +21,8 @@ import { getApiErrorMessage } from '../utils/apiErrorUtils';
 import { displayToIsoDate, getTodayIso, isoToDisplayDate, isValidDisplayDate } from '../utils/dateFormat';
 import { getGenderLabel } from '../utils/genderOptions';
 import { matchesQuery, paginate } from '../utils/listUtils';
-import { formatPhone, joinFullName, normalizePhone, resolveNameParts, splitFullName } from '../utils/personUtils';
+import { validatePassword, validatePasswordConfirmation } from '../utils/passwordValidation';
+import { formatPhone, joinFullName, normalizeName, normalizePhone } from '../utils/personUtils';
 import { formatShiftRange, getShiftLabel } from '../utils/shiftUtils';
 import {
   STAFF_ROLE_FILTER_ALL,
@@ -38,7 +39,8 @@ interface ToastState {
 }
 
 const EMPTY_VALUES: StaffFormValues = {
-  fullName: '',
+  firstName: '',
+  lastName: '',
   phone: '',
   email: '',
   birthDate: '',
@@ -46,7 +48,8 @@ const EMPTY_VALUES: StaffFormValues = {
   role: 'barber',
   shopId: '',
   shiftId: '',
-  password: ''
+  password: '',
+  confirmPassword: ''
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
@@ -243,7 +246,8 @@ export function ManagerStaffContainer() {
 
   const openEdit = (member: StaffMember) => {
     reset({
-      fullName: joinFullName(member),
+      firstName: member.firstName,
+      lastName: member.lastName,
       phone: formatPhone(member.phone),
       email: member.email ?? '',
       birthDate: isoToDisplayDate(member.birthDate),
@@ -251,7 +255,8 @@ export function ManagerStaffContainer() {
       role: member.role,
       shopId: member.shopId,
       shiftId: member.shiftId,
-      password: ''
+      password: '',
+      confirmPassword: ''
     });
     setServerError('');
     setReactivatePassword('');
@@ -278,12 +283,12 @@ export function ManagerStaffContainer() {
     setReactivatePasswordError('');
 
     if (inactiveEmailMatch.role === 'receptionist') {
-      if (!reactivatePassword) {
-        setReactivatePasswordError('Ingresa una nueva contraseña para reactivar al recepcionista.');
-        return;
-      }
-      if (reactivatePassword.length < 6) {
-        setReactivatePasswordError('La contraseña debe tener al menos 6 caracteres.');
+      const validation = validatePassword(
+        reactivatePassword,
+        'Ingresa una nueva contraseña para reactivar al recepcionista.'
+      );
+      if (validation !== true) {
+        setReactivatePasswordError(validation);
         return;
       }
     }
@@ -328,17 +333,15 @@ export function ManagerStaffContainer() {
     }
 
     const isEdit = formState.mode === 'edit';
-    const name = resolveNameParts(values.fullName, isEdit ? formState.member : undefined);
-    if (!name) {
-      setServerError('Ingresa nombre y apellido.');
-      return;
-    }
-
     // Al editar, el rol no cambia (un barbero no puede volverse recepcionista y viceversa).
     const memberRole = isEdit ? formState.member.role : values.role;
 
+    // La contraseña se envía al dar de alta a un recepcionista, o al editarlo solo si se escribió una nueva.
+    const sendsPassword = memberRole === 'receptionist' && (!isEdit || values.password !== '');
+
     const payload: StaffPayload = {
-      ...name,
+      firstName: normalizeName(values.firstName),
+      lastName: normalizeName(values.lastName),
       email: values.email.trim(),
       phone: normalizePhone(values.phone),
       birthDate: displayToIsoDate(values.birthDate),
@@ -346,7 +349,7 @@ export function ManagerStaffContainer() {
       role: memberRole,
       shopId: values.shopId,
       shiftId: values.shiftId,
-      ...(!isEdit && memberRole === 'receptionist' && { password: values.password })
+      ...(sendsPassword && { password: values.password })
     };
 
     try {
@@ -370,8 +373,9 @@ export function ManagerStaffContainer() {
         (original.phone ?? '') !== (payload.phone ?? '') ||
         original.birthDate !== payload.birthDate ||
         original.gender !== payload.gender;
+      const passwordChanged = payload.password !== undefined;
 
-      if (!assignmentChanged && !personalChanged) {
+      if (!assignmentChanged && !personalChanged && !passwordChanged) {
         closeForm();
         return;
       }
@@ -382,7 +386,7 @@ export function ManagerStaffContainer() {
 
       // Primero los datos personales: es la llamada con más probabilidad de fallar (p. ej. email duplicado),
       // así un fallo aquí no deja la reasignación aplicada a medias.
-      if (personalChanged) {
+      if (personalChanged || passwordChanged) {
         saved = await updateStaff(original.id, payload, token);
         commit(saved);
       }
@@ -457,10 +461,17 @@ export function ManagerStaffContainer() {
 
   /* ---------- Reglas de validación ---------- */
 
-  const fullNameRegister = register('fullName', {
-    required: 'El nombre es obligatorio.',
-    validate: (value) => splitFullName(value) !== null || 'Ingresa nombre y apellido.'
+  const nameRules = (requiredMessage: string) => ({
+    validate: (value: string) => {
+      const { length } = normalizeName(value);
+      if (length === 0) return requiredMessage;
+      if (length < 2) return 'Debe tener al menos 2 caracteres.';
+      return length <= 100 || 'Máximo 100 caracteres.';
+    }
   });
+
+  const firstNameRegister = register('firstName', nameRules('El nombre es obligatorio.'));
+  const lastNameRegister = register('lastName', nameRules('El apellido es obligatorio.'));
 
   const phoneRegister = register('phone', {
     required: 'El teléfono es obligatorio.',
@@ -488,13 +499,27 @@ export function ManagerStaffContainer() {
   const shopRegister = register('shopId', { required: 'Selecciona una sucursal.' });
   const shiftRegister = register('shiftId', { required: 'Selecciona un turno.' });
 
-  // La contraseña solo se pide al dar de alta a un recepcionista; para barberos y en modo edición se ignora.
+  // La contraseña es obligatoria al dar de alta a un recepcionista. Al editarlo es opcional, pero si se llena
+  // cualquiera de los dos campos se exigen ambos. Para barberos se ignora.
+  const requiresPassword = (formValues: StaffFormValues) => {
+    if (formState?.mode !== 'edit') return formValues.role === 'receptionist';
+    return (
+      formState.member.role === 'receptionist' && (formValues.password !== '' || formValues.confirmPassword !== '')
+    );
+  };
+
+  // `deps` revalida el otro campo, ya que la obligatoriedad y la coincidencia dependen de ambos.
   const passwordRegister = register('password', {
-    validate: (value, formValues) => {
-      if (formState?.mode !== 'create' || formValues.role !== 'receptionist') return true;
-      if (!value) return 'La contraseña es obligatoria.';
-      return value.length >= 6 || 'Debe tener al menos 6 caracteres.';
-    }
+    validate: (value, formValues) =>
+      !requiresPassword(formValues) ||
+      validatePassword(value, formState?.mode === 'edit' ? 'Ingresa la nueva contraseña.' : undefined),
+    deps: ['confirmPassword']
+  });
+
+  const confirmPasswordRegister = register('confirmPassword', {
+    validate: (value, formValues) =>
+      !requiresPassword(formValues) || validatePasswordConfirmation(value, formValues.password),
+    deps: ['password']
   });
 
   return (
@@ -571,7 +596,8 @@ export function ManagerStaffContainer() {
         role={role}
         shopOptions={shopOptions}
         shiftOptions={shiftOptions}
-        fullNameRegister={fullNameRegister}
+        firstNameRegister={firstNameRegister}
+        lastNameRegister={lastNameRegister}
         phoneRegister={phoneRegister}
         emailRegister={emailRegister}
         birthDateRegister={birthDateRegister}
@@ -580,6 +606,7 @@ export function ManagerStaffContainer() {
         shopRegister={shopRegister}
         shiftRegister={shiftRegister}
         passwordRegister={passwordRegister}
+        confirmPasswordRegister={confirmPasswordRegister}
         inactiveEmailMatch={inactiveEmailMatch}
         onReactivate={() => void handleReactivate()}
         isReactivating={isReactivating}

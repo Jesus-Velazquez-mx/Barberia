@@ -115,7 +115,7 @@ router.post('/auth/login', login);
  *               lastName: { type: string, example: Pérez }
  *               phone: { type: string, example: "3312345678" }
  *               email: { type: string, format: email, example: cliente@mrbarber.com }
- *               password: { type: string, example: password123 }
+ *               password: { type: string, minLength: 8, description: Al menos 8 caracteres, una mayúscula y un número, example: Password123 }
  *               birthDate: { type: string, example: 2000-12-01 }
  *               gender: { type: string, example: male }
  *     responses:

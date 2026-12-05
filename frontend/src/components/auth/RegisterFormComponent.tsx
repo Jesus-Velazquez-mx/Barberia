@@ -3,6 +3,7 @@ import type { FieldError, UseFormRegisterReturn } from 'react-hook-form';
 import { InputField } from '../common/InputFieldComponent';
 import { DateField } from '../common/DateFieldComponent';
 import { Button } from '../common/ButtonComponent';
+import { PASSWORD_PLACEHOLDER } from '../../utils/passwordValidation';
 
 interface RegisterFormProps {
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
@@ -94,7 +95,7 @@ export function RegisterForm({
         id="password"
         type="password"
         label="Contraseña *"
-        placeholder="Ingresa tu contraseña"
+        placeholder={PASSWORD_PLACEHOLDER}
         error={passwordError?.message}
         registerProps={passwordRegister}
       />

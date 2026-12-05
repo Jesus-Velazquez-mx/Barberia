@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrbarber.cliente.R
+import com.mrbarber.cliente.core.util.Validators
 import com.mrbarber.cliente.features.login.domain.model.User
 import com.mrbarber.cliente.features.profile.domain.model.Gender
 import com.mrbarber.cliente.ui.components.AppTextField
@@ -190,7 +191,7 @@ fun Register(
                         value = state.password,
                         onValueChange = onPasswordChange,
                         label = "Contraseña *",
-                        supportingText = "Mínimo 6 caracteres",
+                        supportingText = Validators.PASSWORD_POLICY_HINT,
                         isVisible = state.isPasswordVisible,
                         onToggleVisibility = onTogglePasswordVisibility,
                         enabled = !state.isLoading

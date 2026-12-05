@@ -7,6 +7,7 @@ import { SelectField, type SelectOption } from '../common/SelectFieldComponent';
 import type { StaffFormValues, StaffMember, StaffRole } from '../../types/staffType';
 import { getTodayIso } from '../../utils/dateFormat';
 import { GENDER_OPTIONS } from '../../utils/genderOptions';
+import { PASSWORD_PLACEHOLDER } from '../../utils/passwordValidation';
 import { joinFullName } from '../../utils/personUtils';
 import { STAFF_ROLE_LABELS, STAFF_ROLE_OPTIONS } from '../../utils/staffOptions';
 
@@ -15,11 +16,12 @@ interface StaffFormModalProps {
   onClose: () => void;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
   mode: 'create' | 'edit';
-  /* Rol elegido en el formulario; decide si se pide contraseña. */
+  /* Rol elegido en el formulario; decide si se muestran los campos de contraseña. */
   role: StaffRole;
   shopOptions: SelectOption[];
   shiftOptions: SelectOption[];
-  fullNameRegister: UseFormRegisterReturn;
+  firstNameRegister: UseFormRegisterReturn;
+  lastNameRegister: UseFormRegisterReturn;
   phoneRegister: UseFormRegisterReturn;
   emailRegister: UseFormRegisterReturn;
   birthDateRegister: UseFormRegisterReturn;
@@ -28,6 +30,7 @@ interface StaffFormModalProps {
   shopRegister: UseFormRegisterReturn;
   shiftRegister: UseFormRegisterReturn;
   passwordRegister: UseFormRegisterReturn;
+  confirmPasswordRegister: UseFormRegisterReturn;
   /* Integrante inactivo cuyo correo coincide con lo que se escribió en el campo de email. */
   inactiveEmailMatch?: StaffMember | null;
   onReactivate?: () => void;
@@ -48,7 +51,8 @@ export function StaffFormModal({
   role,
   shopOptions,
   shiftOptions,
-  fullNameRegister,
+  firstNameRegister,
+  lastNameRegister,
   phoneRegister,
   emailRegister,
   birthDateRegister,
@@ -57,6 +61,7 @@ export function StaffFormModal({
   shopRegister,
   shiftRegister,
   passwordRegister,
+  confirmPasswordRegister,
   inactiveEmailMatch,
   onReactivate,
   isReactivating = false,
@@ -68,8 +73,8 @@ export function StaffFormModal({
   isSubmitting
 }: StaffFormModalProps) {
   const isEdit = mode === 'edit';
-  /* La contraseña solo se pide al dar de alta a un recepcionista; los barberos no inician sesión. */
-  const showPassword = !isEdit && role === 'receptionist';
+  /* Solo los recepcionistas tienen contraseña (los barberos no inician sesión); al editar, cambiarla es opcional. */
+  const showPassword = role === 'receptionist';
 
   return (
     <FormModal
@@ -83,15 +88,27 @@ export function StaffFormModal({
       serverError={serverError}
       isSubmitting={isSubmitting}
     >
-      <InputField
-        id="staffFullName"
-        type="text"
-        label="Nombre Completo *"
-        placeholder="Carlos Mendoza"
-        autoComplete="off"
-        error={errors.fullName?.message}
-        registerProps={fullNameRegister}
-      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <InputField
+          id="staffFirstName"
+          type="text"
+          label="Nombres *"
+          placeholder="Juan Carlos"
+          autoComplete="off"
+          error={errors.firstName?.message}
+          registerProps={firstNameRegister}
+        />
+
+        <InputField
+          id="staffLastName"
+          type="text"
+          label="Apellidos *"
+          placeholder="Pérez López"
+          autoComplete="off"
+          error={errors.lastName?.message}
+          registerProps={lastNameRegister}
+        />
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <InputField
@@ -153,7 +170,7 @@ export function StaffFormModal({
                   type="password"
                   value={reactivatePassword}
                   onChange={(event) => onReactivatePasswordChange?.(event.target.value)}
-                  placeholder="Nueva contraseña (mínimo 6 caracteres)"
+                  placeholder={PASSWORD_PLACEHOLDER}
                   autoComplete="new-password"
                   aria-label="Nueva contraseña para reactivar recepcionista"
                   aria-invalid={Boolean(reactivatePasswordError)}
@@ -228,15 +245,36 @@ export function StaffFormModal({
       </div>
 
       {showPassword && (
-        <InputField
-          id="staffPassword"
-          type="password"
-          label="Contraseña *"
-          placeholder="Mínimo 6 caracteres"
-          autoComplete="new-password"
-          error={errors.password?.message}
-          registerProps={passwordRegister}
-        />
+        <div className="grid grid-cols-1 gap-4">
+          {isEdit && (
+            <div>
+              <hr className="mt-4 mb-6" />
+              <div className="my-0">
+                <span className="text-sm text-white/60">
+                  Para cambiar la contraseña, llena ambos campos. Déjalos vacíos para conservar la actual.
+                </span>
+              </div>
+            </div>
+          )}
+          <InputField
+            id="staffPassword"
+            type="password"
+            label={isEdit ? 'Nueva contraseña' : 'Contraseña *'}
+            placeholder={PASSWORD_PLACEHOLDER}
+            autoComplete="new-password"
+            error={errors.password?.message}
+            registerProps={passwordRegister}
+          />
+          <InputField
+            id="staffConfirmPassword"
+            type="password"
+            label={isEdit ? 'Confirmar nueva contraseña' : 'Confirmar contraseña *'}
+            placeholder="Repite la contraseña"
+            autoComplete="new-password"
+            error={errors.confirmPassword?.message}
+            registerProps={confirmPasswordRegister}
+          />
+        </div>
       )}
     </FormModal>
   );

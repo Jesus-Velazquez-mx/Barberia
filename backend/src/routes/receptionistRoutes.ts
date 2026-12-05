@@ -104,8 +104,9 @@ router.get('/receptionists/:id', getById);
  *                 example: "female"
  *               password:
  *                 type: string
- *                 minLength: 6
- *                 example: "secret123"
+ *                 minLength: 8
+ *                 description: Al menos 8 caracteres, una mayúscula y un número
+ *                 example: "Secret123"
  *               shopId:
  *                 type: string
  *                 format: uuid
@@ -136,11 +137,11 @@ router.post('/receptionists', create);
  * @swagger
  * /api/receptionists/{id}:
  *   put:
- *     summary: Actualiza los datos personales de un recepcionista
+ *     summary: Actualiza los datos personales o la contraseña de un recepcionista
  *     tags: [Receptionists]
  *     security:
  *       - bearerAuth: []
- *     description: Modifica los datos personales de un recepcionista. Al menos un campo debe ser enviado. Requiere rol de 'manager' y que el recepcionista pertenezca a una sucursal que el gerente administra. (El cambio de sucursal o turno se maneja en un endpoint independiente).
+ *     description: Modifica los datos personales o la contraseña de un recepcionista. Al menos un campo debe ser enviado. Requiere rol de 'manager' y que el recepcionista pertenezca a una sucursal que el gerente administra. (El cambio de sucursal o turno se maneja en un endpoint independiente).
  *     parameters:
  *       - in: path
  *         name: id
@@ -174,6 +175,11 @@ router.post('/receptionists', create);
  *               gender:
  *                 type: string
  *                 example: "female"
+ *               password:
+ *                 type: string
+ *                 minLength: 8
+ *                 description: Nueva contraseña. Al menos 8 caracteres, una mayúscula y un número. Si se omite, se conserva la actual.
+ *                 example: "Newsecret456"
  *     responses:
  *       200:
  *         description: Recepcionista actualizado exitosamente.

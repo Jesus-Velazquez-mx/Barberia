@@ -31,7 +31,7 @@ class RegisterUseCase @Inject constructor(
             "El teléfono debe tener 10 dígitos"
         user.birthDate.isAfter(LocalDate.now()) -> "La fecha de nacimiento no puede ser futura"
         !Validators.isValidEmail(user.email) -> "El correo no tiene un formato válido"
-        user.password.length < 6 -> "La contraseña debe tener al menos 6 caracteres"
+        !Validators.isValidPassword(user.password) -> Validators.PASSWORD_POLICY_MESSAGE
         user.password != confirmPassword -> "Las contraseñas no coinciden"
         else -> null
     }
