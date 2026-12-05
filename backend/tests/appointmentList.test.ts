@@ -380,7 +380,7 @@ describe('GET /api/appointments', () => {
                     firstName: 'Sofía',
                     lastName: 'Martínez',
                     email: clientEmail,
-                    password: 'password123',
+                    password: 'Password123',
                     phone: generateUniquePhone(),
                     birthDate: '1994-05-15',
                     gender: 'female',

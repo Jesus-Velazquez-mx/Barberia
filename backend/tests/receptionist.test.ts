@@ -55,7 +55,7 @@ describe('Pruebas de endpoints de Recepcionistas (Receptionists)', () => {
         phone: generateUniqueFixturePhone(),
         birthDate: '1990-05-20',
         gender: 'female',
-        password: 'secret123',
+        password: 'Secret123',
         shopId,
         shiftId,
         ...overrides,
@@ -232,7 +232,7 @@ describe('Pruebas de endpoints de Recepcionistas (Receptionists)', () => {
                 firstName: 'Ritsuko',
                 shopId: reassignShopId,
                 shiftId: otherShiftId,
-                password: 'newsecret456',
+                password: 'Newsecret456',
             });
 
             expect(res.status).toBe(201);
@@ -244,7 +244,7 @@ describe('Pruebas de endpoints de Recepcionistas (Receptionists)', () => {
 
             const login = await request(app)
                 .post('/api/auth/login')
-                .send({ email: body.email, password: 'newsecret456' });
+                .send({ email: body.email, password: 'Newsecret456' });
             expect(login.status).toBe(200);
         });
 
