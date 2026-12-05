@@ -1,4 +1,5 @@
 import { dateOnlySchema } from '../utils/dateOnly.js';
+import { passwordSchema } from '../utils/passwordSchema.js';
 import { z, ZodError } from 'zod';
 import type { ReceptionistDetailResponse } from '../types/dto/receptionistResponse.interface.js';
 import type { ApiHandler } from '../utils/apiResponse.js';
@@ -29,20 +30,21 @@ const createReceptionistSchema = z.object({
     phone: z.string().trim().max(10).optional().nullable(),
     birthDate: dateOnlySchema,
     gender: z.string().max(10),
-    password: z.string().min(6, 'Password must be at least 6 characters'),
+    password: passwordSchema,
     shopId: z.uuid('Invalid shop ID'),
     shiftId: z.uuid('Invalid shift ID'),
 });
 
-// La sucursal, el turno y la contraseña no se modifican desde este endpoint
+// La sucursal y el turno no se modifican desde este endpoint
 const updateReceptionistSchema = z
     .object({
         firstName: z.string().trim().min(1).max(100).optional(),
         lastName: z.string().trim().min(1).max(100).optional(),
-        email: z.string().trim().email('Invalid email format').max(255).optional(),
+        email: z.email('Invalid email format').trim().max(255).optional(),
         phone: z.string().trim().max(10).optional(),
         birthDate: dateOnlySchema.optional(),
         gender: z.string().max(10).optional(),
+        password: passwordSchema.optional(),
     })
     .refine(
         (data) => {

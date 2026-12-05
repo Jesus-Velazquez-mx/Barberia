@@ -18,6 +18,7 @@ import { getApiErrorMessage } from '../utils/apiErrorUtils';
 import { displayToIsoDate, getTodayIso, isoToDisplayDate, isValidDisplayDate } from '../utils/dateFormat';
 import { getGenderLabel } from '../utils/genderOptions';
 import { matchesQuery, paginate } from '../utils/listUtils';
+import { validatePassword } from '../utils/passwordValidation';
 import { formatPhone, joinFullName, normalizePhone, resolveNameParts, splitFullName } from '../utils/personUtils';
 
 type FormState = { mode: 'create' } | { mode: 'edit'; client: ClientRecord } | null;
@@ -392,11 +393,7 @@ export function ManagerClientsContainer() {
 
   // La contraseña solo se pide al dar de alta al cliente; en modo edición se ignora.
   const passwordRegister = register('password', {
-    validate: (value) => {
-      if (formState?.mode !== 'create') return true;
-      if (!value) return 'La contraseña es obligatoria.';
-      return value.length >= 6 || 'Debe tener al menos 6 caracteres.';
-    }
+    validate: (value) => formState?.mode !== 'create' || validatePassword(value)
   });
 
   return (

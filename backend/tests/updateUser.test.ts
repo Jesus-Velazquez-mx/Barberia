@@ -76,7 +76,7 @@ const registerClient = async () => {
         lastName: 'User',
         phone: generateUniquePhone(),
         email,
-        password: 'password123',
+        password: 'Password123',
         birthDate: '1990-01-01',
         gender: 'other',
     });

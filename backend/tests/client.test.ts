@@ -131,7 +131,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                     firstName: 'Carlos',
                     lastName: 'Ramírez',
                     email,
-                    password: 'password123',
+                    password: 'Password123',
                     phone,
                     birthDate: '1995-03-20',
                     gender: 'male',
@@ -173,7 +173,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                     firstName: 'Cliente',
                     lastName: 'Manager',
                     email,
-                    password: 'password123',
+                    password: 'Password123',
                     phone,
                     birthDate: '1992-06-10',
                     gender: 'other',
@@ -195,7 +195,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                     firstName: 'Cliente',
                     lastName: 'Recepción',
                     email,
-                    password: 'password123',
+                    password: 'Password123',
                     phone,
                     birthDate: '1994-08-12',
                     gender: 'female',
@@ -217,7 +217,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                     firstName: 'Otro',
                     lastName: 'Cliente',
                     email: generateEmail('forbidden_client'),
-                    password: 'password123',
+                    password: 'Password123',
                     birthDate: '1998-01-01',
                     gender: 'other',
                 });
@@ -233,7 +233,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                     firstName: 'Sin',
                     lastName: 'Token',
                     email: generateEmail('no_token'),
-                    password: 'password123',
+                    password: 'Password123',
                     birthDate: '1998-01-01',
                     gender: 'other',
                 });
@@ -251,7 +251,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                 firstName: 'Primero',
                 lastName: 'Uno',
                 email,
-                password: 'password123',
+                password: 'Password123',
                 phone: phone1,
                 birthDate: '1990-01-01',
                 gender: 'male',
@@ -264,7 +264,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                 firstName: 'Segundo',
                 lastName: 'Dos',
                 email,
-                password: 'password456',
+                password: 'Password456',
                 phone: phone2,
                 birthDate: '1991-01-01',
                 gender: 'female',
@@ -283,7 +283,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                 firstName: 'Uno',
                 lastName: 'Pérez',
                 email: email1,
-                password: 'password123',
+                password: 'Password123',
                 phone: sharedPhone,
                 birthDate: '1990-01-01',
                 gender: 'male',
@@ -296,7 +296,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                 firstName: 'Dos',
                 lastName: 'Gómez',
                 email: email2,
-                password: 'password123',
+                password: 'Password123',
                 phone: sharedPhone,
                 birthDate: '1992-02-02',
                 gender: 'female',
@@ -312,7 +312,7 @@ describe('CRUD de Clientes (/api/clients)', () => {
                 .send({
                     firstName: '',
                     email: 'not-an-email',
-                    password: '123', // menos de 6 caracteres
+                    password: '123', // no cumple la política
                 });
 
             expect(response.status).toBe(400);
