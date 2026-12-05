@@ -1,4 +1,5 @@
 import { dateOnlySchema } from '../utils/dateOnly.js';
+import { passwordSchema } from '../utils/passwordSchema.js';
 import { z, ZodError } from 'zod';
 import type { ReceptionistDetailResponse } from '../types/dto/receptionistResponse.interface.js';
 import type { ApiHandler } from '../utils/apiResponse.js';
@@ -29,7 +30,7 @@ const createReceptionistSchema = z.object({
     phone: z.string().trim().max(10).optional().nullable(),
     birthDate: dateOnlySchema,
     gender: z.string().max(10),
-    password: z.string().min(6, 'Password must be at least 6 characters'),
+    password: passwordSchema,
     shopId: z.uuid('Invalid shop ID'),
     shiftId: z.uuid('Invalid shift ID'),
 });

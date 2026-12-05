@@ -27,7 +27,7 @@ const register = async (birthDate: string) => {
         lastName: 'User',
         phone: generateUniquePhone(),
         email,
-        password: 'password123',
+        password: 'Password123',
         birthDate,
         gender: 'other',
     });
@@ -71,7 +71,7 @@ describe('birthDate se trata como fecha local (sin hora ni zona)', () => {
         test.each(BIRTH_DATES)('login devuelve el mismo día que se registró (%s)', async (birthDate) => {
             const { email } = await register(birthDate);
 
-            const login = await request(app).post('/api/auth/login').send({ email, password: 'password123' });
+            const login = await request(app).post('/api/auth/login').send({ email, password: 'Password123' });
 
             expect(login.statusCode).toBe(200);
             expect(login.body.data.user.birthDate).toBe(birthDate);

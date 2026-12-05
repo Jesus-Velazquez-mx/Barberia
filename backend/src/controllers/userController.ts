@@ -1,4 +1,5 @@
 import { dateOnlySchema } from '../utils/dateOnly.js';
+import { passwordSchema } from '../utils/passwordSchema.js';
 import { z, ZodError } from 'zod';
 import type { UserResponse } from '../types/dto/userResponse.interface.js';
 import {
@@ -20,7 +21,7 @@ const updateUserSchema = z.object({
         id: z.uuid(),
         email: z.email().optional(),
         phone: z.string().length(10).nullable().optional(),
-        password: z.string().min(6).optional(),
+        password: passwordSchema.optional(),
         firstName: z.string().min(2).optional(),
         lastName: z.string().min(2).optional(),
         birthDate: dateOnlySchema.optional(),

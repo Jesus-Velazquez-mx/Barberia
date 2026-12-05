@@ -104,8 +104,9 @@ router.get('/receptionists/:id', getById);
  *                 example: "female"
  *               password:
  *                 type: string
- *                 minLength: 6
- *                 example: "secret123"
+ *                 minLength: 8
+ *                 description: Al menos 8 caracteres, una mayúscula y un número
+ *                 example: "Secret123"
  *               shopId:
  *                 type: string
  *                 format: uuid
