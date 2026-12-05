@@ -5,7 +5,7 @@ import { LogoutConfirmModal } from '../components/auth/LogoutConfirmModalCompone
 import { Toast } from '../components/common/ToastComponent';
 import { useAuth } from '../context/AuthContext';
 import type { UserRole } from '../types/auth';
-import { Users, UserRound, Package, Settings, CalendarPlus, Calendar, Sparkles, Scissors, Bell, BellRing, ChartColumn } from 'lucide-react';
+import { Users, UserRound, Package, Settings, CalendarPlus, Calendar, Sparkles, Scissors, Bell, ChartColumn } from 'lucide-react';
 
 const NAV_ITEMS = {
   manager: [
