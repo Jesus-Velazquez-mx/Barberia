@@ -6,6 +6,7 @@ import { SelectField } from '../common/SelectFieldComponent';
 import type { ClientFormValues } from '../../types/clientType';
 import { getTodayIso } from '../../utils/dateFormat';
 import { GENDER_OPTIONS } from '../../utils/genderOptions';
+import { PASSWORD_PLACEHOLDER } from '../../utils/passwordValidation';
 
 interface ClientFormModalProps {
   isOpen: boolean;
@@ -108,7 +109,7 @@ export function ClientFormModal({
           id="clientPassword"
           type="password"
           label="Contraseña *"
-          placeholder="Mínimo 6 caracteres"
+          placeholder={PASSWORD_PLACEHOLDER}
           autoComplete="new-password"
           error={errors.password?.message}
           registerProps={passwordRegister}

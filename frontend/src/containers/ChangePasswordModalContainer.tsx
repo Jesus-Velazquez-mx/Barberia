@@ -6,11 +6,9 @@ import type { ChangePasswordFormValues } from '../types/auth';
 import { ChangePasswordModal } from '../components/profile/ChangePasswordModalComponent';
 import { Toast } from '../components/common/ToastComponent';
 import { useAuth } from '../context/AuthContext';
+import { validatePassword, validatePasswordConfirmation } from '../utils/passwordValidation';
 
 const REQUIRED_MESSAGE = 'Debe capturar la nueva contraseña y su confirmación.';
-const POLICY_MESSAGE = 'La contraseña debe tener al menos 8 caracteres, una mayúscula y un número.';
-/* RN-03: mínimo 8 caracteres, al menos una mayúscula y un número */
-const PASSWORD_POLICY_REGEX = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
 
 interface ChangePasswordModalContainerProps {
   isOpen: boolean;
@@ -75,12 +73,14 @@ export function ChangePasswordModalContainer({ isOpen, onClose }: ChangePassword
         onClose={handleClose}
         onSubmit={handleFormSubmit}
         newPasswordRegister={register('newPassword', {
-          required: REQUIRED_MESSAGE,
-          pattern: { value: PASSWORD_POLICY_REGEX, message: POLICY_MESSAGE }
+          validate: (value) => validatePassword(value, REQUIRED_MESSAGE)
         })}
         confirmNewPasswordRegister={register('confirmNewPassword', {
-          required: REQUIRED_MESSAGE,
-          validate: (value) => value === watch('newPassword') || 'La confirmación no coincide con la nueva contraseña.'
+          validate: (value) =>
+            validatePasswordConfirmation(value, watch('newPassword'), {
+              requiredMessage: REQUIRED_MESSAGE,
+              mismatchMessage: 'La confirmación no coincide con la nueva contraseña.'
+            })
         })}
         newPasswordError={errors.newPassword}
         confirmNewPasswordError={errors.confirmNewPassword}

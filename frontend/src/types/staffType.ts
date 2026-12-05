@@ -30,6 +30,7 @@ export interface StaffFormValues {
     shiftId: string;
     /* Solo aplica al dar de alta a un recepcionista (los barberos no inician sesión). */
     password: string;
+    confirmPassword: string;
 }
 
 /* Lo que se envía al servicio. */

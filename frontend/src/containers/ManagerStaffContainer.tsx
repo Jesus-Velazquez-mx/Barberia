@@ -21,6 +21,7 @@ import { getApiErrorMessage } from '../utils/apiErrorUtils';
 import { displayToIsoDate, getTodayIso, isoToDisplayDate, isValidDisplayDate } from '../utils/dateFormat';
 import { getGenderLabel } from '../utils/genderOptions';
 import { matchesQuery, paginate } from '../utils/listUtils';
+import { validatePassword, validatePasswordConfirmation } from '../utils/passwordValidation';
 import { formatPhone, joinFullName, normalizePhone, resolveNameParts, splitFullName } from '../utils/personUtils';
 import { formatShiftRange, getShiftLabel } from '../utils/shiftUtils';
 import {
@@ -46,7 +47,8 @@ const EMPTY_VALUES: StaffFormValues = {
   role: 'barber',
   shopId: '',
   shiftId: '',
-  password: ''
+  password: '',
+  confirmPassword: ''
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
@@ -251,7 +253,8 @@ export function ManagerStaffContainer() {
       role: member.role,
       shopId: member.shopId,
       shiftId: member.shiftId,
-      password: ''
+      password: '',
+      confirmPassword: ''
     });
     setServerError('');
     setReactivatePassword('');
@@ -278,12 +281,12 @@ export function ManagerStaffContainer() {
     setReactivatePasswordError('');
 
     if (inactiveEmailMatch.role === 'receptionist') {
-      if (!reactivatePassword) {
-        setReactivatePasswordError('Ingresa una nueva contraseña para reactivar al recepcionista.');
-        return;
-      }
-      if (reactivatePassword.length < 6) {
-        setReactivatePasswordError('La contraseña debe tener al menos 6 caracteres.');
+      const validation = validatePassword(
+        reactivatePassword,
+        'Ingresa una nueva contraseña para reactivar al recepcionista.'
+      );
+      if (validation !== true) {
+        setReactivatePasswordError(validation);
         return;
       }
     }
@@ -489,12 +492,16 @@ export function ManagerStaffContainer() {
   const shiftRegister = register('shiftId', { required: 'Selecciona un turno.' });
 
   // La contraseña solo se pide al dar de alta a un recepcionista; para barberos y en modo edición se ignora.
+  const requiresPassword = (selectedRole: StaffFormValues['role']) =>
+    formState?.mode === 'create' && selectedRole === 'receptionist';
+
   const passwordRegister = register('password', {
-    validate: (value, formValues) => {
-      if (formState?.mode !== 'create' || formValues.role !== 'receptionist') return true;
-      if (!value) return 'La contraseña es obligatoria.';
-      return value.length >= 6 || 'Debe tener al menos 6 caracteres.';
-    }
+    validate: (value, formValues) => !requiresPassword(formValues.role) || validatePassword(value)
+  });
+
+  const confirmPasswordRegister = register('confirmPassword', {
+    validate: (value, formValues) =>
+      !requiresPassword(formValues.role) || validatePasswordConfirmation(value, formValues.password)
   });
 
   return (
@@ -580,6 +587,7 @@ export function ManagerStaffContainer() {
         shopRegister={shopRegister}
         shiftRegister={shiftRegister}
         passwordRegister={passwordRegister}
+        confirmPasswordRegister={confirmPasswordRegister}
         inactiveEmailMatch={inactiveEmailMatch}
         onReactivate={() => void handleReactivate()}
         isReactivating={isReactivating}
