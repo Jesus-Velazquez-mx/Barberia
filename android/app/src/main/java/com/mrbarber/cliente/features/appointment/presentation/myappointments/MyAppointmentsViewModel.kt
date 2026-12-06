@@ -98,7 +98,10 @@ class MyAppointmentsViewModel @Inject constructor(
                     _uiState.update { state ->
                         state.copy(
                             cancellingId = null,
-                            appointments = state.appointments.filterNot { it.id == cancelled.id }
+                            appointments = state.appointments.filterNot { it.id == cancelled.id },
+                            // Pasa al historial de inmediato, sin esperar a la siguiente recarga.
+                            history = (state.history.filterNot { it.id == cancelled.id } + cancelled)
+                                .sortedByDescending { it.scheduledStart }
                         )
                     }
                 }

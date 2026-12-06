@@ -44,13 +44,14 @@ interface AppointmentApi {
     ): ApiResponse<List<AppointmentResponseDto>>
 
     /**
-     * Mismo endpoint con un rango explícito por inicio programado (ISO 8601 con offset, máximo 366 días)
-     * y sin filtro de estado: se usa para el historial.
+     * Mismo endpoint con un rango explícito por inicio programado (ISO 8601 con offset, máximo 366 días):
+     * se usa para el historial. Sin `status` trae todos los estados.
      */
     @GET("api/appointments")
     suspend fun getMyAppointmentsInRange(
         @Query("from") from: String,
-        @Query("to") to: String
+        @Query("to") to: String,
+        @Query("status") status: List<String>? = null
     ): ApiResponse<List<AppointmentResponseDto>>
 
     @PUT("api/appointments/{id}")
