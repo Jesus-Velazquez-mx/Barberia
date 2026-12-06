@@ -49,6 +49,7 @@ class MyAppointmentsViewModel @Inject constructor(
                             isLoading = false,
                             appointments = appointments,
                             shopNames = names?.shops?.associate { it.id to it.name } ?: state.shopNames,
+                            shopAddresses = names?.shops?.associate { it.id to it.address } ?: state.shopAddresses,
                             serviceNames = names?.services?.associate { it.id to it.name } ?: state.serviceNames
                         )
                     }
@@ -69,10 +70,18 @@ class MyAppointmentsViewModel @Inject constructor(
             }
     }
 
+    fun onAppointmentClick(appointment: Appointment) =
+        _uiState.update { it.copy(selectedAppointment = appointment) }
+
+    fun onDetailDismiss() = _uiState.update { it.copy(selectedAppointment = null) }
+
     fun onTabSelected(tab: MyAppointmentsTab) = _uiState.update { it.copy(selectedTab = tab) }
 
+    // Si se cancela desde el detalle, el detalle se cierra para mostrar la confirmación.
     fun onCancelClick(appointment: Appointment) =
-        _uiState.update { it.copy(appointmentToCancel = appointment, cancelReason = "", error = null) }
+        _uiState.update {
+            it.copy(appointmentToCancel = appointment, cancelReason = "", error = null, selectedAppointment = null)
+        }
 
     fun onCancelReasonChanged(reason: String) =
         _uiState.update { it.copy(cancelReason = reason.take(CancelAppointmentUseCase.MAX_REASON_LENGTH)) }

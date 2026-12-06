@@ -685,7 +685,7 @@ private fun AppointmentSavedDialog(
 
 private val LOCALE_MX: Locale = Locale.forLanguageTag("es-MX")
 
-private fun Double.toCurrency(): String = NumberFormat.getCurrencyInstance(LOCALE_MX).format(this)
+internal fun Double.toCurrency(): String = NumberFormat.getCurrencyInstance(LOCALE_MX).format(this)
 
 private val DAY_OF_WEEK_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE", LOCALE_MX)
 private val MONTH_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM", LOCALE_MX)
