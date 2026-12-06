@@ -34,6 +34,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -62,6 +68,7 @@ import kotlinx.coroutines.launch
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.abs
 
 @Composable
 fun MyAppointmentsRoute(
@@ -264,28 +271,65 @@ private fun SwipeableAppointment(
             scope.launch { swipeState.reset() }
         },
         backgroundContent = {
-            val (color, label, alignment) = when (swipeState.dismissDirection) {
+            val direction = swipeState.dismissDirection
+            val (color, label, alignment) = when (direction) {
                 SwipeToDismissBoxValue.StartToEnd -> Triple(Rojo, "CANCELAR", Alignment.CenterStart)
                 SwipeToDismissBoxValue.EndToStart -> Triple(Dorado, "REAGENDAR", Alignment.CenterEnd)
                 SwipeToDismissBoxValue.Settled -> Triple(Color.Transparent, "", Alignment.Center)
             }
+            // El desplazamiento se lee al dibujar, así que la estela se actualiza sin recomponer en cada cuadro.
+            val offset = { runCatching { swipeState.requireOffset() }.getOrDefault(0f) }
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(color)
+                    .drawBehind { drawSwipeTrail(color, offset(), size) }
                     .padding(horizontal = 24.dp),
                 contentAlignment = alignment
             ) {
                 Text(
                     label,
                     fontWeight = FontWeight.Bold,
-                    color = if (color == Rojo) Color.White else Negro
+                    color = Color.White,
+                    // El texto aparece conforme avanza el gesto.
+                    modifier = Modifier.graphicsLayer {
+                        alpha = (abs(offset()) / (size.width * 0.4f + 1f)).coerceIn(0f, 1f)
+                    }
                 )
             }
         }
     ) {
         content()
+    }
+}
+
+/**
+ * Estela del gesto: cubre solo lo que la tarjeta ya recorrió, tenue en el borde donde empezó y más
+ * intensa justo detrás de la tarjeta. Se intensifica conforme el gesto se acerca al umbral.
+ */
+private fun DrawScope.drawSwipeTrail(
+    color: Color,
+    offset: Float,
+    size: Size
+) {
+    if (offset == 0f || color == Color.Transparent) return
+    val travelled = abs(offset).coerceAtMost(size.width)
+    val progress = (travelled / size.width).coerceIn(0f, 1f)
+    val head = color.copy(alpha = (0.45f + progress).coerceAtMost(1f))
+    val tail = color.copy(alpha = 0.05f)
+    if (offset > 0f) {
+        drawRect(
+            brush = Brush.horizontalGradient(listOf(tail, head), startX = 0f, endX = travelled),
+            topLeft = Offset.Zero,
+            size = Size(travelled, size.height)
+        )
+    } else {
+        val start = size.width - travelled
+        drawRect(
+            brush = Brush.horizontalGradient(listOf(head, tail), startX = start, endX = size.width),
+            topLeft = Offset(start, 0f),
+            size = Size(travelled, size.height)
+        )
     }
 }
 
