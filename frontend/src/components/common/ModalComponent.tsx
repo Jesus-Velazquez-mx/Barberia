@@ -6,13 +6,21 @@ interface ModalProps {
   onClose: () => void;
   children: ReactNode;
   className?: string;
+  ariaLabel?: string;
   /* Si es false, hacer clic fuera del modal (en el fondo) no lo cierra */
   closeOnOutsideClick?: boolean;
 }
 
 const RESIZE_DURATION_MS = 250;
 
-export function Modal({ isOpen, onClose, children, className = '', closeOnOutsideClick = true }: ModalProps) {
+export function Modal({
+  isOpen,
+  onClose,
+  children,
+  className = '',
+  ariaLabel,
+  closeOnOutsideClick = true
+}: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const lastHeightRef = useRef<number | null>(null);
   const animationRef = useRef<Animation | null>(null);
@@ -103,6 +111,7 @@ export function Modal({ isOpen, onClose, children, className = '', closeOnOutsid
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
+        aria-label={ariaLabel}
       >
         {children}
       </div>

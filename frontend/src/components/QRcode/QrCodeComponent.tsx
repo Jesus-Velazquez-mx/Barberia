@@ -54,7 +54,7 @@ export default function QrCodeComponent({
 
     return (
         <div className="w-full max-w-sm mx-auto bg-[#1c1c1c] rounded-2xl shadow-xl border border-neutral-800 p-6 flex flex-col items-center text-center">
-            <span className="inline-flex items-center px-3 py-1 text-xs font-semibold bg-[#a68553]/15 text-[#d4b075] border border-[#a68553]/30 mb-3">
+            <span className="inline-flex items-center px-3 py-1 text-xs rounded-2xl font-semibold bg-[#a68553]/15 text-[#d4b075] border border-[#a68553]/30 mb-3">
                 Notificaciones Telegram
             </span>
 
@@ -89,7 +89,7 @@ export default function QrCodeComponent({
                 type="button"
                 onClick={onVerify}
                 disabled={isChecking}
-                className="mt-5 w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#a68553] hover:bg-[#b8955f] disabled:opacity-50 text-white transition-colors cursor-pointer"
+                className="mt-5 w-full py-2.5 px-4 rounded-lg font-semibold bg-[#a68553] hover:bg-[#b8955f] disabled:opacity-50 text-white transition-colors cursor-pointer"
             >
                 {isChecking ? 'Verificando...' : 'Ya escanee el código'}
             </button>
