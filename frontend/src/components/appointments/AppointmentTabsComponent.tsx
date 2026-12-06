@@ -22,12 +22,19 @@ interface AppointmentTabsProps {
 }
 
 export function AppointmentTabs({ value, counts, onChange }: AppointmentTabsProps) {
+  const activeIndex = TABS.findIndex(({ value: tab }) => tab === value);
+
   return (
     <div
       role="tablist"
       aria-label="Filtrar citas"
-      className="inline-flex max-w-full overflow-x-auto rounded-full border border-white/10 bg-[#1A1A1A]"
+      className="relative inline-grid w-max max-w-full grid-cols-3 overflow-x-auto rounded-full border border-white/10 bg-[#1A1A1A]"
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/3 rounded-full bg-(--accent) transition-transform duration-300 ease-in-out motion-reduce:transition-none"
+        style={{ transform: `translateX(${activeIndex * 100}%)` }}
+      />
       {TABS.map(({ value: tab, label, Icon }, index) => {
         const isActive = tab === value;
 
@@ -38,19 +45,15 @@ export function AppointmentTabs({ value, counts, onChange }: AppointmentTabsProp
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(tab)}
-            className={`inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap border-none px-6 py-3 text-sm font-semibold transition-colors ${
+            className={`relative z-10 inline-flex cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap border-none bg-transparent px-6 py-3 text-sm font-semibold transition-colors ${
               index > 0 && !isActive ? 'border-l border-white/10' : ''
-            } ${
-              isActive
-                ? 'rounded-full bg-[var(--accent)] text-[#111]'
-                : 'bg-transparent text-[var(--text)] hover:text-[var(--text-h)]'
-            }`}
+            } ${isActive ? 'text-[#111]' : 'text-(--text) hover:text-(--text-h)'}`}
           >
             <Icon size={18} aria-hidden={true} />
             {label}
             <span
               className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                isActive ? 'bg-black/30 text-[var(--text-h)]' : 'bg-[#2C2C2C] text-[var(--text-h)]'
+                isActive ? 'bg-black/30 text-(--text-h)' : 'bg-[#2C2C2C] text-(--text-h)'
               }`}
             >
               {counts[tab]}
