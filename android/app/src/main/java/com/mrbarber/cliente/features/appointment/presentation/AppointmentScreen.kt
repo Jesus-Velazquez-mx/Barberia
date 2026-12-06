@@ -65,6 +65,7 @@ import com.mrbarber.cliente.features.appointment.domain.model.OfferedService
 import com.mrbarber.cliente.features.appointment.domain.model.Shop
 import com.mrbarber.cliente.ui.components.BackButton
 import com.mrbarber.cliente.ui.components.InitialsAvatar
+import com.mrbarber.cliente.ui.components.ConfirmDialog
 import com.mrbarber.cliente.ui.components.LoadingButton
 import com.mrbarber.cliente.ui.components.SectionCard
 import com.mrbarber.cliente.ui.theme.Dorado
@@ -105,6 +106,14 @@ fun AppointmentRoute(
             shopName = state.selectedShop?.name,
             barberName = (state.selectedBarber ?: state.currentBarber)?.name,
             onDismiss = onAppointmentCreated
+        )
+    }
+
+    if (state.showConfirmDialog) {
+        AppointmentConfirmDialog(
+            state = state,
+            onDismiss = viewModel::onConfirmDialogDismiss,
+            onConfirm = viewModel::onConfirmDialogAccept
         )
     }
 
@@ -650,6 +659,78 @@ private fun CurrentScheduleHint(appointment: BookedAppointment, barberName: Stri
             fontSize = 12.sp,
             color = GrisClaro
         )
+    }
+}
+
+/**
+ * Último paso antes de enviar. Al agendar resume la cita; al reagendar compara el horario actual con
+ * el nuevo y avisa si cambiaron los servicios o las notas.
+ */
+@Composable
+private fun AppointmentConfirmDialog(
+    state: AppointmentUiState,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit
+) {
+    val original = state.editingAppointment
+    val newDate = state.selectedDate?.takeIf { state.selectedTime != null }
+    val newTime = state.selectedTime
+
+    if (original == null) {
+        ConfirmDialog(
+            title = "Confirmar cita",
+            text = "Revisa los datos antes de agendar.",
+            confirmText = "AGENDAR",
+            onDismiss = onDismiss,
+            onConfirm = onConfirm
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                SummaryRow("Sucursal", state.selectedShop?.name)
+                SummaryRow("Servicios", state.selectedServices.joinToString { it.name }.ifEmpty { null })
+                SummaryRow("Fecha", newDate?.format(FULL_DATE_FORMAT)?.replaceFirstChar { it.uppercase() })
+                SummaryRow("Hora", newTime?.format(TIME_FORMAT))
+                SummaryRow("Barbero", state.selectedBarber?.name)
+                SummaryRow("Total", state.totalPrice.toCurrency())
+            }
+        }
+        return
+    }
+
+    val currentStart = original.scheduledStart.atZoneSameInstant(BUSINESS_ZONE)
+    val scheduleChanged = newDate != null && newTime != null
+    val servicesChanged = state.selectedServiceIds != original.serviceIds.toSet()
+    val notesChanged = state.notes.trim() != original.notes.orEmpty()
+
+    ConfirmDialog(
+        title = "Reagendar cita",
+        text = if (scheduleChanged) "Tu cita cambiará de horario." else "Se conservará el horario actual.",
+        confirmText = "REAGENDAR",
+        onDismiss = onDismiss,
+        onConfirm = onConfirm
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Antes", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = GrisClaro)
+            SummaryRow("Fecha", currentStart.format(FULL_DATE_FORMAT).replaceFirstChar { it.uppercase() })
+            SummaryRow("Hora", currentStart.format(TIME_FORMAT))
+            SummaryRow("Barbero", state.currentBarber?.name)
+
+            if (scheduleChanged) {
+                Spacer(Modifier.height(6.dp))
+                Text("Ahora", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Dorado)
+                SummaryRow("Fecha", newDate?.format(FULL_DATE_FORMAT)?.replaceFirstChar { it.uppercase() })
+                SummaryRow("Hora", newTime?.format(TIME_FORMAT))
+                SummaryRow("Barbero", state.selectedBarber?.name)
+            }
+
+            if (servicesChanged) {
+                Spacer(Modifier.height(6.dp))
+                SummaryRow("Servicios", state.selectedServices.joinToString { it.name }.ifEmpty { null })
+                SummaryRow("Total", state.totalPrice.toCurrency())
+            }
+            if (notesChanged) {
+                SummaryRow("Notas", state.notes.trim().ifEmpty { "Sin notas" })
+            }
+        }
     }
 }
 
