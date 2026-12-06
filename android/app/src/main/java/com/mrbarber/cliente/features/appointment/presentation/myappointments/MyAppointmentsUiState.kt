@@ -16,6 +16,9 @@ data class MyAppointmentsUiState(
     /** Nombres para mostrar en cada cita; la respuesta del backend solo trae ids. */
     val shopNames: Map<String, String> = emptyMap(),
     val serviceNames: Map<String, String> = emptyMap(),
+    val shopAddresses: Map<String, String> = emptyMap(),
+    /** Cita abierta en el detalle (próxima o del historial). */
+    val selectedAppointment: Appointment? = null,
     val appointmentToCancel: Appointment? = null,
     /** Motivo opcional que se escribe en el diálogo de cancelar. */
     val cancelReason: String = "",

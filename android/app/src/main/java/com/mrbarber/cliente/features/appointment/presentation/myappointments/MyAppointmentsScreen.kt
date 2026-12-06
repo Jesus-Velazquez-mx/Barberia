@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,7 +21,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
@@ -29,6 +34,7 @@ import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -55,6 +61,7 @@ import com.mrbarber.cliente.features.appointment.domain.model.Appointment
 import com.mrbarber.cliente.features.appointment.domain.model.BUSINESS_ZONE
 import com.mrbarber.cliente.features.appointment.domain.usecase.CancelAppointmentUseCase
 import com.mrbarber.cliente.features.appointment.presentation.AppointmentUnavailableDialog
+import com.mrbarber.cliente.features.appointment.presentation.toCurrency
 import com.mrbarber.cliente.ui.components.BackButton
 import com.mrbarber.cliente.ui.components.ConfirmDialog
 import com.mrbarber.cliente.ui.components.FullScreenLoading
@@ -108,6 +115,21 @@ fun MyAppointmentsRoute(
         }
     }
 
+    state.selectedAppointment?.let { appointment ->
+        AppointmentDetailSheet(
+            appointment = appointment,
+            shopName = state.shopNames[appointment.shopId],
+            shopAddress = state.shopAddresses[appointment.shopId],
+            serviceNames = state.serviceNames,
+            onDismiss = viewModel::onDetailDismiss,
+            onEditClick = {
+                viewModel.onDetailDismiss()
+                onEditClick(appointment.id)
+            },
+            onCancelClick = { viewModel.onCancelClick(appointment) }
+        )
+    }
+
     state.unavailableMessage?.let { message ->
         AppointmentUnavailableDialog(message = message, onAccept = viewModel::onUnavailableAccepted)
     }
@@ -117,6 +139,7 @@ fun MyAppointmentsRoute(
         onBack = onBack,
         onRetry = viewModel::load,
         onTabSelected = viewModel::onTabSelected,
+        onAppointmentClick = viewModel::onAppointmentClick,
         onEditClick = { onEditClick(it.id) },
         onCancelClick = viewModel::onCancelClick,
         modifier = modifier
@@ -129,6 +152,7 @@ fun MyAppointments(
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onTabSelected: (MyAppointmentsTab) -> Unit,
+    onAppointmentClick: (Appointment) -> Unit,
     onEditClick: (Appointment) -> Unit,
     onCancelClick: (Appointment) -> Unit,
     modifier: Modifier = Modifier
@@ -183,8 +207,9 @@ fun MyAppointments(
             Spacer(Modifier.height(16.dp))
 
             when (state.selectedTab) {
-                MyAppointmentsTab.UPCOMING -> UpcomingAppointments(state, onRetry, onEditClick, onCancelClick)
-                MyAppointmentsTab.HISTORY -> AppointmentHistory(state, onRetry)
+                MyAppointmentsTab.UPCOMING ->
+                    UpcomingAppointments(state, onRetry, onAppointmentClick, onEditClick, onCancelClick)
+                MyAppointmentsTab.HISTORY -> AppointmentHistory(state, onRetry, onAppointmentClick)
             }
         }
     }
@@ -194,6 +219,7 @@ fun MyAppointments(
 private fun UpcomingAppointments(
     state: MyAppointmentsUiState,
     onRetry: () -> Unit,
+    onAppointmentClick: (Appointment) -> Unit,
     onEditClick: (Appointment) -> Unit,
     onCancelClick: (Appointment) -> Unit
 ) {
@@ -229,7 +255,8 @@ private fun UpcomingAppointments(
                         AppointmentCard(
                             appointment = appointment,
                             shopName = state.shopNames[appointment.shopId],
-                            serviceNames = appointment.serviceIds.mapNotNull { state.serviceNames[it] }
+                            serviceNames = appointment.serviceIds.mapNotNull { state.serviceNames[it] },
+                            onClick = { onAppointmentClick(appointment) }
                         ) {
                             UpcomingActions(
                                 appointment = appointment,
@@ -334,7 +361,11 @@ private fun DrawScope.drawSwipeTrail(
 }
 
 @Composable
-private fun AppointmentHistory(state: MyAppointmentsUiState, onRetry: () -> Unit) {
+private fun AppointmentHistory(
+    state: MyAppointmentsUiState,
+    onRetry: () -> Unit,
+    onAppointmentClick: (Appointment) -> Unit
+) {
     state.historyError?.let {
         Text(text = it, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
         Spacer(Modifier.height(12.dp))
@@ -360,7 +391,8 @@ private fun AppointmentHistory(state: MyAppointmentsUiState, onRetry: () -> Unit
                         appointment = appointment,
                         shopName = state.shopNames[appointment.shopId],
                         serviceNames = appointment.serviceIds.mapNotNull { state.serviceNames[it] },
-                        showYear = true
+                        showYear = true,
+                        onClick = { onAppointmentClick(appointment) }
                     )
                 }
                 item { Spacer(Modifier.height(16.dp)) }
@@ -383,6 +415,7 @@ private fun AppointmentCard(
     shopName: String?,
     serviceNames: List<String>,
     showYear: Boolean = false,
+    onClick: () -> Unit,
     actions: @Composable () -> Unit = {}
 ) {
     // El backend responde en UTC: se muestra en la hora de la sucursal.
@@ -390,6 +423,7 @@ private fun AppointmentCard(
     val end = appointment.scheduledEnd.atZoneSameInstant(BUSINESS_ZONE)
 
     Card(
+        onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = GrisOscuro),
@@ -476,6 +510,145 @@ private fun UpcomingActions(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppointmentDetailSheet(
+    appointment: Appointment,
+    shopName: String?,
+    shopAddress: String?,
+    serviceNames: Map<String, String>,
+    onDismiss: () -> Unit,
+    onEditClick: () -> Unit,
+    onCancelClick: () -> Unit
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = GrisOscuro
+    ) {
+        AppointmentDetail(
+            appointment = appointment,
+            shopName = shopName,
+            shopAddress = shopAddress,
+            serviceNames = serviceNames,
+            onEditClick = onEditClick,
+            onCancelClick = onCancelClick
+        )
+    }
+}
+
+@Composable
+private fun AppointmentDetail(
+    appointment: Appointment,
+    shopName: String?,
+    shopAddress: String?,
+    serviceNames: Map<String, String>,
+    onEditClick: () -> Unit,
+    onCancelClick: () -> Unit
+) {
+    val start = appointment.scheduledStart.atZoneSameInstant(BUSINESS_ZONE)
+    val end = appointment.scheduledEnd.atZoneSameInstant(BUSINESS_ZONE)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "DETALLE DE LA CITA",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f)
+            )
+            StatusBadge(appointment.status)
+        }
+
+        DetailSection("Fecha y hora") {
+            Text(
+                start.format(FULL_DATE_WITH_YEAR_FORMAT).replaceFirstChar { it.uppercase() },
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = Dorado
+            )
+            Text("${start.format(TIME_FORMAT)} – ${end.format(TIME_FORMAT)}", fontSize = 15.sp)
+        }
+
+        if (shopName != null || shopAddress != null) {
+            DetailSection("Sucursal") {
+                shopName?.let { Text(it, fontSize = 15.sp, fontWeight = FontWeight.Bold) }
+                shopAddress?.let { Text(it, fontSize = 14.sp, color = GrisClaro) }
+            }
+        }
+
+        appointment.barberName?.let { barber ->
+            DetailSection("Barbero") { Text(barber, fontSize = 15.sp) }
+        }
+
+        DetailSection("Servicios") {
+            if (appointment.bookedServices.isNotEmpty()) {
+                appointment.bookedServices.forEach { service ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(serviceNames[service.serviceId] ?: "Servicio", fontSize = 15.sp)
+                            Text("${service.durationMinutes} min", fontSize = 12.sp, color = GrisClaro)
+                        }
+                        Text(service.price.toCurrency(), fontSize = 15.sp)
+                    }
+                }
+            } else {
+                // Sin precios en la respuesta: se muestran solo los nombres conocidos.
+                Text(appointment.serviceIds.mapNotNull { serviceNames[it] }.joinToString(), fontSize = 15.sp)
+            }
+
+            appointment.rewardDiscount?.let { discount ->
+                Row {
+                    Text("Descuento por recompensa", fontSize = 14.sp, color = Dorado, modifier = Modifier.weight(1f))
+                    Text("−${discount.toCurrency()}", fontSize = 14.sp, color = Dorado)
+                }
+            }
+
+            appointment.amountDue?.let { total ->
+                HorizontalDivider(color = GrisClaro.copy(alpha = 0.3f))
+                Row {
+                    Text("Total", fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    Text(total.toCurrency(), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Dorado)
+                }
+            }
+        }
+
+        appointment.notes?.let { notes ->
+            DetailSection("Notas") { Text(notes, fontSize = 14.sp) }
+        }
+
+        if (appointment.status == "cancelled") {
+            appointment.cancellationReason?.takeIf { it.isNotBlank() }?.let { reason ->
+                DetailSection("Motivo de cancelación") { Text(reason, fontSize = 14.sp) }
+            }
+        }
+
+        // Las acciones solo aplican a citas activas; en el historial el detalle es de solo lectura.
+        if (appointment.status in Appointment.ACTIVE_STATUSES && appointment.scheduledEnd.isAfter(OffsetDateTime.now())) {
+            UpcomingActions(
+                appointment = appointment,
+                isCancelling = false,
+                onEditClick = onEditClick,
+                onCancelClick = onCancelClick
+            )
+        }
+    }
+}
+
+@Composable
+private fun DetailSection(title: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(title.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = GrisClaro)
+        content()
+    }
+}
+
 @Composable
 private fun StatusBadge(status: String) {
     val (label, color) = when (status) {
@@ -549,6 +722,7 @@ fun MyAppointmentsPreview() {
             onBack = {},
             onRetry = {},
             onTabSelected = {},
+            onAppointmentClick = {},
             onEditClick = {},
             onCancelClick = {}
         )
