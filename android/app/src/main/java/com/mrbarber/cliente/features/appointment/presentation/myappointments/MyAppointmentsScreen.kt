@@ -25,10 +25,15 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,6 +58,7 @@ import com.mrbarber.cliente.ui.theme.GrisOscuro
 import com.mrbarber.cliente.ui.theme.MrBarberTheme
 import com.mrbarber.cliente.ui.theme.Negro
 import com.mrbarber.cliente.ui.theme.Rojo
+import kotlinx.coroutines.launch
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -206,21 +212,80 @@ private fun UpcomingAppointments(
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(state.appointments, key = { it.id }) { appointment ->
-                    AppointmentCard(
-                        appointment = appointment,
-                        shopName = state.shopNames[appointment.shopId],
-                        serviceNames = appointment.serviceIds.mapNotNull { state.serviceNames[it] }
+                    val isCancelling = appointment.id == state.cancellingId
+                    SwipeableAppointment(
+                        // Mismas reglas que los botones: sin acciones si ya no se puede modificar.
+                        enabled = appointment.canModify && !isCancelling,
+                        onSwipeRight = { onCancelClick(appointment) },
+                        onSwipeLeft = { onEditClick(appointment) }
                     ) {
-                        UpcomingActions(
+                        AppointmentCard(
                             appointment = appointment,
-                            isCancelling = appointment.id == state.cancellingId,
-                            onEditClick = { onEditClick(appointment) },
-                            onCancelClick = { onCancelClick(appointment) }
-                        )
+                            shopName = state.shopNames[appointment.shopId],
+                            serviceNames = appointment.serviceIds.mapNotNull { state.serviceNames[it] }
+                        ) {
+                            UpcomingActions(
+                                appointment = appointment,
+                                isCancelling = isCancelling,
+                                onEditClick = { onEditClick(appointment) },
+                                onCancelClick = { onCancelClick(appointment) }
+                            )
+                        }
                     }
                 }
                 item { Spacer(Modifier.height(16.dp)) }
             }
+    }
+}
+
+/**
+ * Deslizar a la derecha equivale a CANCELAR y a la izquierda a REAGENDAR. La tarjeta no se descarta:
+ * vuelve a su lugar y la acción sigue su flujo normal (diálogo de confirmación o pantalla de reagendar).
+ */
+@Composable
+private fun SwipeableAppointment(
+    enabled: Boolean,
+    onSwipeRight: () -> Unit,
+    onSwipeLeft: () -> Unit,
+    content: @Composable () -> Unit
+) {
+    val swipeState = rememberSwipeToDismissBoxState()
+    val scope = rememberCoroutineScope()
+
+    SwipeToDismissBox(
+        state = swipeState,
+        gesturesEnabled = enabled,
+        onDismiss = { direction ->
+            when (direction) {
+                SwipeToDismissBoxValue.StartToEnd -> onSwipeRight()
+                SwipeToDismissBoxValue.EndToStart -> onSwipeLeft()
+                SwipeToDismissBoxValue.Settled -> Unit
+            }
+            scope.launch { swipeState.reset() }
+        },
+        backgroundContent = {
+            val (color, label, alignment) = when (swipeState.dismissDirection) {
+                SwipeToDismissBoxValue.StartToEnd -> Triple(Rojo, "CANCELAR", Alignment.CenterStart)
+                SwipeToDismissBoxValue.EndToStart -> Triple(Dorado, "REAGENDAR", Alignment.CenterEnd)
+                SwipeToDismissBoxValue.Settled -> Triple(Color.Transparent, "", Alignment.Center)
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(color)
+                    .padding(horizontal = 24.dp),
+                contentAlignment = alignment
+            ) {
+                Text(
+                    label,
+                    fontWeight = FontWeight.Bold,
+                    color = if (color == Rojo) Color.White else Negro
+                )
+            }
+        }
+    ) {
+        content()
     }
 }
 
