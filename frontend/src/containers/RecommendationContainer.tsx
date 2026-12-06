@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CirclePlus, LoaderCircle } from 'lucide-react';
+import { LoaderCircle, X } from 'lucide-react';
 import { Button } from '../components/common/ButtonComponent';
+import { Modal } from '../components/common/ModalComponent';
 import { PhotoInput } from '../components/recommendations/PhotoInputComponent';
 import { RecommendationHistory } from '../components/recommendations/RecommendationHistoryComponent';
 import { RecommendationResult } from '../components/recommendations/RecommendationResultComponent';
@@ -28,6 +29,7 @@ export function RecommendationContainer() {
   const [isHistoryLoading, setIsHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState('');
   const [reuseLastPhoto, setReuseLastPhoto] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   // La foto de un cliente vive en S3 desde su primera solicitud, así que solo se puede reutilizar si ya tiene historial
   const canReusePhoto = history.length > 0;
@@ -142,11 +144,6 @@ export function RecommendationContainer() {
         noValidate
         className="flex flex-col gap-6 rounded-xl border border-white/10 bg-[#1E1E1E] p-8"
       >
-        <div className="flex items-center gap-2 border-b border-white/10 pb-4">
-          <CirclePlus size={28} className="text-(--accent)" aria-hidden="true" />
-          <h2 className="m-0 font-sans text-xl font-semibold text-(--text-h)">Nueva recomendación</h2>
-        </div>
-
         {isReusingPhoto ? (
           <p className="m-0 rounded-lg border border-dashed border-white/20 bg-[#121212] px-6 py-8 text-center text-sm text-(--text)">
             Se usará la última foto que subiste. Desmarca la opción si quieres subir una nueva.
@@ -197,16 +194,77 @@ export function RecommendationContainer() {
           </p>
         )}
 
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          aria-busy={isSubmitting}
-          className="flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {isSubmitting && <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />}
-          {isSubmitting ? 'Generando recomendación...' : 'Obtener recomendación'}
-        </Button>
+        <div className='flex flex-col w-full'>
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+            className="flex items-center justify-center gap-2 normal-case! disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isSubmitting && <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />}
+            {isSubmitting ? 'Generando recomendación...' : 'Obtener recomendación'}
+          </Button>
+          <span className="self-center text-center text-xs pt-2">
+            Al utilizar este servicio aceptas nuestros{' '}
+            <button
+              type="button"
+              onClick={() => setIsTermsOpen(true)}
+              className="cursor-pointer border-0 bg-transparent p-0 text-inherit underline underline-offset-2 hover:text-(--accent)"
+            >
+              Términos y Condiciones
+            </button>
+          </span>
+        </div>
       </form>
+
+      <Modal
+        isOpen={isTermsOpen}
+        onClose={() => setIsTermsOpen(false)}
+        ariaLabel="Términos y Condiciones del servicio de recomendaciones"
+        className="max-w-2xl! pb-8!"
+      >
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <h2 className="m-0 font-sans font-semibold text-(--text-h)">Términos y Condiciones</h2>
+          <button
+            type="button"
+            onClick={() => setIsTermsOpen(false)}
+            aria-label="Cerrar Términos y Condiciones"
+            className="rounded p-1 text-(--text) transition-colors hover:text-(--text-h)"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="space-y-4 text-sm leading-relaxed text-(--text)">
+          <span>
+            Al utilizar el servicio de recomendaciones de cortes de cabello, aceptas las siguientes condiciones sobre
+            el uso de tu fotografía:
+          </span>
+          <section>
+            <h3 className="mb-1 pt-4 font-semibold text-(--text-h)">Uso de la fotografía</h3>
+            <span className='text-xs'>
+              La fotografía que subas se utilizará únicamente para generar recomendaciones de cortes de cabello. No se
+              utilizará para entrenar modelos de inteligencia artificial ni para desarrollar o mejorar sistemas de IA.
+            </span>
+          </section>
+          <section>
+            <h3 className="mb-1 font-semibold text-(--text-h)">Almacenamiento y privacidad</h3>
+            <span className='text-xs'>
+              La fotografía no se comparte con terceros, excepto con AWS como proveedor de almacenamiento. El análisis se
+              realiza mediante nuestro servicio de IA local; la fotografía no se envía a proveedores externos de IA.
+            </span>
+          </section>
+          <section>
+            <h3 className="mb-1 font-semibold text-(--text-h)">Conservación y eliminación</h3>
+            <span className='text-xs'>
+              La fotografía permanecerá almacenada hasta que subas una nueva, que reemplazará la anterior. Al eliminar
+              tu cuenta, se eliminarán todas las fotografías asociadas a ella.
+            </span>
+          </section>
+        </div>
+        <Button type="button" onClick={() => setIsTermsOpen(false)} className="mt-6! w-full! normal-case!">
+          Cerrar
+        </Button>
+      </Modal>
 
       {result && <RecommendationResult isOpen onClose={closeResult} message={result.message} result={result.data} />}
 
