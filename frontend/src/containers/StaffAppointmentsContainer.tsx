@@ -96,9 +96,10 @@ export function StaffAppointmentsContainer() {
 
   /* Los filtros se aplican al instante, sin botón "Aplicar". */
   const filters = watch();
-  /* El personal no tiene el límite de 8 horas: basta con que la cita siga agendada o reagendada y no haya empezado. */
-  const canModify = (a: AppointmentRecord) =>
-    (a.status === 'scheduled' || a.status === 'rescheduled') && new Date(a.scheduledStart).getTime() > now;
+  /* Solo el recepcionista puede editar o cancelar citas (el manager solo consulta); sin límite de 8 horas:
+     basta con que la cita siga agendada o reagendada y no haya empezado. */
+  const canModify = (a: AppointmentRecord) => 
+    role === 'receptionist' && (a.status === 'scheduled' || a.status === 'rescheduled') && new Date(a.scheduledStart).getTime() > now;
 
   /* Fecha de servicio, sucursal y estado se piden al backend; null mientras una fecha está incompleta o
      el rango es inválido (en ese caso se conserva la última consulta válida). */
