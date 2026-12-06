@@ -378,7 +378,7 @@ private fun AppointmentHistory(
 
         state.history.isEmpty() -> EmptyAppointments(
             title = "Aún no tienes historial",
-            subtitle = "Aquí verás tus citas del último año una vez que pasen."
+            subtitle = "Aquí verás tus citas pasadas y las que hayas cancelado."
         )
 
         else ->

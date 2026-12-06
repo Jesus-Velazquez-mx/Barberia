@@ -24,14 +24,22 @@ class AppointmentHistoryTest {
         scheduledStart = start, scheduledEnd = start.plusMinutes(minutes), notes = null
     )
 
-    private class FakeRepository(val history: List<Appointment>) : AppointmentRepository {
-        var from: OffsetDateTime? = null
-        var to: OffsetDateTime? = null
+    /** Simula el filtro del backend: por inicio programado dentro del rango y, si se pide, por estado. */
+    private class FakeRepository(val all: List<Appointment>) : AppointmentRepository {
+        val ranges = mutableListOf<Pair<OffsetDateTime, OffsetDateTime>>()
 
-        override suspend fun getMyAppointmentHistory(from: OffsetDateTime, to: OffsetDateTime): Result<List<Appointment>> {
-            this.from = from
-            this.to = to
-            return Result.success(history)
+        override suspend fun getMyAppointmentHistory(
+            from: OffsetDateTime,
+            to: OffsetDateTime,
+            statuses: List<String>?
+        ): Result<List<Appointment>> {
+            synchronized(ranges) { ranges += from to to }
+            return Result.success(
+                all.filter { a ->
+                    !a.scheduledStart.isBefore(from) && !a.scheduledStart.isAfter(to) &&
+                        (statuses == null || a.status in statuses)
+                }
+            )
         }
 
         override suspend fun createAppointment(newAppointment: NewAppointment): Result<Appointment> = TODO()
@@ -85,6 +93,22 @@ class AppointmentHistoryTest {
 
         GetAppointmentHistoryUseCase(repository)()
 
-        assertTrue(Duration.between(repository.from, repository.to).toDays() <= 366)
+        assertEquals(2, repository.ranges.size)
+        repository.ranges.forEach { (from, to) -> assertTrue(Duration.between(from, to).toDays() <= 366) }
+    }
+
+    @Test
+    fun `las canceladas con horario futuro tambien aparecen, pero no las activas futuras`() = runBlocking {
+        val repository = FakeRepository(
+            listOf(
+                appointment("cancelada-futura", "cancelled", now.plusDays(5)),
+                appointment("activa-futura", "scheduled", now.plusDays(3)),
+                appointment("completada", "completed", now.minusDays(3))
+            )
+        )
+
+        val result = GetAppointmentHistoryUseCase(repository)().getOrThrow()
+
+        assertEquals(listOf("cancelada-futura", "completada"), result.map { it.id })
     }
 }

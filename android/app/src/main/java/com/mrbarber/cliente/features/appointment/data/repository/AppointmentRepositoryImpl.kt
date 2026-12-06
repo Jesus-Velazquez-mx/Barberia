@@ -36,12 +36,14 @@ class AppointmentRepositoryImpl @Inject constructor(
 
     override suspend fun getMyAppointmentHistory(
         from: OffsetDateTime,
-        to: OffsetDateTime
+        to: OffsetDateTime,
+        statuses: List<String>?
     ): Result<List<Appointment>> =
         safeApiCall(json) {
             api.getMyAppointmentsInRange(
                 from.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                to.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                to.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                statuses
             )
         }.map { appointments -> appointments.map { it.toDomain() } }
 

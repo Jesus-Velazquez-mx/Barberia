@@ -23,8 +23,12 @@ interface AppointmentRepository {
 
     suspend fun getMyAppointments(): Result<List<Appointment>>
 
-    /** Citas del cliente en cualquier estado cuyo inicio cae entre [from] y [to]. */
-    suspend fun getMyAppointmentHistory(from: OffsetDateTime, to: OffsetDateTime): Result<List<Appointment>>
+    /** Citas del cliente cuyo inicio cae entre [from] y [to]; sin [statuses], en cualquier estado. */
+    suspend fun getMyAppointmentHistory(
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+        statuses: List<String>? = null
+    ): Result<List<Appointment>>
 
     suspend fun getAppointment(id: String): Result<Appointment>
 
