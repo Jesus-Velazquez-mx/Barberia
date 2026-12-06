@@ -22,6 +22,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -101,6 +103,7 @@ fun MyAppointmentsRoute(
         state = state,
         onBack = onBack,
         onRetry = viewModel::load,
+        onTabSelected = viewModel::onTabSelected,
         onEditClick = { onEditClick(it.id) },
         onCancelClick = viewModel::onCancelClick,
         modifier = modifier
@@ -112,6 +115,7 @@ fun MyAppointments(
     state: MyAppointmentsUiState,
     onBack: () -> Unit,
     onRetry: () -> Unit,
+    onTabSelected: (MyAppointmentsTab) -> Unit,
     onEditClick: (Appointment) -> Unit,
     onCancelClick: (Appointment) -> Unit,
     modifier: Modifier = Modifier
@@ -139,42 +143,127 @@ fun MyAppointments(
 
             Spacer(Modifier.height(16.dp))
 
-            state.error?.let {
-                Text(text = it, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
-                Spacer(Modifier.height(12.dp))
-            }
-
-            when {
-                // Solo pantalla completa en la primera carga; al recargar se mantiene la lista.
-                state.isLoading && state.appointments.isEmpty() -> FullScreenLoading()
-
-                state.appointments.isEmpty() && state.error != null ->
-                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        TextButton(onClick = onRetry) {
-                            Text("REINTENTAR", color = Dorado, fontWeight = FontWeight.Bold)
-                        }
-                    }
-
-                state.appointments.isEmpty() -> EmptyAppointments()
-
-                else ->
-                    LazyColumn(
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        items(state.appointments, key = { it.id }) { appointment ->
-                            AppointmentCard(
-                                appointment = appointment,
-                                shopName = state.shopNames[appointment.shopId],
-                                serviceNames = appointment.serviceIds.mapNotNull { state.serviceNames[it] },
-                                isCancelling = appointment.id == state.cancellingId,
-                                onEditClick = { onEditClick(appointment) },
-                                onCancelClick = { onCancelClick(appointment) }
+            PrimaryTabRow(
+                selectedTabIndex = state.selectedTab.ordinal,
+                containerColor = MaterialTheme.colorScheme.background,
+                contentColor = Dorado
+            ) {
+                MyAppointmentsTab.entries.forEach { tab ->
+                    Tab(
+                        selected = state.selectedTab == tab,
+                        onClick = { onTabSelected(tab) },
+                        selectedContentColor = Dorado,
+                        unselectedContentColor = GrisClaro,
+                        text = {
+                            Text(
+                                when (tab) {
+                                    MyAppointmentsTab.UPCOMING -> "PRÓXIMAS"
+                                    MyAppointmentsTab.HISTORY -> "HISTORIAL"
+                                },
+                                fontWeight = FontWeight.Bold
                             )
                         }
-                        item { Spacer(Modifier.height(16.dp)) }
-                    }
+                    )
+                }
             }
+
+            Spacer(Modifier.height(16.dp))
+
+            when (state.selectedTab) {
+                MyAppointmentsTab.UPCOMING -> UpcomingAppointments(state, onRetry, onEditClick, onCancelClick)
+                MyAppointmentsTab.HISTORY -> AppointmentHistory(state, onRetry)
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpcomingAppointments(
+    state: MyAppointmentsUiState,
+    onRetry: () -> Unit,
+    onEditClick: (Appointment) -> Unit,
+    onCancelClick: (Appointment) -> Unit
+) {
+    state.error?.let {
+        Text(text = it, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
+        Spacer(Modifier.height(12.dp))
+    }
+
+    when {
+        // Solo pantalla completa en la primera carga; al recargar se mantiene la lista.
+        state.isLoading && state.appointments.isEmpty() -> FullScreenLoading()
+
+        state.appointments.isEmpty() && state.error != null -> RetryButton(onRetry)
+
+        state.appointments.isEmpty() -> EmptyAppointments(
+            title = "No tienes citas próximas",
+            subtitle = "Cuando agendes una cita aparecerá aquí."
+        )
+
+        else ->
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(state.appointments, key = { it.id }) { appointment ->
+                    AppointmentCard(
+                        appointment = appointment,
+                        shopName = state.shopNames[appointment.shopId],
+                        serviceNames = appointment.serviceIds.mapNotNull { state.serviceNames[it] }
+                    ) {
+                        UpcomingActions(
+                            appointment = appointment,
+                            isCancelling = appointment.id == state.cancellingId,
+                            onEditClick = { onEditClick(appointment) },
+                            onCancelClick = { onCancelClick(appointment) }
+                        )
+                    }
+                }
+                item { Spacer(Modifier.height(16.dp)) }
+            }
+    }
+}
+
+@Composable
+private fun AppointmentHistory(state: MyAppointmentsUiState, onRetry: () -> Unit) {
+    state.historyError?.let {
+        Text(text = it, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
+        Spacer(Modifier.height(12.dp))
+    }
+
+    when {
+        state.isHistoryLoading && state.history.isEmpty() -> FullScreenLoading()
+
+        state.history.isEmpty() && state.historyError != null -> RetryButton(onRetry)
+
+        state.history.isEmpty() -> EmptyAppointments(
+            title = "Aún no tienes historial",
+            subtitle = "Aquí verás tus citas del último año una vez que pasen."
+        )
+
+        else ->
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(state.history, key = { it.id }) { appointment ->
+                    AppointmentCard(
+                        appointment = appointment,
+                        shopName = state.shopNames[appointment.shopId],
+                        serviceNames = appointment.serviceIds.mapNotNull { state.serviceNames[it] },
+                        showYear = true
+                    )
+                }
+                item { Spacer(Modifier.height(16.dp)) }
+            }
+    }
+}
+
+@Composable
+private fun RetryButton(onRetry: () -> Unit) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        TextButton(onClick = onRetry) {
+            Text("REINTENTAR", color = Dorado, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -184,9 +273,8 @@ private fun AppointmentCard(
     appointment: Appointment,
     shopName: String?,
     serviceNames: List<String>,
-    isCancelling: Boolean,
-    onEditClick: () -> Unit,
-    onCancelClick: () -> Unit
+    showYear: Boolean = false,
+    actions: @Composable () -> Unit = {}
 ) {
     // El backend responde en UTC: se muestra en la hora de la sucursal.
     val start = appointment.scheduledStart.atZoneSameInstant(BUSINESS_ZONE)
@@ -204,7 +292,8 @@ private fun AppointmentCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    start.format(FULL_DATE_FORMAT).replaceFirstChar { it.uppercase() },
+                    start.format(if (showYear) FULL_DATE_WITH_YEAR_FORMAT else FULL_DATE_FORMAT)
+                        .replaceFirstChar { it.uppercase() },
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color = Dorado,
@@ -223,48 +312,58 @@ private fun AppointmentCard(
             }
             appointment.notes?.let { Text("Notas: $it", fontSize = 13.sp, color = GrisClaro) }
 
-            Spacer(Modifier.height(4.dp))
+            actions()
+        }
+    }
+}
 
-            if (appointment.canModify) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    OutlinedButton(
-                        onClick = onEditClick,
-                        enabled = !isCancelling,
-                        shape = RoundedCornerShape(8.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Dorado),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("REAGENDAR", fontWeight = FontWeight.Bold)
-                    }
-                    Button(
-                        onClick = onCancelClick,
-                        enabled = !isCancelling,
-                        shape = RoundedCornerShape(8.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Rojo, contentColor = Color.White),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        if (isCancelling) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(18.dp),
-                                strokeWidth = 2.dp,
-                                color = Color.White
-                            )
-                        } else {
-                            Text("CANCELAR", fontWeight = FontWeight.Bold)
-                        }
-                    }
+@Composable
+private fun UpcomingActions(
+    appointment: Appointment,
+    isCancelling: Boolean,
+    onEditClick: () -> Unit,
+    onCancelClick: () -> Unit
+) {
+    Spacer(Modifier.height(4.dp))
+
+    if (appointment.canModify) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(
+                onClick = onEditClick,
+                enabled = !isCancelling,
+                shape = RoundedCornerShape(8.dp),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = Dorado),
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("REAGENDAR", fontWeight = FontWeight.Bold)
+            }
+            Button(
+                onClick = onCancelClick,
+                enabled = !isCancelling,
+                shape = RoundedCornerShape(8.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Rojo, contentColor = Color.White),
+                modifier = Modifier.weight(1f)
+            ) {
+                if (isCancelling) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                        color = Color.White
+                    )
+                } else {
+                    Text("CANCELAR", fontWeight = FontWeight.Bold)
                 }
-            } else if (appointment.hasStarted) {
-                Text("Tu cita ya comenzó.", fontSize = 12.sp, color = GrisClaro)
-            } else {
-                Text(
-                    "Faltan menos de ${Appointment.MIN_HOURS_BEFORE} horas: ya no se puede reagendar " +
-                        "ni cancelar desde la app. Comunícate con la sucursal.",
-                    fontSize = 12.sp,
-                    color = GrisClaro
-                )
             }
         }
+    } else if (appointment.hasStarted) {
+        Text("Tu cita ya comenzó.", fontSize = 12.sp, color = GrisClaro)
+    } else {
+        Text(
+            "Faltan menos de ${Appointment.MIN_HOURS_BEFORE} horas: ya no se puede reagendar " +
+                "ni cancelar desde la app. Comunícate con la sucursal.",
+            fontSize = 12.sp,
+            color = GrisClaro
+        )
     }
 }
 
@@ -273,6 +372,10 @@ private fun StatusBadge(status: String) {
     val (label, color) = when (status) {
         "scheduled" -> "Agendada" to Dorado
         "rescheduled" -> "Reagendada" to Color(0xFF64B5F6)
+        "checked_in" -> "En atención" to Color(0xFF81C784)
+        "completed" -> "Completada" to Color(0xFF81C784)
+        "cancelled" -> "Cancelada" to Rojo
+        "no_show" -> "No asistió" to GrisClaro
         else -> status to GrisClaro
     }
     Text(
@@ -287,17 +390,17 @@ private fun StatusBadge(status: String) {
 }
 
 @Composable
-private fun EmptyAppointments() {
+private fun EmptyAppointments(title: String, subtitle: String) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("No tienes citas próximas", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Cuando agendes una cita aparecerá aquí.",
+            subtitle,
             fontSize = 14.sp,
             color = GrisClaro,
             textAlign = TextAlign.Center
@@ -308,6 +411,8 @@ private fun EmptyAppointments() {
 private val LOCALE_MX: Locale = Locale.forLanguageTag("es-MX")
 private val FULL_DATE_FORMAT: DateTimeFormatter =
     DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", LOCALE_MX)
+private val FULL_DATE_WITH_YEAR_FORMAT: DateTimeFormatter =
+    DateTimeFormatter.ofPattern("EEEE d 'de' MMMM 'de' yyyy", LOCALE_MX)
 private val TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("h:mm a", LOCALE_MX)
 
 @Preview(showBackground = true)
@@ -334,6 +439,7 @@ fun MyAppointmentsPreview() {
             ),
             onBack = {},
             onRetry = {},
+            onTabSelected = {},
             onEditClick = {},
             onCancelClick = {}
         )
