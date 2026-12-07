@@ -28,7 +28,8 @@ class RecommendationHistoryMapperTest {
         )
 
         assertTrue(entry.wasRecommended)
-        assertEquals(listOf("Fade clásico", "Crop"), entry.haircutNames)
+        assertEquals(listOf("Fade clásico", "Crop"), entry.haircuts.map { it.name })
+        assertEquals(listOf("a", "b"), entry.haircuts.map { it.id })
         assertEquals(93, entry.confidencePercent)
     }
 
@@ -42,7 +43,7 @@ class RecommendationHistoryMapperTest {
         )
 
         assertFalse(entry.wasRecommended)
-        assertTrue(entry.haircutNames.isEmpty())
+        assertTrue(entry.haircuts.isEmpty())
         assertEquals(null, entry.confidencePercent)
     }
 }
