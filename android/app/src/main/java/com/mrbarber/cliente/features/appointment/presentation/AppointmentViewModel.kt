@@ -188,7 +188,20 @@ class AppointmentViewModel @Inject constructor(
 
     fun onNotesChanged(notes: String) = edit { copy(notes = notes.take(Appointment.MAX_NOTES_LENGTH)) }
 
+    /** El botón no envía nada: primero se pide confirmar en un modal. */
     fun onConfirmClick() {
+        if (!_uiState.value.canConfirm) return
+        _uiState.update { it.copy(showConfirmDialog = true, error = null) }
+    }
+
+    fun onConfirmDialogDismiss() = _uiState.update { it.copy(showConfirmDialog = false) }
+
+    fun onConfirmDialogAccept() {
+        _uiState.update { it.copy(showConfirmDialog = false) }
+        submit()
+    }
+
+    private fun submit() {
         val state = _uiState.value
         if (!state.canConfirm) return
         state.editingAppointment?.let { original -> return submitUpdate(state, original) }

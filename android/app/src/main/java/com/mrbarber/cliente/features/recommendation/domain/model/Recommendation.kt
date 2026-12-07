@@ -21,7 +21,7 @@ data class RecommendationHistoryEntry(
     val suggestionText: String?,
     val confidencePercent: Int?,
     val reasoning: String?,
-    /** Nombres de los cortes recomendados, del mejor al peor; vacío si no hubo corte o se eliminaron. */
-    val haircutNames: List<String>,
+    /** Cortes recomendados, del mejor al peor; vacío si no hubo corte o se eliminaron. Sin descripción. */
+    val haircuts: List<Haircut>,
     val requestedAt: java.time.Instant?
 )

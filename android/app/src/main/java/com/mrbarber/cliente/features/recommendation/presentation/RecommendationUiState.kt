@@ -17,8 +17,11 @@ data class RecommendationUiState(
     val historyError: String? = null,
     /** Diálogo de "Ver foto" de un corte recomendado; null si está cerrado. */
     val haircutPhoto: HaircutPhotoState? = null,
-    /** Ids de los cortes recomendados que tienen foto de catálogo: solo esos muestran "Ver corte". */
-    val haircutsWithPhoto: Set<String> = emptySet()
+    /**
+     * URL de la foto de catálogo por id de corte (del resultado y del historial). Los cortes sin
+     * foto no aparecen aquí y se muestran sin imagen.
+     */
+    val haircutPhotoUrls: Map<String, String> = emptyMap()
 ) {
     /** Si ya pidió recomendaciones antes, su foto sigue en el servidor y puede reutilizarla. */
     val hasPreviousPhoto: Boolean get() = history.isNotEmpty()
