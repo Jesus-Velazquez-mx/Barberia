@@ -7,6 +7,7 @@ import com.mrbarber.cliente.core.common.toUserMessage
 import com.mrbarber.cliente.features.appointment.domain.model.Appointment
 import com.mrbarber.cliente.features.appointment.domain.usecase.CancelAppointmentUseCase
 import com.mrbarber.cliente.features.appointment.domain.usecase.GetAppointmentCatalogUseCase
+import com.mrbarber.cliente.features.appointment.domain.usecase.GetAppointmentHistoryUseCase
 import com.mrbarber.cliente.features.appointment.domain.usecase.GetMyAppointmentsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -22,6 +23,7 @@ import javax.inject.Inject
 class MyAppointmentsViewModel @Inject constructor(
     private val getMyAppointmentsUseCase: GetMyAppointmentsUseCase,
     private val getAppointmentCatalogUseCase: GetAppointmentCatalogUseCase,
+    private val getAppointmentHistoryUseCase: GetAppointmentHistoryUseCase,
     private val cancelAppointmentUseCase: CancelAppointmentUseCase
 ) : ViewModel() {
 
@@ -34,9 +36,10 @@ class MyAppointmentsViewModel @Inject constructor(
     /** La pantalla lo llama cada vez que vuelve a primer plano, p. ej. después de modificar una cita. */
     fun load() {
         loadJob?.cancel()
-        _uiState.update { it.copy(isLoading = true, error = null) }
+        _uiState.update { it.copy(isLoading = true, isHistoryLoading = true, error = null, historyError = null) }
         loadJob = viewModelScope.launch {
             val catalog = async { getAppointmentCatalogUseCase() }
+            launch { loadHistory() }
             getMyAppointmentsUseCase()
                 .onSuccess { appointments ->
                     // Sin catálogo la lista se muestra igual, solo sin nombres de sucursal y servicios.
@@ -46,6 +49,7 @@ class MyAppointmentsViewModel @Inject constructor(
                             isLoading = false,
                             appointments = appointments,
                             shopNames = names?.shops?.associate { it.id to it.name } ?: state.shopNames,
+                            shopAddresses = names?.shops?.associate { it.id to it.address } ?: state.shopAddresses,
                             serviceNames = names?.services?.associate { it.id to it.name } ?: state.serviceNames
                         )
                     }
@@ -56,8 +60,28 @@ class MyAppointmentsViewModel @Inject constructor(
         }
     }
 
+    private suspend fun loadHistory() {
+        getAppointmentHistoryUseCase()
+            .onSuccess { history ->
+                _uiState.update { it.copy(isHistoryLoading = false, history = history) }
+            }
+            .onFailure { e ->
+                _uiState.update { it.copy(isHistoryLoading = false, historyError = e.toUserMessage()) }
+            }
+    }
+
+    fun onAppointmentClick(appointment: Appointment) =
+        _uiState.update { it.copy(selectedAppointment = appointment) }
+
+    fun onDetailDismiss() = _uiState.update { it.copy(selectedAppointment = null) }
+
+    fun onTabSelected(tab: MyAppointmentsTab) = _uiState.update { it.copy(selectedTab = tab) }
+
+    // Si se cancela desde el detalle, el detalle se cierra para mostrar la confirmación.
     fun onCancelClick(appointment: Appointment) =
-        _uiState.update { it.copy(appointmentToCancel = appointment, cancelReason = "", error = null) }
+        _uiState.update {
+            it.copy(appointmentToCancel = appointment, cancelReason = "", error = null, selectedAppointment = null)
+        }
 
     fun onCancelReasonChanged(reason: String) =
         _uiState.update { it.copy(cancelReason = reason.take(CancelAppointmentUseCase.MAX_REASON_LENGTH)) }
@@ -74,7 +98,10 @@ class MyAppointmentsViewModel @Inject constructor(
                     _uiState.update { state ->
                         state.copy(
                             cancellingId = null,
-                            appointments = state.appointments.filterNot { it.id == cancelled.id }
+                            appointments = state.appointments.filterNot { it.id == cancelled.id },
+                            // Pasa al historial de inmediato, sin esperar a la siguiente recarga.
+                            history = (state.history.filterNot { it.id == cancelled.id } + cancelled)
+                                .sortedByDescending { it.scheduledStart }
                         )
                     }
                 }

@@ -5,6 +5,7 @@ import com.mrbarber.cliente.features.appointment.data.remote.dto.CreateAppointme
 import com.mrbarber.cliente.features.appointment.data.remote.dto.UpdateAppointmentRequestDto
 import com.mrbarber.cliente.features.appointment.domain.model.Appointment
 import com.mrbarber.cliente.features.appointment.domain.model.AppointmentUpdate
+import com.mrbarber.cliente.features.appointment.domain.model.BookedService
 import com.mrbarber.cliente.features.appointment.domain.model.NewAppointment
 import java.time.OffsetDateTime
 import kotlinx.serialization.json.JsonNull
@@ -35,5 +36,12 @@ fun AppointmentResponseDto.toDomain(): Appointment = Appointment(
     scheduledStart = OffsetDateTime.parse(scheduledStart),
     scheduledEnd = OffsetDateTime.parse(scheduledEnd),
     notes = notes,
-    createdAt = createdAt?.let(OffsetDateTime::parse)
+    createdAt = createdAt?.let(OffsetDateTime::parse),
+    barberName = barber?.let { "${it.firstName} ${it.lastName}".trim() },
+    bookedServices = services.map {
+        BookedService(serviceId = it.serviceId, price = it.priceAtBooking, durationMinutes = it.durationMinutesAtBooking)
+    },
+    rewardDiscount = rewardDiscount?.amount,
+    amountDue = amountDue,
+    cancellationReason = cancellationReason
 )

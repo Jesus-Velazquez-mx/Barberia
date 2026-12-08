@@ -33,6 +33,8 @@ data class AppointmentUiState(
     // Notas opcionales para el barbero
     val notes: String = "",
     val isSubmitting: Boolean = false,
+    /** Se muestra el modal para confirmar antes de agendar o guardar los cambios. */
+    val showConfirmDialog: Boolean = false,
     val error: String? = null,
     val createdAppointment: Appointment? = null,
     // Modo edición: la cita original y el resultado de guardarla
