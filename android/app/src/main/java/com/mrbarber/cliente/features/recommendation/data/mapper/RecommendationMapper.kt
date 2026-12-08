@@ -37,6 +37,6 @@ fun RecommendationHistoryEntryDto.toDomain(): RecommendationHistoryEntry = Recom
     suggestionText = suggestionText,
     confidencePercent = confidence?.roundToInt()?.coerceIn(0, 100),
     reasoning = reasoning,
-    haircutNames = recommendedHaircuts.map { it.name },
+    haircuts = recommendedHaircuts.map { Haircut(id = it.id, name = it.name, description = null) },
     requestedAt = requestedAt?.let { runCatching { Instant.parse(it) }.getOrNull() }
 )

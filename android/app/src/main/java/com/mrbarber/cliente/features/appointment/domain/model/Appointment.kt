@@ -3,6 +3,12 @@ package com.mrbarber.cliente.features.appointment.domain.model
 import java.time.LocalDate
 import java.time.OffsetDateTime
 
+data class BookedService(
+    val serviceId: String,
+    val price: Double,
+    val durationMinutes: Int
+)
+
 data class Appointment(
     val id: String,
     val shopId: String,
@@ -13,7 +19,14 @@ data class Appointment(
     val scheduledEnd: OffsetDateTime,
     val notes: String?,
     /** Cuándo se agendó; ancla la ventana para reagendar. */
-    val createdAt: OffsetDateTime? = null
+    val createdAt: OffsetDateTime? = null,
+    val barberName: String? = null,
+    /** Precio y duración de cada servicio tal como quedaron al agendar. */
+    val bookedServices: List<BookedService> = emptyList(),
+    /** Descuento por canjear una recompensa, si aplica. */
+    val rewardDiscount: Double? = null,
+    val amountDue: Double? = null,
+    val cancellationReason: String? = null
 ) {
     /** El backend solo deja a un cliente editar o cancelar citas activas con 8 h o más de anticipación. */
     val canModify: Boolean

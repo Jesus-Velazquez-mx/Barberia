@@ -4,10 +4,10 @@ import android.content.ActivityNotFoundException
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -284,7 +285,7 @@ fun Recommendation(
                         is RecommendationResult.Recommended ->
                             RecommendedCard(
                                 result = result,
-                                haircutsWithPhoto = state.haircutsWithPhoto,
+                                photoUrls = state.haircutPhotoUrls,
                                 onViewPhotoClick = onViewHaircutPhoto,
                                 onBookAppointmentClick = onBookAppointmentClick
                             )
@@ -300,7 +301,9 @@ fun Recommendation(
                 history = state.history,
                 isLoading = state.isHistoryLoading,
                 error = state.historyError,
-                onRetryClick = onRetryHistoryClick
+                photoUrls = state.haircutPhotoUrls,
+                onRetryClick = onRetryHistoryClick,
+                onViewPhotoClick = onViewHaircutPhoto
             )
 
             Spacer(Modifier.height(24.dp))
@@ -371,24 +374,23 @@ private fun PlaceholderText(text: String) {
 @Composable
 private fun RecommendedCard(
     result: RecommendationResult.Recommended,
-    haircutsWithPhoto: Set<String>,
+    photoUrls: Map<String, String>,
     onViewPhotoClick: (Haircut) -> Unit,
     onBookAppointmentClick: () -> Unit
 ) {
     SectionCard(title = "TU CORTE IDEAL") {
         result.haircuts.forEach { haircut ->
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        haircut.name,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Dorado,
-                        modifier = Modifier.weight(1f)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(haircut.name, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Dorado)
+                photoUrls[haircut.id]?.let { url ->
+                    HaircutPhoto(
+                        url = url,
+                        haircutName = haircut.name,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(4f / 3f)
+                            .clickable { onViewPhotoClick(haircut) }
                     )
-                    if (haircut.id in haircutsWithPhoto) {
-                        PillButton(text = "Ver corte", onClick = { onViewPhotoClick(haircut) })
-                    }
                 }
                 haircut.description?.takeIf { it.isNotBlank() }?.let {
                     Text(it, fontSize = 14.sp, color = GrisClaro)
@@ -414,24 +416,6 @@ private fun RecommendedCard(
 }
 
 @Composable
-private fun PillButton(text: String, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(percent = 50),
-        color = Dorado.copy(alpha = 0.15f),
-        border = BorderStroke(1.dp, Dorado)
-    ) {
-        Text(
-            text = text,
-            color = Dorado,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
-        )
-    }
-}
-
-@Composable
 private fun HaircutPhotoDialog(photo: HaircutPhotoState, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -441,7 +425,11 @@ private fun HaircutPhotoDialog(photo: HaircutPhotoState, onDismiss: () -> Unit) 
         title = { Text(photo.haircutName, color = Dorado, fontWeight = FontWeight.Bold) },
         text = {
             when (photo) {
-                is HaircutPhotoState.Loaded -> HaircutPhoto(url = photo.url, haircutName = photo.haircutName)
+                is HaircutPhotoState.Loaded -> HaircutPhoto(
+                    url = photo.url,
+                    haircutName = photo.haircutName,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f)
+                )
                 is HaircutPhotoState.Loading -> Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f)
@@ -455,15 +443,18 @@ private fun HaircutPhotoDialog(photo: HaircutPhotoState, onDismiss: () -> Unit) 
 }
 
 @Composable
-private fun HaircutPhoto(url: String, haircutName: String) {
-    val shape = RoundedCornerShape(16.dp)
+private fun HaircutPhoto(
+    url: String,
+    haircutName: String,
+    modifier: Modifier = Modifier,
+    shape: Shape = RoundedCornerShape(16.dp),
+    errorText: String = "No se pudo mostrar la foto del corte"
+) {
     SubcomposeAsyncImage(
         model = url,
         contentDescription = "Foto del corte $haircutName",
         contentScale = ContentScale.Crop,
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(4f / 3f)
+        modifier = modifier
             .clip(shape)
             .background(Negro)
             .border(1.dp, Dorado.copy(alpha = 0.5f), shape),
@@ -473,7 +464,7 @@ private fun HaircutPhoto(url: String, haircutName: String) {
             }
         },
         error = {
-            Box(contentAlignment = Alignment.Center) { PlaceholderText("No se pudo mostrar la foto del corte") }
+            Box(contentAlignment = Alignment.Center) { PlaceholderText(errorText) }
         }
     )
 }
@@ -518,7 +509,9 @@ private fun HistorySection(
     history: List<RecommendationHistoryEntry>,
     isLoading: Boolean,
     error: String?,
-    onRetryClick: () -> Unit
+    photoUrls: Map<String, String>,
+    onRetryClick: () -> Unit,
+    onViewPhotoClick: (Haircut) -> Unit
 ) {
     Text("HISTORIAL", fontSize = 18.sp, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(12.dp))
@@ -539,13 +532,17 @@ private fun HistorySection(
             color = GrisClaro
         )
         else -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            history.forEach { HistoryItem(it) }
+            history.forEach { HistoryItem(it, photoUrls = photoUrls, onViewPhotoClick = onViewPhotoClick) }
         }
     }
 }
 
 @Composable
-private fun HistoryItem(entry: RecommendationHistoryEntry) {
+private fun HistoryItem(
+    entry: RecommendationHistoryEntry,
+    photoUrls: Map<String, String>,
+    onViewPhotoClick: (Haircut) -> Unit
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -558,7 +555,7 @@ private fun HistoryItem(entry: RecommendationHistoryEntry) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = if (entry.wasRecommended) entry.haircutNames.joinToString(" · ").ifEmpty { "Corte recomendado" } else "Sin corte ideal",
+                        text = if (entry.wasRecommended) entry.haircuts.joinToString(" · ") { it.name }.ifEmpty { "Corte recomendado" } else "Sin corte ideal",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (entry.wasRecommended) Dorado else GrisClaro
@@ -577,6 +574,26 @@ private fun HistoryItem(entry: RecommendationHistoryEntry) {
                 ?.let {
                     Text(it, fontSize = 13.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
                 }
+            // Miniaturas de los cortes con foto; al tocarlas se amplían.
+            val withPhoto = entry.haircuts.mapNotNull { haircut -> photoUrls[haircut.id]?.let { haircut to it } }
+            if (withPhoto.isNotEmpty()) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(top = 4.dp)
+                ) {
+                    withPhoto.forEach { (haircut, url) ->
+                        HaircutPhoto(
+                            url = url,
+                            haircutName = haircut.name,
+                            shape = RoundedCornerShape(8.dp),
+                            errorText = "Sin foto",
+                            modifier = Modifier
+                                .size(72.dp)
+                                .clickable { onViewPhotoClick(haircut) }
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -612,7 +629,7 @@ private val previewHistory = listOf(
         suggestionText = "Este estilo resalta tus pómulos y es fácil de mantener.",
         confidencePercent = 92,
         reasoning = null,
-        haircutNames = listOf("Fade clásico"),
+        haircuts = listOf(Haircut("1", "Fade clásico", null)),
         requestedAt = Instant.parse("2026-11-10T18:30:00Z")
     ),
     RecommendationHistoryEntry(
@@ -621,7 +638,7 @@ private val previewHistory = listOf(
         suggestionText = null,
         confidencePercent = null,
         reasoning = "Buscas el cabello largo y los cortes disponibles son todos cortos.",
-        haircutNames = emptyList(),
+        haircuts = emptyList(),
         requestedAt = Instant.parse("2026-11-02T16:00:00Z")
     )
 )
