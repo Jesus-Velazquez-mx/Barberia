@@ -8,6 +8,7 @@ import com.mrbarber.cliente.features.appointment.domain.model.NewAppointment
 import com.mrbarber.cliente.features.appointment.domain.model.OfferedService
 import com.mrbarber.cliente.features.appointment.domain.model.Shop
 import java.time.LocalDate
+import java.time.OffsetDateTime
 
 interface AppointmentRepository {
     suspend fun createAppointment(newAppointment: NewAppointment): Result<Appointment>
@@ -21,6 +22,13 @@ interface AppointmentRepository {
     ): Result<List<BarberAvailability>>
 
     suspend fun getMyAppointments(): Result<List<Appointment>>
+
+    /** Citas del cliente cuyo inicio cae entre [from] y [to]; sin [statuses], en cualquier estado. */
+    suspend fun getMyAppointmentHistory(
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+        statuses: List<String>? = null
+    ): Result<List<Appointment>>
 
     suspend fun getAppointment(id: String): Result<Appointment>
 

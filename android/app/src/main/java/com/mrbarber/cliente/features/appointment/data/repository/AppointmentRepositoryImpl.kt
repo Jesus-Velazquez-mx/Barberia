@@ -16,6 +16,8 @@ import com.mrbarber.cliente.features.appointment.domain.model.Shop
 import com.mrbarber.cliente.features.appointment.domain.repository.AppointmentRepository
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 class AppointmentRepositoryImpl @Inject constructor(
@@ -31,6 +33,19 @@ class AppointmentRepositoryImpl @Inject constructor(
     override suspend fun getMyAppointments(): Result<List<Appointment>> =
         safeApiCall(json) { api.getMyAppointments(Appointment.ACTIVE_STATUSES) }
             .map { appointments -> appointments.map { it.toDomain() } }
+
+    override suspend fun getMyAppointmentHistory(
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+        statuses: List<String>?
+    ): Result<List<Appointment>> =
+        safeApiCall(json) {
+            api.getMyAppointmentsInRange(
+                from.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                to.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                statuses
+            )
+        }.map { appointments -> appointments.map { it.toDomain() } }
 
     // No hay GET /api/appointments/{id}: se busca en la lista del cliente.
     override suspend fun getAppointment(id: String): Result<Appointment> =

@@ -27,7 +27,8 @@ class RecommendationViewModel @Inject constructor(
 ) : ViewModel() {
 
     private var photoJob: Job? = null
-    private var photoCheckJob: Job? = null
+    /** Ids de corte cuya foto ya se pidió (con o sin éxito). */
+    private val requestedPhotoIds = mutableSetOf<String>()
 
     private val _uiState = MutableStateFlow(RecommendationUiState())
     val uiState: StateFlow<RecommendationUiState> = _uiState.asStateFlow()
@@ -55,10 +56,7 @@ class RecommendationViewModel @Inject constructor(
         // Solo se sube si es una foto nueva; si no, el backend usa la que ya tiene.
         val photoToUpload = state.photoUri.takeUnless { state.isPhotoUploaded }
 
-        photoCheckJob?.cancel()
-        _uiState.update {
-            it.copy(isGenerating = true, error = null, result = null, haircutsWithPhoto = emptySet())
-        }
+        _uiState.update { it.copy(isGenerating = true, error = null, result = null) }
         viewModelScope.launch {
             getHaircutRecommendation(photoToUpload, state.preferences)
                 .onSuccess { result ->
@@ -69,7 +67,7 @@ class RecommendationViewModel @Inject constructor(
                             isPhotoUploaded = it.photoUri != null
                         )
                     }
-                    if (result is RecommendationResult.Recommended) checkHaircutPhotos(result.haircuts)
+                    if (result is RecommendationResult.Recommended) loadHaircutPhotos(result.haircuts)
                     loadHistory()
                 }
                 .onFailure { e ->
@@ -79,15 +77,21 @@ class RecommendationViewModel @Inject constructor(
     }
 
     /**
-     * Consulta en paralelo qué cortes tienen foto. La URL obtenida aquí no se guarda: dura pocos
-     * minutos, así que al tocar "Ver corte" se pide una nueva.
+     * Pide en paralelo la foto de los cortes que aún no se han consultado. Cada id se consulta una
+     * sola vez por pantalla (si no tiene foto, el backend responde 404 y no se reintenta). La URL
+     * dura pocos minutos, pero basta para que Coil descargue y guarde la imagen; al ampliarla se
+     * pide una nueva.
      */
-    private fun checkHaircutPhotos(haircuts: List<Haircut>) {
-        photoCheckJob = viewModelScope.launch {
-            val withPhoto = haircuts.map { haircut ->
-                async { haircut.id.takeIf { repository.getHaircutImageUrl(haircut.id).isSuccess } }
-            }.awaitAll().filterNotNull().toSet()
-            _uiState.update { it.copy(haircutsWithPhoto = withPhoto) }
+    private fun loadHaircutPhotos(haircuts: List<Haircut>) {
+        val pending = haircuts.map { it.id }.distinct().filter { requestedPhotoIds.add(it) }
+        if (pending.isEmpty()) return
+        viewModelScope.launch {
+            val urls = pending.map { id ->
+                async { repository.getHaircutImageUrl(id).getOrNull()?.let { id to it } }
+            }.awaitAll().filterNotNull().toMap()
+            if (urls.isNotEmpty()) {
+                _uiState.update { it.copy(haircutPhotoUrls = it.haircutPhotoUrls + urls) }
+            }
         }
     }
 
@@ -114,6 +118,7 @@ class RecommendationViewModel @Inject constructor(
             getRecommendationHistory()
                 .onSuccess { history ->
                     _uiState.update { it.copy(isHistoryLoading = false, history = history) }
+                    loadHaircutPhotos(history.flatMap { it.haircuts })
                 }
                 .onFailure { e ->
                     _uiState.update { it.copy(isHistoryLoading = false, historyError = e.toRecommendationMessage()) }

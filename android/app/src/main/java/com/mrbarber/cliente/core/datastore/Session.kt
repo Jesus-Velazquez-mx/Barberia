@@ -20,4 +20,11 @@ data class SessionUser(
     val birthDate: String? = null,
     /** Valor tal como lo maneja el backend: "male", "female", "other". */
     val gender: String? = null
-)
+) {
+    /** La app es solo para clientes; recepción y gerencia usan el panel web. */
+    val isClient: Boolean get() = role == CLIENT_ROLE
+
+    companion object {
+        const val CLIENT_ROLE = "client"
+    }
+}
