@@ -539,6 +539,24 @@ export const markAppointmentAsNoShowById = async (
     return result.rows[0] ?? null;
 };
 
+/**
+ * Completa manualmente una cita en curso (status = completed, completed_at = now()).
+ * La transición es atómica y condicionada al estado `checked_in`, así que no compite con el job de
+ * auto-completado ni con otro intento simultáneo: quien llegue segundo recibe null. El trigger de lealtad
+ * de la base de datos se dispara con el cambio de estado.
+ */
+export const completeAppointmentById = async (appointmentId: string): Promise<Appointment | null> => {
+    const result = await db.getPool().query(
+        `UPDATE appointments
+         SET status = 'completed', completed_at = now()
+         WHERE id = $1 AND status = 'checked_in'
+         RETURNING ${APPOINTMENT_COLUMNS}`,
+        [appointmentId]
+    );
+
+    return result.rows[0] ?? null;
+};
+
 export const completeCheckedInAppointments = async (now: Date): Promise<number> => {
     const result = await db.getPool().query(
         `UPDATE appointments

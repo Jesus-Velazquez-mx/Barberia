@@ -5,6 +5,7 @@ import { ApiError } from '../errors/ApiError.js';
 import {
     cancelAppointment,
     checkInAppointment,
+    completeAppointment,
     getAppointment,
     listAppointments,
     markAppointmentNoShow,
@@ -189,6 +190,27 @@ export const markNoShow: ApiHandler<AppointmentResponse> = async (req, res) => {
         const result = await markAppointmentNoShow(id, token);
 
         sendSuccess({ res, data: result, message: 'Appointment marked as no-show successfully' });
+    } catch (error: unknown) {
+        if (error instanceof ZodError) {
+            sendValidationError({ res, error });
+            return;
+        }
+        if (error instanceof ApiError) {
+            sendFail({ res, message: error.message, status: error.code });
+            return;
+        }
+        sendInternalServerError({ res, error: [String(error)] });
+    }
+};
+
+// Marcar como completada una cita en curso (checked_in).
+export const complete: ApiHandler<AppointmentResponse> = async (req, res) => {
+    try {
+        const token = extractBearerFromHeader(req);
+        const { id } = appointmentIdParamSchema.parse(req.params);
+        const result = await completeAppointment(id, token);
+
+        sendSuccess({ res, data: result, message: 'Appointment completed successfully' });
     } catch (error: unknown) {
         if (error instanceof ZodError) {
             sendValidationError({ res, error });

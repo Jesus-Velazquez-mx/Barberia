@@ -361,3 +361,17 @@ export const checkInAppointment = async (token: string, appointmentId: string): 
     const catalogs = await loadCatalogs(token);
     return toRecord(data, catalogs);
 };
+
+/**
+ * Marca como completada una cita en curso (status 'checked_in' → 'completed'; completedAt = hora actual).
+ * Requiere token JWT (solo receptionist de la sucursal).
+ */
+export const completeAppointment = async (token: string, appointmentId: string): Promise<AppointmentRecord> => {
+    const { data } = await apiClient.put<AppointmentApi>(
+        `/appointments/${appointmentId}/complete`,
+        {},
+        authHeaders(token)
+    );
+    const catalogs = await loadCatalogs(token);
+    return toRecord(data, catalogs);
+};

@@ -13,7 +13,7 @@ import { AppointmentStatusBadge } from './AppointmentStatusBadgeComponent';
 import { Modal } from '../common/ModalComponent';
 import { RewardBadge } from './RewardBadgeComponent';
 import { WalkInBadge } from './WalkInBadgeComponent';
-import { AlertCircle, Loader2, Pencil, Trash, UserCheck, UserX, X } from 'lucide-react';
+import { AlertCircle, CircleCheck, Loader2, Pencil, Trash, UserCheck, UserX, X } from 'lucide-react';
 
 interface AppointmentDetailModalProps {
   /* null = modal cerrado. */
@@ -25,6 +25,12 @@ interface AppointmentDetailModalProps {
   isCheckingIn?: boolean;
   /* Mensaje legible si falló el check-in desde el modal. */
   checkInError?: string;
+  /* Si se pasa, se muestra "Completar cita" (cita en curso). El contenedor decide cuándo aplica. */
+  onComplete?: () => void;
+  /* Muestra el estado de carga al completar y bloquea acciones mientras termina. */
+  isCompleting?: boolean;
+  /* Mensaje legible si falló completar la cita desde el modal. */
+  completeError?: string;
   /* Si se pasa, se muestra "Editar cita". El contenedor decide cuándo se puede editar. */
   onEdit?: () => void;
   /* Si se pasa, se muestra "Cancelar cita". El contenedor decide cuándo se puede cancelar. */
@@ -63,14 +69,20 @@ export function AppointmentDetailModal({
   onCheckIn,
   isCheckingIn = false,
   checkInError = '',
+  onComplete,
+  isCompleting = false,
+  completeError = '',
   onEdit,
   onCancel
 }: AppointmentDetailModalProps) {
+  const isBusy = isCheckingIn || isCompleting;
+  const actionError = checkInError || completeError;
+
   return (
     <Modal
       isOpen={appointment !== null}
       onClose={onClose}
-      closeOnOutsideClick={!isCheckingIn}
+      closeOnOutsideClick={!isBusy}
       className="!max-w-4xl pb-8"
     >
       {appointment && (
@@ -87,7 +99,7 @@ export function AppointmentDetailModal({
               <button
                 type="button"
                 onClick={onClose}
-                disabled={isCheckingIn}
+                disabled={isBusy}
                 aria-label="Cerrar"
                 className="ml-1 cursor-pointer text-[var(--text)] transition-colors hover:text-[var(--text-h)] disabled:cursor-not-allowed disabled:opacity-50"
               >
@@ -177,24 +189,45 @@ export function AppointmentDetailModal({
             </div>
           )}
 
-          {checkInError && (
+          {actionError && (
             <div
               role="alert"
               className="mt-6 flex items-start gap-2.5 rounded-lg border border-[#ff4d4d]/40 bg-[#ff4d4d]/10 px-3.5 py-2.5 text-sm font-medium text-[#ffb3b3]"
             >
               <AlertCircle size={18} className="mt-0.5 shrink-0 text-[#ff4d4d]" aria-hidden="true" />
-              <span>{checkInError}</span>
+              <span>{actionError}</span>
             </div>
           )}
 
           {/* Sin acciones (p. ej. cita ya cancelada) no se dibuja la barra, para no dejar un hueco vacío. */}
-          {(onCheckIn || onMarkNoShow || onEdit || onCancel) && (
+          {(onCheckIn || onComplete || onMarkNoShow || onEdit || onCancel) && (
             <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+              {onComplete && (
+                <button
+                  type="button"
+                  onClick={onComplete}
+                  disabled={isBusy}
+                  className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border-none bg-[var(--accent)] px-5 text-sm font-bold text-[#111] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isCompleting ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+                      Completando cita...
+                    </>
+                  ) : (
+                    <>
+                      <CircleCheck size={16} aria-hidden="true" />
+                      Completar cita
+                    </>
+                  )}
+                </button>
+              )}
+
               {onCheckIn && (
                 <button
                   type="button"
                   onClick={onCheckIn}
-                  disabled={isCheckingIn}
+                  disabled={isBusy}
                   className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border-none bg-[var(--accent)] px-5 text-sm font-bold text-[#111] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isCheckingIn ? (
@@ -215,7 +248,7 @@ export function AppointmentDetailModal({
                 <button
                   type="button"
                   onClick={onMarkNoShow}
-                  disabled={!canMarkNoShow || isCheckingIn}
+                  disabled={!canMarkNoShow || isBusy}
                   title={noShowDisabledReason}
                   className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#B86B5E]/40 bg-[#B86B5E]/10 px-5 text-sm font-semibold text-[#E5B1A8] transition-colors hover:border-[#B86B5E] hover:bg-[#B86B5E]/20 disabled:cursor-not-allowed disabled:opacity-50"
                 >
@@ -228,7 +261,7 @@ export function AppointmentDetailModal({
                 <button
                   type="button"
                   onClick={onEdit}
-                  disabled={isCheckingIn}
+                  disabled={isBusy}
                   className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-[#262626] px-5 text-sm font-semibold text-[var(--text-h)] transition-colors hover:border-[var(--accent)]/60 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Pencil size={16} aria-hidden="true" />
@@ -240,7 +273,7 @@ export function AppointmentDetailModal({
                 <button
                   type="button"
                   onClick={onCancel}
-                  disabled={isCheckingIn}
+                  disabled={isBusy}
                   className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#C4608F]/40 bg-[#C4608F]/10 px-5 text-sm font-semibold text-[#E58AB3] transition-colors hover:border-[#C4608F] hover:bg-[#C4608F]/20 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Trash size={16} aria-hidden="true" />
