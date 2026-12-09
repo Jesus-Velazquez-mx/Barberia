@@ -344,3 +344,17 @@ export function getCheckInErrorMessage(error: unknown): string {
 
     return getApiErrorMessage(error, 'No se pudo registrar el check-in. Intenta de nuevo.');
 }
+
+/* ---------- Completar cita ---------- */
+
+/* Traduce errores de PUT /appointments/:id/complete (403, 404, 409, red) a mensajes claros en español. */
+export function getCompleteErrorMessage(error: unknown): string {
+    if (error instanceof ApiError) {
+        if (error.status === 403) return 'No tienes permiso para completar esta cita.';
+        if (error.status === 404) return 'No se encontró la cita solicitada.';
+        if (error.status === 409) return 'Esta cita ya no se puede completar porque su estado cambió.';
+        if (error.status === 0) return 'No se pudo conectar con el servidor. Verifica tu conexión e intenta de nuevo.';
+    }
+
+    return getApiErrorMessage(error, 'No se pudo completar la cita. Intenta de nuevo.');
+}

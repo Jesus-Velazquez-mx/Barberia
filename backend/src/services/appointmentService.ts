@@ -10,6 +10,7 @@ import {
     markAppointmentAsNoShow,
     markAppointmentAsNoShowById,
     autoCheckInWalkInAppointments,
+    completeAppointmentById,
     completeCheckedInAppointments
 } from '../repositories/appointmentRepository.js';
 import { getShopById, getShopIdsByManagerId } from '../repositories/shopRepository.js';
@@ -25,6 +26,7 @@ import {
 } from './availabilityService.js';
 import {
     canCheckInAppointment,
+    canCompleteAppointment,
     canMarkAppointmentNoShow,
     canCreateAppointment,
     canEditAppointment,
@@ -735,4 +737,37 @@ export const markAppointmentNoShow = async (appointmentId: string, token: string
     const services = await getServicesByAppointmentIds([marked.id]);
     const [client] = await getAppointmentClientsById(marked.client_id !== null ? [marked.client_id] : []);
     return toAppointmentResponse(marked, services, await getResponseBarber(marked.barber_id), client ?? null);
+};
+
+/**
+ * Marca manualmente como completada una cita en curso (`checked_in`); `completed_at` toma la hora actual.
+ * Solo la recepción de la sucursal de la cita. Sin esta acción, el job la completa al llegar `scheduled_end`.
+ */
+export const completeAppointment = async (appointmentId: string, token: string): Promise<AppointmentResponse> => {
+    const performer = await isUserSessionValid(token);
+    const appointment = await getAppointmentById(appointmentId);
+    if (!appointment) {
+        throw new ApiError(ApiErrorCode.NOT_FOUND, 'Appointment not found');
+    }
+
+    const receptionistShopId =
+        performer.role === 'receptionist' ? ((await getReceptionistByUserId(performer.id))?.shop_id ?? null) : null;
+
+    if (!canCompleteAppointment(performer, { shopId: appointment.shop_id }, receptionistShopId)) {
+        throw new ApiError(ApiErrorCode.FORBIDDEN, 'Not authorized to complete this appointment');
+    }
+
+    if (appointment.status !== 'checked_in') {
+        throw new ApiError(ApiErrorCode.CONFLICT, 'Only checked-in appointments can be completed');
+    }
+
+    // La transición se condiciona otra vez al estado en el UPDATE: si el job u otra petición la completó antes, 409.
+    const completed = await completeAppointmentById(appointment.id);
+    if (!completed) {
+        throw new ApiError(ApiErrorCode.CONFLICT, 'Appointment can no longer be completed');
+    }
+
+    const services = await getServicesByAppointmentIds([completed.id]);
+    const [client] = await getAppointmentClientsById(completed.client_id !== null ? [completed.client_id] : []);
+    return toAppointmentResponse(completed, services, await getResponseBarber(completed.barber_id), client ?? null);
 };

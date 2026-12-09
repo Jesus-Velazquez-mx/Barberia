@@ -11,6 +11,7 @@ import { Toast } from '../components/common/ToastComponent';
 import { useAuth } from '../context/AuthContext';
 import {
   checkInAppointment,
+  completeAppointment,
   getAppointmentById,
   getAppointments,
   markAppointmentNoShow,
@@ -30,6 +31,7 @@ import {
   countActiveFilters,
   filterAppointments,
   getCheckInErrorMessage,
+  getCompleteErrorMessage,
   getDefaultFilters,
   hasActiveFilters,
   mergeCatalog,
@@ -78,6 +80,8 @@ export function StaffAppointmentsContainer() {
   const [checkingInId, setCheckingInId] = useState<string | null>(null);
   const [checkInError, setCheckInError] = useState('');
   const [modalCheckInError, setModalCheckInError] = useState('');
+  const [completingId, setCompletingId] = useState<string | null>(null);
+  const [completeError, setCompleteError] = useState('');
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const dismissToast = useCallback(() => setToast(null), []);
 
@@ -277,6 +281,32 @@ export function StaffAppointmentsContainer() {
     }
   };
 
+  /* Solo la recepción completa manualmente una cita en curso; si no lo hace, el backend la completa al
+     llegar la hora de fin programada. */
+  const canComplete = (a: AppointmentRecord) => role === 'receptionist' && a.status === 'checkedIn';
+
+  const handleComplete = async (appointment: AppointmentRecord) => {
+    if (!token || completingId !== null) return;
+
+    setCompletingId(appointment.id);
+    setCompleteError('');
+    setModalCheckInError('');
+
+    try {
+      await completeAppointment(token, appointment.id);
+      setSelectedAppointment(null);
+      setToast({ message: `Cita de ${appointment.clientName} completada.`, type: 'success' });
+      await loadAppointments();
+    } catch (error) {
+      const message = getCompleteErrorMessage(error);
+      // Se vuelve a consultar para que el detalle muestre el estado real (p. ej. si el job ya la completó).
+      await loadAppointments({ silent: true });
+      setCompleteError(message);
+    } finally {
+      setCompletingId(null);
+    }
+  };
+
   const handleMarkNoShow = async (appointmentId: string) => {
     if (!token) throw new Error('Tu sesión expiró. Vuelve a iniciar sesión.');
 
@@ -416,6 +446,7 @@ export function StaffAppointmentsContainer() {
           onSelect={(appointment) => {
             setCurrentTime(Date.now());
             setModalCheckInError('');
+            setCompleteError('');
             setSelectedAppointment(appointment);
           }}
           onCheckIn={(appointment) => void handleCheckIn(appointment, 'table')}
@@ -438,8 +469,9 @@ export function StaffAppointmentsContainer() {
       <AppointmentDetailModal
         appointment={selectedAppointment}
         onClose={() => {
-          if (checkingInId === selectedAppointment?.id) return;
+          if (checkingInId === selectedAppointment?.id || completingId === selectedAppointment?.id) return;
           setModalCheckInError('');
+          setCompleteError('');
           setSelectedAppointment(null);
         }}
         onMarkNoShow={
@@ -464,6 +496,13 @@ export function StaffAppointmentsContainer() {
         }
         isCheckingIn={selectedAppointment !== null && checkingInId === selectedAppointment.id}
         checkInError={modalCheckInError}
+        onComplete={
+          selectedAppointment && canComplete(selectedAppointment)
+            ? () => void handleComplete(selectedAppointment)
+            : undefined
+        }
+        isCompleting={selectedAppointment !== null && completingId === selectedAppointment.id}
+        completeError={completeError}
         onEdit={
           selectedAppointment && canModify(selectedAppointment)
             ? () => {

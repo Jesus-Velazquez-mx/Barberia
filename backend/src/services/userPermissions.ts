@@ -196,6 +196,16 @@ export const canMarkAppointmentNoShow = (
 ): boolean => performer.role === 'receptionist' && receptionistShopId === appointment.shopId;
 
 /**
+ * PUT /appointments/:id/complete:
+ * - Solo la recepción puede marcar una cita como completada, únicamente para citas de su sucursal.
+ */
+export const canCompleteAppointment = (
+    performer: UserIdentity,
+    appointment: { shopId: string },
+    receptionistShopId: string | null = null
+): boolean => performer.role === 'receptionist' && receptionistShopId === appointment.shopId;
+
+/**
  * GET /appointments/:id: ver una cita tiene el mismo alcance por rol que editarla
  * (client: las propias; receptionist: su sucursal; manager: sus sucursales).
  */

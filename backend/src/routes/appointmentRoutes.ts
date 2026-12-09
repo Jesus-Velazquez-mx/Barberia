@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { cancel, checkIn, create, getById, list, markNoShow, update } from '../controllers/appointmentController.js';
+import { cancel, checkIn, complete, create, getById, list, markNoShow, update } from '../controllers/appointmentController.js';
 
 const router = Router();
 
@@ -527,5 +527,43 @@ router.put('/appointments/:id/check-in', checkIn);
  *         description: Error interno del servidor.
  */
 router.put('/appointments/:id/no-show', markNoShow);
+
+/**
+ * @swagger
+ * /api/appointments/{id}/complete:
+ *   put:
+ *     summary: Marca una cita en curso como completada
+ *     tags: [Appointments]
+ *     description: |
+ *       Permite únicamente a la recepción de la sucursal marcar como `completed` una cita en estado `checked_in`,
+ *       sin esperar a `scheduledEnd`. `completedAt` toma la hora actual del servidor; `scheduledStart` y `scheduledEnd` no cambian.
+ *       Si no se completa manualmente, el job automático la completa al llegar `scheduledEnd` (con `completedAt = scheduledEnd`).
+ *       La transición es atómica; si la cita ya cambió de estado (p. ej. el job la completó antes), responde 409.
+ *       El trigger de lealtad de la base de datos actualiza el contador del cliente registrado. Requiere token JWT.
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: string, format: uuid }
+ *         description: Id de la cita.
+ *     responses:
+ *       200:
+ *         description: Cita completada. `data` tiene la misma forma que la respuesta de `PUT /api/appointments/{id}/cancel`.
+ *       400:
+ *         description: Id con formato UUID inválido.
+ *       401:
+ *         description: Token ausente o inválido.
+ *       403:
+ *         description: El usuario no es recepcionista de la sucursal de la cita.
+ *       404:
+ *         description: Cita no encontrada.
+ *       409:
+ *         description: La cita no está en `checked_in` o ya cambió de estado.
+ *       500:
+ *         description: Error interno del servidor.
+ */
+router.put('/appointments/:id/complete', complete);
 
 export default router;
