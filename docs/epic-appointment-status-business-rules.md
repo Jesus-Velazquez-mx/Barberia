@@ -60,7 +60,7 @@ Comportamiento ya existente que se conserva: una cita `checked_in` (o terminal) 
 
 ## 4. Check-in manual
 
-- **R-CI-1 [Aprobada]** Solo `receptionist` (de la sucursal donde trabaja) y `manager` (de las sucursales que administra) pueden hacer check-in. Un `client` recibe 403; staff de otra sucursal recibe 403.
+- **R-CI-1 [Aprobada]** Solo `receptionist` (de la sucursal donde trabaja) puede hacer check-in. `client` y `manager` reciben 403; recepción de otra sucursal recibe 403.
 - **R-CI-2** La cita debe estar en `scheduled` o `rescheduled`. Cualquier otro estado (`checked_in`, `completed`, `cancelled`, `no_show`) responde 409. Un segundo check-in sobre la misma cita responde 409.
 - **R-CI-3 [Aprobada]** Ventana de check-in:
   - **Antes de `scheduled_start − 15 min`**: rechazado (409, "demasiado pronto").
@@ -154,7 +154,7 @@ Walk-in registrado a las 10:20 para el slot de las 10:30–11:15: queda `schedul
 
 | Acción | `client` | `receptionist` | `manager` |
 |---|---|---|---|
-| Check-in manual | No (403) | Citas de su sucursal | Citas de las sucursales que administra |
+| Check-in manual | No (403) | Citas de su sucursal | No (403) |
 | Crear walk-in (`isWalkIn = true`) | No (403) | En su sucursal | En las sucursales que administra |
 | Consultar próximo slot por barbero | No (403) | De su sucursal | De las sucursales que administra |
 | Transiciones automáticas (jobs) | — | — | — |

@@ -450,7 +450,7 @@ export function StaffAppointmentsContainer() {
             setSelectedAppointment(appointment);
           }}
           onCheckIn={(appointment) => void handleCheckIn(appointment, 'table')}
-          canCheckInRow={(appointment) => canCheckIn(appointment, now)}
+          canCheckInRow={(appointment) => role === 'receptionist' && canCheckIn(appointment, now)}
           checkingInId={checkingInId}
           sortDirection={sortDirection}
           onToggleSort={handleToggleSort}
@@ -490,7 +490,7 @@ export function StaffAppointmentsContainer() {
         }
         noShowDisabledReason={selectedAppointment ? getNoShowDisabledReason(selectedAppointment) : undefined}
         onCheckIn={
-          selectedAppointment && canCheckIn(selectedAppointment, now)
+          selectedAppointment && role === 'receptionist' && canCheckIn(selectedAppointment, now)
             ? () => void handleCheckIn(selectedAppointment, 'modal')
             : undefined
         }

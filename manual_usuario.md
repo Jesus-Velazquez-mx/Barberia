@@ -561,7 +561,7 @@ Las citas **Completada**, **Cancelada** y **Ausencia** son estados **finales**: 
 
 **Registro de llegada (check-in)**
 
-El check-in lo realiza **únicamente el personal**: la recepción en las citas de su sucursal y el gerente en las de sus sucursales. El cliente no lo registra por sí mismo.
+El check-in lo realiza **únicamente recepción**, en las citas de su sucursal. Ni los gerentes ni los clientes pueden registrarlo.
 
 - Solo puede registrarse en citas **Agendadas o Reagendadas**.
 - Está disponible **desde 15 minutos antes de la hora de inicio** y **hasta antes de los 10 minutos posteriores** a la hora de inicio. Fuera de esa ventana, el sistema lo rechaza.

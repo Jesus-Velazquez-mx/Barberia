@@ -49,8 +49,8 @@ describe('canCheckInAppointment', () => {
         expect(canCheckInAppointment({ id: A, role: 'receptionist' }, appt)).toBe(false);
     });
 
-    test('manager solo puede hacer check-in en las sucursales que administra', () => {
-        expect(canCheckInAppointment({ id: B, role: 'manager' }, appt)).toBe(true);
+    test('manager nunca puede hacer check-in', () => {
+        expect(canCheckInAppointment({ id: B, role: 'manager' }, appt)).toBe(false);
         expect(canCheckInAppointment({ id: A, role: 'manager' }, appt)).toBe(false);
     });
 });
@@ -244,34 +244,34 @@ describe('appointment check-in and no-show', () => {
         expect(cancelRes.status).toBe(409);
     });
 
-    test('gerente hace check-in a cita rescheduled e invitado', async () => {
+    test('gerente no puede hacer check-in a una cita de su sucursal', async () => {
         const id = await mk({ status: 'rescheduled', clientId: null });
         const res = await checkIn(managerToken, id);
-        expect(res.status).toBe(200);
-        expect(res.body.data.status).toBe('checked_in');
-        expect(res.body.data.checkedInAt).not.toBeNull();
-        expect(res.body.data.client).toBeNull();
-        expect(res.body.data.isRegisteredClient).toBe(false);
+        expect(res.status).toBe(403);
+
+        const row = await getPool().query(`SELECT status, checked_in_at FROM appointments WHERE id = $1`, [id]);
+        expect(row.rows[0].status).toBe('rescheduled');
+        expect(row.rows[0].checked_in_at).toBeNull();
     });
 
     test('409 para estados inválidos (checked_in, completed, cancelled, no_show)', async () => {
         for (const status of ['checked_in', 'completed', 'cancelled', 'no_show'] as const) {
             const id = await mk({ status });
-            expect((await checkIn(managerToken, id)).status).toBe(409);
+            expect((await checkIn(receptionistToken, id)).status).toBe(409);
         }
     });
 
     test('409 en doble check-in (secuencial y concurrente)', async () => {
         const seqId = await mk({ barber: barberId });
         expect((await checkIn(receptionistToken, seqId)).status).toBe(200);
-        expect((await checkIn(managerToken, seqId)).status).toBe(409);
+        expect((await checkIn(managerToken, seqId)).status).toBe(403);
 
         const concurrentId = await mk({ barber: otherBarberId });
         const responses = await Promise.all([
             checkIn(managerToken, concurrentId),
             checkIn(receptionistToken, concurrentId),
         ]);
-        expect(responses.map((r) => r.status).sort()).toEqual([200, 409]);
+        expect(responses.map((r) => r.status).sort()).toEqual([200, 403]);
     });
 
     test('409 si es demasiado pronto (antes de scheduled_start - 15 min)', async () => {
@@ -418,7 +418,7 @@ describe('appointment check-in and no-show', () => {
         expect((await checkIn(receptionistToken, atExactCutoff)).status).toBe(409);
 
         const pastCutoff = await mk({ status: 'rescheduled', start: minutesFromNow(-15) });
-        expect((await checkIn(managerToken, pastCutoff)).status).toBe(409);
+        expect((await checkIn(receptionistToken, pastCutoff)).status).toBe(409);
     });
 
     describe('PUT /api/appointments/:id/no-show', () => {

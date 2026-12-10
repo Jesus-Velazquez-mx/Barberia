@@ -474,7 +474,7 @@ export const cancelAppointment = async (
 
 /**
  * Registra la llegada del cliente a su cita (check-in).
- * Solo recepción (de la sucursal de la cita) y gerentes (de las sucursales que administran).
+ * Solo recepción de la sucursal de la cita.
  * Solo aplica para citas en estado `scheduled` o `rescheduled` dentro de la ventana
  * `[scheduled_start - SLOT_STEP_MINUTES, scheduled_start + NO_SHOW_GRACE_MINUTES)`.
  * Si se hace antes de `scheduled_start`, exige que el mismo barbero no tenga citas bloqueantes en el slot previo.
@@ -498,7 +498,7 @@ export const checkInAppointment = async (appointmentId: string, token: string): 
     if (
         !canCheckInAppointment(
             performer,
-            { shopId: appointment.shop_id, shopManagerId: shop.manager_id },
+            { shopId: appointment.shop_id },
             receptionistShopId
         )
     ) {

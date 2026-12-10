@@ -13,10 +13,10 @@ El producto se entrega como:
 - **Recomendaciones de corte con IA.** El cliente envía una foto, el sistema detecta la forma del rostro y sugiere cortes del catálogo de la barbería. La sugerencia es orientativa y no limita lo que el cliente puede reservar.
 - **Programa de lealtad.** Por cada 6 citas completadas, el cliente gana un servicio gratis, que se aplica automáticamente en la siguiente cita que agende, sobre el servicio de menor precio. Las recompensas son válidas en todas las sucursales.
 - **Recordatorios por Telegram.** El cliente que vincula su cuenta recibe un recordatorio unas 24 horas antes de su cita y otro unas 4 horas antes.
-- **Reportes de desempeño.** El gerente consulta, por sucursal y rango de fechas, los servicios y citas finalizados de uno o varios barberos respecto a los agendados.
+- **Reportes.** Gerencia consulta el desempeño de barberos, ingresos, servicios más solicitados y retención de clientes por sucursal y periodo.
 - **Operación de la barbería.** Los gerentes configuran sucursales, turnos, barberos, recepcionistas y el catálogo de servicios compartido. Cada sucursal lleva su propio inventario de insumos, con alertas automáticas de reabastecimiento cuando el stock es bajo.
 
-Aún no implementado: otros reportes para gerencia (ingresos, servicios más solicitados, retención de clientes). No se envían confirmaciones al reservar ni avisos al editar o cancelar una cita.
+El proyecto está terminado. Las reservas generan confirmaciones y los cambios o cancelaciones notifican al cliente.
 
 ## Usuarios y roles
 
@@ -72,6 +72,7 @@ Barberia/
 ├── android/        Cliente en Kotlin + Jetpack Compose (Clean Architecture, Hilt)
 │   └── app/src/    features/<nombre>/{data, domain, presentation, di}
 ├── docs/           Documentos de negocio y de arquitectura técnica
+├── up_documentation/    Documentación del proceso unificado
 ├── .github/        Flujo de CI/CD (filtrado por ruta para cada proyecto)
 └── Dockerfile      Imagen multietapa del backend
 ```
@@ -89,9 +90,9 @@ Barberia/
 - [`docs/architecture.md`](docs/architecture.md): arquitectura técnica, modelo de datos, contrato de la API y detalles de despliegue.
 - [`docs/epic-appointment-status-business-rules.md`](docs/epic-appointment-status-business-rules.md) y [`docs/edit_cancel_reservations_rules.md`](docs/edit_cancel_reservations_rules.md): reglas de negocio sobre el estado de las citas y la edición o cancelación de reservas.
 
-## Estado del proyecto
+## Estado del proyecto: Terminado
 
-- **Backend**: la API principal está implementada, incluyendo autenticación, usuarios, clientes, personal, sucursales, turnos, catálogo de servicios y de estilos de corte, insumos, citas (crear, incluidos los walk-ins, listar, editar, cancelar, check-in y no-show; las citas se completan con un proceso periódico), disponibilidad, programa de lealtad con recompensa automática, recordatorios por Telegram, recomendaciones de IA y reporte de desempeño de barberos. Aún no están construidos: movimientos de stock de insumos, confirmaciones y avisos de cambios en las citas, y otros reportes.
-- **Web**: vistas por rol para clientes, gerentes y recepcionistas, conectadas a la API, incluidas las del programa de lealtad.
-- **Servicio de IA**: la detección de forma de rostro y la recomendación de cortes están implementadas. Todavía no forma parte del CI/CD.
-- **Android**: pantallas de inicio de sesión, inicio y perfil. Las pantallas de reservas, citas, recomendaciones y lealtad aún no están construidas.
+- **Backend**: la API está implementada, incluyendo autenticación, usuarios, clientes, personal, sucursales, turnos, catálogos y movimientos de inventario, citas (incluidos walk-ins), disponibilidad, programa de lealtad, recordatorios y notificaciones, recomendaciones de IA y reportes.
+- **Web**: las vistas por rol para clientes, gerentes y recepcionistas están conectadas a la API, incluidas las funciones de inventario, notificaciones, reportes y programa de lealtad.
+- **Servicio de IA**: la detección de forma de rostro y la recomendación de cortes están implementadas.
+- **Android**: están implementadas las pantallas de inicio de sesión, inicio, perfil, reservas, citas, recomendaciones y lealtad.
