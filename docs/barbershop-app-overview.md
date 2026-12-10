@@ -8,7 +8,7 @@ This project consists of building an app for a barber shop, available on web and
 - Implement a fidelity program for clients to get free haircuts
 - Send reminders for appointments through Telegram
 
-The web app serves every role — clients, receptionists, and managers/assistants each get a view suited to their role. The mobile (Android) app is **client-facing only** (decided): receptionist and manager functionality, such as check-in and walk-in registration, is web-only and out of scope for mobile.
+The web app serves every role — clients, receptionists, and managers/assistants each get a view suited to their role. The mobile (Android) app is **client-facing only** (decided): staff functionality, such as reception check-in and walk-in registration, is web-only and out of scope for mobile.
 
 ## 2. User Roles
 

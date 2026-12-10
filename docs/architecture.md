@@ -9,7 +9,7 @@ The repository is a monorepo of four independent projects, each with its own dep
 - **`backend/`** — Express 5 + TypeScript (ESM) + PostgreSQL (`pg`). Owns the database, the business rules, and the orchestration of the AI service and S3.
 - **`frontend/`** — Vite + React 19 + TypeScript + Tailwind v4 single-page app, deployed as a Cloudflare Worker.
 - **`ai_service/`** — stateless FastAPI microservice (Python, `uv`) for face-shape detection and haircut recommendations. Called only by the backend.
-- **`android/`** — Kotlin + Jetpack Compose client (feature-based Clean Architecture, Hilt DI). Client-facing only by design: it serves clients exclusively, and staff (receptionist/manager) features such as check-in and walk-in registration are web-only.
+- **`android/`** — Kotlin + Jetpack Compose client (feature-based Clean Architecture, Hilt DI). Client-facing only by design: it serves clients exclusively, and staff features such as reception check-in and walk-in registration are web-only.
 
 All clients talk to the Express backend over REST; none of them talk to PostgreSQL, S3, or the AI service directly. The backend is the only component that does. There is no iOS codebase yet. The system supports multiple barbershop locations, starting with 2; this is a confirmed multi-tenancy requirement and is reflected in the data model (see §1.4).
 

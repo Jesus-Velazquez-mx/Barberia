@@ -166,22 +166,20 @@ export const canEditAppointment = (
 
 /**
  * PUT /appointments/:id/check-in:
- * - client: nunca puede registrar el check-in.
+ * - client y manager: nunca pueden registrar el check-in.
  * - receptionist: citas de la sucursal donde trabaja.
- * - manager: citas de las sucursales que administra.
  */
 export const canCheckInAppointment = (
     performer: UserIdentity,
-    appointment: { clientId?: string | null; shopId: string; shopManagerId: string },
+    appointment: { shopId: string },
     receptionistShopId: string | null = null
 ): boolean => {
     switch (performer.role) {
         case 'client':
+        case 'manager':
             return false;
         case 'receptionist':
             return receptionistShopId === appointment.shopId;
-        case 'manager':
-            return appointment.shopManagerId === performer.id;
     }
 };
 
