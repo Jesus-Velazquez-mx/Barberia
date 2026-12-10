@@ -154,7 +154,7 @@ Walk-in registrado a las 10:20 para el slot de las 10:30–11:15: queda `schedul
 
 | Acción | `client` | `receptionist` | `manager` |
 |---|---|---|---|
-| Check-in manual | No (403) | Citas de su sucursal | Citas de las sucursales que administra |
+| Check-in manual | No (403) | Citas de su sucursal | No (403) |
 | Crear walk-in (`isWalkIn = true`) | No (403) | En su sucursal | En las sucursales que administra |
 | Consultar próximo slot por barbero | No (403) | De su sucursal | De las sucursales que administra |
 | Transiciones automáticas (jobs) | — | — | — |

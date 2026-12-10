@@ -69,7 +69,7 @@ All rules below are decided.
 - The reward is lost only when the appointment is marked as a no-show (see §3.3).
 
 **Notifications**
-- Reminders are implemented through Telegram (see §3.4). The system does not send a confirmation when an appointment is booked, nor a notification when it is edited or cancelled (decided).
+- Telegram reminders, booking confirmations, and notifications when an appointment is edited or cancelled are implemented (see §3.4).
 
 ### 3.2 Haircut Recommendations
 
@@ -79,7 +79,7 @@ Clients submit a photo and/or facial-structure attributes, stated preferences, a
 
 Clients accumulate credit toward free services: every 6 completed appointments earns a free service on the next appointment they book (the 7th). Each client has a running count of completed appointments since their last free service. The count is flat (decided): each completed appointment adds exactly 1, regardless of which services it included or what they cost. Rewards never expire, and no other promotions exist or are planned, so there is nothing to combine a reward with.
 
-**Implementation status**: the rules below are applied by the system: the reward is added automatically when an appointment is booked, and the system works out which service is free and how much is left to pay. In the web app, clients see their progress on their profile page, and the booking summary announces the reward before the appointment is confirmed. Appointments with a reward are marked as including a free service. Their detail views (client and staff) show which service is free, keeping its real price visible, and wherever a total is shown it is the amount due, with the full total crossed out. Editing the services of one shows the new free service and amount due before saving. In the client list, managers and receptionists see each client's progress toward the next reward (for example, 4/6), and which clients will get a free service on their next booking or already have a reward appointment booked. The Android app has no booking or loyalty screens.
+**Implementation status**: the rules below are applied by the system: the reward is added automatically when an appointment is booked, and the system works out which service is free and how much is left to pay. In the web app, clients see their progress on their profile page, and the booking summary announces the reward before the appointment is confirmed. Appointments with a reward are marked as including a free service. Their detail views (client and staff) show which service is free, keeping its real price visible, and wherever a total is shown it is the amount due, with the full total crossed out. Editing the services of one shows the new free service and amount due before saving. In the client list, managers and receptionists see each client's progress toward the next reward (for example, 4/6), and which clients will get a free service on their next booking or already have a reward appointment booked. The Android app also supports booking and loyalty.
 
 **Receiving a reward** (all decided):
 - The reward is applied **automatically**. Nobody requests, chooses or confirms it, and it can't be declined. When a registered client whose count has reached 6 books an appointment, that appointment is created as a reward appointment, whether the client books it themselves or a receptionist or manager books it for them.
@@ -117,7 +117,7 @@ Managers need visibility into business performance — for example revenue, most
 
 Each shop maintains its own inventory of the supplies used to deliver services (scissors, shampoo, conditioner, etc.) — these are never sold to clients and aren't part of any customer-facing catalog. Managers/assistants track stock levels per shop. Unlike the services menu, which is shared and identical across all shops, supplies inventory is independent per location. Each supply can have a reorder threshold; once stock drops to or below that threshold it's automatically flagged for reorder, and the flag clears automatically once it's restocked above the threshold.
 
-Every stock entry (e.g. a purchase) and exit (e.g. usage, damaged items) is also meant to be recorded as a movement in a permanent history log, with the quantity, an optional unit cost and reason, and who performed it. Every movement is made by a staff user — the system never records movements on its own. Each movement points to the staff member's account, which is kept when they are deleted (see §2), so it stays clear who did what. Stock levels and movements are not implemented yet: only supplies and supply categories can be managed today.
+Every stock entry (e.g. a purchase) and exit (e.g. usage, damaged items) is recorded as a movement in a permanent history log, with the quantity, an optional unit cost and reason, and who performed it. Every movement is made by a staff user — the system never records movements on its own. Each movement points to the staff member's account, which is kept when they are deleted (see §2), so it stays clear who did what.
 
 ## 4. Example User Journeys
 
@@ -162,11 +162,11 @@ These decisions materially affect the product and need to be settled up front.
 
 **Notifications**
 - The only channel is Telegram, and reminders are sent 24 hours and 4 hours before the appointment (decided, implemented).
-- Booking confirmations and notifications for edits and cancellations are not sent (decided).
+- Booking confirmations and notifications for edits and cancellations are implemented.
 - Clients cannot unlink Telegram or opt out from the app today. Whether that is needed for consent/compliance is still open.
 
 **Reporting**
-- What reports does the manager need besides barber performance — revenue, most-booked services, client retention/churn, loyalty redemption rates?
+- Reports include barber performance, revenue, most-requested services and client retention. Other analytics needs, such as loyalty redemption rates, can be considered separately.
 
 **Payments**
 - Payment is always done in person at the barbershop; the system does not handle payments or deposits (decided).
